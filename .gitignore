@@ -15,3 +15,6 @@
 corriges*.tex
 reponses*.tex
 *.auxlock
+# figures TikZ externalisées (régénérées à la compilation)
+tikz/*
+!tikz/.gitkeep

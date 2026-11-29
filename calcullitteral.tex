@@ -1,0 +1,2696 @@
+%==============================================================================
+%  CHAPITRE 1 — RÉVISION DES NOTIONS DE BASE D'ALGÈBRE
+%  (calcul littéral, polynômes, équations du 1er degré)
+%  Recopie du polycopié « 1_CalculLitteralEqDeg1.pdf » (M.S. fork de S.P.)
+%  et de son corrigé enseignant.
+%
+%  Parties marquées * dans le polycopié : entre \ifma ... \fi (version MA2).
+%  Corrigés détaillés : environnement cor (imprimés si \proftrue).
+%  Exemples à compléter en classe : remplis seulement dans la version prof.
+%==============================================================================
+\chapter{Révision des notions de base d'algèbre}
+\chaptermark{Calcul littéral}
+
+%==============================================================================
+\section{Éléments d'histoire du calcul littéral}\label{sec:histoire}
+%==============================================================================
+
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{0pt}
+Jusqu'au 16\ieme{} siècle, la résolution de problèmes était principalement
+rhétorique : les calculs s'exprimaient en phrases complètes (voir l'extrait
+ci-contre). Mais la complexité des calculs conduisit les mathématiciens à
+construire des notations symboliques. C'est le travail entrepris par Viète,
+Descartes et d'autres qui a fait entrer les mathématiques dans l'ère de
+l'algèbre \textit{(source Didier Müller,
+\href{https://www.apprendre-en-ligne.net}{www.apprendre-en-ligne.net})}.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\linewidth}
+\vspace{0pt}\centering
+\imageph{viete-extrait.png}{0.95\linewidth}
+
+{\scriptsize « Introduction en l'art analytic, ou nouvelle algèbre » de
+François Viète (1540--1603).}
+\end{minipage}
+
+\evv
+\begin{minipage}[c]{0.72\linewidth}
+\textbf{François Viète} était un avocat et un mathématicien français né à
+Fontenay-le-Comte en 1540 et mort à Paris en 1603. Son œuvre est capitale pour
+la symbolisation en algèbre. C'est à lui que l'on doit l'utilisation des
+lettres pour représenter les quantités connues ou inconnues. Son ouvrage
+principal s'intitule \textit{Les Zététiques}.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.22\linewidth}
+\centering\imageph{viete-portrait.png}{0.9\linewidth}
+\end{minipage}
+
+%==============================================================================
+\section{Calcul littéral}\label{sec:calcul-litteral}
+%==============================================================================
+
+\begin{minipage}[c]{0.78\linewidth}
+\textit{Le livre de la nature est ouvert devant nous, écrit dans la langue des
+mathématiques.}
+
+\hfill\textbf{\textit{Galilée}} \textit{(1564--1642)}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.18\linewidth}
+\centering\qrlien{https://youtu.be/sRTmyYePu58}
+\end{minipage}
+
+\evv
+\begin{definition}
+Une \textbf{expression algébrique} est une suite d'opérations et de symboles
+mathématiques contenant une ou plusieurs lettres et des nombres.
+\end{definition}
+
+\subsubsection*{Exemples}
+\begin{multicols}{3}
+\begin{enumerate}[label=\textbf{\arabic*)}]
+  \item $3\cdot x+10$
+  \item $y+z^2$
+  \item $2x^2y+z$
+\end{enumerate}
+\end{multicols}
+
+\begin{remarque}
+Dans une expression algébrique une lettre peut représenter :
+\begin{itemize}[itemsep=2mm]
+  \item une \textbf{constante}, c'est-à-dire qu'on sait que la lettre
+  représente un unique nombre, mais on a préféré représenter ce nombre avec une
+  lettre.
+
+  Exemples :
+  \begin{itemize}[label=--,itemsep=1mm]
+    \item $\pi=3{,}14159265359\ldots\cong3{,}14$
+    \item le nombre d'or $\varphi=\dfrac{1+\sqrt5}{2}=1{,}61803398875\ldots\cong1{,}62$
+    \item l'accélération de la pesanteur terrestre $g\cong9{,}81$
+  \end{itemize}
+  \item une \textbf{variable}, dans ce cas la lettre représente un nombre dont
+  la valeur est (provisoirement) indéterminée.
+
+  Exemples :
+  \begin{itemize}[label=--,itemsep=1mm]
+    \item la variable $x$ dans une équation : $2x+2=5\ssi x=1{,}5$
+    \item les variables dans une formule : $A=\dfrac{b\cdot h}{2}$
+    \item la variable dans une expression fonctionnelle : $f(x)=7x+3$
+  \end{itemize}
+\end{itemize}
+\end{remarque}
+
+\subsection*{À quoi ça sert ?}
+\begin{itemize}[itemsep=3mm]
+  \item À \textbf{mathématiser} (modéliser mathématiquement) des problèmes afin
+  de pouvoir les résoudre de manière formelle.
+
+  \textit{Exemple :} un étudiant a obtenu en français les notes suivantes :
+  $3{,}5$ ; $4{,}5$ ; $4{,}5$ ; $3$ ; $2{,}5$ et $5{,}5$. Quelle note doit-il
+  encore avoir pour obtenir une moyenne de $4{,}5$ ?
+
+  \textit{Solution :} il faut résoudre l'équation
+  $\dfrac{3{,}5+4{,}5+4{,}5+3+2{,}5+5{,}5+x}{7}=4{,}5$.
+  \item À \textbf{généraliser} et \textbf{noter} de manière
+  \textbf{compacte} certains résultats mathématiques.
+
+  \textit{Exemple :} l'aire d'un trapèze $A=\dfrac{B+b}{2}\cdot h$.
+  \item À \textbf{démontrer} des résultats mathématiques.
+
+  \textit{Exemple :} la différence des carrés de deux nombres entiers
+  consécutifs est toujours un nombre impair :
+  \[ (n+1)^2-n^2=n^2+2n+1-n^2=2n+1. \]
+\end{itemize}
+
+%------------------------------------------------------------------------------
+\exercice
+Cécile et Sébastien sont en camp d'été à la mer. Pendant les heures les plus
+chaudes, en dessous de leur parasol, ils regardent les cabines de plage et
+s'amusent à en reproduire avec des allumettes selon le modèle ci-dessous :
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,
+  allumette/.style={line width=2.2pt,draw=brown!45!yellow!80!black,line cap=round},
+  tete/.style={fill=red!80!black}]
+  % une allumette = segment + tête rouge à l'extrémité d'arrivée
+  \newcommand{\allum}[2]{\draw[allumette] #1 -- #2; \fill[tete] #2 circle (2.4pt);}
+  % une cabine
+  \begin{scope}
+    \allum{(0,0)}{(1.4,0)} \allum{(0,0)}{(0,1.4)} \allum{(1.4,0)}{(1.4,1.4)}
+    \allum{(0,1.4)}{(0.7,2.3)} \allum{(1.4,1.4)}{(0.7,2.3)}
+  \end{scope}
+  % deux cabines
+  \begin{scope}[xshift=3cm]
+    \allum{(0,0)}{(1.4,0)} \allum{(1.4,0)}{(2.8,0)}
+    \allum{(0,0)}{(0,1.4)} \allum{(1.4,0)}{(1.4,1.4)} \allum{(2.8,0)}{(2.8,1.4)}
+    \allum{(0,1.4)}{(0.7,2.3)} \allum{(1.4,1.4)}{(0.7,2.3)}
+    \allum{(1.4,1.4)}{(2.1,2.3)} \allum{(2.8,1.4)}{(2.1,2.3)}
+  \end{scope}
+  \node at (10,1.1) {\imageph{cabines-plage.png}{3.6cm}};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item Combien faut-il d'allumettes pour construire 2 cabines ? 4 cabines ?
+  8 cabines ? 264 cabines ? $n$ cabines ?
+  \item Le nombre d'allumettes nécessaires est toujours impair. Vrai ou faux ?
+\end{enumerate}
+
+\begin{rep}
+a) $1+4n$\quad b) Vrai
+\end{rep}
+
+\begin{cor}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item On commence par une allumette verticale, puis chaque cabine ajoute
+  $4$ allumettes (le sol, le mur de droite et les deux pans du toit) :
+  $2$ cabines : $9$ allumettes ; $4$ cabines : $17$ ; $8$ cabines : $33$ ;
+  $264$ cabines : $1+4\cdot264=1057$ ;\quad $n$ cabines :
+  $\boxed{\ 1+4n\ }$
+  \item Vrai : $4n$ est pair, donc $1+4n$ est impair.
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Associer la bonne description aux expressions algébriques :
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=-0.62cm]
+  \foreach \e [count=\i] in {x+y, x^2-y^2, 2(x+y)^2, (x-y)^2, xy, (x+y)^2,
+      (x-y)(x+y), 2xy, (2(x+y))^2, x^2+y^2}
+    {\node[anchor=east] at (0,\i) {$\e$}; \fill (0.15,\i) circle (1.5pt);}
+  \foreach \t [count=\i] in {est un produit, est le double du carré d'une somme,
+      est le carré du double d'une somme, est la somme des carrés,
+      est le carré d'une somme, est une somme, est le carré d'une différence,
+      est la différence des carrés, est un double produit,
+      est le produit d'une somme par une différence}
+    {\node[anchor=west] at (3.2,\i) {\t}; \fill (3.05,\i) circle (1.5pt);}
+  % exemple de liaison
+  \draw[thick] (0.15,1) -- (3.05,6);
+\end{tikzpicture}
+\end{center}
+
+\begin{rep}
+\begin{tabular}[t]{r@{\quad}l}
+$x+y$ & est une somme\\
+$x^2-y^2$ & est la différence des carrés\\
+$2(x+y)^2$ & est le double du carré d'une somme\\
+$(x-y)^2$ & est le carré d'une différence\\
+$xy$ & est un produit\\
+$(x+y)^2$ & est le carré d'une somme\\
+$(x-y)(x+y)$ & est le produit d'une somme par une différence\\
+$2xy$ & est un double produit\\
+$(2(x+y))^2$ & est le carré du double d'une somme\\
+$x^2+y^2$ & est la somme des carrés
+\end{tabular}
+\end{rep}
+
+\begin{cor}
+\begin{tabular}[t]{r@{\quad}l}
+$x+y$ & est une somme\\
+$x^2-y^2$ & est la différence des carrés\\
+$2(x+y)^2$ & est le double du carré d'une somme\\
+$(x-y)^2$ & est le carré d'une différence\\
+$xy$ & est un produit\\
+$(x+y)^2$ & est le carré d'une somme\\
+$(x-y)(x+y)$ & est le produit d'une somme par une différence\\
+$2xy$ & est un double produit\\
+$(2(x+y))^2$ & est le carré du double d'une somme\\
+$x^2+y^2$ & est la somme des carrés
+\end{tabular}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Traduire en expressions algébriques les données suivantes. La variable $x$
+représente un nombre entier.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item trois multiples de $17$ consécutifs
+  \item le carré de la somme du produit de $2$ par $x$ et de $3$
+  \item la différence des carrés de la différence du double de $x$ et de $5$ et
+  de la somme de $x$ et de $3$
+  \item le quadruple de la somme du centuple de l'unité et d'un nombre pair
+  \item le carré d'un nombre pair
+\end{enumerate}
+
+\begin{rep}
+Soit $n$ un entier :\quad
+a) $17n$ ; $17(n+1)$ ; $17(n+2)$\quad
+b) $(2x+3)^2$\quad
+c) $(2x-5)^2-(x+3)^2$\quad
+d) $4(100\cdot1+2n)$\quad
+e) $(2n)^2$
+\end{rep}
+
+\begin{cor}
+Soit $n$ un entier :
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item $17n$ ; $17(n+1)$ ; $17(n+2)$
+  \item $(2x+3)^2$
+  \item $(2x-5)^2-(x+3)^2$
+  \item $4(100\cdot1+2n)$
+  \item $(2n)^2$
+\end{enumerate}
+\end{multicols}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice\par
+\begin{minipage}[t]{0.68\linewidth}
+\vspace{0pt}
+On considère le cube ci-contre. Exprimer à l'aide d'une expression algébrique
+réduite contenant la variable $x$ :
+\begin{enumerate}[label=\textbf{\alph*.},itemsep=0.5mm]
+  \item son volume,
+  \item l'aire totale de ses faces,
+  \item la longueur totale de ses arêtes,
+  \item la longueur d'une diagonale d'une face.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\linewidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.85]
+  \fill[magenta!45] (0,0) rectangle (2,2);
+  \fill[magenta!60] (2,0) -- (2.7,0.7) -- (2.7,2.7) -- (2,2) -- cycle;
+  \fill[magenta!30] (0,2) -- (0.7,2.7) -- (2.7,2.7) -- (2,2) -- cycle;
+  \draw (0,0) rectangle (2,2) (2,0) -- (2.7,0.7) -- (2.7,2.7) -- (0.7,2.7) -- (0,2)
+        (2,2) -- (2.7,2.7);
+  \draw[<->,>=Stealth] (0,-0.3) -- (2,-0.3) node[midway,below] {$x$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $V(x)=x^3$\quad b) $A(x)=6x^2$\quad c) $L(x)=12x$\quad d) $d(x)=\sqrt2\,x$
+\end{rep}
+
+\begin{cor}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item $V(x)=x^3$
+  \item $A(x)=6x^2$
+  \item $L(x)=12x$
+  \item On considère le triangle rectangle ci-dessous ; par le théorème de
+  Pythagore, on a :
+
+  \begin{minipage}[c]{0.3\linewidth}
+  \centering
+  \begin{tikzpicture}[scale=0.7]
+    \draw (0,0) rectangle (2.2,2.2);
+    \draw (0,0) -- (2.2,2.2) node[midway,above left] {$d$};
+    \node[above] at (1.1,2.2) {$x$};
+    \node[left] at (0,1.1) {$x$};
+  \end{tikzpicture}
+  \end{minipage}
+  \begin{minipage}[c]{0.6\linewidth}
+  \[ x^2+x^2=d^2\ssi 2x^2=d^2\ssi \boxed{\ d=\sqrt2\,x\ } \]
+  \end{minipage}
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Choisir un nombre, ajouter $25$ à ce nombre, multiplier le résultat par $2$,
+retrancher le double du nombre choisi au départ, diviser le résultat par $50$.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item Effectuer cette suite d'instructions avec plusieurs nombres.
+  \item Énoncer une proposition quant au résultat ; comment peut-on s'assurer
+  que cette proposition est vraie ?
+
+  \textit{Indication : traduire la suite d'instructions à l'aide d'une
+  expression littérale où $x$ est le nombre de départ.}
+\end{enumerate}
+
+\begin{rep}
+On obtient $1$ peu importe le nombre de départ.
+\end{rep}
+
+\begin{cor}
+On note $x$ le nombre de départ, alors on a
+\[ \frac{(x+25)\cdot2-2\cdot x}{50}=\frac{2x+50-2x}{50}=\frac{50}{50}=1. \]
+Donc on obtient $1$ peu importe le nombre de départ.
+\end{cor}
+
+%==============================================================================
+\section{Polynômes}\label{sec:polynomes}
+%==============================================================================
+
+\begin{definition}
+Un \textbf{monôme} (à une variable) est le produit d'un nombre réel donné et
+d'une variable réelle élevée à une certaine puissance \textbf{entière positive
+ou nulle}.
+\end{definition}
+
+\subsubsection*{Exemples}
+\[ 9x^3\qquad 7x^1\qquad by^5\qquad -1x^2\qquad -4x^0\qquad ay^3 \]
+
+\begin{remarques}
+  \item On note : $1\cdot x=x$,\quad $x\cdot x=x^2$,\quad $(-1)\cdot x=-x$,\quad
+  $x^0=1$\quad et\quad $x^1=x$.
+  \item Un monôme (à une variable) est sous \textbf{forme réduite} si l'on
+  effectue les opérations entre les nombres et que la lettre est écrite une
+  seule fois (à une certaine puissance, en utilisant les propriétés des
+  puissances). Par convention, on écrit d'abord le signe, puis le nombre, puis
+  la lettre avec son exposant.
+
+  \textbf{Exemple :} le monôme $3\cdot7x^3xx^2$ s'écrit sous forme réduite
+  $21x^6$.
+  \item Deux monômes (à une variable) sont \textbf{semblables} si, après
+  réduction, l'exposant de la lettre de chaque monôme est le même (par exemple
+  $7x^3$ et $-x^3$ sont semblables, mais pas $9x$ et $9x^3$).
+  \item On ne peut réduire une somme que de monômes semblables.
+
+  \textbf{Exemple :} $2xy^2+5xy^2-3xy^2=(2+5-3)xy^2=4xy^2$
+  \item Pour un monôme écrit sous forme réduite, le nombre donné qui compose le
+  monôme (avec le signe) s'appelle le \textbf{coefficient} du monôme et la
+  puissance de la lettre s'appelle le \textbf{degré} du monôme.
+\end{remarques}
+
+\begin{encadregris}
+\textbf{Rappel : propriété des puissances entières}
+
+Soit $a$ un nombre réel ($a\in\R$) et $m$ et $n$ deux nombres entiers
+($m,n\in\N$), alors on a
+\[ a^n\cdot a^m=a^{n+m} \]
+\textit{Exemple :} $7x^3\cdot x^4=7x^{3+4}=7x^7$
+\end{encadregris}
+
+\subsubsection*{Exemples}
+% Tableau complété dans la version prof (comme dans le corrigé enseignant)
+\newcommand{\remp}[1]{\ifprof #1\fi}
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|M{3cm}|M{3cm}|M{2.6cm}|M{2.2cm}|}
+\hline
+Monôme & Forme réduite & Coefficient & Degré\\ \hline
+$3x^2\cdot4x^4\cdot5$ & $60x^6$ & $60$ & $6$\\ \hline
+$6x\cdot7x^4$ & \remp{$42x^5$} & \remp{$42$} & \remp{$5$}\\ \hline
+$-y^7$ & $-y^7$ & \remp{$-1$} & \remp{$7$}\\ \hline
+$82x^0$ & \remp{$82$} & \remp{$82$} & \remp{$0$}\\ \hline
+$\dfrac{23x}{7}$ & $\dfrac{23}{7}x$ & $\dfrac{23}{7}$ & \remp{$1$}\\[2mm] \hline
+$7x^2+4x^2$ & \remp{$11x^2$} & \remp{$11$} & \remp{$2$}\\ \hline
+\end{tabular}
+\end{center}
+
+%------------------------------------------------------------------------------
+\exercice
+Compléter le tableau suivant.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|M{3cm}|M{3cm}|M{2.6cm}|M{2.2cm}|}
+\hline
+Monôme & Forme réduite & Coefficient & Degré\\ \hline
+$x^5\cdot x^7\cdot6x$ & & & \\ \hline
+$7x^2\cdot x^2\cdot\dfrac43$ & & & \\[2mm] \hline
+$\dfrac{6x\cdot7x^4}{3}$ & & & \\[2mm] \hline
+$-x$ & & & \\ \hline
+$-5b^3+3b^3$ & & & \\ \hline
+$(-2a^2)^4$ & & & \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{rep}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}[t]{|c|c|c|c|}
+\hline
+Monôme & Forme réduite & Coefficient & Degré\\ \hline
+$x^5\cdot x^7\cdot6x$ & $6x^{13}$ & $6$ & $13$\\ \hline
+$7x^2\cdot x^2\cdot\frac43$ & $\frac{28}{3}x^4$ & $\frac{28}{3}$ & $4$\\ \hline
+$\frac{6x\cdot7x^4}{3}$ & $14x^5$ & $14$ & $5$\\ \hline
+$-x$ & $-x$ & $-1$ & $1$\\ \hline
+$-5b^3+3b^3$ & $-2b^3$ & $-2$ & $3$\\ \hline
+$(-2a^2)^4$ & $16a^8$ & $16$ & $8$\\ \hline
+\end{tabular}
+\end{rep}
+
+\begin{cor}
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|M{3cm}|M{3cm}|M{2.6cm}|M{2.2cm}|}
+\hline
+Monôme & Forme réduite & Coefficient & Degré\\ \hline
+$x^5\cdot x^7\cdot6x$ & $6x^{13}$ & $6$ & $13$\\ \hline
+$7x^2\cdot x^2\cdot\dfrac43$ & $\dfrac{28}{3}x^4$ & $\dfrac{28}{3}$ & $4$\\[2mm] \hline
+$\dfrac{6x\cdot7x^4}{3}$ & $14x^5$ & $14$ & $5$\\[2mm] \hline
+$-x$ & $-x$ & $-1$ & $1$\\ \hline
+$-5b^3+3b^3$ & $-2b^3$ & $-2$ & $3$\\ \hline
+$(-2a^2)^4$ & $16a^8$ & $16$ & $8$\\ \hline
+\end{tabular}
+\end{center}
+\end{cor}
+
+\begin{definitions}
+  \item Un \textbf{polynôme} (à une variable) est une expression algébrique qui
+  peut s'écrire comme une somme de monômes (à une variable). Ces monômes
+  s'appellent les \textbf{termes} du polynôme.
+  \item Le \textbf{degré $n$} du polynôme, c'est la plus grande puissance de la
+  variable qu'il contient. Notation : $\deg(P)=n$.
+  \item Un polynôme est sous \textbf{forme réduite} si chaque monôme le
+  composant est réduit et si l'on a regroupé tous les monômes semblables.
+\end{definitions}
+
+\subsubsection*{Exemples}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=2mm]
+  \item N'importe quel monôme, par exemple $P(x)=7x^{23}$, est un polynôme. Le
+  degré du polynôme est $23$, on note $\deg(P)=23$, et son unique coefficient
+  est $c_{23}=7$.
+  \item $P(x)=4x^5+1+10x-10-3x$ est un polynôme en $x$ ; après réduction on
+  obtient le polynôme $P(x)=4x^5+7x-9$ composé de $3$ monômes dont le degré est
+  $5$ (on note $\deg(P)=5$) et ses coefficients sont : $c_5=4$, $c_1=7$,
+  $c_0=-9$.
+\end{enumerate}
+
+\begin{remarques}
+  \item Un polynôme ne possède pas de variable à l'exposant :
+
+  $P(x)=2^x+3x$ n'est pas un polynôme car $2^x$ n'est pas un monôme.
+
+  $P(x)=x^2+3x$ est un polynôme, $\deg(P)=2$ et ses coefficients sont :
+  $c_2=1$, $c_1=3$.
+  \item Un polynôme ne possède pas de variable sous une racine :
+
+  $P(x)=\sqrt{5x}+2$ n'est pas un polynôme car
+  $\sqrt{5x}=\sqrt5\sqrt x=\sqrt5\,x^{\frac12}$ n'est pas un monôme.
+
+  $P(x)=\sqrt5\,x+2$ est un polynôme, $\deg(P)=1$ et ses coefficients sont :
+  $c_1=\sqrt5$, $c_0=2$.
+  \item Un polynôme ne possède pas de division par la variable :
+
+  $P(x)=\dfrac3x+6$ n'est pas un polynôme car
+  $\dfrac3x=3\cdot\dfrac1x=3x^{-1}$ n'est pas un monôme.
+
+  $P(x)=\dfrac x3+6$ est un polynôme, $\deg(P)=1$ et ses coefficients sont :
+  $c_1=\dfrac13$, $c_0=6$.
+\end{remarques}
+
+\subsubsection*{Convention}
+On préfère écrire les termes d'un polynôme (monômes) de telle sorte que les
+puissances soient présentées dans l'ordre décroissant.
+
+\textit{Exemple :} $P(x)=5x^2+6x+2$ est la forme ordonnée et non pas
+$P(x)=6x+5x^2+2$.
+
+%------------------------------------------------------------------------------
+\exercice
+Les expressions suivantes définissent-elles des polynômes ? \textit{Justifier
+votre réponse.} Si oui, donner leur degré et le coefficient de chaque terme
+(lorsque le polynôme est réduit).
+
+\begin{center}
+\renewcommand{\arraystretch}{2.4}
+\begin{tabular}{@{}l@{\hspace{8mm}}l@{\hspace{8mm}}l@{}}
+\textbf{1)} $P(x)=\dfrac{2x^2-5x+1}{\sqrt3}$ &
+\textbf{2)} $P(x)=3x^6+5-\dfrac4x$ &
+\textbf{3)} $P(x)=\sqrt{x^2+1}$\\
+\textbf{4)} $P(x)=1000$ &
+\multicolumn{2}{@{}l}{\textbf{5)} $P(t)=(t+5)^2-(t^2+25)-(10t+1)$}\\
+\multicolumn{3}{@{}l}{\textbf{6)} $P(x)=\sqrt3\,x^3+\sqrt5\,x+\sqrt7$}\\
+\multicolumn{3}{@{}l}{\textbf{7)} $P(y)=\left(4-\dfrac{16}{4}\right)y^3-\left(3-\dfrac93\right)y^2
+    +\left(2+\dfrac42\right)y+\left(1+\dfrac21\right)$}\\
+\textbf{8)} $P(x)=4^5x^3+2^3x^2+5^4$ &
+\textbf{9)} $P(t)=\dfrac{4}{t^2}+t+1$ & \\
+\end{tabular}
+\end{center}
+
+\begin{rep}
+1) Oui ; $\deg(P)=2$ ; $c_2=\frac{2}{\sqrt3}$, $c_1=-\frac{5}{\sqrt3}$,
+$c_0=\frac{1}{\sqrt3}$\quad
+2) Non\quad 3) Non\quad
+4) Oui ; $\deg(P)=0$ ; $c_0=1000$\quad
+5) Oui ; $\deg(P)=0$ ; $c_0=-1$\quad
+6) Oui ; $\deg(P)=3$ ; $c_3=\sqrt3$, $c_1=\sqrt5$, $c_0=\sqrt7$\quad
+7) Oui ; $\deg(P)=1$ ; $c_1=4$, $c_0=3$\quad
+8) Oui ; $\deg(P)=3$ ; $c_3=4^5$, $c_2=2^3$, $c_0=5^4$\quad
+9) Non
+\end{rep}
+
+\begin{cor}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=2mm]
+  \item Oui car $P(x)=\dfrac{2x^2-5x+1}{\sqrt3}
+  =\dfrac{2}{\sqrt3}x^2-\dfrac{5}{\sqrt3}x+\dfrac{1}{\sqrt3}$ est une somme de
+  monômes. C'est donc un polynôme ; $\deg(P)=2$ ;\quad
+  $c_2=\dfrac{2}{\sqrt3}$, $c_1=-\dfrac{5}{\sqrt3}$, $c_0=\dfrac{1}{\sqrt3}$.
+  \item Non car dans $P(x)=3x^6+5-\dfrac4x$, le terme
+  $-\dfrac4x=-4x^{-1}$ n'est pas un monôme.
+  \item Non car $P(x)=\sqrt{x^2+1}$ n'est pas une somme de monômes.
+
+  \textit{Remarque :} $\sqrt{x^2+1}\neq\sqrt{x^2}+\sqrt1\neq x+1$.
+  \item Oui car $P(x)=1000=1000x^0$ est un monôme de degré $0$, donc un
+  polynôme avec $c_0=1000$.
+  \item Oui car $P(t)=(t+5)^2-(t^2+25)-(10t+1)=-1=(-1)\cdot t^0$ est un monôme.
+  C'est donc un polynôme ; $\deg(P)=0$ ; $c_0=-1$.
+  \item Oui car $P(x)=\sqrt3\,x^3+\sqrt5\,x+\sqrt7$ est une somme de monômes.
+  C'est donc un polynôme ; $\deg(P)=3$ ; $c_3=\sqrt3$, $c_1=\sqrt5$,
+  $c_0=\sqrt7$.
+  \item Oui car $P(y)=\left(4-\dfrac{16}{4}\right)y^3-\left(3-\dfrac93\right)y^2
+  +\left(2+\dfrac42\right)y+\left(1+\dfrac21\right)=4y+3$ est une somme de
+  monômes. C'est donc un polynôme ; $\deg(P)=1$ ; $c_1=4$, $c_0=3$.
+  \item Oui car $P(x)=4^5x^3+2^3x^2+5^4$ est une somme de monômes. C'est donc
+  un polynôme ; $\deg(P)=3$ ; $c_3=4^5$, $c_2=2^3$, $c_0=5^4$.
+  \item Non car $P(t)=\dfrac{4}{t^2}+t+1$ n'est pas une somme de monômes.
+
+  \textit{Remarque :} $\dfrac{4}{t^2}=4t^{-2}$ n'est pas un monôme.
+\end{enumerate}
+\end{cor}
+
+%==============================================================================
+\section{Opérations sur les polynômes}\label{sec:operations}
+%==============================================================================
+
+Chaque lettre d'un polynôme représente, potentiellement, un nombre. Par
+conséquent, pour additionner, soustraire ou multiplier des polynômes, il suffit
+d'appliquer les propriétés des nombres.
+
+\begin{encadreblanc}
+\textbf{Rappel :} les opérations d'addition et de multiplication avec les
+nombres réels possèdent 3 propriétés qui sont toujours vraies et applicables
+dans les calculs :
+\begin{itemize}[itemsep=1mm]
+  \item \textbf{La commutativité :} il est possible d'inverser l'ordre du calcul.
+
+  \textit{Exemple :} $a+b=b+a$ et $a\cdot b=b\cdot a$
+  \item \textbf{L'associativité :} il est possible d'effectuer le calcul dans
+  un ordre différent.
+
+  \textit{Exemple :} $(a+b)+c=a+(b+c)$ et $(a\cdot b)\cdot c=a\cdot(b\cdot c)$
+  \item \textbf{La distributivité :} permet de mettre en relation les
+  opérations d'addition et de multiplication.
+
+  \textit{Exemple :} $a\cdot(b+c)=a\cdot b+a\cdot c$
+\end{itemize}
+\end{encadreblanc}
+
+% justification d'une étape de calcul (flèche + texte en italique)
+\newcommand{\etape}[1]{\quad\downarrow\ \parbox[t]{5.6cm}{\raggedright\footnotesize\itshape #1}}
+
+\subsection*{Somme de deux polynômes \textmd{\textit{(addition)}}}
+\begin{align*}
+&\bm{P(t)+Q(t)=}\\
+&\bm{=(3t^2+2t+1)+(6t^2-8t+2)} &&\etape{associativité\quad $a+(b+c)=(a+b)+c$}\\
+&=3t^2+2t+1+6t^2-8t+2 &&\etape{commutativité\quad $a+b=b+a$}\\
+&=3t^2+6t^2+2t-8t+1+2 &&\etape{mise en évidence (distributivité)\quad $ab+ac=a(b+c)$}\\
+&=(3+6)t^2+(2-8)t+(1+2) &&\etape{forme réduite et ordonnée}\\
+&\bm{=9t^2-6t+3=(P+Q)(t)}
+\end{align*}
+
+\subsection*{Différence de deux polynômes \textmd{\textit{(soustraction)}}}
+\begin{align*}
+&\bm{P(t)-Q(t)=}\\
+&\bm{=(3t^2+2t+1)-(6t^2-8t+2)} &&\etape{déf.\ de la soustraction\quad $a-b=a+(-b)=a+(-1)\cdot b$}\\
+&=(3t^2+2t+1)+(-6t^2+8t-2) &&\etape{associativité\quad $a+(b+c)=(a+b)+c$}\\
+&=3t^2+2t+1-6t^2+8t-2 &&\etape{commutativité\quad $a+b=b+a$}\\
+&=3t^2-6t^2+2t+8t+1-2 &&\etape{mise en évidence (distributivité)\quad $ab+ac=a(b+c)$}\\
+&=(3-6)t^2+(2+8)t+(1-2) &&\etape{forme réduite et ordonnée}\\
+&\bm{=-3t^2+10t-1=(P-Q)(t)}
+\end{align*}
+
+\begin{itemize}[itemsep=1mm]
+  \item Le \textbf{polynôme opposé} à $Q(t)=6t^2-8t+2$ est $-Q(t)=-6t^2+8t-2$
+  et réciproquement. Si on change les signes de chaque coefficient d'un
+  polynôme, on obtient le \textbf{polynôme opposé}.
+  \item Par définition, la somme d'un polynôme et de son opposé est égale au
+  polynôme nul, c'est-à-dire : $Q(t)+\big(-Q(t)\big)=\big(-Q(t)\big)+Q(t)=0$.
+\end{itemize}
+
+\begin{encadreblanc}
+\textbf{Rappel :} un polynôme est sous \textbf{forme réduite} s'il est écrit
+comme une somme de monômes avec tous les monômes semblables regroupés.
+\end{encadreblanc}
+
+%------------------------------------------------------------------------------
+\exercice\hfill\raisebox{-1.2cm}[0pt][0pt]{\qrlien{https://youtu.be/PEHo6H-k6eE}}
+
+Effectuer les opérations et réduire le plus possible les expressions suivantes :
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item $(6x+5y)-(4x+y-3z)-(2z+5x+3y)$
+  \item $2a-(3b+3c)-(5b-(6c-6b)+5c)$
+  \item $2x^3-4x^2+5x+1-x^4-3x^2-2x+3$
+\end{enumerate}
+
+\begin{rep}
+a) $-3x+y+z$\quad b) $2a-14b-2c$\quad c) $-x^4+2x^3-7x^2+3x+4$
+\end{rep}
+
+\begin{cor}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item $(6x+5y)-(4x+y-3z)-(2z+5x+3y)=6x+5y-4x-y+3z-2z-5x-3y
+  =\boxed{\ -3x+y+z\ }$
+  \item $2a-(3b+3c)-(5b-(6c-6b)+5c)=2a-3b-3c-(5b-6c+6b+5c)
+  =2a-3b-3c-11b+c=\boxed{\ 2a-14b-2c\ }$
+  \item $2x^3-4x^2+5x+1-x^4-3x^2-2x+3=\boxed{\ -x^4+2x^3-7x^2+3x+4\ }$
+\end{enumerate}
+\end{cor}
+
+\subsection*{Produit de deux polynômes \textmd{\textit{(multiplication)}}}
+\begin{align*}
+&\bm{R(t)\cdot T(t)=(3t^2+1)(5t^3-8t)} &&\etape{double distributivité\quad $(a+b)(c+d)=ac+ad+bc+bd$}\\
+&=(3t^2\cdot5t^3)+(1\cdot5t^3)+\big(3t^2\cdot(-8)t\big)+\big(1\cdot(-8)t\big)
+  &&\etape{commutativité et associativité\quad $ab=ba$ et $a^na^m=a^{n+m}$}\\
+&=15t^5+5t^3-24t^3-8t &&\etape{mise en évidence (distributivité)\quad $ab+ac=a(b+c)$}\\
+&=15t^5+(5-24)t^3-8t &&\etape{forme réduite et ordonnée}\\
+&\bm{=15t^5-19t^3-8t=(R\cdot T)(t)}
+\end{align*}
+
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{0pt}
+\textbf{Illustration de la distributivité}
+
+\smallskip
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \draw[thick] (0,0) rectangle (4,3);
+  \draw[thick] (1.5,0) -- (1.5,3) (0,1.9) -- (4,1.9);
+  \node at (0.75,2.45) {$3t^2\cdot5t^3$};
+  \node at (2.75,2.45) {$3t^2\cdot(-8t)$};
+  \node at (0.75,0.95) {$1\cdot5t^3$};
+  \node at (2.75,0.95) {$1\cdot(-8t)$};
+  \draw[<->,>=Stealth] (0,3.35) -- (1.5,3.35) node[midway,above] {$5t^3$};
+  \draw[<->,>=Stealth] (1.5,3.35) -- (4,3.35) node[midway,above] {$-8t$};
+  \draw[<->,>=Stealth] (-0.35,3) -- (-0.35,1.9) node[midway,left] {$3t^2$};
+  \draw[<->,>=Stealth] (-0.35,1.9) -- (-0.35,0) node[midway,left] {$1$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\vspace{0pt}
+\textbf{Remarques}
+
+\smallskip
+On se souviendra qu'il est \textbf{naturel} d'utiliser les propriétés bien
+connues des opérations sur les nombres réels (mise en évidence, distributivité,
+commutativité, associativité, etc.) lorsque l'on multiplie, additionne ou
+soustrait deux ou plusieurs polynômes, car les lettres composant le polynôme
+\textbf{représentent} des nombres.
+
+\smallskip
+Lorsqu'on additionne, soustrait ou multiplie deux \textbf{nombres réels}, le
+résultat est un nombre réel ; c'est aussi le cas pour \textbf{les polynômes}.
+\end{minipage}
+
+\subsection*{Quotient de deux polynômes \textmd{\textit{(division)}}}
+
+\begin{remarque}
+En général, le quotient de deux polynômes n'est pas un polynôme. Par exemple
+$\dfrac{3x^2-2x+3}{x^2+2}$ n'est pas un polynôme : on ne peut pas écrire cette
+expression comme une somme de monômes !
+\end{remarque}
+
+\textbf{Cas particulier : la division par une constante}
+\begin{align*}
+\bm{\frac{P(t)}{c}}&=\frac{6x^2-2x+1}{3}\\
+&=(6x^2-2x+1)\cdot\frac13 &&\etape{déf.\ de la division\quad $\dfrac ab=a\cdot\dfrac1b$}\\
+&=6x^2\cdot\frac13-2x\cdot\frac13+1\cdot\frac13 &&\etape{distributivité\quad $(b+c)\cdot a=b\cdot a+c\cdot a$}\\
+&=\left(6\cdot\frac13\right)x^2-\left(2\cdot\frac13\right)x+\left(1\cdot\frac13\right)
+  &&\etape{commutativité + associativité\quad $(a\cdot b)\cdot c=(a\cdot c)\cdot b$}\\
+&=\frac63x^2-\frac23x+\frac13=\bm{\left(\frac Pc\right)(t)}
+\end{align*}
+\textbf{Remarque :} il suffit de diviser chaque coefficient par la constante.
+
+\subsubsection*{Truc}
+Pour additionner deux quotients de polynômes par des constantes, il vaut mieux
+mettre les expressions au même dénominateur.
+
+\textit{Exemple :}\quad $\dfrac{2x-1}{3}-\dfrac{x-1}{5}=
+\ifprof\dfrac{5(2x-1)}{15}-\dfrac{3(x-1)}{15}=\dfrac{10x-5-3x+3}{15}
+=\dfrac{7x-2}{15}=\dfrac{7}{15}x-\dfrac{2}{15}\else\fi$
+
+\ifprof\else\vspace{1.5cm}\fi
+
+%------------------------------------------------------------------------------
+\exercice
+Réduire le plus possible les expressions suivantes :
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=2mm]
+  \item $(3x-7)(5x+2)$
+  \item $(x^2-3x+5)\cdot(2x-3)$
+  \item $(4x-2)-(x+2)^2$
+\end{enumerate}
+\end{multicols}
+
+\begin{rep}
+a) $15x^2-29x-14$\quad b) $2x^3-9x^2+19x-15$\quad c) $-x^2-6$
+\end{rep}
+
+\begin{cor}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item $(3x-7)(5x+2)=15x^2+6x-35x-14=\boxed{\ 15x^2-29x-14\ }$
+  \item $(x^2-3x+5)\cdot(2x-3)=2x^3-3x^2-6x^2+9x+10x-15
+  =\boxed{\ 2x^3-9x^2+19x-15\ }$
+  \item $(4x-2)-(x+2)^2=4x-2-(x^2+4x+4)=\boxed{\ -x^2-6\ }$
+\end{enumerate}
+\end{cor}
+
+\subsection*{À quoi ça sert ?}
+\begin{minipage}[c]{0.78\linewidth}
+\begin{itemize}
+  \item Les opérations sur les polynômes nous permettent d'écrire un polynôme
+  sous forme réduite (ou développée).
+  \item Écrire un polynôme sous forme réduite permet \textbf{dans certains cas}
+  de simplifier l'écriture (voir exercices 1, 5 et 15).
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.18\linewidth}
+\centering\qrlien{https://youtu.be/VL7clKXxPAA}
+\end{minipage}
+
+\begin{remarque}
+On utilisera les expressions suivantes de façon équivalente :
+« \textbf{effectuer les opérations entre les polynômes} »,
+« \textbf{distribuer et réduire} », ou encore « \textbf{développer} ».
+Ces opérations consistent toutes à transformer une expression algébrique donnée
+sous la forme d'une somme de termes.
+\end{remarque}
+
+%------------------------------------------------------------------------------
+\exercice
+Effectuer les opérations entre les polynômes et donner les coefficients et le
+degré des polynômes.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=2.5mm]
+  \item $x^2+(x-1)$
+  \item $2x^2+(x^2-2)$
+  \item $(3x^2-4)+(x+1)^2$
+  \item $(x^2-9x+14)+(x-4)$
+  \item $(x^2-11x+28)-(2x-2)^2$
+  \item $(z^2-z)+(z-z^3)$
+  \item $4\left[(t^2-1)^2-(1-t)^2\right]$
+  \item $(y+1)+(y^2-y+1)$
+  \item $(x-1)^2+(x^2+x+1)$
+  \item $-(x^6+3x^3+9)+(x^3-3)$
+  \item $\left(\dfrac{2x-1}{3}\right)-3+\left(\dfrac{x-1}{5}\right)+(x-2)$
+  \item $\dfrac{3x^2-4}{2}+\dfrac{x+1}{4}$
+  \item $\dfrac74(2x+3)+\dfrac{2x-3}{2}-1$
+  \item $\dfrac23(t-1)-(2t+6)-4(t-5)$
+  \item $\dfrac{x^2}{2}+(x-1)^3$
+  \item $(3y-1)-\dfrac12\left(\dfrac{2y+6}{8}-\dfrac{y-5}{3}\right)$
+  \item $-\dfrac{x-1}{2}+\dfrac{x-2}{3}-\dfrac{x-3}{4}+\dfrac{x-4}{5}$
+\end{enumerate}
+\end{multicols}
+
+\begin{rep}
+1) $x^2+x-1$ ; $c_2=1$, $c_1=1$, $c_0=-1$ ; $\deg(P)=2$\quad
+2) $3x^2-2$ ; $c_2=3$, $c_0=-2$ ; $\deg(P)=2$\quad
+3) $4x^2+2x-3$ ; $c_2=4$, $c_1=2$, $c_0=-3$ ; $\deg(P)=2$\quad
+4) $x^2-8x+10$ ; $c_2=1$, $c_1=-8$, $c_0=10$ ; $\deg(P)=2$\quad
+5) $-3x^2-3x+24$ ; $c_2=-3$, $c_1=-3$, $c_0=24$ ; $\deg(P)=2$\quad
+6) $-z^3+z^2$ ; $c_3=-1$, $c_2=1$ ; $\deg(P)=3$\quad
+7) $4t^4-12t^2+8t$ ; $c_4=4$, $c_2=-12$, $c_1=8$ ; $\deg(P)=4$\quad
+8) $y^2+2$ ; $c_2=1$, $c_0=2$ ; $\deg(P)=2$\quad
+9) $2x^2-x+2$ ; $c_2=2$, $c_1=-1$, $c_0=2$ ; $\deg(P)=2$\quad
+10) $-x^6-2x^3-12$ ; $c_6=-1$, $c_3=-2$, $c_0=-12$ ; $\deg(P)=6$\quad
+11) $\frac{28}{15}x-\frac{83}{15}$ ; $c_1=\frac{28}{15}$, $c_0=-\frac{83}{15}$ ; $\deg(P)=1$\quad
+12) $\frac32x^2+\frac14x-\frac74$ ; $c_2=\frac32$, $c_1=\frac14$, $c_0=-\frac74$ ; $\deg(P)=2$\quad
+13) $\frac92x+\frac{11}{4}$ ; $c_1=\frac92$, $c_0=\frac{11}{4}$ ; $\deg(P)=1$\quad
+14) $-\frac{16}{3}t+\frac{40}{3}$ ; $c_1=-\frac{16}{3}$, $c_0=\frac{40}{3}$ ; $\deg(P)=1$\quad
+15) $x^3-\frac52x^2+3x-1$ ; $c_3=1$, $c_2=-\frac52$, $c_1=3$, $c_0=-1$ ; $\deg(P)=3$\quad
+16) $\frac{73}{24}y-\frac{53}{24}$ ; $c_1=\frac{73}{24}$, $c_0=-\frac{53}{24}$ ; $\deg(P)=1$\quad
+17) $-\frac{13}{60}x-\frac{13}{60}$ ; $c_1=-\frac{13}{60}$, $c_0=-\frac{13}{60}$ ; $\deg(P)=1$
+\end{rep}
+
+\begin{cor}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=3mm]
+  \item $x^2+(x-1)=\boxed{x^2+x-1}$\hfill
+  Coeff : $c_2=1$ ; $c_1=1$ ; $c_0=-1$\quad $\deg(P)=2$
+  \item $2x^2+(x^2-2)=2x^2+x^2-2=\boxed{3x^2-2}$\hfill
+  Coeff : $c_2=3$ ; $c_0=-2$\quad $\deg(P)=2$
+  \item $(3x^2-4)+(x+1)^2=3x^2-4+x^2+2x+1=\boxed{4x^2+2x-3}$\hfill
+  Coeff : $c_2=4$ ; $c_1=2$ ; $c_0=-3$\quad $\deg(P)=2$
+  \item $(x^2-9x+14)+(x-4)=x^2-9x+14+x-4=\boxed{x^2-8x+10}$\hfill
+  Coeff : $c_2=1$ ; $c_1=-8$ ; $c_0=10$\quad $\deg(P)=2$
+  \item $(x^2-11x+28)-(2x-2)^2=x^2-11x+28-(4x^2-8x+4)=\boxed{-3x^2-3x+24}$
+
+  \hfill Coeff : $c_2=-3$ ; $c_1=-3$ ; $c_0=24$\quad $\deg(P)=2$
+  \item $(z^2-z)+(z-z^3)=z^2-z+z-z^3=\boxed{-z^3+z^2}$\hfill
+  Coeff : $c_3=-1$ ; $c_2=1$\quad $\deg(P)=3$
+  \item $4\left[(t^2-1)^2-(1-t)^2\right]=4\left[(t^4-2t^2+1)-(1-2t+t^2)\right]
+  =\boxed{4t^4-12t^2+8t}$
+
+  \hfill Coeff : $c_4=4$ ; $c_2=-12$ ; $c_1=8$\quad $\deg(P)=4$
+  \item $(y+1)+(y^2-y+1)=y+1+y^2-y+1=\boxed{y^2+2}$\hfill
+  Coeff : $c_2=1$ ; $c_0=2$\quad $\deg(P)=2$
+  \item $(x-1)^2+(x^2+x+1)=x^2-2x+1+x^2+x+1=\boxed{2x^2-x+2}$\hfill
+  Coeff : $c_2=2$ ; $c_1=-1$ ; $c_0=2$\quad $\deg(P)=2$
+  \item $-(x^6+3x^3+9)+(x^3-3)=-x^6-3x^3-9+x^3-3=\boxed{-x^6-2x^3-12}$
+
+  \hfill Coeff : $c_6=-1$ ; $c_3=-2$ ; $c_0=-12$\quad $\deg(P)=6$
+  \item $\left(\dfrac{2x-1}{3}\right)-3+\left(\dfrac{x-1}{5}\right)+(x-2)
+  =\dfrac{2x}{3}-\dfrac13-3+\dfrac x5-\dfrac15+x-2$
+  \[ =\frac23x+\frac15x+x-\frac13-3-\frac15-2
+  =\left(\frac23+\frac15+1\right)x-\frac13-5-\frac15 \]
+  \[ =\frac{10+3+15}{15}x-\frac{5+75+3}{15}
+  =\boxed{\frac{28}{15}x-\frac{83}{15}} \]
+  \hfill Coeff : $c_1=\dfrac{28}{15}$ ; $c_0=-\dfrac{83}{15}$\quad $\deg(P)=1$
+  \item $\dfrac{3x^2-4}{2}+\dfrac{x+1}{4}=\dfrac{3x^2}{2}-2+\dfrac x4+\dfrac14
+  =\dfrac32x^2+\dfrac14x+\dfrac{-8+1}{4}=\boxed{\dfrac32x^2+\dfrac14x-\dfrac74}$
+
+  \hfill Coeff : $c_2=\dfrac32$ ; $c_1=\dfrac14$ ; $c_0=-\dfrac74$\quad $\deg(P)=2$
+  \item $\dfrac74(2x+3)+\dfrac{2x-3}{2}-1=\dfrac{14}{4}x+\dfrac{21}{4}+x-\dfrac32-1
+  =\left(\dfrac72+1\right)x+\dfrac{21}{4}-\dfrac32-1
+  =\dfrac92x+\dfrac{21-6-4}{4}=\boxed{\dfrac92x+\dfrac{11}{4}}$
+
+  \hfill Coeff : $c_1=\dfrac92$ ; $c_0=\dfrac{11}{4}$\quad $\deg(P)=1$
+  \item $\dfrac23(t-1)-(2t+6)-4(t-5)=\dfrac23t-\dfrac23-2t-6-4t+20
+  =\left(\dfrac23-6\right)t-\dfrac23+14=\boxed{-\dfrac{16}{3}t+\dfrac{40}{3}}$
+
+  \hfill Coeff : $c_1=-\dfrac{16}{3}$ ; $c_0=\dfrac{40}{3}$\quad $\deg(P)=1$
+  \item $\dfrac{x^2}{2}+(x-1)^3=\dfrac{x^2}{2}+(x^2-2x+1)(x-1)
+  =\dfrac{x^2}{2}+x^3-3x^2+3x-1=\boxed{x^3-\dfrac52x^2+3x-1}$
+
+  \hfill Coeff : $c_3=1$ ; $c_2=-\dfrac52$ ; $c_1=3$ ; $c_0=-1$\quad $\deg(P)=3$
+  \item $(3y-1)-\dfrac12\left(\dfrac{2y+6}{8}-\dfrac{y-5}{3}\right)
+  =3y-1-\dfrac{y+3}{8}+\dfrac{y-5}{6}
+  =3y-\dfrac18y+\dfrac16y-1-\dfrac38-\dfrac56$
+  \[ =\left(3-\frac18+\frac16\right)y-1-\frac38-\frac56
+  =\frac{72-3+4}{24}y-\frac{24+9+20}{24}=\boxed{\frac{73}{24}y-\frac{53}{24}} \]
+  \hfill Coeff : $c_1=\dfrac{73}{24}$ ; $c_0=-\dfrac{53}{24}$\quad $\deg(P)=1$
+  \item $-\dfrac{x-1}{2}+\dfrac{x-2}{3}-\dfrac{x-3}{4}+\dfrac{x-4}{5}
+  =\dfrac{30(-x+1)+20(x-2)+15(-x+3)+12(x-4)}{60}$
+  \[ =\frac{-30x+30+20x-40-15x+45+12x-48}{60}=\frac{-13x-13}{60}
+  =\boxed{-\frac{13}{60}x-\frac{13}{60}} \]
+  \hfill Coeff : $c_1=-\dfrac{13}{60}$ ; $c_0=-\dfrac{13}{60}$\quad $\deg(P)=1$
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Développer puis réduire les expressions algébriques suivantes.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=2mm]
+  \item $x^2(x-1)$
+  \item $2x^2(x^2-2)$
+  \item $(3x^2-4)(x+1)$
+  \item $(x^2-9x+14)(x-4)$
+  \item $(z^2-z)(z-z^3)$
+  \item $(t^2-1)(1-t)^2$
+  \item $(y+1)^2(y^2-y+1)$
+  \item $(x-1)(x^2+x+1)$
+  \item $(x^6+3x^3+9)(x^3-3)$
+  \item $x(1-x)(2x+1)$
+  \item $x^2(x+2)(2x-3)$
+  \item $(1-x)(2-x)(x-3)$
+  \item $3(t+2)^2+9$
+  \item $-4(x-2)^2-6$
+\end{enumerate}
+\end{multicols}
+
+\begin{rep}
+1) $x^3-x^2$\quad 2) $2x^4-4x^2$\quad 3) $3x^3+3x^2-4x-4$\quad
+4) $x^3-13x^2+50x-56$\quad 5) $-z^5+z^4+z^3-z^2$\quad 6) $t^4-2t^3+2t-1$\quad
+7) $y^4+y^3+y+1$\quad 8) $x^3-1$\quad 9) $x^9-27$\quad
+10) $-2x^3+x^2+x$\quad 11) $2x^4+x^3-6x^2$\quad 12) $x^3-6x^2+11x-6$\quad
+13) $3t^2+12t+21$\quad 14) $-4x^2+16x-22$
+\end{rep}
+
+\begin{cor}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=2mm]
+  \item $x^2(x-1)=\boxed{x^3-x^2}$
+  \item $2x^2(x^2-2)=\boxed{2x^4-4x^2}$
+  \item $(3x^2-4)(x+1)=\boxed{3x^3+3x^2-4x-4}$
+  \item $(x^2-9x+14)(x-4)=x^3-4x^2-9x^2+36x+14x-56=\boxed{x^3-13x^2+50x-56}$
+  \item $(z^2-z)(z-z^3)=z^3-z^5-z^2+z^4=\boxed{-z^5+z^4+z^3-z^2}$
+  \item $(t^2-1)(1-t)^2=(t^2-1)(1-2t+t^2)
+  =\cancel{t^2}-2t^3+t^4-1+2t\cancel{-t^2}=\boxed{t^4-2t^3+2t-1}$
+  \item $(y+1)^2(y^2-y+1)=(y^2+2y+1)(y^2-y+1)$
+  \[ =y^4-y^3+y^2+2y^3-2y^2+2y+y^2-y+1=\boxed{y^4+y^3+y+1} \]
+  \item $(x-1)(x^2+x+1)=x^3\cancel{+x^2}\cancel{+x}\cancel{-x^2}\cancel{-x}-1
+  =\boxed{x^3-1}$
+  \item $(x^6+3x^3+9)(x^3-3)=x^9\cancel{-3x^6}\cancel{+3x^6}\cancel{-9x^3}
+  \cancel{+9x^3}-27=\boxed{x^9-27}$
+  \item $x(1-x)(2x+1)=(x-x^2)\cdot(2x+1)=2x^2+x-2x^3-x^2=\boxed{-2x^3+x^2+x}$
+  \item $x^2(x+2)(2x-3)=(x^3+2x^2)\cdot(2x-3)=2x^4-3x^3+4x^3-6x^2
+  =\boxed{2x^4+x^3-6x^2}$
+  \item $(1-x)(2-x)(x-3)=(2-x-2x+x^2)(x-3)=(x^2-3x+2)(x-3)
+  =\boxed{x^3-6x^2+11x-6}$
+  \item $3(t+2)^2+9=3(t+2)(t+2)+9=3(t^2+4t+4)+9=\boxed{3t^2+12t+21}$
+  \item $-4(x-2)^2-6=-4(x-2)(x-2)-6=-4(x^2-4x+4)-6=\boxed{-4x^2+16x-22}$
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Développer puis réduire les expressions algébriques suivantes.
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1mm]
+  \item $(4x+5)^2-(2x-3)^2$
+  \item $(3x+1)(3x-2)-(x-8)(3x+1)+9x^2-1$
+  \item $2x^2-4x+2-3(x-1)(2x+1)$
+  \item $(1-4x)(2x-3)-(4x-1)(3x+2)+16x^2-1$
+  \item $25x^2-4+(5x-2)(x-1)-(5x-2)^2$
+  \item $5(x^2-4)-x^2+4x-4+(6-3x)(x+3)$
+  \item $3(x-1)^2-x^2+1+(x-1)(x+2)$
+  \item $\left[(s+2t)-(s+3t)\right]-\left[(2s+3t)-(-4s+5t)\right]$
+\end{enumerate}
+
+\begin{rep}
+1) $12x^2+52x+16$\quad 2) $15x^2+20x+5$\quad 3) $-4x^2-x+5$\quad
+4) $-4x^2+9x-2$\quad 5) $5x^2+13x-6$\quad 6) $x^2+x-6$\quad
+7) $3x^2-5x+2$\quad 8) $t-6s$
+\end{rep}
+
+\begin{cor}
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1mm]
+  \item $12x^2+52x+16$
+  \item $15x^2+20x+5$
+  \item $-4x^2-x+5$
+  \item $-4x^2+9x-2$
+  \item $5x^2+13x-6$
+  \item $x^2+x-6$
+  \item $3x^2-5x+2$
+  \item $t-6s$
+\end{enumerate}
+\end{multicols}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Considérons les polynômes :
+\[ A(t)=\frac13t^4-8t^2+\frac79t-5\qquad B(t)=\frac{12}{7}t^5+5t^3+2\qquad
+   C(t)=3t^2-\frac14t+1\qquad D(t)=-t^2-\frac12 \]
+Simplifier \textbf{et} calculer :
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.5mm]
+  \item $C(t)+D(t)-C(t)+D(t)$
+  \item $\left[A(t)-B(t)\right]+\left[B(t)-A(t)\right]$
+  \item $\left[A(t)-C(t)-A(t)\right]+\left[B(t)-D(t)-B(t)\right]$
+  \item $\left[A(t)-C(t)\right]-\left[A(t)-C(t)+D(t)-B(t)\right]+D(t)$
+  \item $\left[C(t)+D(t)\right]^2-C(t)^2-D(t)^2$
+\end{enumerate}
+
+\begin{rep}
+1) $-2t^2-1$\quad 2) $0$\quad 3) $-2t^2+\frac14t-\frac12$\quad
+4) $\frac{12}{7}t^5+5t^3+2$\quad 5) $-6t^4+\frac12t^3-5t^2+\frac14t-1$
+\end{rep}
+
+\begin{cor}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=2.5mm]
+  \item $\cancel{C(t)}+D(t)\cancel{-C(t)}+D(t)=2D(t)
+  =2\left(-t^2-\dfrac12\right)=\boxed{-2t^2-1}$
+  \item $\left[A(t)-B(t)\right]+\left[B(t)-A(t)\right]
+  =\cancel{A(t)}\cancel{-B(t)}\cancel{+B(t)}\cancel{-A(t)}=\boxed{0}$
+  \item $\left[\cancel{A(t)}-C(t)\cancel{-A(t)}\right]
+  +\left[\cancel{B(t)}-D(t)\cancel{-B(t)}\right]=-C(t)-D(t)
+  =-\left(3t^2-\dfrac14t+1\right)-\left(-t^2-\dfrac12\right)$
+  \[ =-3t^2+\frac14t-1+t^2+\frac12=\boxed{-2t^2+\frac14t-\frac12} \]
+  \item $\left[A(t)-C(t)\right]-\left[A(t)-C(t)+D(t)-B(t)\right]+D(t)$
+  \[ =\cancel{A(t)}\cancel{-C(t)}\cancel{-A(t)}\cancel{+C(t)}\cancel{-D(t)}
+  +B(t)\cancel{+D(t)}=B(t)=\boxed{\frac{12}{7}t^5+5t^3+2} \]
+  \item $\left[C(t)+D(t)\right]^2-C(t)^2-D(t)^2
+  =\cancel{C(t)^2}+2C(t)D(t)\cancel{+D(t)^2}\cancel{-C(t)^2}\cancel{-D(t)^2}
+  =2C(t)D(t)$
+  \[ =2\left(3t^2-\frac14t+1\right)\left(-t^2-\frac12\right)
+  =\left(3t^2-\frac14t+1\right)\left(-2t^2-1\right) \]
+  \[ =\boxed{-6t^4+\frac12t^3-5t^2+\frac14t-1} \]
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.5mm]
+  \item Quel polynôme $P(x)$ faut-il additionner au polynôme $x^3-4x+1$ pour
+  obtenir $x+3$ ?
+  \item Quel polynôme $P(x)$ faut-il multiplier au polynôme $x^3-3x^2+1$ pour
+  obtenir $2x^4-6x^3+2x$ ?
+  \item Quel polynôme $P(x)$ faut-il soustraire au polynôme $2x^3-6x^2+2$ pour
+  obtenir $-x^3-11x^2+12$ ?
+\end{enumerate}
+
+\begin{rep}
+1) $P(x)=-x^3+5x+2$\quad 2) $P(x)=2x$\quad 3) $P(x)=3x^3+5x^2-10$
+\end{rep}
+
+\begin{cor}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=2mm]
+  \item $x^3-4x+1+P(x)=x+3\ssi P(x)=x+3-(x^3-4x+1)\ssi
+  \boxed{P(x)=-x^3+5x+2}$
+  \item $(x^3-3x^2+1)\cdot P(x)=2x^4-6x^3+2x=2x(x^3-3x^2+1)\ssi
+  \boxed{P(x)=2x}$
+  \item $2x^3-6x^2+2-P(x)=-x^3-11x^2+12\ssi P(x)=2x^3-6x^2+2-(-x^3-11x^2+12)$
+  \[ \ssi \boxed{P(x)=3x^3+5x^2-10} \]
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Un élève a développé tous les produits de trois des binômes $(x+1)$, $(x-1)$,
+$(x+2)$ et $(x-2)$ de toutes les manières possibles, sans répétition d'un
+binôme. Il a noté les résultats suivants :
+\[ x^3-x^2-4x+4,\qquad x^3-2x^2-x+2,\qquad x^3+2x^2-x-2\qquad\text{et}\qquad
+   x^3+x^2-4x-4 \]
+Malheureusement, cet élève ne se souvient pas dans quel ordre il a effectué ses
+calculs. Comment peux-tu l'aider à s'y retrouver immédiatement, par une simple
+observation ?
+
+\begin{rep}
+Si l'on note $A=(x+1)$, $B=(x-1)$, $C=(x+2)$ et $D=(x-2)$, les développements
+correspondent respectivement aux produits $BCD$, $ABD$, $ABC$ et $ACD$.
+\end{rep}
+
+\begin{cor}
+Si l'on note $A=(x+1)$, $B=(x-1)$, $C=(x+2)$ et $D=(x-2)$, les développements
+correspondent respectivement aux produits $BCD$, $ABD$, $ABC$ et $ACD$.
+
+\textit{Observation :} le terme constant est le produit des termes constants des
+trois binômes (par exemple $(-1)\cdot2\cdot(-2)=4$ pour $BCD$), et le
+coefficient de $x^2$ est leur somme ($-1+2-2=-1$).
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.5mm]
+  \item Calculer à l'aide de la calculatrice le nombre
+  $123456789^2-123456787\cdot123456791$.
+  \item Poser $x=123456789$ et exprimer ce nombre en fonction de $x$.
+  \item Développer et réduire l'expression trouvée en b).
+  \item Que peut-on déduire des calculs précédents ?
+\end{enumerate}
+
+\begin{rep}
+a) $0$\quad b) Si $x=123456789$, alors $123456787=x-2$ et $123456791=x+2$\quad
+c) $4$
+\end{rep}
+
+\begin{cor}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.5mm]
+  \item Avec la calculatrice, on trouve $0$.
+  \item Si $x=123456789$, alors $123456787=x-2$ et $123456791=x+2$ ; le nombre
+  s'écrit $x^2-(x-2)(x+2)$.
+  \item $x^2-(x-2)(x+2)=x^2-(x^2-4)=4$ : on obtient $4$.
+  \item Le résultat donné par la calculatrice est faux ! Il faut se méfier des
+  résultats donnés par la calculatrice lorsque les nombres sont trop proches
+  de ses limites de calcul\ldots
+\end{enumerate}
+\end{cor}
+
+%==============================================================================
+\section{Généralités sur les équations}\label{sec:equations}
+%==============================================================================
+
+\begin{definition}
+Une \textbf{équation} est l'énoncé d'une \textbf{égalité} entre deux
+expressions algébriques, dans lesquelles figurent une ou plusieurs variables qui
+prennent le statut d'\textbf{inconnues}.
+\end{definition}
+
+\begin{minipage}[c]{0.45\linewidth}
+Une équation est composée :
+\begin{itemize}[label=--,itemsep=0.5mm]
+  \item d'un membre de gauche et d'un membre de droite ;
+  \item d'un signe d'égalité ;
+  \item d'une ou de plusieurs inconnues.
+\end{itemize}
+
+\medskip
+\qrlien{https://youtu.be/R1GsPtNbBUA}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\linewidth}
+\centering
+\begin{tikzpicture}[boite/.style={draw,inner sep=3pt,font=\small},
+                    >=Stealth]
+  \node[font=\Large] (g) at (0,0) {$\underbrace{6x-7}$};
+  \node[font=\Large] (e) at (1.6,0) {$=$};
+  \node[font=\Large] (d) at (3.2,0) {$\underbrace{2x+5}$};
+  \node[boite] (inc) at (1.6,1.5) {inconnue};
+  \draw[->] (inc.south) -- ++(0,-0.25) -| (-0.15,0.35);
+  \draw[->] (inc.south) -- ++(0,-0.25) -| (3.05,0.35);
+  \node[boite] (mg) at (0,-1.2) {membre de gauche};
+  \node[boite] (md) at (3.4,-1.2) {membre de droite};
+  \draw[<->] (0,-0.55) -- (mg.north);
+  \draw[<->] (3.2,-0.55) -- (md.north);
+  \node[boite] (se) at (1.7,-2.2) {signe d'égalité};
+  \draw[->] (se.north) -- (1.6,-0.25);
+\end{tikzpicture}
+\end{minipage}
+
+\subsubsection*{Exemples d'équations}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}l@{\hspace{1cm}}l@{}}
+\textbf{1)} $6x-7=2x+5$ & une équation polynomiale de degré 1 à une inconnue $x$.\\
+\textbf{2)} $u^2-6u-9=4$ & une équation polynomiale de degré 2 à une inconnue $u$.\\
+\textbf{3)} $3x-2y=6$ & une équation linéaire à deux inconnues $x$ et $y$.\\
+\textbf{4)} $3x-y+z=33$ & une équation linéaire à trois inconnues $x$, $y$ et $z$.\\
+\textbf{5)} $\begin{cases}3x-7y=2\\5x+9y=0\end{cases}$ &
+un système de 2 équations linéaires à 2 inconnues $x$ et $y$.\\
+\textbf{6)} $\sqrt{3x^2+2}=x$ & une équation irrationnelle à une inconnue $x$.
+\end{tabular}
+\end{center}
+
+\subsubsection*{Résolution et solutions}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|M{2.8cm}|m{4.2cm}|M{7.6cm}|}
+\hline
+\textbf{Terminologie} & \centering\textbf{Définition} & \textbf{Illustration}\\ \hline
+\textbf{Solution} d'une équation en $x$ &
+C'est un nombre $a$ qui vérifie l'équation lorsqu'on le substitue à $x$ &
+$3$ est une solution de l'équation $2x^2-5x=4x-9$ car
+$\underbrace{2\cdot3^2-5\cdot3}_{=3}\overset{?}{=}\underbrace{4\cdot3-9}_{=3}$\\ \hline
+\textbf{Ensemble des solutions} d'une équation &
+C'est l'ensemble de nombres qui contient \textbf{toutes les solutions} d'une
+équation &
+$S=\{1\}$ est l'ensemble des solutions de l'équation $4x+1=5$ car $1$ est
+l'unique solution de cette équation\\ \hline
+\textbf{Équations équivalentes} &
+Équations qui ont exactement le même ensemble de solutions &
+$4x+1=5\ssi4x=4\ssi8x=8\ssi x=1$\\ \hline
+\textbf{Résoudre une équation} en $x$ &
+Trouver toutes les solutions de l'équation &
+$(x-5)(x+2)=0$ a pour solutions $5$ et $-2$ car un produit est nul si l'un de
+ses facteurs est nul, donc $S=\{-2;5\}$.\\ \hline
+\end{tabular}
+\end{center}
+
+\begin{encadreblanc}
+\textbf{Rappel}
+
+De manière intuitive, un \textbf{ensemble} peut être vu comme une collection
+d'éléments, c'est une sorte de « sac virtuel » entourant ses éléments.
+
+Les ensembles finis peuvent être définis en \textbf{extension}, par la liste de
+leurs éléments ; on place la liste des éléments d'un ensemble entre accolades.
+Par exemple $\{2\,;3\,;5\}$ est un ensemble de nombres qui contient les nombres
+$2$, $3$ et $5$.
+
+\textbf{L'appartenance} d'un élément, noté par exemple $x$, à un ensemble, noté
+par exemple $A$, s'écrit : $x\in A$.
+\end{encadreblanc}
+
+\subsubsection*{Exemples d'ensembles des solutions d'équations}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|m{3cm}|m{2.4cm}|m{3.6cm}|m{5.4cm}|}
+\hline
+\textbf{Équation} & \textbf{Ensemble des solutions} & \textbf{Commentaire} &
+\textbf{Vérification}\\ \hline
+$2x+3=7$ & $S=\{2\}$ & Une unique solution & $2\cdot2+3=7$\\ \hline
+$(x-5)(x+2)=0$ & $S=\{5\,;-2\}$ & Deux solutions par le principe du produit nul &
+$(5-5)(5+2)=0\cdot7=0$ et\newline $\big((-2)-5\big)\big((-2)+2\big)=(-7)\cdot0=0$\\ \hline
+$x^2=-2$ & $S=\varnothing$ & Aucune solution réelle &
+Un nombre élevé au carré ne peut pas être négatif.\\ \hline
+$2x+4=2(x+2)$ & $S=\R$ & Infinité de solutions : tous les nombres réels sont
+solutions & Les expressions du membre de gauche et de droite sont les mêmes.\\ \hline
+\end{tabular}
+\end{center}
+
+\subsubsection*{Notations}
+\begin{itemize}[itemsep=1mm]
+  \item Deux équations équivalentes sont liées par le symbole : $\Leftrightarrow$.
+  \item Si une équation n'a pas de solution, alors l'ensemble des solutions est
+  vide ; il est égal à l'ensemble vide $\varnothing$, on note $S=\varnothing$.
+\end{itemize}
+
+%------------------------------------------------------------------------------
+\exercice
+Pour chaque équation, associer le bon ensemble des solutions.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=-0.95cm]
+  \foreach \e [count=\i] in {4x=12, x^2+2x=15, x+3=x+2, x+1=\dfrac{2x+2}{2}, 7x=3}
+    {\node[anchor=east] at (0,\i) {$\e$}; \fill (0.15,\i) circle (1.5pt);}
+  \foreach \t [count=\i] in {S=\varnothing, S=\left\{\dfrac37\right\}, S=\{-5\,;3\},
+      S=\R, S=\{3\}}
+    {\node[anchor=west] at (3.2,\i) {$\t$}; \fill (3.05,\i) circle (1.5pt);}
+\end{tikzpicture}
+\end{center}
+
+\begin{rep}
+$4x=12$ : $S=\{3\}$\quad $x^2+2x=15$ : $S=\{-5\,;3\}$\quad
+$x+3=x+2$ : $S=\varnothing$\quad $x+1=\frac{2x+2}{2}$ : $S=\R$\quad
+$7x=3$ : $S=\left\{\frac37\right\}$
+\end{rep}
+
+\begin{cor}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=-0.95cm]
+  \foreach \e [count=\i] in {4x=12, x^2+2x=15, x+3=x+2, x+1=\dfrac{2x+2}{2}, 7x=3}
+    {\node[anchor=east] at (0,\i) {$\e$}; \fill (0.15,\i) circle (1.5pt);}
+  \foreach \t [count=\i] in {S=\varnothing, S=\left\{\dfrac37\right\}, S=\{-5\,;3\},
+      S=\R, S=\{3\}}
+    {\node[anchor=west] at (3.2,\i) {$\t$}; \fill (3.05,\i) circle (1.5pt);}
+  \draw[thick] (0.15,1) -- (3.05,5)  (0.15,2) -- (3.05,3)  (0.15,3) -- (3.05,1)
+               (0.15,4) -- (3.05,4)  (0.15,5) -- (3.05,2);
+\end{tikzpicture}
+\end{center}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.5mm]
+  \item Le nombre $-8$ est-il solution de l'équation $x^2=32-4x$ ?
+  \item Le nombre $0$ est-il solution de l'équation
+  $x^2+12x+12=3x^3-3x^2-x+12$ ?
+  \item Le nombre $-\dfrac12$ est-il solution de l'équation $x(x-2)=x^2-1$ ?
+  \item Le nombre $\dfrac12$ est-il solution de l'équation $x(x-2)=x^2-1$ ?
+\end{enumerate}
+
+\begin{rep}
+a) Oui\quad b) Oui\quad c) Non\quad d) Oui
+\end{rep}
+
+\begin{cor}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.5mm]
+  \item Oui : $(-8)^2=64$ et $32-4\cdot(-8)=32+32=64$.
+  \item Oui : $0^2+12\cdot0+12=12$ et $3\cdot0^3-3\cdot0^2-0+12=12$.
+  \item Non : $-\dfrac12\left(-\dfrac12-2\right)=\dfrac54$ et
+  $\left(-\dfrac12\right)^2-1=-\dfrac34$.
+  \item Oui : $\dfrac12\left(\dfrac12-2\right)=-\dfrac34$ et
+  $\left(\dfrac12\right)^2-1=-\dfrac34$.
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+On considère l'équation : $x^3-4=15x$.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.5mm]
+  \item Un entier naturel est solution de cette équation ; trouver lequel et
+  justifier à l'aide de la définition du mot solution.
+\ifma
+  \item (*) Montrer que le nombre irrationnel $\sqrt3-2$ est aussi solution de
+  cette équation.
+\fi
+\end{enumerate}
+
+\begin{rep}
+a) $4$\ifma\quad b) voir le corrigé\fi
+\end{rep}
+
+\begin{cor}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.5mm]
+  \item $4$ est solution car $4^3-4=64-4=60$ et $15\cdot4=60$.
+\ifma
+  \item (*) On a $\big(\sqrt3-2\big)^2=3-4\sqrt3+4=7-4\sqrt3$, donc
+  \[ \big(\sqrt3-2\big)^3=\big(7-4\sqrt3\big)\big(\sqrt3-2\big)
+  =7\sqrt3-14-12+8\sqrt3=15\sqrt3-26. \]
+  Ainsi $\big(\sqrt3-2\big)^3-4=15\sqrt3-30$ et
+  $15\big(\sqrt3-2\big)=15\sqrt3-30$ : les deux membres sont égaux, donc
+  $\sqrt3-2$ est solution.
+\fi
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+On considère les équations suivantes :
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}l@{\hspace{5mm}}l@{\hspace{5mm}}l@{\hspace{5mm}}l@{}}
+\textbf{1)} $5+5=5^2$ & \textbf{2)} $x+x=x^2$ & \textbf{3)} $x+x=2x$ &
+\textbf{4)} $(x+1)^3=x^3+1^3$\\
+\textbf{5)} $0\cdot1=1$ & \textbf{6)} $x^2\cdot x^2\cdot x^2=3x^2$ &
+\textbf{7)} $(x+1)^2=x^2+2x+1$ & \textbf{8)} $0\cdot x=0$
+\end{tabular}
+\end{center}
+Parmi les équations ci-dessus, lesquelles admettent :
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item une infinité de solutions ($S=\R$) ;
+  \item aucune solution réelle ($S=\varnothing$) ;
+  \item un nombre fini de solutions ($S=\{\ldots\}$).
+\end{enumerate}
+
+\begin{rep}
+1) Aucune solution, $S=\varnothing$\quad
+2) Un nombre fini de solutions, $S=\{0\,;2\}$\quad
+3) Une infinité de solutions, $S=\R$\quad
+4) Un nombre fini de solutions, $S=\{-1\,;0\}$\quad
+5) Aucune solution, $S=\varnothing$\quad
+6) Un nombre fini de solutions, $S=\big\{-\sqrt[4]3\,;0\,;\sqrt[4]3\big\}$\quad
+7) Une infinité de solutions, $S=\R$\quad
+8) Une infinité de solutions, $S=\R$
+\end{rep}
+
+\begin{cor}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1mm]
+  \item Aucune solution : $S=\varnothing$
+  \item Un nombre fini de solutions : $S=\{0\,;2\}$
+  \item Une infinité de solutions : $S=\R$
+  \item Un nombre fini de solutions : $S=\{-1\,;0\}$
+  \item Aucune solution : $S=\varnothing$
+  \item Un nombre fini de solutions : $S=\big\{-\sqrt[4]3\,;0\,;\sqrt[4]3\big\}$
+  \item Une infinité de solutions : $S=\R$
+  \item Une infinité de solutions : $S=\R$
+\end{enumerate}
+\textit{Détail pour 4) :} $(x+1)^3=x^3+3x^2+3x+1$, donc l'équation équivaut à
+$3x^2+3x=0\ssi3x(x+1)=0\ssi x=0$ ou $x=-1$.
+\end{cor}
+
+%==============================================================================
+\section{Principes d'équivalence pour résoudre une équation}\label{sec:principes}
+%==============================================================================
+
+\begin{encadregris}
+Le \textbf{principe général utilisé pour résoudre une équation}, c'est
+remplacer l'équation donnée par des \textit{équations équivalentes} de plus en
+plus simples jusqu'à obtenir une équation triviale « inconnue égale un nombre »
+(isoler l'inconnue).
+\end{encadregris}
+
+\begin{minipage}[c]{0.78\linewidth}
+\subsubsection*{Technique de résolution}
+Pour passer d'une équation équivalente à une autre, il faut respecter les
+\textbf{principes} suivants :
+\end{minipage}\hfill
+\begin{minipage}[c]{0.18\linewidth}
+\centering\qrlien{https://youtu.be/bB0s00aFFDs}
+\end{minipage}
+
+% Balance : \balance{membre gauche}{membre droit}
+\newcommand{\balance}[2]{%
+\begin{tikzpicture}[baseline=(b.base),scale=0.8]
+  \fill[red!85!black] (0,0) -- (-0.45,-0.75) -- (0.45,-0.75) -- cycle;
+  \draw (0,-0.75) ++(-0.45,0) -- ++(0.9,0);
+  \draw[thick] (-2.9,0.15) -- (2.9,0.15);
+  \draw[thick] (-2.9,0.15) ++(0,0.25) |- (-2.2,0.15);
+  \draw[very thick] (-2.6,0.45) -- (-0.7,0.45);
+  \draw[very thick] (0.7,0.45) -- (2.6,0.45);
+  \draw (-2.6,0.45) -- ++(0,0.15) (-0.7,0.45) -- ++(0,0.15)
+        (0.7,0.45) -- ++(0,0.15) (2.6,0.45) -- ++(0,0.15);
+  \draw (-1.65,0.45) -- (-1.65,0.15) (1.65,0.45) -- (1.65,0.15);
+  \node[font=\large] at (-1.65,0.8) {$#1$};
+  \node[font=\large] (b) at (0,0.8) {$=$};
+  \node[font=\large] at (1.65,0.8) {$#2$};
+\end{tikzpicture}}
+
+\subsubsection*{Principe 1 (PE$_1$)}
+\begin{center}
+\balance{A}{B}\qquad$\Leftrightarrow$\qquad\balance{A+C}{B+C}
+\end{center}
+On peut \textbf{additionner} (ou soustraire) une même expression aux deux
+membres d'une équation.
+
+\subsubsection*{Principe 2 (PE$_2$)}
+\begin{center}
+\balance{A}{B}\qquad$\Leftrightarrow$\qquad\balance{C\cdot A}{C\cdot B}
+\end{center}
+On peut \textbf{multiplier} (ou diviser, mais pas par $0$) les deux membres
+d'une équation par une même expression ne contenant pas l'inconnue.
+
+\subsubsection*{Autres principes}
+Pour obtenir des équations équivalentes, on peut utiliser les deux principes
+suivants :
+\begin{itemize}[label={},leftmargin=5mm,itemsep=0.5mm]
+  \item \textbf{Principe 3 (PE$_3$) :} effectuer du calcul littéral (CL) dans
+  l'un ou l'autre de ses membres ;
+  \item \textbf{Principe 4 (PE$_4$) :} permuter les deux membres de l'équation.
+\end{itemize}
+
+%------------------------------------------------------------------------------
+\exercice
+Sur les lignes, indiquer quel principe d'équivalence est utilisé ainsi que
+l'opération élémentaire lorsqu'il s'agit de PE$_1$ et PE$_2$.
+
+\newcommand{\pe}{\quad\big|\ \ldots\ldots\ldots}
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{a)}
+\vspace{-6mm}
+\begin{align*}
+4(4x-1)&=5x-6+3x\pe\\
+16x-4&=8x-6\pe\\
+16x&=8x-2\pe\\
+8x&=-2\pe\\
+x&=-\frac28\pe\\
+x&=-\frac14\\
+S&=\left\{-\frac14\right\}
+\end{align*}
+
+\textbf{c)}
+\vspace{-6mm}
+\begin{align*}
+\frac{2x}{3}+1&=2(1-3x)\pe\\
+\frac{2x}{3}+1&=2-6x\pe\\
+\frac{2x}{3}+\frac33&=\frac{3(2-6x)}{3}\pe\\
+2x+3&=3(2-6x)\pe\\
+2x+3&=6-18x\pe\\
+20x&=3\pe\\
+x&=\frac{3}{20}\\
+S&=\left\{\frac{3}{20}\right\}
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{b)}
+\vspace{-6mm}
+\begin{align*}
+\frac{x-1}{2}+\frac{x+1}{3}&=\frac{5-2x}{6}\pe\\
+\frac{3(x-1)}{6}+\frac{2(x+1)}{6}&=\frac{5-2x}{6}\pe\\
+3(x-1)+2(x+1)&=5-2x\pe\\
+3x-3+2x+2&=5-2x\pe\\
+5x-1&=5-2x\pe\\
+7x&=6\pe\\
+x&=\frac67\\
+S&=\left\{\frac67\right\}
+\end{align*}
+
+\textbf{d)}
+\vspace{-6mm}
+\begin{align*}
+7-(8-12x)&=5-9x\pe\\
+7-8+12x&=5-9x\pe\\
+12x-1&=5-9x\pe\\
+21x&=6\pe\\
+x&=\frac{6}{21}\pe\\
+x&=\frac27\\
+S&=\left\{\frac27\right\}
+\end{align*}
+\end{minipage}
+
+\begin{rep}
+a) PE$_3$ (CL) ; PE$_1$ ($+4$) ; PE$_1$ ($-8x$) ; PE$_2$ ($\div8$) ; PE$_3$ (simplification)\quad
+b) PE$_3$ (même dénominateur) ; PE$_2$ ($\cdot6$) ; PE$_3$ (CL) ; PE$_3$ (CL) ; PE$_1$ ($+2x+1$) ; PE$_2$ ($\div7$)\quad
+c) PE$_3$ (CL) ; PE$_3$ (même dénominateur) ; PE$_2$ ($\cdot3$) ; PE$_3$ (CL) ; PE$_1$ ($+18x-3$) ; PE$_2$ ($\div20$)\quad
+d) PE$_3$ (CL) ; PE$_3$ (CL) ; PE$_1$ ($+9x+1$) ; PE$_2$ ($\div21$) ; PE$_3$ (simplification)
+\end{rep}
+
+\begin{cor}
+Opération effectuée pour passer de chaque ligne à la suivante :
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.5mm]
+  \item PE$_3$ (CL : distribuer et réduire) ; PE$_1$ ($+4$) ; PE$_1$ ($-8x$) ;
+  PE$_2$ ($\div8$) ; PE$_3$ (simplifier la fraction).
+  \item PE$_3$ (CL : même dénominateur) ; PE$_2$ ($\cdot6$) ; PE$_3$ (CL :
+  distribuer) ; PE$_3$ (CL : réduire) ; PE$_1$ ($+2x+1$) ; PE$_2$ ($\div7$).
+  \item PE$_3$ (CL : distribuer) ; PE$_3$ (CL : même dénominateur) ;
+  PE$_2$ ($\cdot3$) ; PE$_3$ (CL : distribuer) ; PE$_1$ ($+18x-3$) ;
+  PE$_2$ ($\div20$).
+  \item PE$_3$ (CL : enlever les parenthèses) ; PE$_3$ (CL : réduire) ;
+  PE$_1$ ($+9x+1$) ; PE$_2$ ($\div21$) ; PE$_3$ (simplifier la fraction).
+\end{enumerate}
+\end{cor}
+
+\begin{remarques}
+  \item Les \textbf{principes d'équivalence 1 et 2} se résument de la manière
+  suivante :
+  \par\smallskip
+  % (pas de mdframed ici : imbriqué dans « Remarques » il en hériterait le titre)
+  \noindent\fcolorbox{black}{black!8}{\parbox{0.95\linewidth}{\centering\strut
+  Effectuer les \textbf{mêmes opérations} à droite \textbf{et} à gauche de
+  l'égalité.\\[1mm]
+  L'illustration souvent retenue est « une balance qui doit rester en
+  équilibre ».\strut}}
+  \item \textbf{Ne pas \textit{multiplier} ou \textit{diviser} les deux membres
+  de l'équation par l'inconnue.}
+
+  \textbf{Exemples}
+
+  \smallskip
+  \renewcommand{\arraystretch}{2.2}
+  \begin{tabular}{@{}l@{\hspace{4mm}}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+  \textbf{a)}\ $x+1=2\ \nLeftrightarrow\ x(x+1)=2x$ &
+  multiplication par l'inconnue $\Rightarrow$ ajoute une solution\\
+  \textbf{b)}\ $x^2+x=0\ \nLeftrightarrow\ \dfrac{x^2+x}{x}=\dfrac0x\
+  \nLeftrightarrow\ x+1=0$ &
+  division par l'inconnue $\Rightarrow$ perte d'une solution\\
+  \textbf{c)}\ $2x=3x\ \nLeftrightarrow\ \dfrac{2x}{x}=\dfrac{3x}{x}\
+  \nLeftrightarrow\ 2=3$ &
+  division par l'inconnue $\Rightarrow$ l'égalité n'est plus vraie et perte
+  d'une solution
+  \end{tabular}
+\end{remarques}
+
+%==============================================================================
+\section{Équations polynomiales du 1\ier{} degré}\label{sec:eq-deg1}
+%==============================================================================
+
+\begin{definition}
+On appelle \textbf{équation (polynomiale) du premier degré} toute équation
+$A=B$, où $A$ et $B$ sont deux expressions algébriques, telle que $A-B$ est un
+polynôme du premier degré.
+\end{definition}
+
+\subsubsection*{Exemple}
+$\underbrace{6x-7}_{=A}=\underbrace{2x+5}_{=B}$ est une équation polynomiale du
+1\ier{} degré d'inconnue $x$ car $A-B=4x-12$ est un polynôme de degré $1$ :
+\[ A-B=(6x-7)-(2x+5)=6x-7-2x-5=4x-12. \]
+L'ensemble des solutions est : $S=\{3\}$.
+
+Contrôle : $\underbrace{6\cdot3-7}_{=11}\overset{?}{=}\underbrace{2\cdot3+5}_{=11}$
+
+\begin{remarques}
+  \item Une équation du premier degré peut s'écrire sous la forme :
+  \[ \underbrace{ax+b}_{\substack{\text{polynôme}\\\text{du 1\ier{} degré}}}=0
+     \qquad\text{avec } a,b\in\R,\ a\neq0,\quad x \text{ est l'inconnue.} \]
+  \item Une équation du premier degré possède une unique solution :
+  \[ ax+b=0\ssi ax=-b\ssi x=-\frac ba\qquad S=\left\{-\frac ba\right\} \]
+\end{remarques}
+
+%------------------------------------------------------------------------------
+\exercice
+Résoudre les équations polynomiales du 1\ier{} degré suivantes
+\textit{(réponses en valeurs exactes)}.
+
+{\small\textit{Indication : lors de la résolution des équations doivent figurer
+toutes les étapes de calcul (addition, soustraction, multiplication, etc.) et le
+contrôle des solutions.}}
+
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=2.2mm]
+  \item $2x-4=6x-14$
+  \item $3-t=7t-8$
+  \item $6x=0$
+  \item $10y+7=10y+7$
+  \item $2y=8+2y$
+  \item $3(t-7)=5(3-t)+2t+6$
+  \item $(x-1)+(x+2)-(x-1)-6(3x-2)=0$
+  \item $0{,}25R+2=0{,}75R+5$
+  \item $14x^2-8x-2=14x^2-6$
+  \item $\dfrac{x-6}{6}=\dfrac{x-3}{4}$
+  \item $\dfrac{3(R-5)}{7}=\dfrac{6R}{4}$
+  \item $\dfrac x6-3=\dfrac x4-1$
+  \item $\dfrac t9+\dfrac{13t}{10}+\dfrac{5t}{18}=152$
+  \item $\dfrac{4+x}{4}-(x-4)=\dfrac{x-3}{2}-\dfrac{5x+1}{6}$
+  \item $\dfrac{x-1}{7}-\dfrac{2x-4}{2}+x=\dfrac{x-3}{21}$
+  \item $3x=18+3(x-6)$
+  \item $4(x^2-49)+61=(2x-5)^2$
+  \item $(t+1)(t+2)=(t-3)(t-4)+10$
+\end{enumerate}
+\end{multicols}
+\vspace{-2mm}
+\begin{enumerate}[resume*]
+  \item $\dfrac{x-1}{4}-\dfrac12\left(\dfrac{x-3}{2}-\dfrac{7-x}{5}\right)
+         =\dfrac{x+3}{2}-\dfrac58$
+  \item $\dfrac{2x-1}{3}-\dfrac{5x+2}{5}=1-\dfrac{x+1}{3}$
+\end{enumerate}
+
+\begin{rep}
+1) $S=\left\{\frac52\right\}$\quad 2) $S=\left\{\frac{11}{8}\right\}$\quad
+3) $S=\{0\}$\quad 4) $S=\R$\quad 5) $S=\varnothing$\quad 6) $S=\{7\}$\quad
+7) $S=\left\{\frac{14}{17}\right\}$\quad 8) $S=\{-6\}$\quad
+9) $S=\left\{\frac12\right\}$\quad 10) $S=\{-3\}$\quad 11) $S=\{-2\}$\quad
+12) $S=\{-24\}$\quad 13) $S=\{90\}$\quad 14) $S=\{16\}$\quad
+15) $S=\{-21\}$\quad 16) $S=\R$\quad 17) $S=\{8\}$\quad 18) $S=\{2\}$\quad
+19) $S=\left\{\frac{13}{24}\right\}$\quad 20) $S=\varnothing$
+\end{rep}
+
+\begin{cor}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=4mm]
+\item $\begin{aligned}[t]
+  &2x-4=6x-14\\
+  \ssi{}&2x-4-2x+14=6x-14-2x+14\\
+  \ssi{}&-4+14=6x-2x\\
+  \ssi{}&\frac{4x}{4}=\frac{10}{4}\\
+  \ssi{}&x=\frac{10}{4}=\frac52
+  \end{aligned}$
+
+  Contrôle : $2\cdot\frac52-4=1$ et $6\cdot\frac52-14=1$\hfill
+  $S=\left\{\frac52\right\}$
+\item $\begin{aligned}[t]
+  &3-t=7t-8\\
+  \ssi{}&3-t+t+8=7t-8+t+8\\
+  \ssi{}&3+8=7t+t\\
+  \ssi{}&\frac{8t}{8}=\frac{11}{8}\\
+  \ssi{}&t=\frac{11}{8}
+  \end{aligned}$
+
+  Contrôle : $3-\frac{11}{8}=\frac{24}{8}-\frac{11}{8}=\frac{13}{8}$ et
+  $7\cdot\frac{11}{8}-8=\frac{77}{8}-\frac{64}{8}=\frac{13}{8}$\hfill
+  $S=\left\{\frac{11}{8}\right\}$
+\item $\begin{aligned}[t]
+  &6x=0\\
+  \ssi{}&\frac{6x}{6}=\frac06\\
+  \ssi{}&x=\frac06=0
+  \end{aligned}$
+
+  Contrôle : $6\cdot0=0$\hfill $S=\{0\}$
+\item $\begin{aligned}[t]
+  &10y+7=10y+7\\
+  \ssi{}&0y=0
+  \end{aligned}$
+
+  \hfill $S=\R$ (vrai pour tout $y\in\R$)
+\item $\begin{aligned}[t]
+  &2y=8+2y\\
+  \ssi{}&2y-2y=8+2y-2y\\
+  \ssi{}&0y=8
+  \end{aligned}$
+
+  \hfill $S=\varnothing$ (aucune solution dans $\R$)
+\item $\begin{aligned}[t]
+  &3(t-7)=5(3-t)+2t+6\\
+  \ssi{}&3t-21=15-5t+2t+6\\
+  \ssi{}&3t-21+3t+21=-3t+21+3t+21\\
+  \ssi{}&3t+3t=21+21\\
+  \ssi{}&\frac{6t}{6}=\frac{42}{6}\\
+  \ssi{}&t=7
+  \end{aligned}$
+
+  Contrôle : $3\cdot(7-7)=3\cdot0=0$ et $5\cdot(3-7)+2\cdot7+6=0$\hfill
+  $S=\{7\}$
+\item $\begin{aligned}[t]
+  &(x-1)+(x+2)-(x-1)-6(3x-2)=0\\
+  \ssi{}&\cancel{x}\cancel{-1}+x+2\cancel{-x}\cancel{+1}-18x+12=0\\
+  \ssi{}&-17x+14+17x=0+17x\\
+  \ssi{}&x=\frac{14}{17}
+  \end{aligned}$
+
+  Contrôle :
+  $\left(\frac{14}{17}-1\right)+\left(\frac{14}{17}+2\right)
+  -\left(\frac{14}{17}-1\right)-6\left(3\cdot\frac{14}{17}-2\right)$
+  \[ =\frac{14}{17}+\frac{34}{17}-\frac{252}{17}+\frac{204}{17}=0 \]
+  \hfill $S=\left\{\frac{14}{17}\right\}$
+\item $\begin{aligned}[t]
+  &0{,}25R+2=0{,}75R+5\\
+  \ssi{}&0{,}25R+2-0{,}25R-5=0{,}75R+5-0{,}25R-5\\
+  \ssi{}&2-5=0{,}75R-0{,}25R\\
+  \ssi{}&-3\cdot2=0{,}5R\cdot2\\
+  \ssi{}&R=-6
+  \end{aligned}$
+
+  Contrôle : $0{,}25\cdot(-6)+2=-1{,}5+2=0{,}5$ et
+  $0{,}75\cdot(-6)+5=-4{,}5+5=0{,}5$\par\hfill $S=\{-6\}$
+\item $\begin{aligned}[t]
+  &14x^2-8x-2=14x^2-6\\
+  \ssi{}&\cancel{14x^2}-8x-2+2=\cancel{14x^2}-6+2\\
+  \ssi{}&\frac{-8x}{-8}=\frac{-4}{-8}\\
+  \ssi{}&x=\frac12
+  \end{aligned}$
+
+  Contrôle : $14\cdot\left(\frac12\right)^2-8\cdot\frac12-2
+  =\frac72-6=-\frac52$ et $14\cdot\left(\frac12\right)^2-6=\frac72-6=-\frac52$
+  \hfill $S=\left\{\frac12\right\}$
+\item $\begin{aligned}[t]
+  &\frac{x-6}{6}=\frac{x-3}{4}\\
+  \ssi{}&\frac{x-6}{6}\cdot12=\frac{x-3}{4}\cdot12\\
+  \ssi{}&2(x-6)=3(x-3)\\
+  \ssi{}&2x-12-2x+9=3x-9-2x+9\\
+  \ssi{}&x=-3
+  \end{aligned}$
+
+  Contrôle : $\frac{-3-6}{6}=-\frac96=-\frac32$ et
+  $\frac{-3-3}{4}=-\frac64=-\frac32$\hfill $S=\{-3\}$
+\item $\begin{aligned}[t]
+  &\frac{3(R-5)}{7}=\frac{6R}{4}\\
+  \ssi{}&\frac{3(R-5)}{7}\cdot14=\frac{3R}{2}\cdot14\\
+  \ssi{}&6(R-5)=21R\\
+  \ssi{}&6R-30-6R=21R-6R\\
+  \ssi{}&-30=15R\\
+  \ssi{}&R=\frac{-30}{15}=-2
+  \end{aligned}$
+
+  Contrôle : $\frac{3\cdot(-2-5)}{7}=\frac{3\cdot(-7)}{7}=-3$ et
+  $\frac{6\cdot(-2)}{4}=-3$\hfill $S=\{-2\}$
+\item $\begin{aligned}[t]
+  &\frac x6-3=\frac x4-1\\
+  \ssi{}&\frac x6-3-\frac x6+1=\frac x4-1-\frac x6+1\\
+  \ssi{}&-3+1=\frac x4-\frac x6\\
+  \ssi{}&-2=\left(\frac14-\frac16\right)\cdot x\\
+  \ssi{}&-2=\frac{3-2}{12}\cdot x\\
+  \ssi{}&-2\cdot12=\frac1{12}\cdot x\cdot12\\
+  \ssi{}&x=-24
+  \end{aligned}$
+
+  Contrôle : $\frac{-24}{6}-3=-4-3=-7$ et $\frac{-24}{4}-1=-6-1=-7$\hfill
+  $S=\{-24\}$
+\item $\begin{aligned}[t]
+  &\frac t9+\frac{13t}{10}+\frac{5t}{18}=152\\
+  \ssi{}&\left(\frac19+\frac{13}{10}+\frac5{18}\right)\cdot t=152\\
+  \ssi{}&\frac{10+117+25}{90}\cdot t=152\\
+  \ssi{}&\frac{152}{90}\cdot t=152\\
+  \ssi{}&t=90
+  \end{aligned}$
+
+  Contrôle : $\frac{90}{9}+\frac{13\cdot90}{10}+\frac{5\cdot90}{18}
+  =10+117+25=152$\hfill $S=\{90\}$
+\item $\begin{aligned}[t]
+  &\frac{4+x}{4}-(x-4)=\frac{x-3}{2}-\frac{5x+1}{6}\\
+  \ssi{}&12\left(\frac{4+x}{4}-(x-4)\right)=12\left(\frac{x-3}{2}-\frac{5x+1}{6}\right)\\
+  \ssi{}&3(4+x)-12(x-4)=6(x-3)-2(5x+1)\\
+  \ssi{}&12+3x-12x+48=6x-18-10x-2\\
+  \ssi{}&60+20=-4x+9x\\
+  \ssi{}&\frac{80}{5}=\frac{5x}{5}\\
+  \ssi{}&x=16
+  \end{aligned}$
+
+  Contrôle : $\frac{4+16}{4}-(16-4)=5-12=-7$ et
+  $\frac{16-3}{2}-\frac{5\cdot16+1}{6}=\frac{13}{2}-\frac{81}{6}
+  =\frac{13}{2}-\frac{27}{2}=-7$\hfill $S=\{16\}$
+\item $\begin{aligned}[t]
+  &\frac{x-1}{7}-\frac{2x-4}{2}+x=\frac{x-3}{21}\\
+  \ssi{}&42\left(\frac{x-1}{7}-\frac{2x-4}{2}+x\right)=42\cdot\frac{x-3}{21}\\
+  \ssi{}&6(x-1)-21(2x-4)+42x=2(x-3)\\
+  \ssi{}&6x-6-42x+84+42x=2x-6\\
+  \ssi{}&6x+78-2x-78=2x-6-2x-78\\
+  \ssi{}&\frac{4x}{4}=\frac{-84}{4}\\
+  \ssi{}&x=-21
+  \end{aligned}$
+
+  Contrôle : $\frac{-21-1}{7}-\frac{2\cdot(-21)-4}{2}+(-21)
+  =-\frac{22}{7}+23-21=-\frac87$ et $\frac{-21-3}{21}=-\frac{24}{21}=-\frac87$
+  \par\hfill $S=\{-21\}$
+\item $\begin{aligned}[t]
+  &3x=18+3(x-6)\\
+  \ssi{}&3x=18+3x-18\\
+  \ssi{}&3x-3x=3x-3x\\
+  \ssi{}&0x=0
+  \end{aligned}$
+
+  \hfill $S=\R$ (vrai pour tout $x\in\R$)
+\item $\begin{aligned}[t]
+  &4(x^2-49)+61=(2x-5)^2\\
+  \ssi{}&4x^2-196+61=4x^2-20x+25\\
+  \ssi{}&\cancel{4x^2}-135=\cancel{4x^2}-20x+25\\
+  \ssi{}&-135+20x+135=-20x+25+20x+135\\
+  \ssi{}&\frac{20x}{20}=\frac{160}{20}\\
+  \ssi{}&x=8
+  \end{aligned}$
+
+  Contrôle : $4\cdot(8^2-49)+61=4\cdot15+61=121$ et $(2\cdot8-5)^2=11^2=121$
+  \hfill $S=\{8\}$
+\item $\begin{aligned}[t]
+  &(t+1)(t+2)=(t-3)(t-4)+10\\
+  \ssi{}&t^2+3t+2=t^2-7t+12+10\\
+  \ssi{}&\cancel{t^2}+3t+2=\cancel{t^2}-7t+22\\
+  \ssi{}&3t+2+7t-2=-7t+22+7t-2\\
+  \ssi{}&\frac{10t}{10}=\frac{20}{10}\\
+  \ssi{}&t=2
+  \end{aligned}$
+
+  Contrôle : $(2+1)(2+2)=3\cdot4=12$ et $(2-3)(2-4)+10=(-1)\cdot(-2)+10=12$
+  \par\hfill $S=\{2\}$
+\item $\begin{aligned}[t]
+  &\frac{x-1}{4}-\frac12\left(\frac{x-3}{2}-\frac{7-x}{5}\right)=\frac{x+3}{2}-\frac58\\
+  \ssi{}&\frac{x-1}{4}-\frac12\cdot\frac{5(x-3)-2(7-x)}{10}=\frac{x+3}{2}-\frac58\\
+  \ssi{}&\frac{x-1}{4}-\frac{7x-29}{20}=\frac{x+3}{2}-\frac58\\
+  \ssi{}&40\left(\frac{x-1}{4}-\frac{7x-29}{20}\right)=40\left(\frac{x+3}{2}-\frac58\right)\\
+  \ssi{}&10(x-1)-2(7x-29)=20(x+3)-25\\
+  \ssi{}&10x-10-14x+58=20x+60-25\\
+  \ssi{}&-4x+48=20x+35\\
+  \ssi{}&-4x+48+4x-35=20x+35+4x-35\\
+  \ssi{}&\frac{13}{24}=\frac{24x}{24}\\
+  \ssi{}&x=\frac{13}{24}
+  \end{aligned}$
+
+  Contrôle :
+  \[ \frac{\frac{13}{24}-1}{4}-\frac12\left(\frac{\frac{13}{24}-3}{2}
+  -\frac{7-\frac{13}{24}}{5}\right)
+  =-\frac{11}{96}-\frac12\left(-\frac{59}{48}-\frac{62}{48}\right)
+  =-\frac{11}{96}+\frac{121}{96}=\frac{110}{96}=\frac{55}{48} \]
+  \[ \text{et}\quad\frac{\frac{13}{24}+3}{2}-\frac58
+  =\frac{85}{48}-\frac{30}{48}=\frac{55}{48} \]
+  \hfill $S=\left\{\frac{13}{24}\right\}$
+\item $\begin{aligned}[t]
+  &\frac{2x-1}{3}-\frac{5x+2}{5}=1-\frac{x+1}{3}\\
+  \ssi{}&15\left(\frac{2x-1}{3}-\frac{5x+2}{5}\right)=15\left(1-\frac{x+1}{3}\right)\\
+  \ssi{}&5(2x-1)-3(5x+2)=15-5(x+1)\\
+  \ssi{}&10x-5-15x-6=15-5x-5\\
+  \ssi{}&-5x-11=-5x+10\\
+  \ssi{}&-5x-11+5x+11=-5x+10+5x+11\\
+  \ssi{}&0x=21
+  \end{aligned}$
+
+  \hfill $S=\varnothing$ (aucune solution dans $\R$)
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1mm]
+  \item Donner 5 équations polynomiales du 1\ier{} degré « simples » ayant comme
+  solution $S=\{4\}$.
+  \item Donner 5 équations polynomiales du 1\ier{} degré « simples » ayant comme
+  solution $S=\{-7\}$.
+  \item Combien y a-t-il d'équations polynomiales du 1\ier{} degré ayant comme
+  solution $S=\{4\}$ ? Justifier.
+  \item Combien y a-t-il d'équations polynomiales du 1\ier{} degré ayant comme
+  solution $S=\{-7\}$ ? Justifier.
+\end{enumerate}
+
+\begin{rep}
+1) Par exemple $x=4\ssi2x=8\ssi3x=12\ssi4x=16\ssi\ldots$\quad
+2) Par exemple $x=-7\ssi2x=-14\ssi3x=-21\ssi4x=-28\ssi\ldots$\quad
+3) Une infinité\quad 4) Une infinité
+\end{rep}
+
+\begin{cor}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.5mm]
+  \item $x=4\ssi2x=8\ssi3x=12\ssi4x=16\ssi\ldots$
+
+  ou\quad $x=4\ssi x+1=5\ssi x+2=6\ssi x+3=7\ssi\ldots$
+  \item $x=-7\ssi2x=-14\ssi3x=-21\ssi4x=-28\ssi\ldots$
+
+  ou\quad $x=-7\ssi x+1=-6\ssi x+2=-5\ssi x+3=-4\ssi\ldots$
+  \item Une infinité \textit{(voir 1)} : on peut multiplier par n'importe quel
+  nombre non nul ou ajouter n'importe quel nombre.
+  \item Une infinité \textit{(voir 2)}.
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Parmi les équations suivantes, quelles sont celles qui admettent pour solution
+celle de l'équation $7y+5=3y+8$ ? Justifier.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item $4y+5=3y+8$
+  \item $7y=3y+4$
+  \item $14y+10=6y+16$
+  \item $7y-5=3y+1$
+\end{enumerate}
+\end{multicols}
+
+\begin{rep}
+a) Non\quad b) Non\quad c) Oui\quad d) Non
+\end{rep}
+
+\begin{cor}
+Sans calcul, on peut remarquer que :
+\begin{itemize}[label=--,itemsep=0.5mm]
+  \item l'équation a) n'est pas équivalente à celle de l'énoncé car $4y\neq7y$ ;
+  \item l'équation b) n'est pas équivalente à celle de l'énoncé car $-5\neq-4$ ;
+  \item l'équation c) est équivalente à celle de l'énoncé car les membres de
+  gauche et de droite sont tous deux multipliés par $2$ ;
+  \item l'équation d) n'est pas équivalente à celle de l'énoncé car
+  $-7\neq-10$.
+\end{itemize}
+Par calcul, on vérifie en calculant les solutions de toutes les équations :
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+$7y+5=3y+8$ & $4y+5=3y+8$ & $7y=3y+4$ & $14y+10=6y+16$ & $7y-5=3y+1$\\
+$7y-3y=8-5$ & $4y-3y=8-5$ & $7y-3y=4$ & $14y-6y=16-10$ & $7y-3y=1+5$\\
+$4y=3$ & $y=3$ & $4y=4$ & $8y=6$ & $4y=6$\\
+$y=\frac34$ & & $y=1$ & $y=\frac34$ & $y=\frac32$
+\end{tabular}
+\end{center}
+\end{cor}
+
+\subsubsection*{Exemple}
+Résoudre l'équation $\sqrt3\,x+7=2\big(\sqrt3-3x\big)$.
+
+\ifprof
+\begin{align*}
+&\sqrt3\,x+7=2\big(\sqrt3-3x\big)\\
+\ssi{}&\sqrt3\,x+7=2\sqrt3-6x\\
+\ssi{}&\sqrt3\,x+6x=2\sqrt3-7\\
+\ssi{}&\big(\sqrt3+6\big)\,x=2\sqrt3-7\\
+\ssi{}&x=\frac{2\sqrt3-7}{\sqrt3+6}
+\qquad\qquad S=\left\{\frac{2\sqrt3-7}{\sqrt3+6}\right\}
+\end{align*}
+\else
+\vspace{4cm}
+\fi
+
+%------------------------------------------------------------------------------
+\exercice
+Résoudre les équations suivantes \textit{(réponses en valeurs exactes)}.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=2.5mm]
+  \item $2\sqrt2\,x-3=4\sqrt2\,x+3$
+  \item $\pi R-\sqrt3=R+2$
+  \item $\sqrt3-3x=\sqrt2\cdot x+\sqrt2$
+  \item $\sqrt2\cdot x-\sqrt2=1-\sqrt2\cdot x$
+\ifma
+  \item[\textbf{5)*}] $\dfrac{1}{\sqrt2}(5x-7)=\sqrt2\,x+\sqrt{18}$
+\fi
+\end{enumerate}
+\end{multicols}
+
+\begin{rep}
+1) $S=\left\{-\frac{3}{\sqrt2}\right\}$\quad
+2) $S=\left\{\frac{2+\sqrt3}{\pi-1}\right\}$\quad
+3) $S=\left\{\frac{\sqrt3-\sqrt2}{\sqrt2+3}\right\}$\quad
+4) $S=\left\{\frac14\big(2+\sqrt2\big)\right\}$
+\ifma\quad 5*) $S=\left\{\frac{13}{3}\right\}$\fi
+\end{rep}
+
+\begin{cor}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=3mm]
+\item $\begin{aligned}[t]
+  &2\sqrt2\,x-3=4\sqrt2\,x+3\\
+  \ssi{}&2\sqrt2\,x-3-2\sqrt2\,x-3=4\sqrt2\,x+3-2\sqrt2\,x-3\\
+  \ssi{}&-6=4\sqrt2\,x-2\sqrt2\,x\\
+  \ssi{}&\frac{-6}{2\sqrt2}=\frac{2\sqrt2\,x}{2\sqrt2}\\
+  \ssi{}&x=-\frac{3}{\sqrt2}
+  \end{aligned}$
+
+  Contrôle : $2\cancel{\sqrt2}\cdot\left(-\dfrac{3}{\cancel{\sqrt2}}\right)-3=-6-3=-9$
+  et $4\cancel{\sqrt2}\cdot\left(-\dfrac{3}{\cancel{\sqrt2}}\right)+3=-12+3=-9$
+  \hfill $S=\left\{-\dfrac{3}{\sqrt2}\right\}$
+\item $\begin{aligned}[t]
+  &\pi R-\sqrt3=R+2\\
+  \ssi{}&\pi R-\sqrt3-R+\sqrt3=R+2-R+\sqrt3\\
+  \ssi{}&\pi R-R=2+\sqrt3\\
+  \ssi{}&\frac{(\pi-1)\cdot R}{\pi-1}=\frac{2+\sqrt3}{\pi-1}\\
+  \ssi{}&R=\frac{2+\sqrt3}{\pi-1}
+  \end{aligned}$
+
+  Contrôle :
+  $\pi\cdot\left(\dfrac{2+\sqrt3}{\pi-1}\right)-\sqrt3
+  =\dfrac{2\pi+\sqrt3\,\pi}{\pi-1}-\dfrac{\sqrt3(\pi-1)}{\pi-1}
+  =\dfrac{2\pi+\cancel{\sqrt3\,\pi}\cancel{-\sqrt3\,\pi}+\sqrt3}{\pi-1}
+  =\dfrac{2\pi+\sqrt3}{\pi-1}$
+
+  \phantom{Contrôle : }$\left(\dfrac{2+\sqrt3}{\pi-1}\right)+2
+  =\dfrac{2+\sqrt3}{\pi-1}+\dfrac{2(\pi-1)}{\pi-1}
+  =\dfrac{\cancel2+\sqrt3+2\pi\cancel{-2}}{\pi-1}=\dfrac{2\pi+\sqrt3}{\pi-1}$
+  \hfill $S=\left\{\dfrac{2+\sqrt3}{\pi-1}\right\}$
+\item $\sqrt3-3x=\sqrt2\,x+\sqrt2\ssi\sqrt3-\sqrt2=\sqrt2\,x+3x
+  \ssi\sqrt3-\sqrt2=\big(\sqrt2+3\big)x\ssi x=\dfrac{\sqrt3-\sqrt2}{\sqrt2+3}$
+
+  \hfill $S=\left\{\dfrac{\sqrt3-\sqrt2}{\sqrt2+3}\right\}$
+\item $\sqrt2\,x-\sqrt2=1-\sqrt2\,x\ssi2\sqrt2\,x=1+\sqrt2
+  \ssi x=\dfrac{1+\sqrt2}{2\sqrt2}=\dfrac{\sqrt2+2}{4}$
+  \hfill $S=\left\{\dfrac14\big(2+\sqrt2\big)\right\}$
+\ifma
+\item[\textbf{5)*}] $\dfrac{1}{\sqrt2}(5x-7)=\sqrt2\,x+\sqrt{18}$ ; on multiplie
+  les deux membres par $\sqrt2$ (et $\sqrt2\cdot\sqrt{18}=\sqrt{36}=6$) :
+  \[ 5x-7=2x+6\ssi3x=13\ssi x=\frac{13}{3}\qquad\qquad
+     S=\left\{\frac{13}{3}\right\} \]
+\fi
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Voici des relations entre des grandeurs physiques qui seront étudiées au Collège
+dans le cours de physique.
+
+\textbf{Résoudre (transformer) les équations (formules) par rapport à
+l'inconnue donnée.}
+
+\smallskip
+\textit{\textbf{Exemple :}} on a la relation $v=\dfrac{\Delta x}{\Delta t}$ et
+l'inconnue est $\Delta x$.
+
+\textit{Résolution :}\quad $v=\dfrac{\Delta x}{\Delta t}\ssi\Delta t\cdot v
+=\dfrac{\Delta x}{\cancel{\Delta t}}\cdot\cancel{\Delta t}\ssi
+\boxed{\Delta x=\Delta t\cdot v}$
+
+\smallskip
+{\small\textit{Indication : lors de la résolution des équations doivent figurer
+toutes les étapes de calcul (addition, soustraction, multiplication, etc.).}}
+
+\begin{center}
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{|m{5.4cm}|m{5.2cm}|m{3.6cm}|}
+\hline
+\textbf{1)}\ $v=\dfrac{\Delta x}{\Delta t}$ & Vitesse moyenne. & $\Delta t=$\\ \hline
+\textbf{2)}\ $v=\dfrac{x_1-x_0}{t_1-t_0}$ & & $x_0=$\hfill$t_1=$\hspace*{8mm}\\ \hline
+\textbf{3)}\ $v=gt+v_0$ & & $g=$\hfill$t=$\hspace*{8mm}\\ \hline
+\textbf{4)}\ $x=\dfrac12gt^2+v_0t+x_0$ & Mouvement uniformément accéléré (M.U.A.). & $g=$\\ \hline
+\textbf{5)}\ $F_p=G\dfrac{M_Tm}{R^2}$ & Force de pesanteur. & $m=$\\ \hline
+\textbf{6)}\ $g=G\dfrac{M_T}{R^2}$ & Constante de gravitation terrestre. & $G=$\hfill$M_T=$\hspace*{8mm}\\ \hline
+\textbf{7)}\ $E_{cal}=mc(\theta_f-\theta_i)$ & Énergie calorifique. & $m=$\hfill$\theta_f=$\hspace*{8mm}\\ \hline
+\textbf{8)}\ $m_1c_1(\theta_1-\theta_f)=m_2c_2(\theta_f-\theta_2)$ & Mélange sans changement d'état. & $\theta_f=$\hfill$m_2=$\hspace*{8mm}\\ \hline
+\textbf{9)}\ $pV=nRT$ & Loi des gaz parfaits. & $V=$\hfill$T=$\hspace*{8mm}\\ \hline
+\textbf{10)}\ $\dfrac{p_1v_1}{T_1}=\dfrac{p_2v_2}{T_2}$ & & $p_2=$\hfill$T_2=$\hspace*{8mm}\\ \hline
+\textbf{11)}\ $V=V_0(1+\alpha\theta)$ & & $V_0=$\hfill$\theta=$\hspace*{8mm}\\ \hline
+\textbf{12)}\ $T_K=T_C-273{,}15$ & Changement d'échelle de température. & $T_C=$\\ \hline
+\textbf{13)}\ $T_C=\dfrac59(T_F-32)$ & Changement d'échelle de température. & $T_F=$\\ \hline
+\textbf{14)}\ $\dfrac1p+\dfrac1{p'}=\dfrac1f$ & Lentille sphérique mince. & $p'=$\hfill$f=$\hspace*{8mm}\\ \hline
+\textbf{15)}\ $I=\dfrac{\Delta Q}{\Delta t}$ & Courant électrique. & $\Delta Q=$\hfill$\Delta t=$\hspace*{8mm}\\ \hline
+\textbf{16)}\ $P=RI^2$ & Puissance en courant continu. & $R=$\\ \hline
+\textbf{17)}\ $\dfrac1R=\dfrac1{R_1}+\dfrac1{R_2}$ & Résistances en parallèle. & $R_2=$\\ \hline
+\textbf{18)}\ $A_{lat}=2\pi rh$ & Aire latérale d'un cylindre. & $r=$\hfill$h=$\hspace*{8mm}\\ \hline
+\end{tabular}
+\end{center}
+
+\textit{\textbf{Notations :}} ne pas confondre
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{5mm}}p{13cm}@{}}
+$x^2$ & $x$ puissance $2$ et $x^2=x\cdot x$\\
+$2x$ & $2$ fois $x$ et $2x=x+x$\\
+$x_2$ & $x$ indice $2$ ; le symbole $2$ est un numéro et pas un nombre.\\
+$\Delta x$ & delta $x$ (différence de $x$) ; le symbole $\Delta$ n'est ni un
+nombre ni un numéro, par contre $\Delta x$ est un nombre.
+\end{tabular}
+\end{center}
+
+\begin{rep}
+1) $\Delta t=\frac{\Delta x}{v}$\quad
+2) $x_0=x_1-v(t_1-t_0)$ ; $t_1=\frac{x_1-x_0+vt_0}{v}$\quad
+3) $g=\frac{v-v_0}{t}$ ; $t=\frac{v-v_0}{g}$\quad
+4) $g=\frac{2(x-v_0t-x_0)}{t^2}$\quad
+5) $m=\frac{F_pR^2}{GM_T}$\quad
+6) $G=\frac{gR^2}{M_T}$ ; $M_T=\frac{gR^2}{G}$\quad
+7) $m=\frac{E_{cal}}{c(\theta_f-\theta_i)}$ ; $\theta_f=\frac{E_{cal}+mc\theta_i}{mc}$\quad
+8) $\theta_f=\frac{m_1c_1\theta_1+m_2c_2\theta_2}{m_1c_1+m_2c_2}$ ;
+$m_2=\frac{m_1c_1(\theta_1-\theta_f)}{c_2(\theta_f-\theta_2)}$\quad
+9) $V=\frac{nRT}{p}$ ; $T=\frac{pV}{nR}$\quad
+10) $p_2=\frac{p_1v_1T_2}{v_2T_1}$ ; $T_2=\frac{p_2v_2T_1}{p_1v_1}$\quad
+11) $V_0=\frac{V}{1+\alpha\theta}$ ; $\theta=\frac{V-V_0}{V_0\alpha}$\quad
+12) $T_C=T_K+273{,}15$\quad
+13) $T_F=\frac95T_C+32$\quad
+14) $p'=\frac{fp}{p-f}$ ; $f=\frac{pp'}{p'+p}$\quad
+15) $\Delta Q=\Delta t\cdot I$ ; $\Delta t=\frac{\Delta Q}{I}$\quad
+16) $R=\frac{P}{I^2}$\quad
+17) $R_2=\frac{RR_1}{R_1-R}$\quad
+18) $r=\frac{A_{lat}}{2\pi h}$ ; $h=\frac{A_{lat}}{2\pi r}$
+\end{rep}
+
+\begin{cor}
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=3mm]
+  \item $\Delta t=\dfrac{\Delta x}{v}$
+  \item $x_0=x_1-v(t_1-t_0)$\qquad $t_1=\dfrac{x_1-x_0+vt_0}{v}$
+  \item $g=\dfrac{v-v_0}{t}$\qquad $t=\dfrac{v-v_0}{g}$
+  \item $g=\dfrac{2(x-v_0t-x_0)}{t^2}$
+  \item $m=\dfrac{F_pR^2}{GM_T}$
+  \item $G=\dfrac{gR^2}{M_T}$\qquad $M_T=\dfrac{gR^2}{G}$
+  \item $m=\dfrac{E_{cal}}{c(\theta_f-\theta_i)}$\qquad
+  $\theta_f=\dfrac{E_{cal}+mc\theta_i}{mc}$
+  \item $\theta_f=\dfrac{m_1c_1\theta_1+m_2c_2\theta_2}{m_1c_1+m_2c_2}$
+
+  $m_2=\dfrac{m_1c_1(\theta_1-\theta_f)}{c_2(\theta_f-\theta_2)}$
+  \item $V=\dfrac{nRT}{p}$\qquad $T=\dfrac{pV}{nR}$
+  \item $p_2=\dfrac{p_1v_1T_2}{v_2T_1}$\qquad $T_2=\dfrac{p_2v_2T_1}{p_1v_1}$
+  \item $V_0=\dfrac{V}{1+\alpha\theta}$\qquad $\theta=\dfrac{V-V_0}{V_0\alpha}$
+  \item $T_C=T_K+273{,}15$
+  \item $T_F=\dfrac95T_C+32$
+  \item $p'=\dfrac{fp}{p-f}$\qquad $f=\dfrac{pp'}{p'+p}$
+  \item $\Delta Q=\Delta t\cdot I$\qquad $\Delta t=\dfrac{\Delta Q}{I}$
+  \item $R=\dfrac{P}{I^2}$
+  \item $R_2=\dfrac{RR_1}{R_1-R}$
+  \item $r=\dfrac{A_{lat}}{2\pi h}$\qquad $h=\dfrac{A_{lat}}{2\pi r}$
+\end{enumerate}
+\end{multicols}
+\end{cor}
+
+%==============================================================================
+\subsection{Équations du 1\ier{} degré : applications}\label{sec:applications}
+%==============================================================================
+
+\textit{Les maths sans problèmes, c'est comme le foot sans ballon ; ça n'a pas
+de sens. Alors voilà une jolie gerbe de problèmes ! Attention, ça démarre
+pépère puis ça se corse\ldots}
+
+\subsubsection*{Marche à suivre pour résoudre des problèmes}
+\begin{encadregris}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1mm,leftmargin=*]
+  \item Lire le problème plusieurs fois et clarifier ce qui est donné (connu)
+  et ce qui est à chercher (inconnue).
+  \item Choisir une lettre qui représente la quantité inconnue et écrire ce que
+  cette lettre remplace.
+  \item Faire éventuellement un dessin avec des légendes (si nécessaire).
+  \item Formuler une équation qui décrit précisément ce que vous avez énoncé
+  avec des mots.
+  \item Résoudre l'équation formulée à l'étape \textit{4)} en utilisant les
+  principes d'équivalence.
+  \item Contrôler la ou les solutions obtenues à l'étape \textit{5)} en se
+  reportant à l'énoncé de départ du problème. Vérifier que la solution concorde
+  avec les conditions de l'énoncé.
+  \item Formuler une phrase en français contenant la solution du problème.
+\end{enumerate}
+\end{encadregris}
+
+\subsubsection*{Exemple}
+Un jardin rectangulaire a un périmètre de $100$\,m. Si on ajoute $3$\,m à sa
+longueur et $5$\,m à sa largeur, son aire augmente de $225$\,m$^2$. Quelles
+sont les dimensions du jardin ?
+
+\ifprof
+\smallskip
+Inconnue : $x$ = longueur ; $50-x$ = largeur.
+
+Équation : $x(50-x)+225=(x+3)(50-x+5)\ssi-x^2+50x+225=-x^2+52x+165\ssi x=30$
+
+Réponse : le jardin mesure $30$\,m sur $20$\,m.
+\else
+\vspace{5cm}
+\fi
+
+%------------------------------------------------------------------------------
+\exercice
+La coupe d'un canal d'écoulement est un trapèze dont la petite base mesure
+$3$\,m et la hauteur $1$\,m. Déterminer la dimension de la grande base pour que
+l'aire de la coupe soit $5$\,m$^2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+  % terrain
+  \fill[pattern=crosshatch dots,pattern color=brown!60!black]
+    (-4,1.25) -- (-2.6,1.25) -- (-1.5,0) -- (1.5,0) -- (2.6,1.25) -- (4,1.25)
+    -- (4,-0.8) -- (-4,-0.8) -- cycle;
+  % eau
+  \fill[cyan!40] (-2.38,1) -- (-1.5,0) -- (1.5,0) -- (2.38,1) -- cycle;
+  \draw[thick] (-4,1.25) -- (-2.6,1.25) -- (-1.5,0) -- (1.5,0) -- (2.6,1.25) -- (4,1.25);
+  \draw[dashed] (-1.5,0) -- (-1.5,1.6) (1.5,0) -- (1.5,1.6);
+  \draw[<->] (-1.5,1.5) -- (1.5,1.5) node[midway,fill=white,inner sep=1pt] {$3$\,m};
+  \draw[<->] (0,0) -- (0,1) node[midway,right] {$1$\,m};
+\end{tikzpicture}
+\end{center}
+
+\begin{rep}
+La grande base mesure $7$\,m.
+\end{rep}
+
+\begin{cor}
+Inconnue : $x$ = grande base.
+
+Équation : $\dfrac{(x+3)}{2}\cdot1=5\ssi x=7$
+
+Réponse : la grande base mesure $7$\,m.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Un étudiant a obtenu en français les notes suivantes : $3{,}5$ ; $4{,}5$ ;
+$4{,}5$ ; $3$ ; $2{,}5$ et $5{,}5$. Quelle note doit-il encore avoir pour
+obtenir une moyenne de $4{,}5$ ?
+
+\begin{rep}
+$x=8$. C'est impossible !
+\end{rep}
+
+\begin{cor}
+Inconnue : $x$ = dernière note.
+
+Équation : $\dfrac{3{,}5+4{,}5+4{,}5+3+2{,}5+5{,}5+x}{7}=4{,}5\ssi
+23{,}5+x=31{,}5\ssi x=8$
+
+Réponse : $x=8$ ; \textbf{c'est impossible !}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Pendant l'année, un étudiant a obtenu les notes $5$ ; $4{,}5$ ; $3$ ; $3{,}5$ et
+$6$. Si l'examen final compte triple dans la note annuelle, quelle note
+l'étudiant doit-il obtenir pour avoir une moyenne annuelle de $5$ ?
+
+\begin{rep}
+Il doit avoir $6$.
+\end{rep}
+
+\begin{cor}
+Inconnue : $x$ = note de l'examen.
+
+Équation : $\dfrac{5+4{,}5+3+3{,}5+6+3x}{8}=5\ssi3x+22=40\ssi x=6$
+
+Réponse : il doit avoir $6$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item Trouver trois nombres entiers consécutifs dont la somme est $426$.
+  \item Trouver quatre nombres pairs consécutifs dont la somme vaut $1172$.
+  \item Trouver cinq nombres pairs consécutifs dont la somme vaut $1172$.
+\end{enumerate}
+
+\begin{rep}
+a) $141$, $142$ et $143$\quad b) $290$, $292$, $294$ et $296$\quad c) Impossible
+\end{rep}
+
+\begin{cor}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=2mm]
+  \item Inconnue : $n$ = premier nombre.
+
+  Équation : $n+(n+1)+(n+2)=426\ssi3n+3=426\ssi3n=423\ssi n=\dfrac{423}{3}=141$
+
+  Réponse : les nombres recherchés sont $\boxed{141,\ 142\text{ et }143}$.
+  \item Inconnue : $n$ = premier nombre pair.
+
+  Équation : $n+(n+2)+(n+4)+(n+6)=1172\ssi4n+12=1172\ssi4n=1160\ssi
+  n=\dfrac{1160}{4}=290$, qui est pair.
+
+  Réponse : les nombres recherchés sont $\boxed{290,\ 292,\ 294\text{ et }296}$.
+  \item Inconnue : $n$ = premier nombre pair.
+
+  Équation : $n+(n+2)+(n+4)+(n+6)+(n+8)=1172\ssi5n+20=1172\ssi5n=1152\ssi
+  n=\dfrac{1152}{5}$, qui n'est pas un nombre entier.
+
+  Réponse : impossible.
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Un magasin de vêtements décide de faire une réduction à la caisse de
+\textit{20\,\%} sur tous ses articles restants en stock. Si le prix payé à la
+caisse par le client est de \textit{300 euros}, quel est le prix de vente avant
+réduction ?
+
+\begin{rep}
+Le prix de vente avant réduction est de $375$ euros.
+\end{rep}
+
+\begin{cor}
+Inconnue : $x$ = prix de vente avant réduction.
+
+Équation : $x-\dfrac{20}{100}x=300\ssi x\left(1-\dfrac{20}{100}\right)=300\ssi
+x\cdot\dfrac{80}{100}=300\ssi x=\dfrac{300\cdot100}{80}\ssi x=375$
+
+Réponse : le prix de vente avant réduction est de \textbf{375 euros}.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Monsieur Hélios a une facture annuelle d'électricité de \textit{1200 euros}. Il
+prévoit d'économiser \textit{225 euros par an} sur le chauffage de l'eau grâce à
+une installation solaire. Son système a coûté \textit{1365 euros} et les frais
+d'entretien annuels sont de \textit{12,5 euros} en juin et \textit{17,5 euros}
+en décembre. Au bout de combien d'années l'installation de M.~Hélios sera-t-elle
+rentable ?
+
+\textit{Remarque : une installation devient rentable lorsque la somme des
+économies réalisées est égale à la somme des coûts de l'installation.}
+
+\begin{rep}
+Il faut $7$ ans pour que l'installation de M.~Hélios soit rentable.
+\end{rep}
+
+\begin{cor}
+Inconnue : $x$ = nombre d'années.
+
+Équation : $225x=1365+12{,}5x+17{,}5x\ssi225x=1365+30x\ssi195x=1365\ssi
+x=\dfrac{1365}{195}=7$
+
+Réponse : il faut \textbf{7 ans} pour que l'installation de M.~Hélios soit
+rentable.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Catherine et Michel affichent le même nombre sur chacune de leurs calculatrices.
+Catherine multiplie le nombre affiché par $2$, puis enlève $7$ au produit
+obtenu. Michel multiplie le nombre affiché par $6$, puis ajoute $3$ au produit
+obtenu. Ils s'aperçoivent alors que le même résultat apparaît sur l'écran de
+leurs calculatrices. Quel nombre ont-ils affiché au départ ?
+
+\begin{rep}
+Le nombre affiché au départ sur chacune de leurs calculatrices est $-2{,}5$.
+\end{rep}
+
+\begin{cor}
+Inconnue : $x$ = le même nombre affiché sur les calculatrices.
+
+Calcul de Catherine : $2x-7$\qquad Calcul de Michel : $6x+3$
+
+Équation : $2x-7=6x+3\ssi-4x=10\ssi x=-\dfrac{10}{4}=-2{,}5$
+
+Réponse : le nombre affiché au départ sur chacune de leurs calculatrices est
+$-2{,}5$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+% Figure des exercice et corrigé 34 : \figtriangles{texte sous BP}{texte sous PC}{T1}{T2}
+\newcommand{\figtriangles}[4]{%
+\begin{tikzpicture}[scale=0.16,>=Stealth,font=\small]
+  \coordinate (B) at (0,0); \coordinate (A) at (0,10);
+  \coordinate (C) at (30,0); \coordinate (D) at (30,6);
+  \coordinate (P) at (11.25,0);
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- (P) -- cycle;
+  \draw (0,1) -| (1,0)  (29,0) |- (30,1);
+  \node[above left] at (A) {$A$}; \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$}; \node[above right] at (D) {$D$};
+  \node[left] at (0,5) {$10$}; \node[right] at (30,3) {$6$};
+  \node[below=1pt] at (P) {$P$};
+  \node at (3.5,3.5) {#3}; \node at (23,2) {#4};
+  \draw[<->] (0,-3.2) -- (30,-3.2) node[midway,fill=white,inner sep=1pt] {$30$};
+  \ifstrempty{#1}{}{%
+  \draw[<->] (0,-6.2) -- (11.25,-6.2) node[midway,below] {#1};
+  \draw[<->] (11.25,-6.2) -- (30,-6.2) node[midway,below] {#2};}
+\end{tikzpicture}}
+
+\exercice\quad\textit{(avec calculatrice)}\par\nopagebreak[4]
+\begin{minipage}[c]{0.55\linewidth}
+Où placer le point $P$ le long du segment $[BC]$ pour que :
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item les triangles $ABP$ et $CDP$ aient la même aire ?
+  \item l'aire du triangle $ABP$ soit le double de celle du triangle $CDP$ ?
+\end{enumerate}
+\textit{(Longueurs en cm.)}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+\centering\figtriangles{}{}{}{}
+\end{minipage}
+
+\begin{rep}
+a) $BP=11{,}25$\,cm\quad b) $BP=16{,}\overline{36}$\,cm
+\end{rep}
+
+\begin{cor}
+\begin{minipage}[c]{0.5\linewidth}
+Inconnue : $x$ = distance $BP$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.45\linewidth}
+\centering\figtriangles{$x$}{$30-x$}{$T_1$}{$T_2$}
+\end{minipage}
+
+\smallskip
+Équation :
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=2mm]
+  \item $\underbrace{\dfrac{10x}{2}}_{\text{Aire}(T_1)}
+  =\underbrace{\dfrac{6(30-x)}{2}}_{\text{Aire}(T_2)}\ssi10x=6(30-x)\ssi
+  10x=180-6x\ssi16x=180\ssi x=\dfrac{180}{16}=\boxed{11{,}25}$
+  \item $\underbrace{\dfrac{10x}{2}}_{\text{Aire}(T_1)}
+  =2\underbrace{\left(\dfrac{6(30-x)}{2}\right)}_{\text{Aire}(T_2)}\ssi
+  10x=12(30-x)\ssi10x=360-12x\ssi x=\dfrac{360}{22}\cong\boxed{16{,}\overline{36}}$
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Yannick possède des CD : un quart est constitué de CD de rock, deux tiers de CD
+de rap et tous les autres sont des CD de techno. Yannick a quatre CD de techno.
+Combien Yannick possède-t-il de CD au total ?
+
+\begin{rep}
+Yannick possède $48$ CD.
+\end{rep}
+
+\begin{cor}
+Inconnue : $x$ = nombre de CD que possède Yannick.
+
+Équation : $\dfrac14x+\dfrac23x+4=x\ssi\dfrac14x+\dfrac23x-x=-4\ssi
+\left(\dfrac14+\dfrac23-\dfrac11\right)x=-4\ssi-\dfrac1{12}x=-4\ssi x=48$
+
+Réponse : Yannick possède \textbf{48 CD}.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Lors d'une récente élection, $5219$ bulletins (tous valables) furent déposés dans
+l'urne. Le vainqueur battait ses trois concurrents respectivement par $22$, $30$
+et $73$ voix. Quel est le nombre de voix obtenues par chaque candidat ?
+
+\begin{rep}
+Le vainqueur a obtenu $1336$ voix ; les trois autres candidats ont obtenu
+respectivement $1314$, $1306$ et $1263$ voix.
+\end{rep}
+
+\begin{cor}
+Inconnue : $x$ = nombre de voix du 1\ier{} candidat (le vainqueur).
+
+Équation : $x+(x-22)+(x-30)+(x-73)=5219\ssi4x-125=5219\ssi4x=5344\ssi
+x=\dfrac{5344}{4}=1336$
+
+Réponse : le 1\ier{} candidat (le vainqueur) a obtenu \textbf{1336 voix}. Le
+2\ieme{} candidat a obtenu $1336-22=\textbf{1314 voix}$, le 3\ieme{} candidat
+$1336-30=\textbf{1306 voix}$ et le 4\ieme{} candidat
+$1336-73=\textbf{1263 voix}$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Ayant reçu un héritage, je dépense $2000$ francs pour acheter une moto et je
+place les deux tiers du reste à la banque. Il me reste alors $30\,\%$ du montant
+total de l'héritage. Quel était ce montant ?
+
+\begin{rep}
+Le montant était de $20\,000$ francs.
+\end{rep}
+
+\begin{cor}
+Inconnue : $x$ = montant de l'héritage.
+
+Après l'achat de la moto, il reste $x-2000$ ; après le placement, il reste le
+tiers de cette somme.
+
+Équation : $\dfrac13(x-2000)=\dfrac{30}{100}x\ssi x-2000=0{,}9x\ssi0{,}1x=2000
+\ssi x=20\,000$
+
+Réponse : le montant était de \textbf{20\,000 francs}.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Les $24$ élèves d'une classe vont ensemble au restaurant. Au moment de régler
+l'addition, trois élèves constatent qu'ils ont oublié leur portefeuille. Chacun
+des autres élèves doit, dès lors, payer $1{,}5$\,€ en plus du prix de son repas.
+Quel est le prix du menu ?
+
+\begin{rep}
+Un menu coûte $10{,}5$\,€.
+\end{rep}
+
+\begin{cor}
+Inconnue : $x$ = prix du menu.
+
+Équation : $21(x+1{,}5)=24x\ssi21x+31{,}5=24x\ssi31{,}5=3x\ssi
+x=\dfrac{63}{6}=10{,}5$
+
+Réponse : un menu coûte \textbf{10,5\,€}.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Le salaire horaire de base d'un travailleur est $10$\,\$, mais il reçoit une
+fois et demie son salaire horaire pour chaque heure supplémentaire fournie en
+plus des $40$ heures hebdomadaires. S'il reçoit $595$\,\$ pour la semaine,
+combien d'heures supplémentaires a-t-il effectuées ?
+
+\begin{rep}
+Le travailleur a fourni $13$ heures supplémentaires pendant cette semaine.
+\end{rep}
+
+\begin{cor}
+Inconnue : $x$ = nombre d'heures supplémentaires.
+
+Équation : $10\cdot40+15\cdot x=595\ssi15x=195\ssi x=\dfrac{195}{15}=13$
+
+Réponse : le travailleur a fourni \textbf{13 heures} supplémentaires pendant
+cette semaine.
+\end{cor}
+
+\ifma
+%------------------------------------------------------------------------------
+% Cornet de glace des exercice et corrigé 40
+\newcommand{\figcornet}{%
+\begin{tikzpicture}[scale=0.42,>=Stealth,font=\small]
+  \shade[ball color=magenta!50] (0,10) circle (1.25);
+  \fill[white] (-1.4,8.6) rectangle (1.4,10);
+  \fill[yellow!60!brown] (-1.25,10) -- (0,0) -- (1.25,10) -- cycle;
+  \foreach \y in {1,...,9}
+    \draw[yellow!35!brown] ({-0.125*\y},\y) -- ({0.125*\y},{\y+0.5});
+  \draw (-1.25,10) -- (0,0) -- (1.25,10);
+  \draw (1.25,10) arc (0:180:1.25);
+  \draw[dashed] (-1.25,10) -- (-1.25,12.2) (1.25,10) -- (1.25,12.2);
+  \draw[<-] (-1.25,11.9) -- ++(-1,0); \draw[<-] (1.25,11.9) -- ++(1,0);
+  \node[right] at (2.3,11.9) {$5$\,cm};
+  \draw[dashed] (1.25,10) -- (3.3,10) (0,0) -- (3.3,0);
+  \draw[<->] (3,0) -- (3,10) node[midway,right] {$h$};
+\end{tikzpicture}}
+
+%------------------------------------------------------------------------------
+\exercice[*]\quad\textit{(avec calculatrice)}\par\nopagebreak[4]
+\begin{minipage}[c]{0.68\linewidth}
+Le cornet à glace montré sur la figure doit contenir $125$\,cm$^3$ de glace
+quand on le remplit jusqu'au sommet. Le diamètre du cône est $5$\,cm, et le
+sommet de la glace est un hémisphère. Calculer la hauteur $h$ du cône.
+
+\medskip
+\textit{Remarque :} volume d'une sphère de rayon $r$ :
+$V=\dfrac43\cdot\pi\cdot r^3$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.28\linewidth}
+\centering\figcornet
+\end{minipage}
+
+\begin{rep}
+La hauteur du cône doit être d'environ $14{,}11$\,cm.
+\end{rep}
+
+\begin{cor}
+Inconnue : $h$ = hauteur du cône.
+
+Volume du cornet de glace = volume du cône droit + volume de l'hémisphère :
+\[ V=\frac{\pi\cdot r^2\cdot h}{3}+\frac{\frac43\cdot\pi\cdot r^3}{2}
+\qquad\text{avec } d=2r\ssi r=\frac d2=\frac52 \]
+Équation :
+\[ \frac{\pi\cdot\left(\frac52\right)^2\cdot h}{3}
++\frac46\cdot\pi\cdot\left(\frac52\right)^3=125
+\ssi\pi\cdot\frac{25}{12}\cdot h+\pi\cdot\frac{500}{48}=125
+\ssi\frac{25}{12}h=\frac{125}{\pi}-\frac{500}{48} \]
+\[ \ssi h=\frac{12}{25}\cdot\left(\frac{125}{\pi}-\frac{500}{48}\right)
+\cong\boxed{14{,}11\text{ cm}} \]
+Réponse : la hauteur du cône doit être d'environ \textbf{14,11\,cm}.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice[*]\quad\textit{(avec calculatrice)}\par\nopagebreak[4]
+\begin{minipage}[c]{0.5\linewidth}
+Deux enfants qui sont éloignés de $224$ mètres partent au même instant et
+marchent l'un vers l'autre aux vitesses respectives de $1{,}5$\,m/s et
+$2$\,m/s (voir figure).
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item Dans combien de temps vont-ils se rencontrer ?
+  \item Quelle distance chacun aura-t-il parcourue ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.85,>=Stealth,font=\small]
+  \fill[black!15] (3,0) ellipse (3.6 and 0.35);
+  % deux silhouettes très simples
+  \foreach \x/\c in {0/yellow!70!orange,6/cyan!70!blue}{
+    \draw[thick] (\x,0) -- (\x,0.7) (\x-0.2,0) -- (\x,0.35) -- (\x+0.2,0);
+    \fill[\c] (\x-0.15,0.45) rectangle (\x+0.15,1);
+    \fill[black!70] (\x,1.18) circle (0.16);}
+  \draw[->,line width=2.5pt,magenta] (0.5,0.35) -- (1.6,0.35);
+  \draw[->,line width=2.5pt,magenta] (5.5,0.35) -- (4.4,0.35);
+  \node[above] at (1.05,0.5) {$1{,}5$\,m/s};
+  \node[above] at (4.95,0.5) {$2$\,m/s};
+  \draw[<->] (0,-0.6) -- (6,-0.6) node[midway,fill=white,inner sep=1pt] {$224$\,m};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) Ils vont se rencontrer dans $64$\,s.\quad
+b) Fille : $d_1=96$\,m ; garçon : $d_2=128$\,m.
+\end{rep}
+
+\begin{cor}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \draw[<->] (0,0.6) -- (7,0.6) node[midway,above] {$224$\,m};
+  \draw[<->] (0,0) -- (3,0) node[midway,below] {$d_1$};
+  \draw[<->] (3,0) -- (7,0) node[midway,below] {$d_2$};
+  \fill (3,0) circle (1.5pt) node[below=3pt] {$P$};
+\end{tikzpicture}
+\end{center}
+Inconnue : $t$ = temps en secondes ;\quad $v_1=1{,}5$\,m/s,\quad $v_2=2$\,m/s.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=2mm]
+  \item Équation : $d_1+d_2=224\ssi v_1\cdot t+v_2\cdot t=224\ssi
+  1{,}5\cdot t+2\cdot t=224\ssi3{,}5\cdot t=224\ssi t=\dfrac{224}{3{,}5}=64$\,s
+
+  Réponse : ils vont se rencontrer dans \textbf{64\,s}.
+  \item Fille : $d_1=v_1\cdot t=1{,}5\cdot64=\boxed{96\text{ m}}$\qquad
+  Garçon : $d_2=v_2\cdot t=2\cdot64=\boxed{128\text{ m}}$
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice[*]\quad\textit{(avec calculatrice)}\par\nopagebreak[4]
+Un couple prévoit de ne pas dépenser plus de \textit{70\,\$} au restaurant. Si
+une taxe de \textit{6\,\%} est ajoutée à la facture et s'il projette de donner
+un pourboire de \textit{15\,\%} après que la taxe a été ajoutée, quel est le
+prix maximal du menu pour deux ?
+
+\begin{rep}
+Le prix maximal du menu doit être de $57{,}4$\,\$.
+\end{rep}
+
+\begin{cor}
+Inconnue : $x$ = prix maximal du menu.
+
+Équation :
+\begin{align*}
+&\left(x+\frac{6}{100}x\right)+\frac{15}{100}\cdot\left(x+\frac{6}{100}x\right)=70\\
+\ssi{}&\left(1+\frac{15}{100}\right)\cdot\left(1+\frac{6}{100}\right)\cdot x=70\\
+\ssi{}&1{,}15\cdot1{,}06\cdot x=70\\
+\ssi{}&x=\frac{70}{1{,}15\cdot1{,}06}\cong57{,}4
+\end{align*}
+Réponse : le prix maximal du menu doit être de \textbf{57,4\,\$}.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice[*]\quad\textit{(avec calculatrice)}\par\nopagebreak[4]
+Pour cet exercice, nous avons besoin de la formule :
+\[ I=C\cdot t\cdot n\qquad\textit{intérêt simple = capital $\cdot$ taux
+d'intérêt $\cdot$ période d'intérêt.} \]
+Une somme de \textit{50\,000\,F} est placée à \textit{4\,\%} ; puis deux ans
+après, une somme de \textit{80\,000\,F} est placée à \textit{5\,\%}. Après
+combien de temps les deux sommes auront-elles produit le même intérêt ?
+
+\begin{rep}
+Les intérêts seront égaux $2$ ans après le deuxième placement.
+\end{rep}
+
+\begin{cor}
+Inconnue : $x$ = temps, après le deuxième placement, pour lequel les intérêts
+seront égaux.
+\[ \left.\begin{aligned}
+I&=50\,000\cdot\frac{4}{100}\cdot(2+x) &&\text{(premier placement)}\\
+I&=80\,000\cdot\frac{5}{100}\cdot x &&\text{(deuxième placement)}
+\end{aligned}\right\} \]
+Équation :
+\[ 2000\cdot(2+x)=4000\cdot x\ssi2+x=2x\ssi x=\boxed{2\text{ ans}} \]
+Réponse : les intérêts seront égaux après \textbf{2 ans}.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice[*]\quad\textit{(avec calculatrice)}\par\nopagebreak[4]
+Un chimiste a $10$ millilitres d'une solution qui contient une concentration
+d'acide à $30\,\%$. Combien de millilitres d'acide pur doit-il ajouter pour
+augmenter la concentration à $50\,\%$ ?
+
+\begin{center}
+\imageph{bechers-acide.png}{9cm}
+\end{center}
+
+\begin{rep}
+La quantité d'acide pur à ajouter est de $4$\,ml.
+\end{rep}
+
+\begin{cor}
+Inconnue : $x$ = quantité d'acide pur à ajouter.
+
+Équation (quantité d'acide) :
+\[ \frac{30}{100}\cdot10+x=\frac{50}{100}(10+x)\ssi3+x=5+\frac12x\ssi
+x-\frac12x=5-3\ssi\frac12x=2\ssi x=4 \]
+Réponse : la quantité d'acide pur à ajouter est de \textbf{4\,ml}.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice[*]\quad\textit{(avec calculatrice)}\par\nopagebreak[4]
+Un radiateur contient $8$ litres d'un mélange d'eau et d'antigel. Si $40\,\%$
+du mélange est de l'antigel, combien devrait-on enlever de mélange et le
+remplacer par de l'antigel pour que le mélange résultant contienne $60\,\%$
+d'antigel ?
+
+\begin{center}
+\imageph{radiateurs-antigel.png}{9cm}
+\end{center}
+
+\begin{rep}
+La quantité de mélange à enlever (remplacée par de l'antigel) est de
+$2{,}\overline{6}$ litres.
+\end{rep}
+
+\begin{cor}
+Inconnue : $x$ = quantité de mélange à enlever (remplacée par de l'antigel).
+
+Équation (quantité d'antigel) :
+\[ \frac{40}{100}\cdot8-\frac{40}{100}x+x=\frac{60}{100}\cdot8\ssi
+3{,}2-0{,}4x+x=4{,}8\ssi0{,}6x=1{,}6\ssi x=\frac{1{,}6}{0{,}6}=\frac83
+=2{,}\overline{6} \]
+Réponse : la quantité de mélange à enlever (remplacée par de l'antigel) est de
+$\bm{2{,}\overline{6}}$ \textbf{litres}.
+\end{cor}
+\fi
+
+%==============================================================================
+\section{Ce qu'il faut absolument savoir}
+%==============================================================================
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|m{9.6cm}|M{2.3cm}|M{2.9cm}|}
+\hline
+\textbf{Être capable de\ldots} & \textbf{Chapitre(s) de théorie} &
+\textbf{Exercices}\\ \hline
+1. reconnaître les \textit{constantes} et les \textit{variables} dans un
+énoncé afin de modéliser un problème & \ref{sec:calcul-litteral} & 1, 2, 3, 4, 5\\ \hline
+2. connaître les définitions (\textit{monôme, polynôme, degré et
+coefficients}) & \ref{sec:polynomes} & 6\\ \hline
+3. reconnaître si une expression algébrique est un \textit{polynôme} &
+\ref{sec:polynomes} & 7\\ \hline
+4. déterminer le degré et les coefficients d'un polynôme &
+\ref{sec:polynomes} & 7 et 10\\ \hline
+5. calculer \textit{la somme}, \textit{la différence} et \textit{le produit}
+de polynômes afin de développer (ou réduire) une expression algébrique &
+\ref{sec:operations} & 8, 9, 10, 11, 12, 13, 14, 15\\ \hline
+6. connaître le vocabulaire et les définitions liés aux équations &
+\ref{sec:equations} & 17\\ \hline
+7. vérifier si un nombre est une solution d'une équation &
+\ref{sec:equations} & 17, 18, 19, 20\\ \hline
+8. résoudre une équation du premier degré en utilisant les principes
+d'équivalence ; en particulier, être capable de déterminer l'ensemble des
+solutions d'une équation & \ref{sec:principes} et \ref{sec:eq-deg1} &
+21, 22, 23, 24 et 25\\ \hline
+9. résoudre une équation littérale (exercice 26) & \ref{sec:eq-deg1} & 26\\ \hline
+10. résoudre des problèmes à l'aide d'équations du premier degré &
+\ref{sec:applications} & 27 à \ifma45\else39\fi\\ \hline
+\end{tabular}
+\end{center}
+
+\clearpage
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\section{Solutions aux exercices}
+%==============================================================================
+\input{reponses}
+
+\ifprof
+\clearpage
+%==============================================================================
+\section{Corrigés détaillés}
+%==============================================================================
+\input{corriges}
+\fi

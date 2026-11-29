@@ -1,0 +1,437 @@
+%==============================================================================
+%  Cours de Mathématiques — 1re année (maturité gymnasiale, Genève)
+%  Fichier central : un fichier .tex par chapitre, inclus par \include.
+%  Préambule et présentation identiques à M4Tex/mainCalcInt.tex.
+%
+%  Compilation : pdflatex mainM1.tex  (×2 pour la table des matières et les
+%  solutions, qui sont écrites dans reponses*.tex / corriges*.tex au 1er passage)
+%
+%  Quatre versions, réglées par deux interrupteurs (voir plus bas) :
+%    \proftrue  -> ajoute les corrigés détaillés et complète les exemples
+%    \matrue    -> ajoute les parties marquées * (niveau MA2)
+%  On peut aussi les forcer depuis la ligne de commande, sans modifier ce
+%  fichier :
+%    pdflatex "\def\VersionProf{}\def\VersionMA{}\input{mainM1}"
+%
+%  Toutes les figures sont en TikZ pur.  Les images non reproductibles en TikZ
+%  (qr-codes, photos, logos) sont insérées via \imageph{...}{...} :
+%  si le fichier image existe il est inclus, sinon un cadre de substitution
+%  est dessiné.  Il suffit donc de déposer les .png à côté du .tex.
+%==============================================================================
+\documentclass[12pt,a4paper,twoside, openright]{report}
+
+% babel français : module complet si présent, sinon repli via fichier locale (.ini)
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}%
+                         {\usepackage[main=french,provide=*]{babel}}
+\providecommand{\up}[1]{\textsuperscript{#1}}
+\usepackage{numprint}
+\usepackage{graphicx}
+\usepackage{cancel}
+\usepackage{siunitx}\sisetup{output-decimal-marker={,}}
+\usepackage{float}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\newif\ifulemok
+\IfFileExists{ulem.sty}{\ulemoktrue}{\ulemokfalse}
+\ifulemok
+  \usepackage{ulem}\normalem
+%\else
+  \providecommand{\normalem}{}
+  \providecommand{\uline}[1]{\underline{#1}}
+  \providecommand{\uuline}[1]{\underline{\underline{#1}}}
+  \providecommand{\sout}[1]{#1}
+\fi
+\usepackage{fancyhdr}
+\usepackage{sectsty}
+\usepackage{lastpage}
+\usepackage{enumitem}
+\usepackage{shadowtext}
+\usepackage{tikz}
+
+% Externalisation des figures TikZ : chaque figure est compilée une seule fois
+% en un pdf rangé dans tikz/, puis réutilisée ; elle n'est recompilée que si
+% son code change. Le dossier tikz/ doit exister et il faut compiler avec
+%     pdflatex -shell-escape mon_document.tex
+% Pour revenir à une compilation classique : commenter les deux lignes.
+\usetikzlibrary{external}
+\tikzexternalize[prefix=tikz/]
+
+\usepackage{qrcode} % Package dédié aux QR codes
+\usepackage{hyperref} % Pour rendre l'URL cliquable en parallèle
+% Les renvois internes (\ref) restent cliquables mais sans cadre coloré,
+% qui serait imprimé en rouge autour de chaque numéro de théorème.
+\hypersetup{hidelinks}
+% Signets PDF : hyperref convertit chaque titre en texte. \bm n'y est pas
+% convertible (sa definition contient un #) et provoque une erreur fatale
+% s'il apparait dans un titre. On le neutralise pour les seuls signets ;
+% le titre imprime reste inchange.
+\pdfstringdefDisableCommands{\let\bm\relax\let\times\texttimes}
+
+\usepackage{supertabular,multicol,calc,makeidx}
+\usepackage[framemethod=TikZ]{mdframed}
+% mdframed dessine ses cadres avec TikZ : on ne les externalise pas (sinon les
+% cadres et leurs titres sont cassés).
+\AtBeginEnvironment{mdframed}{\tikzexternaldisable}
+\usepackage{appendix}
+\usepackage{bold-extra}
+\usepackage{array}
+\usepackage{bm}
+\usepackage{pifont}
+\usepackage{ifthen}
+\let\clipbox\relax
+\usepackage[export]{adjustbox}
+
+\usetikzlibrary{shapes,shapes.geometric,shadows.blur,calc,patterns,arrows.meta,
+                decorations.pathreplacing,positioning,intersections, arrows.meta, angles, quotes, calc}
+
+\makeatletter
+\@ifundefined{frenchsetup}{}{\frenchsetup{StandardLists=true}}
+\makeatother
+
+%------------------------------------------------------------------------------
+%  Police comicneue : repli silencieux si le package n'est pas installé
+%------------------------------------------------------------------------------
+\IfFileExists{comicneue.sty}{%
+  \usepackage{comicneue}%
+}{%
+  \newcommand{\comicneue}{\sffamily}%
+}
+
+
+\title{Mathématiques --- \classe}
+\author{M.S., Claude.ai adapté de S.P.}
+\date{2026--2027}
+
+% Nom de la classe affiché sur la page de titre et dans les pieds de page
+\newcommand{\classe}{1MA}
+
+%------------------------------------------------------------------------------
+%  Marge variable (repris de mainG4)
+%------------------------------------------------------------------------------
+\newenvironment{changemargin}[2]{\begin{list}{}{%
+  \setlength{\topsep}{0pt}\setlength{\leftmargin}{0pt}%
+  \setlength{\rightmargin}{0pt}\setlength{\listparindent}{\parindent}%
+  \setlength{\itemindent}{\parindent}\setlength{\parsep}{0pt plus 1pt}%
+  \addtolength{\leftmargin}{#1}\addtolength{\rightmargin}{#2}%
+}\item }{\end{list}}
+
+%==============================================================================
+%  PRÉSENTATION : EN-TÊTES ET PIEDS DE PAGE
+%==============================================================================
+\pagestyle{fancy}
+\raggedbottom   % espacements verticaux fixes : pas d'étirement pour remplir la page
+\setlength{\parindent}{0pt}
+% Epaisseur des filets. 0.4pt = ce que le document produisait deja : les
+% anciennes definitions maison de \headrule/\footrule ecrivaient un \hrule
+% sans mot-cle width/height, donc TeX tracait un filet par defaut (0.4pt) et
+% ignorait le 0.3pt demande. On garde l'aspect, on retablit le reglage.
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+% Pas d'en-tete avant le premier chapitre : sur la page de titre, sa page
+% blanche (imposee par openright) et la table des matieres, \thechapter vaut
+% 0 et l'en-tete affichait « Chapitre 0 ».
+\fancyhead[CO,CE]{\ifnum\value{chapter}>0 \sc Chapitre \thechapter\fi}
+\newcommand{\chapname}{Table des matières}
+\fancyhead[RO,LE]{\colorbox{black}{\small\strut\textcolor{white}{\textbf{\leftmark}}}}
+\fancyhead[LO,RE]{\small\ \textsl{M.S.}}
+% pied remonte de 5pt : [\height][\depth] neutralise les metriques, sinon la
+% boite grandit et pousse le filet vers le haut (au detriment du corps).
+\fancyfoot[RO,LE]{\vspace*{-4.5mm}\raisebox{5pt}[\height][\depth]{\colorbox{black}{\makebox[1cm]{\large\strut\textcolor{white}{\thepage}}}}}
+\fancyfoot[LO,RE]{\raisebox{5pt}[\height][\depth]{\small 2026--2027 $\mid$ \leftmark \hspace{0mm} $\mid$ \classe}}
+\fancyfoot[CO,CE]{}
+
+% Les pages d'ouverture de chapitre et la table des matieres emploient le style
+% « plain », qui ignore \fancyfoot : leur numero restait 8pt plus bas que le pied
+% des autres pages. On redefinit « plain » a l'identique -- numero centre, aucun
+% filet, pas de pave noir -- en le remontant de 5pt pour l'aligner sur le reste.
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \fancyfoot[C]{\raisebox{5pt}[\height][\depth]{\thepage}}%
+}
+
+% Elargit en-tetes et pieds de 1.2cm vers la gauche : c'est ce qui fait
+% deborder les paves noirs (numero de page, titre courant) dans la marge.
+\fancyhfoffset[l]{1.2cm}
+
+%---- Marges de la page (repris de mainG4) ----
+\addtolength{\oddsidemargin}{-0.1in}
+\addtolength{\evensidemargin}{-1in}
+\addtolength{\topmargin}{-1in}
+\setlength{\headheight}{20pt}
+\setlength{\textheight}{26cm}
+\setlength{\textwidth}{16.5cm}
+\addtolength{\marginparsep}{0pt}
+\setlength{\marginparwidth}{0pt}
+\addtolength{\footskip}{-1mm}
+% \footskip se mesure de ligne de base a ligne de base : il ignore la profondeur
+% de la derniere ligne. Une page finissant sur une formule haute (integrale avec
+% fraction) venait donc traverser le filet de pied. 4pt suffisent depuis que
+% \footrule est celui de fancyhdr, qui ne decale plus le filet vers le haut.
+% Verifie sur les 170 pages des deux chapitres : la marge la plus faible entre
+% le bas du corps et le filet est de 2,9pt, jamais negative.
+% Ne change aucune coupure de page (\textheight est inchange).
+\addtolength{\footskip}{4pt}
+
+%==============================================================================
+%  POLICES
+%==============================================================================
+\renewcommand\rmdefault{cmr}
+\renewcommand\sfdefault{cmss}
+\renewcommand\ttdefault{cmtt}
+
+\setcounter{chapter}{0}
+\shadowoffset{1pt}
+\chapterfont{\raggedleft\vspace{-0.5cm}\fontsize{36}{28}\fontshape{sc}\selectfont\shadowtext}
+\chaptertitlefont{\raggedleft\fontsize{25}{20}\selectfont\shadowtext}
+\shadowoffset{0.7pt}
+\sectionfont{\vspace{0.6cm}\hspace{-15mm}\fontsize{17.28}{10}\fontshape{sc}\selectfont\shadowtext}
+\subsectionfont{\vspace{0.3cm}\hspace{-10mm}\fontsize{14}{10}\selectfont\vspace{0mm}}
+
+%==============================================================================
+%  RACCOURCIS
+%==============================================================================
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+
+\newcommand{\eh}{\hspace{1mm}}
+\newcommand{\ehh}{\hspace{2mm}}
+\newcommand{\ehhh}{\hspace{3mm}}
+\newcommand{\ev}{\vspace{3mm}}
+\newcommand{\evv}{\vspace{4mm}}
+\newcommand{\evvv}{\vspace{5mm}}
+\newcommand{\para}{\hspace{8mm}}
+
+\newcommand{\ssi}{\;\;\Leftrightarrow\;\;}
+
+\newcommand{\guillemets}[1]{``\hspace{0.5pt}#1''}
+\newcommand{\textbs}[1]{\textbf{\textsl{#1}}}
+\newcommand{\textbsc}[1]{\textbf{\textsc{#1}}}
+\newcommand{\pvirg}[1]{\hspace*{#1 mm};\hspace{#1mm}}
+
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newlength{\hauteurligne}
+\newcommand{\hl}[1]{\setlength{\hauteurligne}{#1cm}\rule[(\hauteurligne*\real{-0.5})+0.1cm]{0cm}{\hauteurligne}}
+
+\newcommand{\exemples}[1]{\hspace{5mm}\uline{Exemples:} \hspace{#1mm}}
+\newcommand{\exemple}[1]{\hspace{5mm}\uline{Exemple:} \hspace{#1mm}}
+
+% Différentielle : \dif est LE seul endroit qui décide de la forme du « d »
+% (\,d#1 = d italique, tradition francophone ; \,\mathrm{d}#1 = d romain, ISO 80000-2)
+\newcommand{\dif}[1]{\,d#1}
+\newcommand{\dx}{\dif{x}}  \newcommand{\dt}{\dif{t}}
+\newcommand{\du}{\dif{u}}  \newcommand{\dy}{\dif{y}}
+\newcommand{\dz}{\dif{z}}  \newcommand{\dv}{\dif{v}}
+\newcommand{\dw}{\dif{w}}  \newcommand{\da}{\dif{a}}
+\newcommand{\db}{\dif{b}}
+
+%==============================================================================
+%  COULEURS
+%==============================================================================
+\definecolor{cimpo}{gray}{0.7}
+\definecolor{crem}{gray}{0.4}
+\definecolor{colimportant}{RGB}{247,189,164}
+\definecolor{contourimportant}{RGB}{237,125,49}
+\definecolor{coleclairage}{RGB}{255,221,156}
+\definecolor{contoureclairage}{RGB}{255,192,0}
+% commentaire de justification dans une align : se coupe sur plusieurs
+% lignes sans casser l'alignement des lignes de calcul.
+\newcommand{\commalign}[1]{\parbox[t]{6cm}{\raggedright\itshape #1}}
+
+\newcommand{\colhead}{\color{blue}}
+\renewcommand*{\CancelColor}{\color{red}}
+
+% Couleurs dédiées aux figures TikZ (charte unifiée)
+\definecolor{courbe}{RGB}{200,30,30}      % graphe des fonctions
+\definecolor{aire}{RGB}{120,170,220}      % remplissage d'aire
+\definecolor{aireneg}{RGB}{230,150,150}   % aire négative
+\definecolor{rect}{RGB}{120,170,220}      % rectangles de Riemann
+
+%==============================================================================
+%  IMAGES NON-TikZ : qr-codes, photos, logos
+%  \imageph{fichier}{largeur} : inclut le fichier s'il existe,
+%  sinon dessine un cadre de substitution portant le nom du fichier.
+%==============================================================================
+\newcommand{\imageph}[2]{%
+  \IfFileExists{images/#1}{\includegraphics[width=#2]{images/#1}}{%
+    \fbox{\begin{minipage}[c][0.62\dimexpr#2\relax][c]{\dimexpr#2-6pt\relax}
+      \centering\scriptsize\ttfamily [image\,: #1]\end{minipage}}}}
+% petit qr-code (répété plusieurs fois dans le polycopié)
+\newcommand{\qrph}[1]{\imageph{#1}{1.6cm}}
+% qr-code généré directement par le package qrcode à partir de l'adresse,
+% cliquable dans le pdf : \qrlien{https://...}
+\newcommand{\qrlien}[1]{\href{#1}{\qrcode[height=1.6cm]{#1}}}
+
+ %icône ronde (physique, géographie, geogebra...) posée à droite d'un titre
+\newcommand{\icoex}[1]{\;\raisebox{-2mm}{\imageph{#1}{1.2cm}}}
+
+
+%==============================================================================
+%  ENVIRONNEMENTS ENCADRÉS
+%==============================================================================
+%---- Style commun : titre posé sur le cadre supérieur (façon théorème) ----
+\mdfdefinestyle{boitetitre}{%
+  innertopmargin=4pt,innerbottommargin=7pt,innerleftmargin=8pt,innerrightmargin=8pt,
+  linecolor=black,linewidth=1pt,topline=true,roundcorner=5pt,nobreak=true,
+  frametitleaboveskip=\dimexpr-\ht\strutbox\relax}
+\newcommand{\titreboite}[1]{%
+  \tikz[baseline=(current bounding box.east),outer sep=0pt]
+    \node[anchor=east,rectangle,fill=white]{\strut\bfseries #1};}
+
+%---- Remarques (liste numérotée) ----
+\newcounter{compteuremarque}[chapter]
+\setcounter{compteuremarque}{0}
+\renewcommand{\thecompteuremarque}{\arabic{chapter}.\arabic{compteuremarque}}
+\newenvironment{remarques}{%
+  \refstepcounter{compteuremarque}%
+  \mdfsetup{style=boitetitre,frametitle={\titreboite{Remarques~\thecompteuremarque}}}%
+  \begin{mdframed}%
+  \begin{enumerate}[label=\alph*),leftmargin=*,itemsep=2mm,topsep=2pt]}%
+  {\end{enumerate}\end{mdframed}}
+
+%---- Remarque (texte simple) ----
+\newenvironment{remarque}{%
+  \refstepcounter{compteuremarque}%
+  \mdfsetup{style=boitetitre,frametitle={\titreboite{Remarque~\thecompteuremarque}}}%
+  \begin{mdframed}}%
+  {\end{mdframed}}
+
+%---- Définition (encadré, titre sur le cadre) ----
+\newcounter{compteurdef}[chapter]
+\setcounter{compteurdef}{0}
+\newenvironment{definition}[1][]{%
+  \refstepcounter{compteurdef}%
+  \mdfsetup{style=boitetitre,frametitle={\titreboite{Définition~\thechapter.\thecompteurdef\ifstrempty{#1}{}{\ #1}}}}%
+  \begin{mdframed}\slshape}%
+  {\end{mdframed}}
+
+%---- Définitions (liste) ----
+\newenvironment{definitions}[1][]{%
+  \refstepcounter{compteurdef}%
+  \mdfsetup{style=boitetitre,frametitle={\titreboite{Définitions~\thechapter.\thecompteurdef\ifstrempty{#1}{}{\ #1}}}}%
+  \begin{mdframed}\slshape
+  \begin{enumerate}[label=\alph*),leftmargin=*,itemsep=1mm,topsep=2pt]}%
+  {\end{enumerate}\end{mdframed}}
+
+%---- Théorème / Proposition encadrés (mdframed, titre sur le cadre) ----
+\newcounter{theo}[chapter]\setcounter{theo}{0}
+\renewcommand{\thetheo}{\arabic{chapter}.\arabic{theo}}
+\newenvironment{theo}[2][]{%
+  \refstepcounter{theo}\ifstrempty{#1}%
+  {\mdfsetup{frametitle={\tikz[baseline=(current bounding box.east),outer sep=0pt]
+     \node[anchor=east,rectangle,fill=white!20]{\strut\bfseries Théorème~\thetheo};}}}%
+  {\mdfsetup{frametitle={\tikz[baseline=(current bounding box.east),outer sep=0pt]
+     \node[anchor=east,rectangle,fill=white!20]{\strut\bfseries Théorème~\thetheo\ #1};}}}%
+  \mdfsetup{innertopmargin=-4pt,linecolor=black!100,linewidth=1pt,topline=true,
+    frametitleaboveskip=\dimexpr-\ht\strutbox\relax}
+  \begin{mdframed}[]\relax\label{#2}}{\end{mdframed}}
+
+\newcounter{propo}[chapter]\setcounter{propo}{0}
+\renewcommand{\thepropo}{\arabic{chapter}.\arabic{propo}}
+\newenvironment{propo}[2][]{%
+  \refstepcounter{propo}\ifstrempty{#1}%
+  {\mdfsetup{frametitle={\tikz[baseline=(current bounding box.east),outer sep=0pt]
+     \node[anchor=east,rectangle,fill=white!20]{\strut\bfseries Proposition~\thepropo};}}}%
+  {\mdfsetup{frametitle={\tikz[baseline=(current bounding box.east),outer sep=0pt]
+     \node[anchor=east,rectangle,fill=white!20]{\strut\bfseries Proposition~\thepropo\ #1};}}}%
+  \mdfsetup{innertopmargin=-4pt,linecolor=black!100,linewidth=1pt,topline=true,
+    frametitleaboveskip=\dimexpr-\ht\strutbox\relax}
+  \begin{mdframed}[]\relax\label{#2}}{\end{mdframed}}
+
+%---- Encadré bleu (mise en valeur, style « Problème ») ----
+\mdfdefinestyle{bleu}{backgroundcolor=cyan!12,linecolor=cyan!55!black,linewidth=0.8pt,
+  roundcorner=2pt,innertopmargin=6pt,innerbottommargin=6pt,
+  innerleftmargin=8pt,innerrightmargin=8pt,nobreak=true}
+\newenvironment{encadrebleu}{\begin{mdframed}[style=bleu]}{\end{mdframed}}
+
+%---- Encadré gris (théorèmes du polycopié à fond grisé) ----
+\mdfdefinestyle{gris}{backgroundcolor=black!8,linecolor=black,linewidth=0.8pt,
+  roundcorner=2pt,innertopmargin=6pt,innerbottommargin=6pt,
+  innerleftmargin=8pt,innerrightmargin=8pt,nobreak=true}
+\newenvironment{encadregris}{\begin{mdframed}[style=gris]}{\end{mdframed}}
+
+%---- Encadré blanc (théorèmes du polycopié à fond grisé) ----
+\mdfdefinestyle{blanc}{backgroundcolor=white,linecolor=black,linewidth=0.8pt,
+  roundcorner=2pt,innertopmargin=6pt,innerbottommargin=6pt,
+  innerleftmargin=8pt,innerrightmargin=8pt,nobreak=true}
+\newenvironment{encadreblanc}{\begin{mdframed}[style=blanc]}{\end{mdframed}}
+
+
+%---- Encadré simple (formules semi-importantes) ----
+\newenvironment{encadre}[2]{\begin{center}\fbox{\begin{minipage}{#1\textwidth}
+  {\begin{center}#2\end{center}}\end{minipage}}\end{center}}
+
+\renewcommand{\familydefault}{\sfdefault}
+
+%==============================================================================
+
+%------------------------------------------------------------------------------
+%  EXERCICES ET SOLUTIONS AUTOMATIQUES (package answers)
+%------------------------------------------------------------------------------
+%  \exercice        -> « Exercice N » (numérotation automatique, remise à zéro
+%                      à chaque chapitre) ; \exercice[*] pour les étoilés.
+%  \begin{rep}...\end{rep} -> réponse courte, envoyée dans reponses.tex,
+%                      imprimée dans la section « Solutions aux exercices ».
+%  \begin{cor}...\end{cor} -> corrigé détaillé, envoyé dans corriges.tex,
+%                      imprimé dans « Corrigés détaillés » (si \proftrue).
+%  Version élève : mettre \proffalse ci-dessous (2 compilations après modif).
+%------------------------------------------------------------------------------
+\usepackage{answers}
+\newcounter{exo}[chapter]% remis à zéro à chaque chapitre
+\newcommand{\exercice}[1][]{\refstepcounter{exo}\renewcommand{\Currentlabel}{\arabic{exo}}%
+  \par\vspace{0.3cm}\hspace{-10mm}{\fontsize{14}{10}\selectfont\bfseries Exercice~\theexo\ #1}\ignorespaces}
+\Newassociation{rep}{Reponse}{reponses}
+\Newassociation{cor}{Corrige}{corriges}
+\renewenvironment{Reponse}[1]{\par\smallskip\noindent\textbf{Ex #1}\quad\ignorespaces}{\par}
+\renewenvironment{Corrige}[1]{\par\medskip\noindent\textbf{Exercice #1}\par\nobreak\smallskip\noindent\ignorespaces}{\par}
+%\raggedbottom
+\newif\ifprof
+%\proftrue   % \proffalse = version élève sans corrigés détaillés
+\proffalse
+
+\newif\ifma
+\mafalse   % \matrue = version MA2 : parties marquées * (mathématiques avancées)
+%\matrue
+
+% Réglage depuis la ligne de commande (prioritaire sur les lignes ci-dessus)
+\ifdefined\VersionProf \proftrue \fi
+\ifdefined\VersionMA   \matrue   \fi
+% Les figures TikZ externalisées sont compilées par des appels séparés à
+% pdflatex : on leur transmet les mêmes réglages de ligne de commande.
+\edef\versiondefs{%
+  \ifdefined\VersionProf\string\def\string\VersionProf{}\fi
+  \ifdefined\VersionMA\string\def\string\VersionMA{}\fi}
+\tikzset{external/system call={pdflatex \tikzexternalcheckshellescape
+  -halt-on-error -interaction=batchmode -jobname "\image" "\versiondefs\texsource"}}
+
+% Ordinaux à la française (2e, 31e, ...) — utilisés dans certains corrigés
+\providecommand{\ieme}{\textsuperscript{e}}
+\providecommand{\ier}{\textsuperscript{er}}
+\providecommand{\iere}{\textsuperscript{re}}
+ 
+
+
+
+\begin{document}
+\Opensolutionfile{reponses}
+\Opensolutionfile{corriges}
+\maketitle
+
+\newcommand{\doctype}{mat}
+
+\setcounter{chapter}{0}
+\tableofcontents
+
+\include{calcullitteral}
+
+\begin{appendix}
+\end{appendix}
+
+\end{document}
