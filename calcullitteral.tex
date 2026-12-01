@@ -128,7 +128,7 @@ chaudes, en dessous de leur parasol, ils regardent les cabines de plage et
 s'amusent à en reproduire avec des allumettes selon le modèle ci-dessous :
 
 \begin{center}
-\begin{tikzpicture}[scale=0.9,
+\tikzsetnextfilename{calclit-001}\begin{tikzpicture}[scale=0.9,
   allumette/.style={line width=2.2pt,draw=brown!45!yellow!80!black,line cap=round},
   tete/.style={fill=red!80!black}]
   % une allumette = segment + tête rouge à l'extrémité d'arrivée
@@ -175,7 +175,7 @@ a) $1+4n$\quad b) Vrai
 Associer la bonne description aux expressions algébriques :
 
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=-0.62cm]
+\tikzsetnextfilename{calclit-002}\begin{tikzpicture}[x=1cm,y=-0.62cm]
   \foreach \e [count=\i] in {x+y, x^2-y^2, 2(x+y)^2, (x-y)^2, xy, (x+y)^2,
       (x-y)(x+y), 2xy, (2(x+y))^2, x^2+y^2}
     {\node[anchor=east] at (0,\i) {$\e$}; \fill (0.15,\i) circle (1.5pt);}
@@ -270,7 +270,7 @@ réduite contenant la variable $x$ :
 \end{minipage}\hfill
 \begin{minipage}[t]{0.28\linewidth}
 \vspace{0pt}\centering
-\begin{tikzpicture}[scale=0.85]
+\tikzsetnextfilename{calclit-003}\begin{tikzpicture}[scale=0.85]
   \fill[magenta!45] (0,0) rectangle (2,2);
   \fill[magenta!60] (2,0) -- (2.7,0.7) -- (2.7,2.7) -- (2,2) -- cycle;
   \fill[magenta!30] (0,2) -- (0.7,2.7) -- (2.7,2.7) -- (2,2) -- cycle;
@@ -294,7 +294,7 @@ a) $V(x)=x^3$\quad b) $A(x)=6x^2$\quad c) $L(x)=12x$\quad d) $d(x)=\sqrt2\,x$
 
   \begin{minipage}[c]{0.3\linewidth}
   \centering
-  \begin{tikzpicture}[scale=0.7]
+  \tikzsetnextfilename{calclit-004}\begin{tikzpicture}[scale=0.7]
     \draw (0,0) rectangle (2.2,2.2);
     \draw (0,0) -- (2.2,2.2) node[midway,above left] {$d$};
     \node[above] at (1.1,2.2) {$x$};
@@ -657,7 +657,7 @@ a) $-3x+y+z$\quad b) $2a-14b-2c$\quad c) $-x^4+2x^3-7x^2+3x+4$
 
 \smallskip
 \centering
-\begin{tikzpicture}[scale=0.95]
+\tikzsetnextfilename{calclit-005}\begin{tikzpicture}[scale=0.95]
   \draw[thick] (0,0) rectangle (4,3);
   \draw[thick] (1.5,0) -- (1.5,3) (0,1.9) -- (4,1.9);
   \node at (0.75,2.45) {$3t^2\cdot5t^3$};
@@ -1102,7 +1102,7 @@ Une équation est composée :
 \end{minipage}\hfill
 \begin{minipage}[c]{0.52\linewidth}
 \centering
-\begin{tikzpicture}[boite/.style={draw,inner sep=3pt,font=\small},
+\tikzsetnextfilename{calclit-006}\begin{tikzpicture}[boite/.style={draw,inner sep=3pt,font=\small},
                     >=Stealth]
   \node[font=\Large] (g) at (0,0) {$\underbrace{6x-7}$};
   \node[font=\Large] (e) at (1.6,0) {$=$};
@@ -1202,7 +1202,7 @@ solutions & Les expressions du membre de gauche et de droite sont les mêmes.\\ 
 Pour chaque équation, associer le bon ensemble des solutions.
 
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=-0.95cm]
+\tikzsetnextfilename{calclit-007}\begin{tikzpicture}[x=1cm,y=-0.95cm]
   \foreach \e [count=\i] in {4x=12, x^2+2x=15, x+3=x+2, x+1=\dfrac{2x+2}{2}, 7x=3}
     {\node[anchor=east] at (0,\i) {$\e$}; \fill (0.15,\i) circle (1.5pt);}
   \foreach \t [count=\i] in {S=\varnothing, S=\left\{\dfrac37\right\}, S=\{-5\,;3\},
@@ -1219,7 +1219,7 @@ $7x=3$ : $S=\left\{\frac37\right\}$
 
 \begin{cor}
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=-0.95cm]
+\tikzsetnextfilename{calclit-008}\begin{tikzpicture}[x=1cm,y=-0.95cm]
   \foreach \e [count=\i] in {4x=12, x^2+2x=15, x+3=x+2, x+1=\dfrac{2x+2}{2}, 7x=3}
     {\node[anchor=east] at (0,\i) {$\e$}; \fill (0.15,\i) circle (1.5pt);}
   \foreach \t [count=\i] in {S=\varnothing, S=\left\{\dfrac37\right\}, S=\{-5\,;3\},
@@ -1370,14 +1370,14 @@ Pour passer d'une équation équivalente à une autre, il faut respecter les
 
 \subsubsection*{Principe 1 (PE$_1$)}
 \begin{center}
-\balance{A}{B}\qquad$\Leftrightarrow$\qquad\balance{A+C}{B+C}
+\tikzsetnextfilename{calclit-009}\balance{A}{B}\qquad$\Leftrightarrow$\qquad\tikzsetnextfilename{calclit-010}\balance{A+C}{B+C}
 \end{center}
 On peut \textbf{additionner} (ou soustraire) une même expression aux deux
 membres d'une équation.
 
 \subsubsection*{Principe 2 (PE$_2$)}
 \begin{center}
-\balance{A}{B}\qquad$\Leftrightarrow$\qquad\balance{C\cdot A}{C\cdot B}
+\tikzsetnextfilename{calclit-011}\balance{A}{B}\qquad$\Leftrightarrow$\qquad\tikzsetnextfilename{calclit-012}\balance{C\cdot A}{C\cdot B}
 \end{center}
 On peut \textbf{multiplier} (ou diviser, mais pas par $0$) les deux membres
 d'une équation par une même expression ne contenant pas l'inconnue.
@@ -2110,7 +2110,7 @@ $3$\,m et la hauteur $1$\,m. Déterminer la dimension de la grande base pour que
 l'aire de la coupe soit $5$\,m$^2$.
 
 \begin{center}
-\begin{tikzpicture}[scale=0.9,>=Stealth]
+\tikzsetnextfilename{calclit-013}\begin{tikzpicture}[scale=0.9,>=Stealth]
   % terrain
   \fill[pattern=crosshatch dots,pattern color=brown!60!black]
     (-4,1.25) -- (-2.6,1.25) -- (-1.5,0) -- (1.5,0) -- (2.6,1.25) -- (4,1.25)
@@ -2306,7 +2306,7 @@ Où placer le point $P$ le long du segment $[BC]$ pour que :
 \textit{(Longueurs en cm.)}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.42\linewidth}
-\centering\figtriangles{}{}{}{}
+\centering\tikzsetnextfilename{calclit-014}\figtriangles{}{}{}{}
 \end{minipage}
 
 \begin{rep}
@@ -2318,7 +2318,7 @@ a) $BP=11{,}25$\,cm\quad b) $BP=16{,}\overline{36}$\,cm
 Inconnue : $x$ = distance $BP$.
 \end{minipage}\hfill
 \begin{minipage}[c]{0.45\linewidth}
-\centering\figtriangles{$x$}{$30-x$}{$T_1$}{$T_2$}
+\centering\tikzsetnextfilename{calclit-015}\figtriangles{$x$}{$30-x$}{$T_1$}{$T_2$}
 \end{minipage}
 
 \smallskip
@@ -2468,7 +2468,7 @@ sommet de la glace est un hémisphère. Calculer la hauteur $h$ du cône.
 $V=\dfrac43\cdot\pi\cdot r^3$.
 \end{minipage}\hfill
 \begin{minipage}[c]{0.28\linewidth}
-\centering\figcornet
+\centering\tikzsetnextfilename{calclit-016}\figcornet
 \end{minipage}
 
 \begin{rep}
@@ -2504,7 +2504,7 @@ $2$\,m/s (voir figure).
 \end{minipage}\hfill
 \begin{minipage}[c]{0.46\linewidth}
 \centering
-\begin{tikzpicture}[scale=0.85,>=Stealth,font=\small]
+\tikzsetnextfilename{calclit-017}\begin{tikzpicture}[scale=0.85,>=Stealth,font=\small]
   \fill[black!15] (3,0) ellipse (3.6 and 0.35);
   % deux silhouettes très simples
   \foreach \x/\c in {0/yellow!70!orange,6/cyan!70!blue}{
@@ -2526,7 +2526,7 @@ b) Fille : $d_1=96$\,m ; garçon : $d_2=128$\,m.
 
 \begin{cor}
 \begin{center}
-\begin{tikzpicture}[>=Stealth,font=\small]
+\tikzsetnextfilename{calclit-018}\begin{tikzpicture}[>=Stealth,font=\small]
   \draw[<->] (0,0.6) -- (7,0.6) node[midway,above] {$224$\,m};
   \draw[<->] (0,0) -- (3,0) node[midway,below] {$d_1$};
   \draw[<->] (3,0) -- (7,0) node[midway,below] {$d_2$};

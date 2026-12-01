@@ -57,6 +57,13 @@
 % Pour revenir à une compilation classique : commenter les deux lignes.
 \usetikzlibrary{external}
 \tikzexternalize[prefix=tikz/]
+% Chaque figure porte un nom fixe, placé juste devant elle :
+%     \tikzsetnextfilename{logexp-012}\begin{tikzpicture} ...
+% (préfixe = chapitre, puis un numéro). Ainsi, ajouter une figure ou changer
+% de version (\ifprof, \ifma) ne fait plus recompiler les autres figures.
+% Pour une nouvelle figure : lui donner un nom qui n'existe pas encore.
+% Les figures placées dans un encadré (definition, theo, remarque, encadre*...)
+% ne sont jamais externalisées : elles n'ont pas besoin de nom.
 
 \usepackage{qrcode} % Package dédié aux QR codes
 \usepackage{hyperref} % Pour rendre l'URL cliquable en parallèle
