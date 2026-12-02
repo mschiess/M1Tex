@@ -1,0 +1,1333 @@
+%==============================================================================
+%  CHAPITRE 10 — CERCLES ET ÉLÉMENTS DE CERCLE
+%  Recopie du polycopié « 10._Cercles.pdf » et de son corrigé enseignant.
+%  Exercices du polycopié 257–282 renumérotés 262–287 (+5).
+%  Exercices marqués * : version MA2 seulement (\ifma).
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\Opensolutionfile{reponses}[reponses10]
+\Opensolutionfile{corriges}[corriges10]
+
+\chapter{Cercles et éléments de cercle}
+\chaptermark{Cercles}
+\setcounter{exo}{261}
+\providecommand{\sautexo}{\stepcounter{exo}}
+\providecommand{\remp}[1]{\ifprof #1\fi}
+\providecommand{\grille}[4]{%
+  \draw[gray!30,very thin] (#1,#3) grid (#2,#4);
+  \draw[-{Stealth[length=2mm]},thin] ({#1-0.3},0)--({#2+0.5},0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,{#3-0.3})--(0,{#4+0.5}) node[below left=-1pt,font=\scriptsize]{$y$};
+  \foreach \i in {#1,...,#2}{\ifnum\i=0\else\draw (\i,2pt)--(\i,-2pt) node[below,font=\tiny,inner sep=1pt]{$\i$};\fi}
+  \foreach \i in {#3,...,#4}{\ifnum\i=0\else\draw (2pt,\i)--(-2pt,\i) node[left,font=\tiny,inner sep=1pt]{$\i$};\fi}
+  \node[below left,font=\tiny,inner sep=1pt] at (0,0) {$0$};}
+\providecommand{\axes}[4]{%
+  \draw[-{Stealth[length=2mm]},thin] (#1,0)--(#2,0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,#3)--(0,#4) node[below left=-1pt,font=\scriptsize]{$y$};}
+% Variante pour les grands repères : graduations paires seulement
+\providecommand{\grilleb}[4]{%
+  \draw[gray!30,very thin] (#1,#3) grid (#2,#4);
+  \draw[-{Stealth[length=2mm]},thin] ({#1-0.3},0)--({#2+0.5},0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,{#3-0.3})--(0,{#4+0.5}) node[below left=-1pt,font=\scriptsize]{$y$};
+  \foreach \i in {#1,...,#2}{\ifodd\i\else\ifnum\i=0\else\draw (\i,2pt)--(\i,-2pt) node[below,font=\tiny,inner sep=1pt]{$\i$};\fi\fi}
+  \foreach \i in {#3,...,#4}{\ifodd\i\else\ifnum\i=0\else\draw (2pt,\i)--(-2pt,\i) node[left,font=\tiny,inner sep=1pt]{$\i$};\fi\fi}
+  \node[below left,font=\tiny,inner sep=1pt] at (0,0) {$0$};}
+\colorlet{courbe}{blue!70!black}
+\providecommand{\sys}[1]{\left\{\begin{array}{@{}r@{\;}l@{}}#1\end{array}\right.}
+% Angle marqué : \angmark{B}{A}{C}{rayon}{étiquette} (arc en A de B vers C)
+\providecommand{\angmark}[5]{\pic[draw,angle radius=#4,angle eccentricity=1.45,"#5"]{angle=#1--#2--#3};}
+% Angle droit : \droit{B}{A}{C} (marque en A)
+\providecommand{\droit}[3]{\pic[draw,angle radius=2.2mm]{right angle=#1--#2--#3};}
+%==============================================================================
+\section{Définitions et rappels}\label{sec:cer-def}
+%==============================================================================
+\begin{minipage}[t]{0.56\linewidth}
+\begin{itemize}[itemsep=1mm,leftmargin=4mm]
+  \item Un \textbf{cercle} est un ensemble de points situés à une même distance d'un point donné.
+  \item Le point donné est le \textbf{centre} $C$ et la distance donnée le \textbf{rayon} $r$ du cercle.
+  \item Un \textbf{disque} est une partie finie du plan délimitée par un cercle.
+  \item Une droite est une \textbf{sécante} d'un cercle si elle coupe ce cercle en deux points $A$ et $B$ distincts.
+  \item Le segment limité par les deux points d'intersection d'une sécante est une \textbf{corde}
+  (on peut la voir aussi comme l'intersection d'une sécante et d'un disque).
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{cerc-001}\begin{tikzpicture}[scale=1.15,font=\small,lab/.style={fill=white,inner sep=0.5pt,font=\scriptsize}]
+  \coordinate (C) at (0,0);
+  \fill[pattern=north east lines,pattern color=gray!50] (C) circle (1.6);
+  \draw[thick] (C) circle (1.6);
+  \coordinate (A) at (110:1.6); \coordinate (B) at (20:1.6); \coordinate (T) at (235:1.6);
+  \draw ($(A)!-0.6!(B)$)--($(A)!1.7!(B)$) node[below,font=\scriptsize]{sécante};
+  \draw[very thick] (A)--(B) node[midway,below,sloped,lab]{corde};
+  \draw (145:1.6)--(-35:1.6) node[pos=0.75,above,sloped,lab]{diamètre $d$};
+  \draw (C)--(T) node[midway,below,sloped,lab]{rayon $r$};
+  \draw ($(T)+(325:1.8)$)--($(T)+(145:1.4)$) node[pos=0.1,below,sloped,font=\scriptsize]{tangente};
+  \coordinate (T2) at ($(T)+(325:1)$); \droit{C}{T}{T2}
+  \fill (C) circle (1.3pt) node[left,lab]{$C$};
+  \fill (A) circle (1.2pt) node[above left]{$A$}; \fill (B) circle (1.2pt) node[right]{$B$};
+  \fill (T) circle (1.2pt) node[below left]{$T$};
+\end{tikzpicture}
+\end{minipage}
+\begin{itemize}[itemsep=1mm,leftmargin=4mm]
+  \item Le terme \textbf{diamètre} $d$ est utilisé dans deux sens différents : d'une part, c'est une corde
+  d'un cercle passant par le centre de ce cercle et d'autre part c'est la longueur de cette corde.
+  \item De la même façon, le terme \textbf{rayon} est utilisé pour un segment joignant le centre d'un cercle
+  à un point de ce cercle et aussi pour la longueur de ce segment (remarque : $d=2r$).
+  \item Une droite est une \textbf{tangente} d'un cercle si elle coupe ce cercle en un seul point $T$.
+  \item Un \textbf{angle au centre} est un angle dont le sommet est situé au centre d'un cercle.
+  \item Un \textbf{angle inscrit} dans un cercle est un angle dont le sommet est situé sur le cercle et dont
+  les côtés coupent le cercle.
+\end{itemize}
+\begin{center}
+\tikzsetnextfilename{cerc-002}\begin{tikzpicture}[scale=0.85,font=\small]
+  \draw (0,0) circle (1.5); \coordinate (C) at (0,0);
+  \coordinate (P) at (90:1.5); \coordinate (Q) at (25:1.5);
+  \draw (C)--(P); \draw[thick] (C)--(Q); \angmark{Q}{C}{P}{4mm}{$\alpha$}
+  \fill (C) circle (1.2pt) node[below left]{$C$};
+  \node at (0,-2.0) {$\alpha$ est un angle au centre};
+  \begin{scope}[xshift=5cm]
+  \draw (0,0) circle (1.5); \fill (0.2,0.1) circle (1.2pt) node[right]{$C$};
+  \coordinate (S) at (215:1.5); \coordinate (U) at (60:1.5); \coordinate (V) at (-20:1.5);
+  \draw[thick] (S)--(U); \draw (S)--($(S)!1.25!(V)$);
+  \angmark{V}{S}{U}{5mm}{$\beta$}
+  \node at (0,-2.0) {$\beta$ est un angle inscrit};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}[itemsep=1mm,leftmargin=4mm]
+  \item Un \textbf{arc de cercle} est la partie d'un cercle interceptée par un angle au centre (c'est une courbe).
+  \item Un \textbf{secteur de disque} est la partie d'un disque interceptée par un angle au centre (c'est une surface).
+  \item On appelle \textbf{segment circulaire} la portion de disque comprise entre un arc et la corde qui le sous-tend.
+\end{itemize}
+\begin{center}
+\tikzsetnextfilename{cerc-003}\begin{tikzpicture}[scale=0.75,font=\small]
+  \draw (0,0) circle (1.5); \draw (0,0)--(90:1.5); \draw (0,0)--(45:1.5);
+  \draw[line width=1.6pt] (45:1.5) arc[start angle=45,end angle=90,radius=1.5];
+  \node at (68:1.85) {$L$}; \node at (67:0.45) {$\alpha$};
+  \fill (0,0) circle (1.2pt) node[below left]{$C$};
+  \node at (0,-2.05) {$L$ est un arc de cercle};
+  \begin{scope}[xshift=6.3cm]
+  \fill[pattern=north east lines] (0,0)--(45:1.5) arc[start angle=45,end angle=90,radius=1.5]--cycle;
+  \draw (0,0) circle (1.5); \draw (0,0)--(90:1.5); \draw (0,0)--(45:1.5);
+  \node[fill=white,inner sep=1pt] at (67:1.05) {$S$}; \node at (67:0.45) {$\alpha$};
+  \fill (0,0) circle (1.2pt) node[below left]{$C$};
+  \node at (0,-2.05) {$S$ est un secteur de disque};
+  \end{scope}
+  \begin{scope}[xshift=12.6cm]
+  \fill[pattern=north east lines] (25:1.5) arc[start angle=25,end angle=95,radius=1.5]--cycle;
+  \draw (0,0) circle (1.5); \draw[dashed] (0,0)--(95:1.5); \draw[dashed] (0,0)--(25:1.5);
+  \draw (25:1.5)--(95:1.5); \node at (60:0.45) {$\alpha$};
+  \fill (0,0) circle (1.2pt) node[below left]{$C$};
+  \node at (0,-2.05) {segment circulaire};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+%==============================================================================
+\section{Périmètre et aire du disque}\label{sec:cer-perim}
+%==============================================================================
+\subsubsection*{Rappels}
+\begin{encadregris}
+Le \textbf{périmètre} d'un disque (ou d'un cercle) est donné par la formule : $P=2\pi r$.\\
+L'\textbf{aire} de ce même disque est donnée par la formule : $\mathcal A=\pi r^2$,\\
+où $\pi\cong3{,}14159265358979323846264338\ldots$
+\end{encadregris}
+\begin{center}
+\tikzsetnextfilename{cerc-004}\begin{tikzpicture}[scale=0.7,font=\small]
+  \draw[line width=1.4pt] (0,0) circle (1.3); \draw[-{Stealth}] (0,0)--(50:1.3) node[midway,above left]{$r$};
+  \fill (0,0) circle (1.5pt) node[below left]{$C$}; \node at (0,-1.8) {$P=2\pi r$};
+  \begin{scope}[xshift=5cm]
+  \fill[pattern=north east lines] (0,0) circle (1.3); \draw (0,0) circle (1.3);
+  \draw[-{Stealth}] (0,0)--(50:1.3) node[midway,above left,fill=white,inner sep=1pt]{$r$};
+  \fill (0,0) circle (1.5pt) node[below left]{$C$}; \node at (0,-1.8) {$\mathcal A=\pi r^2$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{remarques}
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Dans ces formules, $r$ représente le rayon du cercle et $\pi$ un nombre particulier qui se lit \emph{Pi}.
+  \item Le nombre $\pi$ est un nombre \textbf{irrationnel} ; cela signifie qu'on ne peut pas l'écrire sous la
+  forme d'une fraction de deux entiers et que son écriture décimale est illimitée et non périodique.
+  \item Dans les calculs à la main, on prend en général l'approximation $\pi\cong3{,}14$. La calculatrice est
+  munie d'une touche $\pi$ qui donne une dizaine de décimales exactes.
+\end{enumerate}
+\end{remarques}
+
+\subsection*{La définition du nombre $\pi$}
+\subsubsection*{Expérience}
+Prenons une roue, peignons-la et faisons-lui faire un tour sur le sol. Mesurons ensuite la longueur de la
+trace faite par la peinture (périmètre $P_1$ de la roue) et le diamètre $d_1$ de la roue. Calculons pour finir
+le rapport entre le périmètre et le diamètre ; on constate que $\dfrac{P_1}{d_1}\cong3{,}14$.
+\begin{center}
+\tikzsetnextfilename{cerc-005}\begin{tikzpicture}[scale=0.6,font=\small]
+  \draw (-1.5,0)--(8.6,0);
+  \draw[thick] (0,1) circle (1); \draw (0,0)--(0,2) node[pos=0.55,left]{$d_1$}; \fill (0,0) circle (2.5pt);
+  \draw[thick,dashed] (6.28,1) circle (1); \fill (6.28,0) circle (2.5pt);
+  \draw[-{Stealth},bend left=20] (1.5,2.2) to node[above]{1 tour} (4.6,2.2);
+  \draw[{Stealth}-{Stealth}] (0,-0.4)--(6.28,-0.4) node[midway,below]{$P_1$};
+  \begin{scope}[xshift=11cm]
+  \draw (-1,0)--(4.6,0);
+  \draw[thick] (0,0.6) circle (0.6); \draw (0,0)--(0,1.2) node[pos=0.6,left]{$d_2$}; \fill (0,0) circle (2.5pt);
+  \draw[thick,dashed] (3.77,0.6) circle (0.6); \fill (3.77,0) circle (2.5pt);
+  \draw[-{Stealth},bend left=20] (0.9,1.5) to node[above]{1 tour} (2.9,1.5);
+  \draw[{Stealth}-{Stealth}] (0,-0.4)--(3.77,-0.4) node[midway,below]{$P_2$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+Prenons une roue avec un diamètre $d_2$ différent de $d_1$. Dans ce cas nous obtenons aussi :
+$\dfrac{P_2}{d_2}\cong3{,}14$.
+
+\subsubsection*{Conclusion}
+Le rapport entre le \emph{périmètre} et le \emph{diamètre} du cercle (de la roue) est constant et vaut
+environ $3{,}14$. Donc on définit :
+\[\frac Pd=\pi\ssi P=\pi d\ssi P=\pi\cdot2r\ssi P=2\pi r\qquad\text{avec }\pi\cong3{,}14\]
+\begin{definition}
+$\pi$ est défini comme étant le rapport constant entre le périmètre et le diamètre d'un cercle.
+\end{definition}
+\begin{remarques}
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Le périmètre $P$ du cercle est \emph{proportionnel} à son diamètre $d$ car $P=\pi d$.\\
+  Application : si le diamètre du cercle triple, le périmètre triple aussi.
+  \item Le périmètre $P$ du cercle est \emph{proportionnel} à son rayon $r$ car $P=2\pi r$.\\
+  Application : si le rayon du cercle diminue de moitié, le périmètre diminue aussi de moitié.
+\end{enumerate}
+\end{remarques}
+
+\subsection*{La notation $\pi$}
+$\pi$ est la seizième lettre de l'alphabet grec et la première lettre du mot grec
+\emph{perimetron} (périmètre) ou \emph{periphereia} (circonférence, périphérie). Il y a plusieurs versions
+sur l'apparition du symbole, mais l'époque est toujours la même : vers 1600. William \textsc{Oughtred}
+(1574--1660) en 1647 et Isaac \textsc{Barrow} (1630--1677) utilisent le symbole $\pi$ pour représenter le
+périmètre d'un cercle de diamètre un. \textsc{Euler} utilise la lettre $\pi$ dans un ouvrage sur les séries,
+publié en latin en 1737 puis, en 1748, dans son \emph{Introduction à l'analyse infinitésimale}, ce qui
+imposa définitivement cette notation.
+
+\subsection*{Le nombre $\pi$, un nombre « naturel » ?}
+\begin{minipage}[t]{0.66\linewidth}
+$\pi$ apparaît dans de très nombreux problèmes physiques et mathématiques. Par exemple, on trouve, par
+intégration (voir le cours de 4\ieme{} année), des formules classiques telles que :
+\begin{itemize}[itemsep=0.5mm]
+  \item le volume d'une sphère de rayon $r$ : $V=\frac43\pi r^3$ ;
+  \item le périmètre d'une ellipse de demi-axes $a$ et $b$ : $P\approx2\pi\sqrt{\dfrac{a^2+b^2}{2}}$
+  (formule approchée ; il n'existe pas de formule exacte « simple »).
+\end{itemize}
+En astronomie, $\pi$ est important puisque les planètes ont en première approximation une forme de sphère et
+décrivent des trajectoires elliptiques autour du Soleil. Le nombre $\pi$ fait également partie des formules
+d'électromagnétisme, et de nombreux autres cas\ldots
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\vspace{2mm}\centering
+\tikzsetnextfilename{cerc-006}\begin{tikzpicture}[scale=0.55,font=\small]
+  \draw (0,0) circle (1.2); \draw[dashed] (0,0) ellipse (1.2 and 0.35);
+  \draw (0,0)--(40:1.2) node[midway,above left=-2pt]{$r$};
+  \begin{scope}[yshift=-2.6cm]
+  \draw (0,0) ellipse (2.2 and 0.9); \draw[dashed] (-2.2,0)--(2.2,0); \draw[dashed] (0,-0.9)--(0,0.9);
+  \node[below] at (1.1,0) {$a$}; \node[right] at (0,0.45) {$b$};
+  \end{scope}
+\end{tikzpicture}
+\end{minipage}
+
+\subsection*{Lien entre le périmètre et l'aire du disque}
+\subsubsection*{Expérience}
+\begin{itemize}[itemsep=0.5mm]
+  \item On suppose connue la formule donnant le périmètre du disque, c'est-à-dire : $P=2\pi r$.
+  \item On découpe un disque en un nombre pair de secteurs de disque égaux et on dispose ces secteurs de façon
+  à former une figure ressemblant à un « parallélogramme ondulé ».
+\end{itemize}
+\begin{center}
+\tikzsetnextfilename{cerc-007}\begin{tikzpicture}[scale=0.9,font=\small]
+  \foreach \k in {0,...,7}{\draw (0,0)--({90-45*\k}:1.2);
+    \node at ({67.5-45*\k}:0.8) {\pgfmathparse{int(\k+1)}\pgfmathresult};}
+  \draw (0,0) circle (1.2);
+  \draw[-{Stealth}] (1.7,0)--(3.3,0) node[midway,above]{transformation};
+  \begin{scope}[xshift=4cm,yshift=-0.55cm]
+  \pgfmathsetmacro{\w}{2*1.2*sin(22.5)} \pgfmathsetmacro{\h}{1.2*cos(22.5)}
+  \foreach \k in {0,...,3}{
+    \draw (\k*\w,0)--++(67.5:1.2) arc[start angle=67.5,end angle=112.5,radius=1.2]--cycle;
+    \node at ({\k*\w},0.75) {\pgfmathparse{int(\k+1)}\pgfmathresult};
+    \draw ({\k*\w+\w/2},\h)--++(-67.5:1.2) arc[start angle=-67.5,end angle=-112.5,radius=1.2]--cycle;
+    \node at ({\k*\w+\w/2},{\h-0.75}) {\pgfmathparse{int(\k+5)}\pgfmathresult};}
+  \draw[{Stealth}-{Stealth}] (-0.6,-0.35)--({3*\w+0.6},-0.35) node[midway,below]{$\approx P/2$};
+  \draw[{Stealth}-{Stealth}] ({3.5*\w+0.9},0)--({3.5*\w+0.9},\h) node[midway,right]{$\approx r$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}[itemsep=0.5mm]
+  \item La \emph{hauteur} du « parallélogramme ondulé » est environ égale au rayon $r$ du disque.
+  \item La \emph{base} du « parallélogramme ondulé » est environ égale au demi-périmètre du disque,
+  c'est-à-dire $P/2$.
+  \item L'\emph{aire} $\mathcal A$ du « parallélogramme ondulé » est donc environ égale à
+  $\mathcal A\approx r\cdot\dfrac P2=r\cdot\dfrac{2\pi r}{2}=\pi r^2$.
+\end{itemize}
+\subsubsection*{Conclusion}
+Si on augmente indéfiniment le nombre de secteurs de disque, on peut admettre que l'aire $\mathcal A$ du
+« parallélogramme ondulé », et donc du disque, vaut exactement $\mathcal A=\pi r^2$.
+%==============================================================================
+\section{Longueur d'un arc et aire d'un secteur}\label{sec:cer-arc}
+%==============================================================================
+\begin{minipage}[t]{0.62\linewidth}
+L'aire du secteur $S$, la mesure de l'angle au centre $\alpha^\circ$ (en degrés), la longueur de l'arc $L$ et le
+nombre de tours $x$ qu'a parcouru un point $Q$ sur le cercle sont des \textbf{grandeurs proportionnelles} et
+on a alors l'égalité entre les rapports suivants :
+\begin{encadregris}
+\[\frac{S}{\pi r^2}=\frac{\alpha^\circ}{360^\circ}=\frac{L}{2\pi r}=\frac{x\text{ tours}}{1\text{ tour}}\]
+\end{encadregris}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{cerc-008}\begin{tikzpicture}[scale=0.85,font=\small]
+  \coordinate (C) at (0,0);
+  \fill[pattern=north east lines] (C)--(30:1.6) arc[start angle=30,end angle=90,radius=1.6]--cycle;
+  \draw (C) circle (1.6); \draw (C)--(90:1.6); \draw (C)--(30:1.6);
+  \draw[line width=1.6pt] (30:1.6) arc[start angle=30,end angle=90,radius=1.6];
+  \node at (62:1.95) {$L$}; \node[fill=white,inner sep=1pt] at (60:1.05) {$S$};
+  \node at (60:0.45) {$\alpha$}; \node[left] at (90:0.8) {$r$};
+  \fill (C) circle (1.3pt) node[below left]{$C$}; \fill (90:1.6) circle (1.5pt) node[above left]{$Q$};
+\end{tikzpicture}
+\end{minipage}
+
+\subsubsection*{À quoi ça sert ?}
+Les égalités entre les trois premiers membres de la relation ci-dessus,
+$\dfrac{S}{\pi r^2}=\dfrac{\alpha^\circ}{360^\circ}=\dfrac{L}{2\pi r}$, permettent de mettre en relation les
+quantités entre elles (angle au centre, longueur d'arc, aire du secteur et rayon). Souvent, nous utiliserons ces
+relations pour déduire une quantité manquante à partir de deux autres quantités connues.
+
+\subsubsection*{Exemples}
+\begin{enumerate}[label=\alph*),itemsep=2mm]
+  \item \begin{minipage}[t]{0.66\linewidth}
+  On considère un secteur circulaire, avec un angle au centre $\alpha=35^\circ$ et un rayon $r=4{,}5$\,cm.
+  Calculer la longueur de l'arc de cercle $L$ et l'aire du secteur circulaire $S$.\\[1mm]
+  \remp{\textit{$\dfrac{35^\circ}{360^\circ}=\dfrac{L}{2\pi\cdot4{,}5}\Rightarrow L=\dfrac{35}{360}\cdot2\pi\cdot4{,}5\cong2{,}75$\,cm\quad et\quad
+  $\dfrac{35^\circ}{360^\circ}=\dfrac{S}{\pi\cdot4{,}5^2}\Rightarrow S=\dfrac{35}{360}\cdot\pi\cdot4{,}5^2\cong6{,}19$\,cm$^2$.}}
+  \ifprof\else\vspace{2.2cm}\fi
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.28\linewidth}
+  \vspace{0pt}\centering
+  \tikzsetnextfilename{cerc-009}\begin{tikzpicture}[scale=0.42,font=\small]
+    \fill[pattern=north east lines] (0,0)--(55:4.5) arc[start angle=55,end angle=90,radius=4.5]--cycle;
+    \draw (0,0)--(90:4.5); \draw (0,0)--(55:4.5); \draw[line width=1.4pt] (55:4.5) arc[start angle=55,end angle=90,radius=4.5];
+    \node[left] at (90:2.4) {$4{,}5$\,cm}; \node at (72:4.95) {$L$}; \node[fill=white,inner sep=1pt] at (73:3) {$S$};
+    \node at (73:1.3) {$35^\circ$};
+  \end{tikzpicture}
+  \end{minipage}
+  \item \begin{minipage}[t]{0.66\linewidth}
+  On considère un secteur circulaire, avec un rayon $r=11$\,cm et une longueur d'arc de $12$\,cm.
+  Calculer l'angle au centre et l'aire du secteur circulaire.\\[1mm]
+  \remp{\textit{$\dfrac{\alpha^\circ}{360^\circ}=\dfrac{12}{2\pi\cdot11}\Rightarrow\alpha=\dfrac{12\cdot360^\circ}{22\pi}\cong62{,}50^\circ$\quad et\quad
+  $\dfrac{S}{\pi\cdot11^2}=\dfrac{12}{2\pi\cdot11}\Rightarrow S=\dfrac{12\cdot11}{2}=66$\,cm$^2$.}}
+  \ifprof\else\vspace{2.2cm}\fi
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.28\linewidth}
+  \vspace{0pt}\centering
+  \tikzsetnextfilename{cerc-010}\begin{tikzpicture}[scale=0.26,font=\small]
+    \fill[pattern=north east lines] (0,0)--(27.5:11) arc[start angle=27.5,end angle=90,radius=11]--cycle;
+    \draw (0,0)--(90:11); \draw (0,0)--(27.5:11); \draw[line width=1.4pt] (27.5:11) arc[start angle=27.5,end angle=90,radius=11];
+    \node[left] at (90:5.5) {$11$\,cm}; \node at (60:12.4) {$12$\,cm}; \node[fill=white,inner sep=1pt] at (60:7) {$S$};
+    \node at (60:2.6) {$\alpha$};
+  \end{tikzpicture}
+  \end{minipage}
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Compléter les lignes du tableau suivant (2 décimales) :
+  \begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|c|M{1.6cm}|M{1.6cm}|M{1.6cm}|M{1.8cm}|M{1.6cm}|}\hline
+   & $\alpha$ & $r$ & $L$ & $S$ & nombre de tours\\ \hline
+  I & $45^\circ$ & $8{,}31$\,cm & & & \\ \hline
+  II & & $50$\,m & $90{,}57$\,m & & \\ \hline
+  III & $120^\circ$ & & $9{,}70$\,cm & & \\ \hline
+  IV & & $5{,}88$\,cm & & $90$\,cm$^2$ & \\ \hline
+  V & & $10$\,cm & & & $\frac13$\\ \hline
+  VI & & & $30$\,m & & $\frac14$\\ \hline
+  VII & $20^\circ$ & & & $90$\,dm$^2$ & \\ \hline
+  VIII & & & & $10{,}12$\,m$^2$ & $\frac34$\\ \hline
+  \end{tabular}
+  \end{center}
+  \item Démontrer la formule suivante : $S=\dfrac{L\cdot r}{2}$.
+\end{enumerate}
+
+\begin{rep}
+a)\begin{center}\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+ & $\alpha$ & $r$ & $L$ & $S$ & nombre de tours\\ \hline
+I & $45^\circ$ & $8{,}31$\,cm & $6{,}53$\,cm & $27{,}12$\,cm$^2$ & $\frac18$\\ \hline
+II & $103{,}79^\circ$ & $50$\,m & $90{,}57$\,m & $2264{,}25$\,m$^2$ & $\approx0{,}29$\\ \hline
+III & $120^\circ$ & $4{,}63$\,cm & $9{,}70$\,cm & $22{,}46$\,cm$^2$ & $\frac13$\\ \hline
+IV & $298{,}29^\circ$ & $5{,}88$\,cm & $30{,}61$\,cm & $90$\,cm$^2$ & $\approx0{,}83$\\ \hline
+V & $120^\circ$ & $10$\,cm & $20{,}94$\,cm & $104{,}72$\,cm$^2$ & $\frac13$\\ \hline
+VI & $90^\circ$ & $19{,}10$\,m & $30$\,m & $286{,}48$\,m$^2$ & $\frac14$\\ \hline
+VII & $20^\circ$ & $22{,}71$\,dm & $7{,}93$\,dm & $90$\,dm$^2$ & $\frac1{18}$\\ \hline
+VIII & $270^\circ$ & $2{,}07$\,m & $9{,}77$\,m & $10{,}12$\,m$^2$ & $\frac34$\\ \hline
+\end{tabular}\end{center}b) démonstration (voir corrigé)
+\end{rep}
+\begin{cor}
+\textbf{a)} Méthode (ligne I) : $\dfrac{45^\circ}{360^\circ}=\dfrac{L}{2\pi\cdot8{,}31}=\dfrac{S}{\pi\cdot8{,}31^2}=\dfrac{x\text{ tours}}{1\text{ tour}}$,
+donc $L=\frac18\cdot2\pi\cdot8{,}31\cong6{,}53$\,cm, $S=\frac18\cdot\pi\cdot8{,}31^2\cong27{,}12$\,cm$^2$ et $x=\frac18$ tour.
+Autre exemple (ligne VII) : $\frac{S}{\pi r^2}=\frac{20}{360}\Rightarrow r=\sqrt{\frac{18\cdot90}{\pi}}\cong22{,}71$\,dm, puis
+$L=\frac{1}{18}\cdot2\pi r\cong7{,}93$\,dm.\begin{center}\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+ & $\alpha$ & $r$ & $L$ & $S$ & nombre de tours\\ \hline
+I & $45^\circ$ & $8{,}31$\,cm & $6{,}53$\,cm & $27{,}12$\,cm$^2$ & $\frac18$\\ \hline
+II & $103{,}79^\circ$ & $50$\,m & $90{,}57$\,m & $2264{,}25$\,m$^2$ & $\approx0{,}29$\\ \hline
+III & $120^\circ$ & $4{,}63$\,cm & $9{,}70$\,cm & $22{,}46$\,cm$^2$ & $\frac13$\\ \hline
+IV & $298{,}29^\circ$ & $5{,}88$\,cm & $30{,}61$\,cm & $90$\,cm$^2$ & $\approx0{,}83$\\ \hline
+V & $120^\circ$ & $10$\,cm & $20{,}94$\,cm & $104{,}72$\,cm$^2$ & $\frac13$\\ \hline
+VI & $90^\circ$ & $19{,}10$\,m & $30$\,m & $286{,}48$\,m$^2$ & $\frac14$\\ \hline
+VII & $20^\circ$ & $22{,}71$\,dm & $7{,}93$\,dm & $90$\,dm$^2$ & $\frac1{18}$\\ \hline
+VIII & $270^\circ$ & $2{,}07$\,m & $9{,}77$\,m & $10{,}12$\,m$^2$ & $\frac34$\\ \hline
+\end{tabular}\end{center}
+\textbf{b)} $\dfrac{S}{\pi r^2}=\dfrac{L}{2\pi r}\ssi S\cdot2\pi r=L\cdot\pi r^2\ssi2S=L\cdot r\ssi S=\dfrac{L\cdot r}{2}$.\hfill$\square$
+\end{cor}
+
+\par\vspace{0pt plus 30\baselineskip}\penalty-300\vspace{0pt plus -30\baselineskip}
+
+%------------------------------------------------------------------------------
+\exercice
+Calculer l'\emph{aire} et le \emph{périmètre} des surfaces ombrées en expliquant votre démarche.
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|M{7.4cm}|M{7.4cm}|}\hline
+\raggedright\textbf{1)}\par\centering
+\tikzsetnextfilename{cerc-011}\begin{tikzpicture}[scale=0.55]
+  \fill[gray!35] (0,0) rectangle (4,4);
+  \foreach \p/\a in {{(0,0)}/0,{(4,0)}/90,{(4,4)}/180,{(0,4)}/270}{\fill[white] \p ++(\a:2) arc[start angle=\a,end angle=\a+90,radius=2]--\p--cycle;
+     \draw \p ++(\a:2) arc[start angle=\a,end angle=\a+90,radius=2];}
+  \draw (0,0) rectangle (4,4); \foreach \p in {(0,0),(4,0),(4,4),(0,4)} \fill \p circle (1.5pt);
+\end{tikzpicture}\par
+Le côté du carré mesure $5$\,cm.
+&
+\raggedright\textbf{2)}\par\centering
+\tikzsetnextfilename{cerc-012}\begin{tikzpicture}[scale=0.55,rotate=15]
+  \fill[gray!35] (2,4) arc[start angle=90,end angle=270,radius=2] arc[start angle=180,end angle=90,radius=2] arc[start angle=270,end angle=180,radius=2];
+  \draw (2,4) arc[start angle=90,end angle=270,radius=2] arc[start angle=180,end angle=90,radius=2] arc[start angle=270,end angle=180,radius=2];
+  \draw (0,0) rectangle (4,4); \foreach \p in {(2,4),(0,2),(2,0),(4,2)} \fill \p circle (1.5pt);
+\end{tikzpicture}\par
+Le côté du carré mesure $4$\,m.
+\tabularnewline \hline
+\raggedright\textbf{3)}\par\centering
+\tikzsetnextfilename{cerc-013}\begin{tikzpicture}[scale=0.32]
+  \coordinate (P) at (-3,0); \coordinate (Q) at (3,0); \coordinate (R) at (0,-5.196);
+  \fill[gray!35] (P)--(Q)--(R)--cycle;
+  \foreach \c in {P,Q,R}{\fill[white] (\c) circle (3);}
+  \foreach \c in {P,Q,R}{\draw (\c) circle (3); \fill (\c) circle (4pt);}
+  \draw (P)--(Q)--(R)--cycle;
+\end{tikzpicture}\par
+Le rayon de chaque cercle mesure $3$\,km.
+&
+\raggedright\textbf{4)}\par\centering
+\tikzsetnextfilename{cerc-014}\begin{tikzpicture}[scale=0.38,font=\scriptsize]
+  \coordinate (A) at (0,4.33); \coordinate (B) at (-2.5,0); \coordinate (C) at (2.5,0);
+  \fill[gray!35] (A)++(150:2.5) arc[start angle=150,end angle=30,radius=2.5] -- ($(C)+(30:2.5)$)
+     arc[start angle=30,end angle=-90,radius=2.5] -- ($(B)+(-90:2.5)$) arc[start angle=270,end angle=150,radius=2.5] --cycle;
+  \fill[white] (A)--(B)--(C)--cycle;
+  \foreach \c in {A,B,C}{\draw[gray] (\c) circle (2.5); \fill (\c) circle (3pt);}
+  \draw (A)++(150:2.5) arc[start angle=150,end angle=30,radius=2.5] -- ($(C)+(30:2.5)$)
+     arc[start angle=30,end angle=-90,radius=2.5] -- ($(B)+(-90:2.5)$) arc[start angle=270,end angle=150,radius=2.5] --cycle;
+  \draw (A)--(B)--(C)--cycle;
+  \node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below right] at (C) {$C$};
+\end{tikzpicture}\par
+Le côté du triangle équilatéral mesure $5$\,cm.
+\tabularnewline \hline
+\raggedright\textbf{5)}\par\centering
+\tikzsetnextfilename{cerc-015}\begin{tikzpicture}[scale=0.17,font=\small]
+  \fill[gray!35] (10,0) arc[start angle=0,end angle=50,radius=10]--(50:18) arc[start angle=50,end angle=0,radius=18]--cycle;
+  \draw (0,0)--(18,0) arc[start angle=0,end angle=50,radius=18]--(0,0); \draw (10,0) arc[start angle=0,end angle=50,radius=10];
+  \coordinate (X) at (18,0); \coordinate (O) at (0,0); \coordinate (Y) at (50:10); \angmark{X}{O}{Y}{5mm}{$\alpha$}
+  \node[below] at (5,0) {$a$}; \node[below] at (14,0) {$b$};
+  \node[above left] at (50:5) {$a$}; \node[above left] at (50:14) {$b$};
+\end{tikzpicture}\par
+L'angle $\alpha=50^\circ$, $a=10$\,cm, $b=8$\,cm.
+&
+\raggedright\textbf{6)}\par\centering
+\tikzsetnextfilename{cerc-016}\begin{tikzpicture}[scale=0.55,font=\small]
+  \fill[gray!35] (0,0) arc[start angle=180,end angle=90,radius=4] arc[start angle=0,end angle=-90,radius=4];
+  \draw (0,0) rectangle (4,4);
+  \draw (0,0) arc[start angle=180,end angle=90,radius=4] arc[start angle=0,end angle=-90,radius=4];
+  \draw[dashed] (0,0)--(4,4); \node[left] at (0,2) {$a$}; \node[below] at (2,0) {$a$};
+\end{tikzpicture}\par
+Les portions de cercles sont des quarts de cercle.
+\tabularnewline \hline
+\raggedright\textbf{7)}\par\centering
+\tikzsetnextfilename{cerc-017}\begin{tikzpicture}[scale=0.55,font=\small]
+  \foreach \x/\y in {0/0,2/2}{
+    \filldraw[fill=gray!35] (\x,\y) arc[start angle=180,end angle=90,radius=2] arc[start angle=0,end angle=-90,radius=2];
+    \draw[dashed] (\x,\y)--++(2,2);}
+  \foreach \x/\y in {2/0,0/2}{
+    \filldraw[fill=gray!35] (\x,\y+2) arc[start angle=90,end angle=0,radius=2] arc[start angle=270,end angle=180,radius=2];
+    \draw[dashed] (\x,\y+2)--++(2,-2);}
+  \draw (0,0) rectangle (4,4); \node[left] at (0,2) {$a$}; \node[below] at (2,0) {$a$};
+\end{tikzpicture}\par
+Les portions de cercles sont des quarts de cercle.
+&
+\raggedright\textbf{8)}\par\centering
+\tikzsetnextfilename{cerc-018}\begin{tikzpicture}[scale=0.5,font=\small]
+  \foreach \r in {0,90,180,270}{\begin{scope}[rotate=\r]
+    \fill[gray!35] (0,1) arc[start angle=90,end angle=0,radius=1] arc[start angle=270,end angle=360,radius=1]--(2,2)--(1,2)
+      arc[start angle=90,end angle=180,radius=1]--cycle;
+    \draw (1,0) arc[start angle=270,end angle=360,radius=1]--(2,2)--(1,2) arc[start angle=90,end angle=180,radius=1];
+  \end{scope}}
+  \draw (0,0) circle (1);
+  \draw[dashed] (1,2)--(1,1)--(2,1); \draw[dashed] (2,0)--(2.4,0);
+  \draw[{Stealth}-{Stealth}] (2.3,2)--(2.3,1) node[midway,right]{$a$}; \draw[{Stealth}-{Stealth}] (2.3,1)--(2.3,0) node[midway,right]{$a$};
+\end{tikzpicture}\par
+Les cinq disques de la figure ont le même rayon.
+\tabularnewline \hline
+\end{tabular}
+\end{center}
+
+\begin{rep}
+\begin{tabular}[t]{@{}p{0.47\linewidth}p{0.47\linewidth}@{}}
+1) $P=5\pi\cong15{,}71$\,cm ; $\mathcal A=25-\frac{25\pi}{4}\cong5{,}37$\,cm$^2$ &
+2) $P=4\pi\cong12{,}57$\,m ; $\mathcal A=8$\,m$^2$\\
+3) $P=3\pi\cong9{,}42$\,km ; $\mathcal A=9\sqrt3-\frac{9\pi}{2}\cong1{,}45$\,km$^2$ &
+4) $P=30+5\pi\cong45{,}71$\,cm ; $\mathcal A\cong57{,}13$\,cm$^2$\\
+5) $P\cong40{,}43$\,cm ; $\mathcal A=\frac{280\pi}{9}\cong97{,}74$\,cm$^2$ &
+6) $P=\pi a$ ; $\mathcal A=\left(\frac\pi2-1\right)a^2$\\
+7) $P=2\pi a$ ; $\mathcal A=\left(\frac\pi2-1\right)a^2$ &
+8) $P=6\pi a+8a$ ; $\mathcal A=(\pi+8)a^2$
+\end{tabular}
+\end{rep}
+\begin{cor}
+\textbf{1)} Le bord de la surface est formé de quatre quarts de cercle de rayon $2{,}5$\,cm, soit un cercle entier :
+$P=2\pi\cdot2{,}5\cong15{,}71$\,cm. $\mathcal A=$ aire du carré $-$ aire d'un disque de rayon $2{,}5$ :
+$5^2-\pi\cdot2{,}5^2\cong5{,}37$\,cm$^2$.\\
+\textbf{2)} Le bord est formé d'un demi-cercle et de deux quarts de cercle de rayon $2$\,m : $P=2\pi\cdot2=4\pi\cong12{,}57$\,m.
+Découpage : le demi-disque (à gauche) a la même aire que les deux quarts de disque retirés à droite, donc
+$\mathcal A=\frac12\cdot4^2=8$\,m$^2$.\\
+\textbf{3)} Les trois cercles sont tangents : le triangle des centres est équilatéral de côté $6$\,km et chaque angle
+vaut $60^\circ$. $P=3\cdot\frac{60}{360}\cdot2\pi\cdot3=3\pi\cong9{,}42$\,km ;
+$\mathcal A=\frac{\sqrt3}{4}\cdot6^2-3\cdot\frac{60}{360}\cdot\pi\cdot3^2\cong15{,}59-14{,}14\cong1{,}45$\,km$^2$.\\
+\textbf{4)} Les cercles ont un rayon de $2{,}5$\,cm. Le bord extérieur est formé de trois segments de longueur $5$
+et de trois arcs de $120^\circ$ (en effet $360^\circ-60^\circ-90^\circ-90^\circ=120^\circ$) ; le bord intérieur est le triangle.
+$P=6\cdot5+3\cdot\frac{120}{360}\cdot2\pi\cdot2{,}5=30+5\pi\cong45{,}71$\,cm.
+$\mathcal A=3$ rectangles $5\times2{,}5$ $+$ $3$ secteurs de $120^\circ$ : $3\cdot12{,}5+3\cdot\frac{120}{360}\pi\cdot2{,}5^2\cong37{,}5+19{,}63=57{,}13$\,cm$^2$.\\
+\textbf{5)} $P=\frac{50}{360}\cdot2\pi\cdot18+\frac{50}{360}\cdot2\pi\cdot10+2\cdot8\cong15{,}71+8{,}73+16=40{,}43$\,cm ;
+$\mathcal A=\frac{50}{360}\left(\pi\cdot18^2-\pi\cdot10^2\right)=\frac{280\pi}{9}\cong97{,}74$\,cm$^2$.\\
+\textbf{6)} $P=2\cdot\frac14\cdot2\pi a=\pi a$. Chaque moitié de la lentille est un segment circulaire = quart de disque $-$
+triangle rectangle isocèle : $\mathcal A=2\left(\frac14\pi a^2-\frac12a^2\right)=\left(\frac\pi2-1\right)a^2$.\\
+\textbf{7)} Quatre lentilles du type 6) dans des carrés de côté $\frac a2$ : $P=4\cdot\pi\frac a2=2\pi a$ ;
+$\mathcal A=4\left(\frac\pi2-1\right)\left(\frac a2\right)^2=\left(\frac\pi2-1\right)a^2$.\\
+\textbf{8)} Le bord est formé de $12$ quarts de cercle de rayon $a$ et de $8$ segments de longueur $a$ :
+$P=12\cdot\frac14\cdot2\pi a+8a=6\pi a+8a$. Chaque « pétale » se compose d'un carré de côté $a$, de deux quarts de disque de
+rayon $a$ et d'un carré de côté $a$ privé d'un quart de disque (contre le disque central) : son aire vaut
+$2a^2+\frac14\pi a^2$. Donc $\mathcal A=4\left(2a^2+\frac\pi4a^2\right)=(\pi+8)a^2$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.58\linewidth}
+Un « pauvre » mouton était accroché par une corde de $7$ mètres de long à l'extrémité sud-est d'une bergerie,
+dans un champ tout plat. Quelle était donc la superficie d'herbe ainsi mise à sa disposition ?\\
+\textit{Indication : la corde peut être tendue et le mouton ne peut pas rentrer dans la bergerie.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{cerc-019}\begin{tikzpicture}[scale=0.42,font=\scriptsize]
+  \draw[fill=gray!15] (0,0)--(4,0)--(4,4)--(2,4)--(2,2)--(0,2)--cycle; \node at (2,1) {Bergerie};
+  \node[above] at (3,4) {$2$\,m}; \node[left] at (2,3) {$2$\,m}; \node[above] at (1,2) {$2$\,m}; \node[left] at (0,1) {$2$\,m};
+  \fill (4,0) circle (3pt); \draw[thick] (4,0) .. controls (5.5,-1.2) and (6.5,0.2) .. (8,-1.2);
+  \node[above] at (6.2,-0.4) {$7$\,m}; \fill (8,-1.2) circle (4pt) node[right]{mouton};
+  \node[font=\tiny] at (5.4,4.3) {N}; \draw[-{Stealth}] (5.4,3.2)--(5.4,4);
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\mathcal A=\frac{167\pi}{4}\cong131{,}16$\,m$^2$
+\end{rep}
+\begin{cor}
+La bergerie a une base de $4$\,m (côté sud), une hauteur de $4$\,m côté est, et une marche de $2\times2$\,m au nord-ouest.
+\begin{itemize}[itemsep=0mm]
+  \item Corde tendue depuis le coin sud-est : trois quarts de disque de rayon $7$\,m.
+  \item Vers l'ouest : la corde longe le mur sud ($4$\,m), il reste $3$\,m : un quart de disque de rayon $3$\,m ; puis elle longe le mur
+  ouest ($2$\,m), il reste $1$\,m : un quart de disque de rayon $1$\,m.
+  \item Vers le nord : la corde longe le mur est ($4$\,m), il reste $3$\,m : un quart de disque de rayon $3$\,m ; puis le mur nord
+  ($2$\,m), il reste $1$\,m : un quart de disque de rayon $1$\,m.
+\end{itemize}
+$\mathcal A=\frac34\pi\cdot7^2+\frac24\pi\cdot3^2+\frac24\pi\cdot1^2=\frac{167\pi}{4}\cong131{,}16$\,m$^2$.
+\end{cor}
+
+\par\vspace{0pt plus 30\baselineskip}\penalty-300\vspace{0pt plus -30\baselineskip}
+
+
+%------------------------------------------------------------------------------
+\exercice
+Calculer l'\emph{aire} et le \emph{périmètre} des surfaces ombrées.
+\begin{center}
+\begin{tabular}{|M{7.4cm}|M{7.4cm}|}\hline
+\raggedright\textbf{1)}\par\centering
+\tikzsetnextfilename{cerc-020}\begin{tikzpicture}[scale=0.15,font=\small]
+  \coordinate (O) at (0,0); \coordinate (A) at (210:10); \coordinate (B) at (270:10);
+  \fill[gray!45] (A) arc[start angle=210,end angle=270,radius=10]--cycle;
+  \draw (O) circle (10); \draw (A)--(B); \draw[dashed] (A)--(O)--(B);
+  \angmark{A}{O}{B}{3mm}{$\lambda$}
+  \fill (O) circle (6pt) node[above]{$O$}; \node[left] at (A) {$A$}; \node[below] at (B) {$B$};
+\end{tikzpicture}\par
+Le rayon du cercle mesure $10$\,km et $\lambda=60^\circ$.
+&
+\raggedright\textbf{2)}\par\centering
+\tikzsetnextfilename{cerc-021}\begin{tikzpicture}[scale=0.45]
+  \foreach \k in {0,...,5}{\draw ({60*\k}:2.5)--({60*\k+60}:2.5); \draw[thin] (0,0)--({60*\k}:2.5);}
+  \foreach \k in {0,2,4}{\begin{scope}[rotate=60*\k]
+    \fill[gray!40] (0,0) arc[start angle=240,end angle=300,radius=2.5] arc[start angle=60,end angle=120,radius=2.5];
+    \draw (0,0) arc[start angle=240,end angle=300,radius=2.5] arc[start angle=60,end angle=120,radius=2.5];
+  \end{scope}}
+  \foreach \k in {0,...,5}{\draw ({60*\k}:2.5)--({60*\k+60}:2.5); \draw[thin] (0,0)--({60*\k}:2.5);}
+\end{tikzpicture}\par
+Le côté de l'hexagone régulier mesure $5$\,cm.
+\tabularnewline \hline
+\end{tabular}
+\end{center}
+
+\begin{rep}
+1) $\mathcal A=\frac{50\pi}{3}-25\sqrt3\cong9{,}06$\,km$^2$ ; $P=\frac{10\pi}{3}+10\cong20{,}47$\,km\quad
+2) $\mathcal A=25\pi-\frac{75\sqrt3}{2}\cong13{,}59$\,cm$^2$ ; $P=10\pi\cong31{,}42$\,cm
+\end{rep}
+\begin{cor}
+\textbf{1)} $\mathcal A_\text{secteur}=\frac{60}{360}\pi\cdot10^2=\frac{50\pi}{3}\cong52{,}36$\,km$^2$. Le triangle $OAB$ est isocèle avec un
+angle de $60^\circ$ : il est équilatéral, $AB=10$. Sa hauteur vaut (Pythagore) $h=\sqrt{10^2-5^2}=5\sqrt3\cong8{,}66$\,km,
+d'où $\mathcal A_\text{triangle}=\frac{10\cdot5\sqrt3}{2}=25\sqrt3\cong43{,}30$\,km$^2$.
+$\mathcal A=\mathcal A_\text{secteur}-\mathcal A_\text{triangle}\cong9{,}06$\,km$^2$ ;
+$P=\frac{60}{360}\cdot2\pi\cdot10+10\cong10{,}47+10=20{,}47$\,km.\\
+\textbf{2)} L'hexagone régulier est formé de $6$ triangles équilatéraux de côté $5$ (hauteur $\frac{5\sqrt3}{2}\cong4{,}33$\,cm).
+Chaque « pétale » est formé de deux segments circulaires (secteur de $60^\circ$ et de rayon $5$ moins un triangle équilatéral) :
+$\mathcal A=6\left(\frac{60}{360}\pi\cdot5^2-\frac{5\cdot\frac{5\sqrt3}{2}}{2}\right)=25\pi-\frac{75\sqrt3}{2}\cong78{,}54-64{,}95=13{,}59$\,cm$^2$.
+$P=6\cdot\frac{60}{360}\cdot2\pi\cdot5=10\pi\cong31{,}42$\,cm.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.7\linewidth}
+Un pendule oscille au bout d'une corde de $60$\,cm. Sachant que l'angle décrit est de $64^\circ$, trouver la
+longueur de l'arc décrit.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.26\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{cerc-022}\begin{tikzpicture}[scale=0.032,font=\scriptsize]
+  \draw[thick] (-15,0)--(15,0); \coordinate (O) at (0,0);
+  \draw[dashed] (O)--(238:60); \draw (O)--(302:60); \fill (302:60) circle (60pt);
+  \draw[dashed] (238:60) arc[start angle=238,end angle=302,radius=60];
+  \coordinate (P1) at (238:60); \coordinate (P2) at (302:60); \angmark{P1}{O}{P2}{4mm}{$64^\circ$}
+  \node[right] at (302:32) {$60$\,cm};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$L\cong67{,}02$\,cm
+\end{rep}
+\begin{cor}
+$\dfrac{L}{2\pi r}=\dfrac{\alpha}{360^\circ}\Rightarrow L=\dfrac{64}{360}\cdot2\pi\cdot60\cong67{,}02$\,cm.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+L'extrémité d'un pendule de $35$\,cm de long décrit un arc de cercle de $15$\,cm. Quel est l'angle décrit au
+cours d'une oscillation du pendule ?
+
+\begin{rep}
+$\theta\cong24{,}56^\circ$
+\end{rep}
+\begin{cor}
+$\dfrac{\theta}{360^\circ}=\dfrac{L}{2\pi r}\Rightarrow\theta=360^\circ\cdot\dfrac{15}{2\pi\cdot35}\cong24{,}56^\circ$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+L'aiguille des minutes d'une horloge mesure $6$\,cm de long. Quelle est la longueur de l'arc décrit par
+l'extrémité de l'aiguille (réponse en cm)
+ :\par
+a) en $20$ minutes ?\hspace{2cm} b) en $2400$ secondes ?
+
+\begin{rep}
+a) $L=4\pi\cong12{,}57$\,cm\quad b) $L=8\pi\cong25{,}13$\,cm
+\end{rep}
+\begin{cor}
+\textbf{a)} $20$\,min $=\frac13$ tour : $L=\frac13\cdot2\pi\cdot6=4\pi\cong12{,}57$\,cm.\quad
+\textbf{b)} $2400$\,s $=40$\,min $=\frac23$ tour : $L=\frac23\cdot2\pi\cdot6=8\pi\cong25{,}13$\,cm.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.68\linewidth}
+La distance entre deux points $A$ et $B$ sur Terre se mesure le long d'un cercle dont le centre $C$ est au
+centre de la Terre et dont le rayon est égal à la distance de $C$ à la surface (voir figure ; rayon moyen de la
+Terre : voir table CRM).
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Calculer la distance en kilomètres entre $A$ et $B$ si $\widehat{ACB}=60^\circ$.
+  \item Si deux points $A$ et $B$ sont éloignés de $1000$\,km, déterminer l'angle $\widehat{ACB}$ en degrés.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{cerc-023}\begin{tikzpicture}[scale=0.9,font=\small]
+  \shade[ball color=gray!20] (0,0) circle (1.2); \draw (0,0) circle (1.2);
+  \draw[dashed] (0,0) ellipse (1.2 and 0.35);
+  \coordinate (C) at (0,0); \coordinate (A) at (35:1.2); \coordinate (B) at (-25:1.2);
+  \draw (A)--(C)--(B); \draw[line width=1.3pt] (B) arc[start angle=-25,end angle=35,radius=1.2];
+  \fill (C) circle (1.3pt) node[left]{$C$}; \node[above right] at (A) {$A$}; \node[below right] at (B) {$B$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $L\cong6672$\,km\quad b) $\alpha\cong8{,}99^\circ$
+\end{rep}
+\begin{cor}
+Rayon moyen de la Terre : $r\cong6371$\,km (table CRM).
+\textbf{a)} $L=\frac{60}{360}\cdot2\pi\cdot6371\cong6672$\,km.\quad
+\textbf{b)} $\alpha=\frac{360^\circ\cdot1000}{2\pi\cdot6371}\cong8{,}99^\circ$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Une roue pour une petite voiture a un diamètre de $56$\,cm. Si le véhicule se déplace à une vitesse de
+$96$\,km/h, calculer le nombre de tours que la roue fait par seconde.
+
+\begin{rep}
+environ $15{,}16$ tours par seconde
+\end{rep}
+\begin{cor}
+Périmètre de la roue : $56\pi\cong175{,}93$\,cm. Vitesse : $96$\,km/h $=\frac{9\,600\,000}{3600}\cong2666{,}67$\,cm/s.
+Nombre de tours par seconde : $x=\frac{2666{,}67}{56\pi}\cong15{,}16$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+La Terre effectue une rotation complète autour de son axe en $23$\,heures, $56$\,minutes et $4$\,secondes.
+Son rayon à l'équateur est, selon les mesures contemporaines, d'environ $6378$\,km.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Calculer de combien de degrés la Terre tourne en une seconde.
+  \item Calculer la distance parcourue (en mètres) pendant une seconde par un point $P$ situé sur l'équateur,
+  due à la rotation de la Terre.
+\end{enumerate}
+
+\begin{rep}
+a) $\cong0{,}004178^\circ$\quad b) $\cong465$\,m
+\end{rep}
+\begin{cor}
+$23$\,h\,$56$\,min\,$4$\,s $=86\,164$\,s.
+\textbf{a)} $\frac{360^\circ}{86\,164}\cong0{,}004178^\circ$ par seconde.\quad
+\textbf{b)} Périmètre de l'équateur : $2\pi\cdot6378\cong40\,074$\,km ; $\frac{40\,074\,000\text{ m}}{86\,164}\cong465$\,m par seconde.
+\end{cor}
+
+\par\vspace{0pt plus 30\baselineskip}\penalty-300\vspace{0pt plus -30\baselineskip}
+
+
+%------------------------------------------------------------------------------
+\ifma
+\exercice[*]
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Si le pignon de rayon $r_1$ tourne d'un angle de $\alpha_1$ degrés, trouver l'angle de rotation $\alpha_2$
+  en degrés correspondant du pignon de rayon $r_2$ (les deux pignons sont reliés par une chaîne).
+  \begin{center}
+  \tikzsetnextfilename{cerc-024}\begin{tikzpicture}[scale=0.55,font=\small]
+    \draw[thick] (0,0) circle (2.6); \draw (0,0) circle (2.35);
+    \draw[fill=gray!15] (0,0) circle (0.7); \draw[fill=gray!15] (5,-0.2) circle (1.5);
+    \draw (0,0.7)--(5,1.3); \draw (0,-0.7)--(5,-1.7);
+    \draw[-{Stealth}] (0,0)--(0.7,0) node[midway,above,font=\scriptsize]{$r_2$};
+    \draw[-{Stealth}] (5,-0.2)--++(1.5,0) node[midway,above,font=\scriptsize]{$r_1$};
+    \fill (0,0) circle (2pt); \fill (5,-0.2) circle (2pt);
+    \node[font=\scriptsize] at (0,-2) {roue arrière};
+  \end{tikzpicture}
+  \end{center}
+  \item Un cycliste expérimenté peut atteindre une vitesse de $64$\,km/h. Si la transmission par pignons a
+  $r_1=13$\,cm et $r_2=5$\,cm, et si la roue a un diamètre de $71$\,cm, évaluer combien de tours par minute du
+  pignon avant produiront une vitesse de $64$\,km/h.\\
+  \textit{Indication : convertir d'abord $64$\,km/h en cm/s.}
+\end{enumerate}
+
+\begin{rep}
+a) $\alpha_2=\dfrac{r_1\alpha_1}{r_2}$\quad b) $\cong183{,}9$ tours par minute
+\end{rep}
+\begin{cor}
+\textbf{a)} La chaîne parcourt la même longueur sur les deux pignons : $\frac{\alpha_1}{360}\cdot2\pi r_1=\frac{\alpha_2}{360}\cdot2\pi r_2$,
+donc $r_1\alpha_1=r_2\alpha_2$ et $\alpha_2=\frac{r_1\alpha_1}{r_2}$ : le rapport des angles est égal au rapport inverse des rayons.\\
+\textbf{b)} $64$\,km/h $\cong1777{,}78$\,cm/s. La roue arrière (périmètre $71\pi\cong223{,}05$\,cm) fait
+$\frac{1777{,}78}{71\pi}\cong7{,}97$ tours/s ; c'est aussi le nombre de tours du petit pignon ($r_2$), solidaire de la roue.
+D'après a) : tours du pignon avant $=\frac{r_2}{r_1}\cdot7{,}97=\frac5{13}\cdot7{,}97\cong3{,}065$ tours/s $\cong183{,}9$ tours/min.
+\end{cor}
+\else\sautexo\fi
+
+%------------------------------------------------------------------------------
+\ifma
+\exercice[*]
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item \begin{minipage}[t]{0.6\linewidth}
+  Calculer l'aire et le périmètre de la surface ombrée. Le rayon de chaque cercle mesure $40$\,cm.
+  $C_1$, $C_2$ et $C_3$ sont les centres des cercles.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.33\linewidth}
+  \vspace{0pt}\centering
+  \tikzsetnextfilename{cerc-025}\begin{tikzpicture}[scale=0.85,font=\small]
+    \coordinate (C2) at (0,0); \coordinate (C3) at (1,0); \coordinate (C1) at (0.5,0.866);
+    \begin{scope}\clip (C2) circle (1); \fill[gray!40] (C2) circle (1); \fill[white] (C3) circle (1);\end{scope}
+    \foreach \c in {C1,C2,C3} {\draw (\c) circle (1); \fill (\c) circle (1.5pt);}
+    \node[left] at (C2) {$C_2$}; \node[right] at (C3) {$C_3$}; \node[above] at (C1) {$C_1$};
+  \end{tikzpicture}
+  \end{minipage}
+  \item \begin{minipage}[t]{0.6\linewidth}
+  La figure représente un carré de côté $a$. Les lignes à l'intérieur représentent des quarts de cercle
+  (centrés aux sommets du carré). Calculer l'aire de la figure hachurée en fonction de $a$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.33\linewidth}
+  \vspace{0pt}\centering
+  \tikzsetnextfilename{cerc-026}\begin{tikzpicture}[scale=2.4]
+    \fill[pattern=north east lines] (0,0) arc[start angle=270,end angle=360,radius=1] arc[start angle=90,end angle=180,radius=1];
+    \fill[pattern=north east lines] (0,1) arc[start angle=90,end angle=0,radius=1] arc[start angle=270,end angle=180,radius=1];
+    \draw (0,0) rectangle (1,1);
+    \draw (0,0) arc[start angle=270,end angle=360,radius=1] arc[start angle=90,end angle=180,radius=1];
+    \draw (0,1) arc[start angle=90,end angle=0,radius=1] arc[start angle=270,end angle=180,radius=1];
+    \node[below,font=\small] at (0.5,0) {$a$};
+  \end{tikzpicture}
+  \end{minipage}
+\end{enumerate}
+
+\begin{rep}
+a) $\mathcal A=\frac{\pi r^2}{3}+\frac{\sqrt3}{2}r^2\cong3061{,}16$\,cm$^2$ ; $P=2\pi r\cong251{,}33$\,cm\quad
+b) $\mathcal A=\left(\frac{2\pi}{3}+\sqrt3-3\right)a^2\cong0{,}83\,a^2$
+\end{rep}
+\begin{cor}
+\textbf{a)} $C_2C_3=r$ : la surface ombrée est le disque de centre $C_2$ privé de la « lentille » commune aux disques de centres
+$C_2$ et $C_3$. Les points d'intersection des deux cercles forment avec $C_2$ et $C_3$ deux triangles équilatéraux de côté $r$ ;
+la lentille est formée de $4$ secteurs de $60^\circ$ moins $2$ triangles équilatéraux (ou : $2$ secteurs de $120^\circ$ moins $2$ triangles).
+\[\mathcal A=\pi r^2-4\cdot\frac{60}{360}\pi r^2+2\cdot\frac{\sqrt3}{4}r^2=\frac{\pi r^2}{3}+\frac{\sqrt3}{2}r^2\cong5026{,}55-3351{,}03+1385{,}64\cong3061{,}16\text{ cm}^2.\]
+Le bord est formé d'un arc de $240^\circ$ du cercle $C_2$ et d'un arc de $120^\circ$ du cercle $C_3$ : $P=2\pi r\cong251{,}33$\,cm.\\
+\textbf{b)} La partie non hachurée est formée de $4$ morceaux identiques, situés le long des côtés. Le morceau du bas est la partie
+du carré extérieure aux deux disques centrés aux sommets du haut. Ces deux quarts de disque ont chacun une aire $\frac\pi4a^2$
+et leur partie commune (dans le carré) est une demi-lentille d'aire $\frac{\pi}{3}a^2-\frac{\sqrt3}{4}a^2$ (secteur de $120^\circ$ de
+rayon $a$ privé d'un triangle isocèle, coupé en deux par la droite des centres). Donc un morceau non hachuré a pour aire
+\[a^2-\left(2\cdot\frac\pi4a^2-\frac\pi3a^2+\frac{\sqrt3}{4}a^2\right)=\left(1-\frac\pi6-\frac{\sqrt3}{4}\right)a^2\cong0{,}0434\,a^2\]
+et l'aire hachurée vaut $a^2-4\left(1-\frac\pi6-\frac{\sqrt3}4\right)a^2=\left(\frac{2\pi}{3}+\sqrt3-3\right)a^2\cong0{,}83\,a^2$.
+\end{cor}
+\else\sautexo\fi
+%==============================================================================
+\section{Angles inscrits et angles au centre}\label{sec:cer-angles}
+%==============================================================================
+\begin{theo}{thm:angle-inscrit}
+\textbf{(Théorème de l'angle au centre et de l'angle inscrit)}\quad
+\textbf{Si} un angle au centre $\omega$ intercepte le même arc de cercle qu'un angle inscrit $\alpha$,
+\textbf{alors} $\omega=2\alpha$.
+\end{theo}
+\subsubsection*{Illustration}
+\begin{center}
+\tikzsetnextfilename{cerc-027}\begin{tikzpicture}[scale=0.8,font=\small]
+  \coordinate (O) at (0,0); \coordinate (A) at (90:1.8); \coordinate (B) at (210:1.8); \coordinate (C) at (330:1.8);
+  \draw (O) circle (1.8); \draw[thick] (B)--(A)--(C); \draw (B)--(O)--(C);
+  \angmark{B}{A}{C}{5mm}{$\alpha$} \angmark{B}{O}{C}{4mm}{}
+  \node[below=4mm] at (O) {$\omega=2\alpha$};
+  \foreach \p in {A,B,C,O} \fill (\p) circle (1.3pt);
+  \node at (0,-2.3) {$\alpha$ est aigu};
+  \begin{scope}[xshift=5.5cm]
+  \coordinate (O) at (0,0); \coordinate (A) at (90:1.8); \coordinate (B) at (160:1.8); \coordinate (C) at (20:1.8);
+  \draw (O) circle (1.8); \draw[thick] (B)--(A)--(C); \draw (B)--(O)--(C);
+  \angmark{B}{A}{C}{4mm}{$\alpha$} \angmark{B}{O}{C}{3.5mm}{}
+  \node[below=5mm] at (O) {$\omega=2\alpha$};
+  \foreach \p in {A,B,C,O} \fill (\p) circle (1.3pt);
+  \node at (0,-2.3) {$\alpha$ est obtus};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsubsection*{Démonstration} (cas où le centre $O$ est à l'intérieur de l'angle inscrit)\par
+\begin{minipage}[t]{0.56\linewidth}
+\begin{enumerate}[label=\alph*),itemsep=1mm,leftmargin=5mm]
+  \item Exprimons tous les angles du triangle $ABO$ en fonction de $\beta$ :\\
+  le triangle $ABO$ est isocèle en $O$ car $OA=OB=r$ (le rayon du cercle), donc $\alpha_1=\beta$.\\
+  De plus $\alpha_1+\beta+\lambda=180^\circ\Rightarrow\lambda=180^\circ-2\beta$
+  (théorème de la somme des angles dans un triangle).
+  \item Exprimons tous les angles du triangle $ACO$ en fonction de $\gamma$ :\\
+  le triangle $ACO$ est isocèle en $O$ car $OA=OC=r$, donc $\alpha_2=\gamma$.\\
+  De plus $\alpha_2+\gamma+\theta=180^\circ\Rightarrow\theta=180^\circ-2\gamma$.
+  \item Déduisons de a) et de b) que $\omega=2\alpha$ :
+  \[\omega=360^\circ-\lambda-\theta=2\beta+2\gamma=2(\beta+\gamma)=2(\alpha_1+\alpha_2)=2\alpha.\]
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{cerc-028}\begin{tikzpicture}[scale=1.05,font=\small]
+  \coordinate (O) at (0,0); \coordinate (A) at (90:2.2); \coordinate (B) at (200:2.2); \coordinate (C) at (-15:2.2);
+  \draw (O) circle (2.2); \draw[thick] (B)--(A)--(C); \draw (B)--(O)--(C); \draw[dashed] (A)--(O);
+  \angmark{B}{A}{O}{9mm}{$\alpha_1$} \angmark{O}{A}{C}{9mm}{$\alpha_2$}
+  \angmark{O}{B}{A}{6mm}{$\beta$} \angmark{A}{C}{O}{6mm}{$\gamma$}
+  \angmark{A}{O}{B}{3mm}{$\lambda$} \angmark{C}{O}{A}{3mm}{$\theta$} \angmark{B}{O}{C}{4.5mm}{$\omega$}
+  \foreach \p in {A,B,C,O} \fill (\p) circle (1.3pt);
+  \node[above] at (A) {$A$}; \node[left] at (B) {$B$}; \node[right] at (C) {$C$}; \node[above right=-1pt] at (O) {$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{encadregris}
+\begin{minipage}[t]{0.6\linewidth}
+\textbf{Corollaire 1}\quad \textbf{Si} $A$, $B$ et $C$ sont trois points sur un cercle et que le segment $[BC]$ est un
+diamètre du cercle, \textbf{alors} le triangle $ABC$ est rectangle en $A$.\\[2mm]
+\textit{Démonstration : voir l'exercice 278.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.75,font=\small]
+  \coordinate (O) at (0,0); \coordinate (C) at (150:1.6); \coordinate (B) at (-30:1.6); \coordinate (A) at (220:1.6);
+  \draw (O) circle (1.6); \draw (A)--(B)--(C)--cycle; \droit{B}{A}{C}
+  \foreach \p in {A,B,C,O} \fill (\p) circle (1.3pt);
+  \node[above left] at (C) {$C$}; \node[right] at (B) {$B$}; \node[below left] at (A) {$A$}; \node[above] at (O) {$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{encadregris}
+
+\begin{encadregris}
+\begin{minipage}[t]{0.6\linewidth}
+\textbf{Corollaire 2}\quad \textbf{Si} des angles inscrits interceptent un même arc de cercle, \textbf{alors} ils
+sont égaux.\\[1mm]
+Exemple : $\beta$, $\gamma$ et $\delta$, dans la figure ci-contre, sont égaux (et valent la moitié de l'angle au
+centre $\alpha$).\\[2mm]
+\textit{Démonstration : voir l'exercice 279.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[scale=1.2,font=\small]
+  \coordinate (O) at (0,0); \coordinate (A) at (110:1.7); \coordinate (B) at (190:1.7);
+  \coordinate (C) at (0:1.7); \coordinate (D) at (-50:1.7); \coordinate (E) at (-110:1.7);
+  \draw (O) circle (1.7); \draw (A)--(O)--(B);
+  \foreach \p in {C,D,E} \draw (A)--(\p)--(B);
+  \angmark{A}{O}{B}{3mm}{$\alpha$} \angmark{A}{C}{B}{7mm}{$\beta$} \angmark{A}{D}{B}{7mm}{$\gamma$} \angmark{A}{E}{B}{7mm}{$\delta$}
+  \foreach \p in {A,B,C,D,E,O} \fill (\p) circle (1.2pt);
+  \node[above] at (A) {$A$}; \node[left] at (B) {$B$}; \node[right] at (C) {$C$}; \node[below right] at (D) {$D$};
+  \node[below] at (E) {$E$}; \node[right=1pt] at (O) {$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{encadregris}
+
+\begin{encadregris}
+\begin{minipage}[t]{0.6\linewidth}
+\textbf{Corollaire 3}\quad \textbf{Si} un quadrilatère est inscrit dans un cercle, \textbf{alors} la somme des angles
+opposés est de $180^\circ$ :
+\[\alpha+\gamma=180^\circ\quad\text{et}\quad\beta+\delta=180^\circ\]
+\textit{Démonstration : voir l'exercice 282.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.8,font=\small]
+  \coordinate (O) at (0,0); \coordinate (A) at (170:1.6); \coordinate (B) at (240:1.6); \coordinate (C) at (-10:1.6); \coordinate (D) at (85:1.6);
+  \draw (O) circle (1.6); \draw (A)--(B)--(C)--(D)--cycle;
+  \angmark{B}{A}{D}{4mm}{$\alpha$} \angmark{C}{B}{A}{4mm}{$\beta$} \angmark{D}{C}{B}{5mm}{$\gamma$} \angmark{A}{D}{C}{4mm}{$\delta$}
+  \foreach \p in {A,B,C,D,O} \fill (\p) circle (1.2pt);
+  \node[left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[right] at (C) {$C$}; \node[above] at (D) {$D$}; \node[right] at (O) {$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{encadregris}
+
+\begin{encadregris}
+\textbf{Marche à suivre pour résoudre les problèmes}
+\begin{enumerate}[label=\arabic*),itemsep=0mm]
+  \item Faire un dessin avec des légendes ; indiquer les données du problème.
+  \item Identifier dans le dessin les angles inscrits et les angles au centre (\emph{hypothèse du théorème}).
+  \item Écrire les égalités entre les mesures d'angles (\emph{conclusion du théorème}).
+  \item Utiliser ces égalités pour calculer les angles désirés.
+\end{enumerate}
+\textbf{De manière générale :} indiquer systématiquement le nom du théorème utilisé.
+\end{encadregris}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Soit $O$ le centre du cercle.\\
+Déterminer la valeur des angles $\alpha$, $\delta$ et $\gamma$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{cerc-029}\begin{tikzpicture}[scale=1.2,font=\small]
+  \coordinate (O) at (0,0); \coordinate (A) at (110:1.7); \coordinate (B) at (160:1.7); \coordinate (C) at (-5:1.7);
+  \draw (O) circle (1.7); \draw (A)--(B)--(C)--cycle; \draw (A)--(O)--(B);
+  \angmark{A}{O}{B}{4mm}{$\alpha$} \angmark{B}{A}{O}{5mm}{$\delta$} \angmark{O}{B}{A}{5mm}{$\gamma$} \angmark{A}{C}{B}{9mm}{$25^\circ$}
+  \foreach \p in {A,B,C,O} \fill (\p) circle (1.2pt);
+  \node[above] at (A) {$A$}; \node[left] at (B) {$B$}; \node[right] at (C) {$C$}; \node[below] at (O) {$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\alpha=50^\circ$ ; $\gamma=\delta=65^\circ$
+\end{rep}
+\begin{cor}
+Théorème de l'angle au centre / inscrit : $\widehat{ACB}$ (inscrit) et $\widehat{AOB}$ (au centre) interceptent le même arc,
+donc $\alpha=2\cdot25^\circ=50^\circ$. Le triangle $AOB$ est isocèle en $O$ ($OA=OB=r$), donc $\gamma=\delta$ ;
+somme des angles : $50^\circ+2\gamma=180^\circ\Rightarrow\gamma=\delta=65^\circ$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Soit $O$ le centre du cercle.\\
+Déterminer la valeur des angles $\alpha$, $\beta$ et $\gamma$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{cerc-030}\begin{tikzpicture}[scale=1.2,font=\small]
+  \coordinate (O) at (0,0); \coordinate (A) at (100:1.7); \coordinate (B) at (180:1.7); \coordinate (C) at (-10:1.7); \coordinate (D) at (-60:1.7);
+  \draw (O) circle (1.7); \draw (A)--(B)--(C)--cycle; \draw (A)--(D)--(B); \draw (A)--(O)--(B);
+  \angmark{A}{O}{B}{3mm}{$\alpha$} \angmark{B}{A}{O}{4mm}{\scriptsize$50^\circ$} \angmark{O}{B}{A}{5mm}{\scriptsize$50^\circ$}
+  \angmark{A}{C}{B}{8mm}{$\beta$} \angmark{A}{D}{B}{7mm}{$\gamma$}
+  \foreach \p in {A,B,C,D,O} \fill (\p) circle (1.2pt);
+  \node[above] at (A) {$A$}; \node[left] at (B) {$B$}; \node[right] at (C) {$C$}; \node[below right] at (D) {$D$}; \node[below] at (O) {$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\alpha=80^\circ$ ; $\beta=40^\circ$ ; $\gamma=40^\circ$
+\end{rep}
+\begin{cor}
+Somme des angles dans le triangle $AOB$ : $\alpha=180^\circ-50^\circ-50^\circ=80^\circ$.
+Théorème de l'angle au centre / inscrit : $\widehat{ACB}$ et $\widehat{AOB}$ interceptent le même arc, donc $\beta=\frac{80^\circ}2=40^\circ$ ;
+de même $\widehat{ADB}$ : $\gamma=40^\circ$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Soit $O$ le centre du cercle ; le pentagone inscrit est régulier, de côté $a$.\\
+Calculer la valeur de l'angle $\varepsilon$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{cerc-031}\begin{tikzpicture}[scale=0.85,font=\small]
+  \coordinate (O) at (0,0); \foreach \k in {0,...,4} \coordinate (P\k) at ({90+72*\k}:1.7);
+  \draw (O) circle (1.7); \draw (P0)--(P1)--(P2)--(P3)--(P4)--cycle;
+  \draw (P0)--(P2)--(P4)--(P1)--(P3)--cycle;
+  \angmark{P0}{P3}{P1}{6mm}{$\varepsilon$}
+  \foreach \k in {0,...,4} \node at ({126+72*\k}:1.95) {$a$};
+  \fill (O) circle (1.2pt) node[above left]{$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\varepsilon=36^\circ$
+\end{rep}
+\begin{cor}
+Le pentagone étant régulier, chaque côté est vu du centre sous l'angle $\omega=\frac{360^\circ}{5}=72^\circ$ (indépendamment de $a$).
+$\varepsilon$ est un angle inscrit qui intercepte le même arc (celui d'un côté) : $\varepsilon=\frac{72^\circ}{2}=36^\circ$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Soit $O$ le centre du cercle. $ABCDE$ est un pentagone régulier.\\
+Calculer la valeur de l'angle $\lambda$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{cerc-032}\begin{tikzpicture}[scale=0.85,font=\small]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (234:1.7); \coordinate (B) at (306:1.7); \coordinate (C) at (18:1.7); \coordinate (D) at (90:1.7); \coordinate (E) at (162:1.7);
+  \draw (O) circle (1.7); \draw (A)--(B)--(C)--(D)--(E)--cycle; \draw (A)--(D); \draw (E)--(B);
+  \coordinate (F) at (intersection of A--D and E--B);
+  \angmark{A}{F}{B}{4mm}{$\lambda$}
+  \fill (O) circle (1.2pt) node[right]{$O$};
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$}; \node[above] at (D) {$D$}; \node[left] at (E) {$E$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\lambda=72^\circ$
+\end{rep}
+\begin{cor}
+Soit $F$ le point d'intersection de $(AD)$ et $(BE)$. Chaque côté est vu du centre sous un angle de $72^\circ$.
+$\widehat{AEB}$ est inscrit et intercepte l'arc $AB$ : $\widehat{AEB}=36^\circ$ ; de même $\widehat{EAD}$ intercepte l'arc $ED$ :
+$\widehat{EAD}=36^\circ$. Somme des angles dans le triangle $AFE$ : $\widehat{AFE}=180^\circ-36^\circ-36^\circ=108^\circ$.
+Angle plat : $\lambda=180^\circ-108^\circ=72^\circ$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Démontrer le corollaire 1 de la section \ref{sec:cer-angles}.
+
+\begin{rep}
+Démonstration (voir corrigé).
+\end{rep}
+\begin{cor}
+$\widehat{BAC}$ est un angle inscrit et $\widehat{BOC}$ un angle au centre qui interceptent le même arc : $\widehat{BOC}=2\cdot\widehat{BAC}$.
+Or $\widehat{BOC}=180^\circ$ (angle plat, $[BC]$ est un diamètre), donc $\widehat{BAC}=90^\circ$ : le triangle $ABC$ est rectangle en $A$.\hfill$\square$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Démontrer le corollaire 2 de la section \ref{sec:cer-angles}.
+
+\begin{rep}
+Démonstration (voir corrigé).
+\end{rep}
+\begin{cor}
+Soit $\alpha$ l'angle au centre qui intercepte le même arc que les angles inscrits $\beta$, $\gamma$ et $\delta$. D'après le théorème de
+l'angle au centre / inscrit : $\alpha=2\beta$, $\alpha=2\gamma$ et $\alpha=2\delta$. Donc $2\beta=2\gamma=2\delta$, c'est-à-dire
+$\beta=\gamma=\delta$.\hfill$\square$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.42\linewidth}
+Soit $O$ le centre du cercle.\\
+Déterminer la valeur des angles $\alpha$, $\beta$, $\gamma$ et $\delta$.\\
+\textit{Remarque : la figure n'est pas à l'échelle.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{cerc-033}\begin{tikzpicture}[scale=0.85,font=\small]
+  \coordinate (O) at (0,0); \coordinate (P1) at (105:1.7); \coordinate (P2) at (10:1.7); \coordinate (P4) at (-45:1.7); \coordinate (P3) at (195:1.7);
+  \coordinate (X) at (intersection of P1--P4 and P2--P3); \coordinate (Q) at (6.073,-2.507);
+  \draw (O) circle (1.7); \draw (P1)--(Q)--(P3); \draw (P1)--(P4); \draw (P2)--(P3);
+  \angmark{P4}{P1}{P2}{5mm}{$\alpha$} \angmark{P1}{P2}{P3}{5mm}{$55^\circ$} \angmark{P3}{X}{P4}{4mm}{$75^\circ$}
+  \angmark{P4}{P3}{P2}{7mm}{$\beta$} \angmark{P1}{P4}{P3}{6mm}{$\gamma$} \angmark{P2}{Q}{P4}{12mm}{$\delta$}
+  \fill (O) circle (1.2pt) node[above left]{$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\alpha=50^\circ$ ; $\beta=50^\circ$ ; $\gamma=55^\circ$ ; $\delta=5^\circ$
+\end{rep}
+\begin{cor}
+\begin{itemize}[itemsep=0mm]
+  \item $\gamma=55^\circ$ (corollaire 2 : $\gamma$ et l'angle de $55^\circ$ interceptent le même arc).
+  \item Somme des angles dans le triangle formé par $\beta$, $\gamma$ et l'angle de $75^\circ$ : $\beta=180^\circ-75^\circ-55^\circ=50^\circ$.
+  \item $\alpha=\beta=50^\circ$ (corollaire 2).
+  \item Angle plat : l'angle supplémentaire de l'angle de $55^\circ$ vaut $125^\circ$ ; somme des angles dans le triangle contenant $\delta$ :
+  $\delta=180^\circ-125^\circ-\beta=5^\circ$.
+\end{itemize}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Soit $O$ le centre du cercle.\\
+Déterminer la valeur des angles $\alpha$, $\beta$, $\gamma$ et $\delta$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{cerc-034}\begin{tikzpicture}[scale=1.15,font=\small]
+  \coordinate (O) at (0,0); \coordinate (A) at (95:1.8); \coordinate (B) at (35:1.8); \coordinate (C) at (-45:1.8); \coordinate (D) at (215:1.8);
+  \coordinate (X) at (intersection of A--C and D--B);
+  \draw (O) circle (1.8); \draw (D)--(A)--(B)--(C); \draw (A)--(C); \draw (D)--(B);
+  \angmark{C}{A}{B}{7mm}{$\alpha$} \angmark{A}{B}{D}{7mm}{$\beta$} \angmark{D}{B}{C}{7mm}{$\delta$}
+  \angmark{B}{C}{A}{7mm}{$\gamma$} \angmark{B}{D}{A}{8mm}{$30^\circ$} \angmark{D}{X}{C}{4mm}{$80^\circ$}
+  \fill (O) circle (1.2pt) node[above]{$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\alpha=40^\circ$ ; $\beta=60^\circ$ ; $\gamma=30^\circ$ ; $\delta=50^\circ$
+\end{rep}
+\begin{cor}
+\begin{itemize}[itemsep=0mm]
+  \item $\gamma=30^\circ$ (corollaire 2 : $\widehat{ACB}$ et $\widehat{ADB}$ interceptent l'arc $AB$).
+  \item Angle plat : l'angle supplémentaire de $80^\circ$ vaut $100^\circ$ ; somme des angles dans le triangle formé par $B$, $C$ et
+  l'intersection des diagonales : $\delta=180^\circ-100^\circ-30^\circ=50^\circ$.
+  \item $\widehat{DAC}=\widehat{DBC}=\delta=50^\circ$ (corollaire 2).
+  \item $[DB]$ est un diamètre, donc $\widehat{DAB}=90^\circ$ (corollaire 1) : $\alpha=90^\circ-50^\circ=40^\circ$.
+  \item Somme des angles dans le triangle $ABD$ : $\beta=180^\circ-90^\circ-30^\circ=60^\circ$.
+\end{itemize}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Démontrer le corollaire 3 de la section \ref{sec:cer-angles}.
+
+\begin{rep}
+Démonstration (voir corrigé).
+\end{rep}
+\begin{cor}
+Soit $ABCD$ un quadrilatère inscrit dans un cercle de centre $O$. L'angle inscrit $\alpha=\widehat{DAB}$ intercepte l'arc $BCD$ ; l'angle au
+centre correspondant vaut $2\alpha$. L'angle inscrit $\gamma=\widehat{BCD}$ intercepte l'arc $DAB$ ; l'angle au centre correspondant vaut
+$2\gamma$. Ces deux arcs forment le cercle entier, donc $2\alpha+2\gamma=360^\circ$, c'est-à-dire $\alpha+\gamma=180^\circ$.
+Mêmes arguments pour obtenir $\beta+\delta=180^\circ$.\hfill$\square$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Soit $O$ le centre du cercle. On donne le rayon du cercle $r=5$\,cm et $\alpha=30^\circ$.
+Calculer la longueur $\ell$ de l'arc de cercle intercepté par l'angle inscrit $\alpha$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{cerc-035}\begin{tikzpicture}[scale=0.8,font=\small]
+  \coordinate (O) at (0,0); \coordinate (A) at (60:1.7); \coordinate (B) at (200:1.7); \coordinate (C) at (260:1.7);
+  \draw (O) circle (1.7); \draw (B)--(A)--(C); \draw[line width=1.6pt] (B) arc[start angle=200,end angle=260,radius=1.7];
+  \angmark{B}{A}{C}{8mm}{$\alpha$} \node at (230:2.0) {$\ell$};
+  \foreach \p in {A,B,C,O} \fill (\p) circle (1.2pt);
+  \node[above] at (A) {$A$}; \node[left] at (B) {$B$}; \node[below] at (C) {$C$}; \node[left] at (O) {$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\ell=\frac{5\pi}{3}\cong5{,}24$\,cm
+\end{rep}
+\begin{cor}
+Théorème de l'angle au centre / inscrit : $\widehat{BOC}=2\cdot\widehat{BAC}=60^\circ$.
+$\frac{60^\circ}{360^\circ}=\frac{\ell}{2\pi\cdot5}\Rightarrow\ell=\frac{2\pi\cdot5}{6}=\frac{5\pi}3\cong5{,}24$\,cm.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Les points $E$, $F$ et $G$ appartiennent au cercle de centre $O$ et de rayon $3$\,cm. Sachant que
+$\alpha=30^\circ$, calculer l'aire de la surface ombrée.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{cerc-036}\begin{tikzpicture}[scale=0.8,font=\small]
+  \coordinate (O) at (0,0); \coordinate (G) at (90:1.7); \coordinate (F) at (240:1.7); \coordinate (E) at (300:1.7);
+  \fill[gray!50] (F) arc[start angle=240,end angle=300,radius=1.7]--cycle;
+  \draw (O) circle (1.7); \draw (F)--(G)--(E)--cycle;
+  \angmark{F}{G}{E}{8mm}{$\alpha$}
+  \foreach \p in {E,F,G,O} \fill (\p) circle (1.2pt);
+  \node[above] at (G) {$G$}; \node[below left] at (F) {$F$}; \node[below right] at (E) {$E$}; \node[right] at (O) {$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\mathcal A=\frac{3\pi}{2}-\frac{9\sqrt3}{4}\cong0{,}81$\,cm$^2$
+\end{rep}
+\begin{cor}
+Théorème de l'angle au centre / inscrit : $\widehat{FOE}=2\cdot\widehat{FGE}=60^\circ$. Le triangle $FOE$ est isocèle ($OF=OE=3$) avec un angle de
+$60^\circ$ : il est équilatéral, $FE=3$. Sa hauteur vaut (Pythagore) $\sqrt{3^2-1{,}5^2}=\frac{3\sqrt3}{2}$.
+Aire du segment circulaire $=$ aire du secteur $-$ aire du triangle :
+$\frac{60}{360}\pi\cdot3^2-\frac{3\cdot\frac{3\sqrt3}{2}}{2}=\frac{3\pi}{2}-\frac{9\sqrt3}{4}\cong4{,}71-3{,}90=0{,}81$\,cm$^2$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.5\linewidth}
+Soit un demi-cercle de centre $O$ et de diamètre $AD=10$.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Calculer la longueur de l'arc de cercle $\ell$.
+  \item Déterminer les angles du triangle $CDI$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{cerc-037}\begin{tikzpicture}[scale=0.36,font=\small]
+  \coordinate (O) at (0,0); \coordinate (A) at (-5,0); \coordinate (D) at (5,0); \coordinate (B) at (95:5); \coordinate (C) at (55:5);
+  \coordinate (I) at (intersection of A--C and B--D);
+  \draw (D) arc[start angle=0,end angle=180,radius=5]--cycle;
+  \draw (A)--(B)--(D); \draw (A)--(C)--(D); \draw[line width=1.6pt] (C) arc[start angle=55,end angle=95,radius=5];
+  \angmark{C}{A}{B}{12mm}{$20^\circ$}
+  \node at (75:5.6) {$\ell$};
+  \foreach \p in {A,B,C,D,O} \fill (\p) circle (3pt);
+  \node[below] at (A) {$A$}; \node[above] at (B) {$B$}; \node[above right] at (C) {$C$}; \node[below] at (D) {$D$};
+  \node[below] at (O) {$O$}; \node[below=1pt] at (I) {$I$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $\ell=\frac{10\pi}{9}\cong3{,}49$\quad b) $\widehat{CDI}=20^\circ$ ; $\widehat{ICD}=90^\circ$ ; $\widehat{CID}=70^\circ$
+\end{rep}
+\begin{cor}
+\textbf{a)} Théorème de l'angle au centre / inscrit : $\widehat{BOC}=2\cdot\widehat{BAC}=40^\circ$ ;
+$\ell=\frac{40}{360}\cdot2\pi\cdot5=\frac{10\pi}9\cong3{,}49$.\\
+\textbf{b)} $\widehat{CDI}=\widehat{CDB}=\widehat{CAB}=20^\circ$ (corollaire 2) ; $\widehat{ICD}=\widehat{ACD}=90^\circ$ (corollaire 1, $[AD]$ diamètre) ;
+somme des angles : $\widehat{CID}=180^\circ-20^\circ-90^\circ=70^\circ$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.5\linewidth}
+Soit un demi-cercle de centre $O$ et $T$ un point sur le cercle. $[AB]\parallel[DE]$ ;
+\[AT=220\text{ m},\quad DE=750\text{ m},\quad AB=275\text{ m}.\]
+Calculer l'aire du triangle $TDE$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{cerc-038}\begin{tikzpicture}[scale=0.62,font=\small]
+  \coordinate (O) at (0,0); \coordinate (A) at (-1.375,0); \coordinate (B) at (1.375,0); \coordinate (T) at (0.385,1.32);
+  \coordinate (D) at (-2.315,4.92); \coordinate (E) at (5.185,4.92);
+  \fill[gray!40] (T)--(D)--(E)--cycle;
+  \draw (B) arc[start angle=0,end angle=180,radius=1.375]--cycle;
+  \draw (A)--(E); \draw (B)--(D); \draw (D)--(E);
+  \foreach \p in {A,B,T,O} \fill (\p) circle (2pt);
+  \node[below] at (A) {$A$}; \node[below] at (B) {$B$}; \node[below] at (O) {$O$}; \node[right=2pt] at (T) {$T$};
+  \node[above] at (D) {$D$}; \node[above] at (E) {$E$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$135\,000$\,m$^2$
+\end{rep}
+\begin{cor}
+Corollaire 1 : $[AB]$ est un diamètre, donc le triangle $ABT$ est rectangle en $T$. Pythagore : $TB=\sqrt{275^2-220^2}=165$\,m.
+$[AB]\parallel[DE]$ : les triangles $TAB$ et $TED$ sont semblables (angles alternes-internes et opposés par le sommet), $[TA]$
+correspondant à $[TE]$ et $[TB]$ à $[TD]$. Thalès : $\frac{TA}{TE}=\frac{TB}{TD}=\frac{AB}{ED}\ssi\frac{220}{TE}=\frac{165}{TD}=\frac{275}{750}$,
+d'où $TE=600$\,m et $TD=450$\,m. Le triangle $TDE$ est rectangle en $T$ (angles opposés par le sommet) :
+$\mathcal A=\frac{TD\cdot TE}{2}=\frac{450\cdot600}{2}=135\,000$\,m$^2$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\ifma
+\exercice[*]
+\begin{minipage}[t]{0.55\linewidth}
+Démontrer le théorème suivant :
+\begin{encadregris}
+\textbf{Si} le point $P$ est à l'extérieur du cercle et que deux sécantes issues de $P$ coupent le cercle en $A$ et
+$B$ d'une part, en $C$ et $D$ d'autre part, \textbf{alors} $PA\cdot PB=PC\cdot PD$.
+\end{encadregris}
+Démarche conseillée :
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Montrer que les triangles $PAD$ et $PCB$ sont semblables (justifier en nommant les angles).
+  \item Poser les rapports du théorème de Thalès pour les triangles $PAD$ et $PCB$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{cerc-039}\begin{tikzpicture}[scale=0.95,font=\small]
+  \coordinate (O) at (0,0); \coordinate (P) at (-2.741,2.096); \coordinate (A) at (130:1.3); \coordinate (B) at (-10:1.3);
+  \coordinate (C) at (175:1.3); \coordinate (D) at (-0.288,-1.268);
+  \draw (O) circle (1.3); \draw (P)--(B); \draw (P)--(D); \draw[dashed] (A)--(D); \draw[dashed] (C)--(B);
+  \foreach \p in {P,A,B,C,D} \fill (\p) circle (1.3pt);
+  \node[above] at (P) {$P$}; \node[above right] at (A) {$A$}; \node[right] at (B) {$B$}; \node[left] at (C) {$C$}; \node[below] at (D) {$D$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+Démonstration (voir corrigé).
+\end{rep}
+\begin{cor}
+\textbf{a)} $\widehat{ADC}$ et $\widehat{ABC}$ sont des angles inscrits qui interceptent le même arc $AC$ : ils sont égaux (corollaire 2),
+c'est-à-dire $\widehat{PDA}=\widehat{PBC}$. Les triangles $PAD$ et $PCB$ ont de plus l'angle en $P$ en commun : ils ont les mêmes angles,
+ils sont semblables ($A\leftrightarrow C$, $D\leftrightarrow B$).\\
+\textbf{b)} Thalès : $\frac{PA}{PC}=\frac{PD}{PB}=\frac{AD}{CB}$. De $\frac{PA}{PC}=\frac{PD}{PB}$ on tire $PA\cdot PB=PC\cdot PD$.\hfill$\square$
+\end{cor}
+\else\sautexo\fi
+%==============================================================================
+\section{Ce qu'il faut absolument savoir}
+%==============================================================================
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|m{11.2cm}|M{2.2cm}|M{1cm}|}
+\hline
+\textbf{Connaître / savoir\ldots} & \textbf{Théorie} & \textbf{ok}\\ \hline
+1. la définition d'un cercle et d'un disque & \ref{sec:cer-def} & \\ \hline
+2. la définition d'une droite sécante et d'une tangente à un cercle & \ref{sec:cer-def} & \\ \hline
+3. la définition d'un angle au centre et d'un angle inscrit & \ref{sec:cer-def} & \\ \hline
+4. reconnaître un angle au centre et un angle inscrit & \ref{sec:cer-def} & \\ \hline
+5. la définition d'un arc de cercle, d'un secteur de disque et d'un segment circulaire & \ref{sec:cer-def} & \\ \hline
+6. les formules donnant l'aire et le périmètre d'un disque en fonction du rayon & \ref{sec:cer-perim} & \\ \hline
+7. connaître et appliquer les formules donnant la longueur d'un arc de cercle et l'aire d'un secteur de
+disque en fonction de l'angle au centre & \ref{sec:cer-arc} & \\ \hline
+8. connaître et appliquer le théorème de l'angle inscrit et de l'angle au centre & \ref{sec:cer-angles} & \\ \hline
+9. démontrer le théorème de l'angle inscrit et de l'angle au centre & \ref{sec:cer-angles} & \\ \hline
+10. connaître et appliquer les trois corollaires du théorème de l'angle inscrit et de l'angle au centre
+& \ref{sec:cer-angles} & \\ \hline
+\end{tabular}
+\end{center}
+
+\clearpage
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\section{Solutions aux exercices}
+%==============================================================================
+\input{reponses10}
+
+\ifprof
+\clearpage
+%==============================================================================
+\section{Corrigés détaillés}
+%==============================================================================
+\input{corriges10}
+\fi

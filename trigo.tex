@@ -1,0 +1,2606 @@
+%==============================================================================
+%  CHAPITRE 11 — TRIGONOMÉTRIE DANS LE TRIANGLE
+%  Recopie du polycopié « 11._Trigo.pdf » et de son corrigé enseignant.
+%  Exercices du polycopié 283–339 renumérotés 288–344 (+5).
+%  Exercices marqués * : version MA2 seulement (\ifma).
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\Opensolutionfile{reponses}[reponses11]
+\Opensolutionfile{corriges}[corriges11]
+
+\chapter{Trigonométrie dans le triangle}
+\chaptermark{Trigonométrie}
+\setcounter{exo}{287}
+\providecommand{\sautexo}{\stepcounter{exo}}
+\providecommand{\remp}[1]{\ifprof #1\fi}
+\providecommand{\grille}[4]{%
+  \draw[gray!30,very thin] (#1,#3) grid (#2,#4);
+  \draw[-{Stealth[length=2mm]},thin] ({#1-0.3},0)--({#2+0.5},0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,{#3-0.3})--(0,{#4+0.5}) node[below left=-1pt,font=\scriptsize]{$y$};
+  \foreach \i in {#1,...,#2}{\ifnum\i=0\else\draw (\i,2pt)--(\i,-2pt) node[below,font=\tiny,inner sep=1pt]{$\i$};\fi}
+  \foreach \i in {#3,...,#4}{\ifnum\i=0\else\draw (2pt,\i)--(-2pt,\i) node[left,font=\tiny,inner sep=1pt]{$\i$};\fi}
+  \node[below left,font=\tiny,inner sep=1pt] at (0,0) {$0$};}
+\providecommand{\axes}[4]{%
+  \draw[-{Stealth[length=2mm]},thin] (#1,0)--(#2,0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,#3)--(0,#4) node[below left=-1pt,font=\scriptsize]{$y$};}
+% Variante pour les grands repères : graduations paires seulement
+\providecommand{\grilleb}[4]{%
+  \draw[gray!30,very thin] (#1,#3) grid (#2,#4);
+  \draw[-{Stealth[length=2mm]},thin] ({#1-0.3},0)--({#2+0.5},0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,{#3-0.3})--(0,{#4+0.5}) node[below left=-1pt,font=\scriptsize]{$y$};
+  \foreach \i in {#1,...,#2}{\ifodd\i\else\ifnum\i=0\else\draw (\i,2pt)--(\i,-2pt) node[below,font=\tiny,inner sep=1pt]{$\i$};\fi\fi}
+  \foreach \i in {#3,...,#4}{\ifodd\i\else\ifnum\i=0\else\draw (2pt,\i)--(-2pt,\i) node[left,font=\tiny,inner sep=1pt]{$\i$};\fi\fi}
+  \node[below left,font=\tiny,inner sep=1pt] at (0,0) {$0$};}
+\colorlet{courbe}{blue!70!black}
+\providecommand{\sys}[1]{\left\{\begin{array}{@{}r@{\;}l@{}}#1\end{array}\right.}
+% Angle marqué : \angmark{B}{A}{C}{rayon}{étiquette} (arc en A de B vers C)
+\providecommand{\angmark}[5]{\pic[draw,angle radius=#4,angle eccentricity=1.45,"#5"]{angle=#1--#2--#3};}
+% Angle droit : \droit{B}{A}{C} (marque en A)
+\providecommand{\droit}[3]{\pic[draw,angle radius=2.2mm]{right angle=#1--#2--#3};}
+%==============================================================================
+\section{Introduction}\label{sec:tri-intro}
+%==============================================================================
+L'objectif de la trigonométrie, développée au cours des deux derniers siècles avant notre ère
+(\textsc{Hipparque}), est de mesurer les angles avec une grande précision et de les utiliser dans diverses
+applications, notamment en astronomie. La trigonométrie tire son nom du grec \emph{trigônon}, triangle, et
+\emph{metron}, mesure.
+
+L'œuvre d'Hipparque a été perdue ; cependant la trigonométrie nous est parvenue grâce au livre
+l'\emph{Almageste} de \textsc{Ptolémée} (écrit vers 150 apr. J.-C.), où la trigonométrie sert de base à sa
+théorie de l'univers. C'est le deuxième livre scientifique imprimé de l'histoire, après les \emph{Éléments}
+d'Euclide.
+
+\subsubsection*{Exemple d'un problème typique}
+\begin{minipage}[t]{0.5\linewidth}
+Lorsque l'on observe une demi-lune parfaite (la Lune nous paraît \emph{dichotome}), le triangle formé par
+les trois astres est rectangle (en la Lune) et il est possible de calculer la distance Terre--Soleil à partir :
+\begin{itemize}[itemsep=0mm]
+  \item de la distance Terre--Lune ;
+  \item du rayon de la Terre ;
+  \item de l'angle d'ouverture $\beta$ entre la Lune et le Soleil.
+\end{itemize}
+\qrlien{https://youtu.be/JGPU88oCxfA?t=99}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-001}\begin{tikzpicture}[scale=0.9,font=\small]
+  \coordinate (T) at (0,0); \coordinate (L) at (0,2.2); \coordinate (S) at (6,2.2);
+  \fill[blue!25] (T) circle (0.45); \draw (T) circle (0.45);
+  \fill[gray!50] (L) circle (0.22); \fill[white] (L) ++(90:0.22) arc[start angle=90,end angle=270,radius=0.22]--cycle; \draw (L) circle (0.22);
+  \fill[yellow!70!orange] (S) circle (0.4); \draw (S) circle (0.4);
+  \draw[red,thick] (T)--(L)--(S)--cycle; \droit{T}{L}{S}
+  \angmark{S}{T}{L}{7mm}{$\beta$}
+  \node[below=4mm] at (T) {Terre}; \node[above=2mm] at (L) {Lune}; \node[above=4mm] at (S) {Soleil};
+\end{tikzpicture}
+\end{minipage}
+
+%==============================================================================
+\section{Définitions des rapports trigonométriques}\label{sec:tri-def}
+%==============================================================================
+\subsubsection*{Vocabulaire et notations}
+\begin{minipage}[t]{0.62\linewidth}
+Considérons un triangle $ABC$ rectangle en $C$, de côtés de longueurs $a$, $b$ et $c$. $\alpha$ et $\beta$ sont
+deux angles complémentaires, c'est-à-dire : $\alpha+\beta=90^\circ$. Dans le dessin ci-contre :
+\begin{itemize}[itemsep=0mm]
+  \item le segment $[BC]$ est le côté \textbf{opposé} à $\alpha$ et $BC=a$ ;
+  \item le segment $[AC]$ est le côté \textbf{adjacent} à $\alpha$ et $AC=b$ ;
+  \item le segment $[AB]$ est l'\textbf{hypoténuse} du triangle rectangle et $AB=c$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-002}\begin{tikzpicture}[scale=0.8,font=\small]
+  \coordinate (A) at (0,0); \coordinate (C) at (4,0); \coordinate (B) at (4,2.2);
+  \draw (A)--(C)--(B)--cycle; \droit{B}{C}{A}
+  \angmark{C}{A}{B}{8mm}{$\alpha$} \angmark{A}{B}{C}{6mm}{$\beta$}
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[below] at (2,0) {$b$}; \node[right] at (4,1.1) {$a$}; \node[above left] at (2,1.1) {$c$};
+\end{tikzpicture}
+\end{minipage}
+
+\subsubsection*{Les rapports trigonométriques dans le triangle rectangle}
+\textbf{Idée :} utiliser des triangles rectangles pour mesurer des angles.\par
+\textbf{Rappel (théorème de Thalès) :} dans un triangle rectangle, les rapports de deux côtés ne dépendent que
+de l'angle $\alpha$. Considérons les deux triangles semblables (de côtés $a,b,c$ et $a',b',c'$) représentés
+ci-dessous ; on a bien :
+\begin{center}
+\begin{minipage}{0.3\linewidth}
+\[\frac{a}{a'}=\frac{c}{c'}\ssi\frac ac=\frac{a'}{c'}\]
+\end{minipage}\hfill
+\begin{minipage}{0.6\linewidth}
+\centering
+\tikzsetnextfilename{trigo-003}\begin{tikzpicture}[scale=0.75,font=\small]
+  \coordinate (A) at (0,0);
+  \draw (A)--(6,0)--(6,3)--cycle; \draw (4,0)--(4,2);
+  \coordinate (X) at (6,0); \coordinate (Y) at (6,3); \coordinate (X1) at (4,0); \coordinate (Y1) at (4,2);
+  \droit{Y1}{X1}{A} \droit{Y}{X}{A} \angmark{X}{A}{Y}{8mm}{$\alpha$}
+  \node[left] at (4,1) {$a$}; \node[right] at (6,1.5) {$a'$};
+  \node[above left] at (2,1) {$c$}; \node[above left] at (5,2.5) {$c'$};
+  \draw[{Stealth}-{Stealth}] (0,-0.35)--(4,-0.35) node[midway,below]{$b$};
+  \draw[{Stealth}-{Stealth}] (0,-1.0)--(6,-1.0) node[midway,below]{$b'$};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+Par conséquent, on peut définir les rapports trigonométriques suivants en fonction de l'angle $\alpha$ :
+\begin{encadregris}
+\renewcommand{\arraystretch}{2.2}
+\begin{tabular}{@{}llll@{}}
+\textbf{sinus} & défini par & $\sin(\alpha)=\dfrac ac=\dfrac{\text{côté opposé}}{\text{hypoténuse}}$ & « sin-opp-hyp »\\
+\textbf{cosinus} & défini par & $\cos(\alpha)=\dfrac bc=\dfrac{\text{côté adjacent}}{\text{hypoténuse}}$ & « cos-adj-hyp »\\
+\textbf{tangente} & défini par & $\tan(\alpha)=\dfrac ab=\dfrac{\text{côté opposé}}{\text{côté adjacent}}$ & « tan-opp-adj »
+\end{tabular}
+\end{encadregris}
+\subsubsection*{Truc}
+Pour se souvenir des trois formules « \textbf{S}in-\textbf{O}pp-\textbf{H}yp », « \textbf{C}os-\textbf{A}dj-\textbf{H}yp »
+et « \textbf{T}an-\textbf{O}pp-\textbf{A}dj » : \textbf{SOHCAHTOA}.
+
+\begin{remarques}
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item \textbf{Attention, ces définitions ne sont valables que dans un triangle rectangle.}
+  \item Les touches de la calculatrice sont : \fbox{\textsf{SIN}}, \fbox{\textsf{COS}} et \fbox{\textsf{TAN}}.
+  \textbf{Attention : vérifier que l'unité d'angle de la calculatrice est bien le degré.}
+  \item Ces rapports sinus, cosinus et tangente définissent les \textbf{fonctions trigonométriques} pour les
+  angles $\alpha\in\,]0^\circ;90^\circ[$ :
+  \[\sin:\,]0^\circ;90^\circ[\,\to\R,\ \alpha\mapsto\sin(\alpha)\qquad
+  \cos:\,]0^\circ;90^\circ[\,\to\R,\ \alpha\mapsto\cos(\alpha)\]
+  \[\tan:\,]0^\circ;90^\circ[\,\to\R,\ \alpha\mapsto\tan(\alpha)\]
+  \item « Les rapports trigonométriques dépendent uniquement de la mesure de l'angle. »\\
+  \begin{minipage}[t]{0.55\linewidth}
+  Explication pour la tangente : pour deux angles différents $\alpha\neq\alpha'$ construits sur le même côté
+  adjacent $b$, on a
+  \[\tan(\alpha)=\frac ab\neq\frac{a'}{b}=\tan(\alpha').\]
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.4\linewidth}
+  \vspace{0pt}\centering
+  \begin{tikzpicture}[scale=0.6,font=\small]
+    \coordinate (A) at (0,0); \coordinate (C) at (4,0); \coordinate (B) at (4,2); \coordinate (B2) at (4,4);
+    \draw (A)--(C)--(B2)--cycle; \draw (A)--(B); \droit{A}{C}{B}
+    \angmark{C}{A}{B}{12mm}{$\alpha$} \angmark{C}{A}{B2}{7mm}{$\alpha'$}
+    \node[below] at (2,0) {$b$}; \node[right] at (4,1) {$a$}; \draw[{Stealth}-{Stealth}] (4.9,0)--(4.9,4) node[midway,right]{$a'$};
+  \end{tikzpicture}
+  \end{minipage}
+\end{enumerate}
+\end{remarques}
+
+\subsubsection*{À quoi ça sert ?}
+Lorsque l'on connaît un angle (autre que l'angle droit) et un côté d'un triangle rectangle, on peut calculer
+tous les autres côtés.
+\subsubsection*{Exemples}
+\begin{enumerate}[label=\alph*),itemsep=2mm]
+  \item \begin{minipage}[t]{0.62\linewidth}
+  On considère un triangle $ABC$ rectangle en $C$ avec $b=8{,}2$ et l'angle $\alpha=37^\circ$.
+  Calculons les mesures manquantes (angles et côtés) :\\[1mm]
+  \remp{\textit{$\beta=90^\circ-37^\circ=53^\circ$ ;\quad $\tan(37^\circ)=\frac a{8{,}2}\Rightarrow a=8{,}2\cdot\tan(37^\circ)\cong6{,}18$ ;\quad
+  $\cos(37^\circ)=\frac{8{,}2}{c}\Rightarrow c=\frac{8{,}2}{\cos(37^\circ)}\cong10{,}27$.}}
+  \ifprof\else\vspace{2.5cm}\fi
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}
+  \vspace{0pt}\centering
+  \tikzsetnextfilename{trigo-004}\begin{tikzpicture}[scale=0.38,font=\small]
+    \coordinate (A) at (0,0); \coordinate (C) at (8.2,0); \coordinate (B) at (8.2,6.18);
+    \draw (A)--(C)--(B)--cycle; \droit{B}{C}{A}
+    \angmark{C}{A}{B}{8mm}{$37^\circ$}
+    \node[left] at (A) {$A$}; \node[above] at (B) {$B$}; \node[right] at (C) {$C$}; \node[below] at (4.1,0) {$8{,}2$};
+  \end{tikzpicture}
+  \end{minipage}
+  \item \begin{minipage}[t]{0.62\linewidth}
+  On considère un triangle $ABC$ rectangle en $C$ avec $c=18$ et l'angle $\alpha=25^\circ$.
+  Calculons les mesures manquantes (angles et côtés) :\\[1mm]
+  \remp{\textit{$\beta=90^\circ-25^\circ=65^\circ$ ;\quad $\sin(25^\circ)=\frac a{18}\Rightarrow a=18\cdot\sin(25^\circ)\cong7{,}61$ ;\quad
+  $\cos(25^\circ)=\frac b{18}\Rightarrow b=18\cdot\cos(25^\circ)\cong16{,}31$.}}
+  \ifprof\else\vspace{2.5cm}\fi
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}
+  \vspace{0pt}\centering
+  \tikzsetnextfilename{trigo-005}\begin{tikzpicture}[scale=0.24,font=\small]
+    \coordinate (A) at (0,0); \coordinate (C) at (16.31,0); \coordinate (B) at (16.31,7.61);
+    \draw (A)--(C)--(B)--cycle; \droit{B}{C}{A}
+    \angmark{C}{A}{B}{9mm}{$25^\circ$}
+    \node[left] at (A) {$A$}; \node[above] at (B) {$B$}; \node[right] at (C) {$C$}; \node[above left] at (8,3.8) {$18$};
+  \end{tikzpicture}
+  \end{minipage}
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+\exercice
+Compléter :\par
+\begin{tabular}{@{}*{3}{p{0.31\linewidth}}@{}}
+a) $\sin(30^\circ)=\dfrac a8$ & b) $\cos(40^\circ)=\dfrac b7$ & c) $\tan(60^\circ)=\dfrac c8$\\[4mm]
+d) $\sin(30^\circ)=\dfrac 8d$ & e) $\cos(40^\circ)=\dfrac 7e$ & f) $\tan(60^\circ)=\dfrac 8f$
+\end{tabular}\par
+\textit{(Déterminer les valeurs de $a$, $b$, $c$, $d$, $e$ et $f$.)}
+
+\begin{rep}
+a) $a=4$\quad b) $b\cong5{,}36$\quad c) $c\cong13{,}86$\quad d) $d=16$\quad e) $e\cong9{,}14$\quad f) $f\cong4{,}62$
+\end{rep}
+\begin{cor}
+a) $a=8\sin(30^\circ)=4$\quad b) $b=7\cos(40^\circ)\cong5{,}36$\quad c) $c=8\tan(60^\circ)\cong13{,}86$\\
+d) $d=\frac{8}{\sin(30^\circ)}=16$\quad e) $e=\frac{7}{\cos(40^\circ)}\cong9{,}14$\quad f) $f=\frac{8}{\tan(60^\circ)}\cong4{,}62$
+\end{cor}
+
+\par\vspace{0pt plus 12\baselineskip}\penalty-300\vspace{0pt plus -12\baselineskip}
+
+
+%------------------------------------------------------------------------------
+\exercice
+Déterminer l'inconnue $x$ dans les triangles suivants :
+\begin{center}
+\tikzsetnextfilename{trigo-006}\begin{tikzpicture}[font=\small]
+  \node at (-0.5,3) {1)};
+  \coordinate (P) at (0,0); \coordinate (Q) at (0,2.207); \coordinate (R) at (4.15,2.207);
+  \draw (P)--(Q)--(R)--cycle; \droit{P}{Q}{R} \angmark{R}{P}{Q}{5mm}{$62^\circ$}
+  \node[above] at (2.07,2.207) {$x$}; \node[below right] at (2.07,1.1) {$47$\,cm};
+  \begin{scope}[xshift=5.6cm]
+  \node at (-0.5,3) {2)};
+  \coordinate (P) at (0,0); \coordinate (Q) at (0.93,0); \coordinate (R) at (0.93,2.85);
+  \draw (P)--(Q)--(R)--cycle; \droit{R}{Q}{P} \angmark{Q}{P}{R}{5mm}{$72^\circ$}
+  \node[below] at (0.46,0) {$x$}; \node[left] at (0.46,1.5) {$120$\,m};
+  \end{scope}
+  \begin{scope}[xshift=8.5cm]
+  \node at (-0.5,3) {3)};
+  \coordinate (P) at (0,2.52); \coordinate (Q) at (2.7,2.52); \coordinate (R) at (2.7,0);
+  \draw (P)--(Q)--(R)--cycle; \droit{P}{Q}{R} \angmark{R}{P}{Q}{6mm}{$43^\circ$}
+  \node[above] at (1.35,2.52) {$x$}; \node[right] at (2.7,1.26) {$63$\,mm};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{rep}
+1) $x\cong41{,}50$\,cm\quad 2) $x\cong37{,}08$\,m\quad 3) $x\cong67{,}56$\,mm
+\end{rep}
+\begin{cor}
+1) $x$ est le côté opposé à l'angle de $62^\circ$ : $\sin(62^\circ)=\frac{x}{47}\Rightarrow x=47\sin(62^\circ)\cong41{,}50$\,cm.\\
+2) $x$ est le côté adjacent : $\cos(72^\circ)=\frac{x}{120}\Rightarrow x=120\cos(72^\circ)\cong37{,}08$\,m.\\
+3) $x$ est le côté adjacent et $63$ le côté opposé : $\tan(43^\circ)=\frac{63}{x}\Rightarrow x=\frac{63}{\tan(43^\circ)}\cong67{,}56$\,mm.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.64\linewidth}
+Compléter les lignes du tableau suivant en utilisant les rapports trigonométriques (2 décimales) :
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|M{1.55cm}|M{1.55cm}|M{1.55cm}|M{1.2cm}|M{1.2cm}|}\hline
+ & $a$ & $b$ & $c$ & $\alpha$ & $\beta$\\ \hline
+I & $10{,}88$\,mm & & & $16{,}31^\circ$ & \\ \hline
+II & & & $58{,}25$\,dm & $81^\circ$ & \\ \hline
+III & & $36{,}61$\,km & & & $54^\circ$\\ \hline
+IV & $24{,}35$\,m & & & & $12^\circ$\\ \hline
+\end{tabular}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\vspace{4mm}\centering
+\tikzsetnextfilename{trigo-007}\begin{tikzpicture}[scale=0.7,font=\small]
+  \coordinate (A) at (0,0); \coordinate (C) at (4,0); \coordinate (B) at (4,2.2);
+  \draw (A)--(C)--(B)--cycle; \droit{B}{C}{A}
+  \angmark{C}{A}{B}{8mm}{$\alpha$} \angmark{A}{B}{C}{6mm}{$\beta$}
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[below] at (2,0) {$b$}; \node[right] at (4,1.1) {$a$}; \node[above left] at (2,1.1) {$c$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+\begin{center}\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+ & $a$ & $b$ & $c$ & $\alpha$ & $\beta$\\ \hline
+I & $10{,}88$\,mm & $37{,}18$\,mm & $38{,}74$\,mm & $16{,}31^\circ$ & $73{,}69^\circ$\\ \hline
+II & $57{,}53$\,dm & $9{,}11$\,dm & $58{,}25$\,dm & $81^\circ$ & $9^\circ$\\ \hline
+III & $26{,}60$\,km & $36{,}61$\,km & $45{,}25$\,km & $36^\circ$ & $54^\circ$\\ \hline
+IV & $24{,}35$\,m & $5{,}18$\,m & $24{,}89$\,m & $78^\circ$ & $12^\circ$\\ \hline
+\end{tabular}\end{center}
+\end{rep}
+\begin{cor}
+Ligne I : $\beta=90^\circ-16{,}31^\circ$ ; $b=\frac{a}{\tan(\alpha)}$ ; $c=\frac{a}{\sin(\alpha)}$. Ligne II : $a=c\sin(\alpha)$, $b=c\cos(\alpha)$.
+Ligne III : $\alpha=36^\circ$, $a=b\tan(\alpha)$, $c=\frac{b}{\cos(\alpha)}$. Ligne IV : $\alpha=78^\circ$, $b=a\tan(\beta)$, $c=\frac{a}{\sin(\alpha)}$.\begin{center}\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+ & $a$ & $b$ & $c$ & $\alpha$ & $\beta$\\ \hline
+I & $10{,}88$\,mm & $37{,}18$\,mm & $38{,}74$\,mm & $16{,}31^\circ$ & $73{,}69^\circ$\\ \hline
+II & $57{,}53$\,dm & $9{,}11$\,dm & $58{,}25$\,dm & $81^\circ$ & $9^\circ$\\ \hline
+III & $26{,}60$\,km & $36{,}61$\,km & $45{,}25$\,km & $36^\circ$ & $54^\circ$\\ \hline
+IV & $24{,}35$\,m & $5{,}18$\,m & $24{,}89$\,m & $78^\circ$ & $12^\circ$\\ \hline
+\end{tabular}\end{center}
+\end{cor}
+
+\subsubsection*{Application}
+\begin{minipage}[t]{0.55\linewidth}
+Calculer la hauteur $h$ de l'arbre sachant que la personne mesure $1{,}80$\,m.\\[1mm]
+\remp{\textit{$\tan(50^\circ)=\frac{x}{20}\Rightarrow x=20\cdot\tan(50^\circ)\cong23{,}84$\,m, donc
+$h\cong23{,}84+1{,}80=25{,}64$\,m.}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-008}\begin{tikzpicture}[scale=0.85,font=\small]
+  \draw (-0.3,0)--(5,0);
+  \draw[thick] (0,0)--(0,0.75); \fill (0,0.85) circle (0.1);
+  \draw[dashed] (0,0.85)--(4,0.85); \draw[dashed] (0,0.85)--(4,4.2);
+  \coordinate (O) at (0,0.85); \coordinate (H) at (4,0.85); \coordinate (S) at (4,4.2);
+  \angmark{H}{O}{S}{9mm}{$50^\circ$}
+  \draw[brown!60!black,line width=2pt] (4,0)--(4,2.5); \fill[green!50!black,opacity=0.6] (4,3.2) ellipse (0.8 and 1);
+  \draw[{Stealth}-{Stealth}] (4.6,0)--(4.6,4.2) node[midway,right]{$h$};
+  \draw[{Stealth}-{Stealth}] (0,-0.3)--(4,-0.3) node[midway,below]{$20$\,m};
+\end{tikzpicture}
+\end{minipage}
+
+\subsubsection*{Définitions}
+\begin{center}
+\tikzsetnextfilename{trigo-009}\begin{tikzpicture}[scale=0.8,font=\small]
+  \coordinate (X) at (0,0);
+  \draw (-0.5,0)--(5.5,0) node[right]{$l$};
+  \draw[-{Stealth}] (X)--(5,2.5) node[above]{objet};
+  \node[above,rotate=26.6] at (2.4,1.25) {ligne de visée};
+  \coordinate (Y) at (5,0); \coordinate (Z) at (5,2.5);
+  \angmark{Y}{X}{Z}{16mm}{}
+  \node at (3.0,0.4) {angle d'élévation};
+  \fill (X) circle (1.5pt) node[left]{$X$}; \node[below] at (0.6,-0.2) {observateur};
+  \begin{scope}[xshift=8cm]
+  \coordinate (X) at (0,0);
+  \draw (-0.5,0)--(5.5,0) node[right]{$l$};
+  \draw[-{Stealth}] (X)--(5,-2.5) node[below]{objet};
+  \node[below,rotate=-26.6] at (2.4,-1.25) {ligne de visée};
+  \coordinate (Y) at (5,0); \coordinate (Z) at (5,-2.5);
+  \angmark{Z}{X}{Y}{16mm}{}
+  \node at (3.1,-0.4) {angle de dépression};
+  \fill (X) circle (1.5pt) node[left]{$X$}; \node[above] at (0.6,0.2) {observateur};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+Selon la figure ci-dessus, si un observateur situé en un point $X$ regarde un objet, alors l'angle que forme
+la ligne de visée avec l'horizontale $l$ est l'\textbf{angle d'élévation} de cet objet si l'objet se trouve
+au-dessus de l'horizontale, et l'\textbf{angle de dépression} de l'objet si l'objet se trouve au-dessous de
+l'horizontale.
+\begin{remarques}
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Pour calculer la hauteur de l'arbre dans l'application précédente, nous avons utilisé un angle
+  d'élévation dont la mesure était de $50^\circ$.
+  \item Nous utiliserons cette terminologie dans les exercices qui suivent.
+\end{enumerate}
+\end{remarques}
+
+\subsubsection*{Bricoler un « astrolabe » (utile pour mesurer un angle d'élévation ou de dépression)}
+\begin{minipage}[t]{0.5\linewidth}
+\begin{enumerate}[itemsep=0mm]
+  \item Coller le patron ci-contre sur un carton fort.
+  \item Découper le patron.
+  \item Attacher une paille le long du bord indiqué.
+  \item Fixer une ficelle lestée (un poids) au trou marqué d'un point.
+\end{enumerate}
+On vise l'objet à travers la paille : la ficelle, qui reste verticale, indique sur la graduation l'angle
+d'élévation (ou de dépression) $\alpha$ cherché. En effet, l'angle entre la ficelle et le bord perpendiculaire
+à la paille est égal à l'angle entre la paille et l'horizontale (angles à côtés perpendiculaires).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-010}\begin{tikzpicture}[scale=0.95,font=\scriptsize]
+  \coordinate (O) at (0,0);
+  \draw[thick] (O)--(-6,0) arc[start angle=180,end angle=270,radius=6]--cycle;
+  \node[above] at (-3,0) {fixer la paille le long de ce bord};
+  \fill (O) circle (2pt);
+  \foreach \v in {0,1,...,90}{\draw ({270-\v}:6)--({270-\v}:5.85);}
+  \foreach \v in {0,5,...,90}{\draw ({270-\v}:6)--({270-\v}:5.7);}
+  \foreach \v in {0,10,...,90}{\draw ({270-\v}:6)--({270-\v}:5.5); \node[rotate={180-\v}] at ({270-\v}:5.15) {$\v^\circ$};}
+  \draw[dashed,gray] (O)--(250:5.4);
+\end{tikzpicture}
+\end{minipage}
+
+%------------------------------------------------------------------------------
+\begin{encadregris}
+\textbf{Marche à suivre pour résoudre les problèmes}
+\begin{enumerate}[label=\arabic*),itemsep=0mm]
+  \item Représenter la situation à l'aide d'un dessin schématique ; indiquer les données du problème.
+  \item Identifier le ou les triangles rectangles.
+  \item Écrire les rapports trigonométriques.
+  \item Résoudre algébriquement.
+\end{enumerate}
+\end{encadregris}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.58\linewidth}
+Un touriste qui mesure $170$\,cm se trouve à $200$\,m de la base de la tour Eiffel et observe que l'angle
+d'élévation entre l'horizontale et le sommet de la tour est de $58{,}2^\circ$. Calculer la hauteur de la tour Eiffel.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-011}\begin{tikzpicture}[scale=0.85,font=\small]
+  \draw (-0.3,0)--(3.8,0); \draw[thick] (0,0)--(0,0.35); \fill (0,0.42) circle (0.07);
+  \coordinate (O) at (0,0.42); \coordinate (H) at (2.5,0.42); \coordinate (S) at (2.5,4.45);
+  \draw[dashed] (O)--(H); \draw[dashed] (O)--(S); \angmark{H}{O}{S}{8mm}{$58{,}2^\circ$}
+  \draw[thick] (2.1,0)--(2.45,4.45)--(2.55,4.45)--(2.9,0); \draw (2.25,1.5)--(2.75,1.5); \draw (2.35,2.8)--(2.65,2.8);
+  \draw[{Stealth}-{Stealth}] (3.3,0)--(3.3,4.45) node[midway,right]{$h$};
+  \draw[{Stealth}-{Stealth}] (0,-0.3)--(2.5,-0.3) node[midway,below]{$200$\,m};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$h\cong324$\,m
+\end{rep}
+\begin{cor}
+$\tan(58{,}2^\circ)=\frac{x}{200}\Rightarrow x=200\tan(58{,}2^\circ)\cong322{,}5$\,m ; $h\cong322{,}5+1{,}7\cong324$\,m.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Un bûcheron qui mesure $1{,}80$\,m se trouve à $60$\,m de la base d'un séquoia (sol plat) et observe que
+l'angle d'élévation entre l'horizontale et le sommet de l'arbre est de $60^\circ$. Calculer la hauteur de l'arbre.
+
+\begin{rep}
+$h\cong105{,}72$\,m
+\end{rep}
+\begin{cor}
+$x=60\tan(60^\circ)\cong103{,}92$\,m ; $h\cong103{,}92+1{,}80=105{,}72$\,m.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Le sommet du mont Fuji, au Japon, culmine à $3778$\,m d'altitude. Un étudiant en trigonométrie qui se trouve
+au bord de la mer, à des kilomètres de là, remarque que l'angle entre le sol (supposé horizontal) et le
+sommet du volcan est de $18^\circ$. Calculer la distance à vol d'oiseau de l'étudiant au sommet du mont Fuji.
+
+\begin{rep}
+environ $12{,}23$\,km
+\end{rep}
+\begin{cor}
+$\sin(18^\circ)=\frac{3778}{d}\Rightarrow d=\frac{3778}{\sin(18^\circ)}\cong12\,226$\,m $\cong12{,}23$\,km.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Un avion décolle à partir du niveau de la mer et parcourt $3000$\,mètres suivant un angle constant de $12^\circ$.
+Calculer son altitude au mètre près.
+
+\begin{rep}
+$\cong624$\,m
+\end{rep}
+\begin{cor}
+$\sin(12^\circ)=\frac{h}{3000}\Rightarrow h=3000\sin(12^\circ)\cong623{,}7$\,m, soit $624$\,m au mètre près.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.58\linewidth}
+Trouver la hauteur $h$ de l'antenne placée sur le toit de l'immeuble si $\alpha=45^\circ$, $\beta=50^\circ$ et $b=25$\,m.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-012}\begin{tikzpicture}[scale=0.1,font=\small]
+  \coordinate (O) at (0,0); \coordinate (F) at (25,0); \coordinate (T) at (25,25); \coordinate (S) at (25,29.8);
+  \draw (-3,0)--(33,0); \draw[fill=gray!20] (25,0) rectangle (31,25); \draw[very thick] (T)--(S);
+  \draw (O)--(T); \draw (O)--(S);
+  \angmark{F}{O}{T}{9mm}{$\alpha$} \angmark{T}{O}{S}{14mm}{$\beta$}
+  \node[right] at (25.5,27.4) {$h$}; \node[below] at (12.5,0) {$b$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$h\cong4{,}79$\,m
+\end{rep}
+\begin{cor}
+Soit $x$ la hauteur de l'immeuble : $\tan(\alpha)=\frac xb\Rightarrow x=b\tan(\alpha)$ et
+$\tan(\beta)=\frac{h+x}{b}\Rightarrow h=b\tan(\beta)-x$. Donc $h=b\big(\tan(\beta)-\tan(\alpha)\big)=25\big(\tan(50^\circ)-\tan(45^\circ)\big)\cong4{,}79$\,m.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Un ballon vole à une altitude de $700$\,m en survolant un lac. Si les angles de dépression des rives du lac
+sont $\alpha=48^\circ$ et $\beta=39^\circ$, trouver la largeur du lac.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-013}\begin{tikzpicture}[x=0.0042cm,y=0.0042cm,font=\small]
+  \coordinate (B) at (0,700); \coordinate (L) at (-630,0); \coordinate (R) at (864,0);
+  \fill[blue!20] (L)--(R)--++(0,-60)--(-630,-60)--cycle;
+  \draw (-900,0)--(1100,0); \draw[dashed] (-800,700)--(1000,700); \draw[dashed] (B)--(0,0);
+  \draw (L)--(B)--(R);
+  \coordinate (Hl) at (-800,700); \coordinate (Hr) at (1000,700);
+  \angmark{Hl}{B}{L}{6mm}{$\alpha$} \angmark{R}{B}{Hr}{6mm}{$\beta$}
+  \fill[orange] (0,800) circle (0.15cm); \node[right] at (0,350) {$700$\,m};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$L\cong1494{,}7$\,m
+\end{rep}
+\begin{cor}
+Les angles de dépression sont égaux aux angles d'élévation depuis les rives (angles alternes-internes).
+$x=\frac{700}{\tan(48^\circ)}\cong630{,}3$\,m et $y=\frac{700}{\tan(39^\circ)}\cong864{,}4$\,m ; $L=x+y\cong1494{,}7$\,m.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Un avion décolle d'une piste située au bord de la mer sous un angle de $10^\circ$ et vole à une vitesse constante
+de $75$\,m/s. Combien de temps mettra l'avion pour atteindre une altitude de $4500$\,mètres ?
+
+\begin{rep}
+environ $5$\,min\,$46$\,s
+\end{rep}
+\begin{cor}
+Distance parcourue : $\frac{4500}{\sin(10^\circ)}\cong25\,914$\,m ; temps : $\frac{25\,914}{75}\cong345{,}5$\,s $\cong5$\,min\,$46$\,s.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Trouver la longueur totale du toboggan d'une piscine au mètre près.
+\begin{center}
+\tikzsetnextfilename{trigo-014}\begin{tikzpicture}[scale=0.3,font=\small]
+  \coordinate (P0) at (0,0); \coordinate (P1) at (10.72,5); \coordinate (P2) at (22.86,5); \coordinate (P3) at (30,10);
+  \draw (-1,0)--(32,0);
+  \fill[gray!15] (P0)--(P1)--(P2)--(P3)--(30,0)--cycle; \draw[gray] (30,0)--(P3); \draw[very thick,blue!60!black] (P0)--(P1)--(P2)--(P3);
+  \coordinate (X1) at (5,0); \angmark{X1}{P0}{P1}{12mm}{$25^\circ$}
+  \coordinate (X2) at (30,5); \draw[dashed] (P2)--(X2); \angmark{X2}{P2}{P3}{12mm}{$35^\circ$}
+  \draw[dashed] (P3)--(33,10); \draw[dashed] (30,5)--(33,5);
+  \draw[{Stealth}-{Stealth}] (32.5,0)--(32.5,5) node[midway,right]{$5$\,m};
+  \draw[{Stealth}-{Stealth}] (32.5,5)--(32.5,10) node[midway,right]{$5$\,m};
+  \draw[{Stealth}-{Stealth}] (0,-1.2)--(30,-1.2) node[midway,below]{$30$\,m};
+\end{tikzpicture}
+\end{center}
+
+\begin{rep}
+$\cong33$\,m
+\end{rep}
+\begin{cor}
+Rampe de gauche : longueur $\frac{5}{\sin(25^\circ)}\cong11{,}83$\,m, largeur $\frac{5}{\tan(25^\circ)}\cong10{,}72$\,m.
+Rampe de droite : longueur $\frac{5}{\sin(35^\circ)}\cong8{,}72$\,m, largeur $\frac{5}{\tan(35^\circ)}\cong7{,}14$\,m.
+Partie horizontale : $30-10{,}72-7{,}14\cong12{,}14$\,m. Longueur totale $\cong11{,}83+12{,}14+8{,}72=32{,}69$\,m, soit $33$\,m.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item \begin{minipage}[t]{0.6\linewidth}
+  On considère un octogone régulier inscrit dans un cercle de rayon $14$\,cm. Calculer :
+  \begin{enumerate}[label=\roman*),itemsep=0mm]
+    \item l'apothème $a$ ;
+    \item la longueur d'un côté $c$ de l'octogone ;
+    \item le périmètre de l'octogone ;
+    \item l'aire de l'octogone ;
+    \item l'aire hachurée comprise entre le cercle et l'octogone.
+  \end{enumerate}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}
+  \vspace{0pt}\centering
+  \tikzsetnextfilename{trigo-015}\begin{tikzpicture}[scale=1.5,font=\small]
+    \fill[pattern=north east lines] (0,0) circle (1);
+    \fill[white] (90:1) \foreach \k in {1,...,7} {--({90-45*\k}:1)}--cycle;
+    \draw (0,0) circle (1); \draw (90:1) \foreach \k in {1,...,7} {--({90-45*\k}:1)}--cycle;
+    \draw[dashed] (0,0)--(90:1); \draw (0,0)--(67.5:0.924) node[midway,right]{$a$};
+    \node at (22.5:1.15) {$c$};
+    \fill (0,0) circle (0.8pt) node[below]{$O$};
+  \end{tikzpicture}
+  \end{minipage}
+  \item \begin{minipage}[t]{0.6\linewidth}
+  $C$ est le centre d'un cercle de rayon $r=10$\,cm. Calculer l'aire hachurée.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}
+  \vspace{0pt}\centering
+  \tikzsetnextfilename{trigo-016}\begin{tikzpicture}[scale=0.17,font=\small]
+    \coordinate (C) at (0,0); \coordinate (P) at (35:10); \coordinate (Q) at (-35:10);
+    \fill[pattern=north east lines] (Q) arc[start angle=-35,end angle=35,radius=10]--cycle;
+    \draw (C)--(P)--(Q)--cycle; \draw (Q) arc[start angle=-35,end angle=35,radius=10];
+    \draw[dashed] (P) arc[start angle=35,end angle=45,radius=10]; \draw[dashed] (Q) arc[start angle=-35,end angle=-45,radius=10];
+    \angmark{Q}{C}{P}{6mm}{$70^\circ$} \fill (C) circle (8pt) node[left]{$C$};
+  \end{tikzpicture}
+  \end{minipage}
+\end{enumerate}
+
+\begin{rep}
+a) i) $a\cong12{,}93$\,cm\quad ii) $c\cong10{,}72$\,cm\quad iii) $P\cong85{,}72$\,cm\quad iv) $\mathcal A\cong554{,}37$\,cm$^2$\quad
+v) $\cong61{,}38$\,cm$^2$\quad b) $\cong14{,}10$\,cm$^2$
+\end{rep}
+\begin{cor}
+\textbf{a)} Chaque côté est vu du centre sous $\frac{360^\circ}{8}=45^\circ$ ; le triangle rectangle formé par le rayon, l'apothème et
+un demi-côté a un angle au centre de $22{,}5^\circ$.
+i) $a=14\cos(22{,}5^\circ)\cong12{,}93$\,cm ; ii) $c=2\cdot14\sin(22{,}5^\circ)\cong10{,}72$\,cm ; iii) $P=8c\cong85{,}72$\,cm ;
+iv) $\mathcal A=8\cdot\frac{a\cdot c}{2}\cong554{,}37$\,cm$^2$ ; v) $\pi\cdot14^2-554{,}37\cong61{,}38$\,cm$^2$.\\
+\textbf{b)} Aire du secteur $-$ aire du triangle isocèle (demi-base $10\sin(35^\circ)$, hauteur $10\cos(35^\circ)$) :
+$\frac{70}{360}\pi\cdot10^2-10\sin(35^\circ)\cdot10\cos(35^\circ)\cong61{,}09-46{,}98\cong14{,}10$\,cm$^2$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+On doit percer un tunnel pour une nouvelle autoroute à travers une montagne de $3225$\,m de haut. À une
+distance de $2000$\,m de la base de la montagne, l'angle d'élévation est de $36^\circ$. Sur l'autre face,
+l'angle d'élévation à une distance de $1500$\,m est de $60^\circ$. Calculer la longueur du tunnel.
+\begin{center}
+\tikzsetnextfilename{trigo-017}\begin{tikzpicture}[x=0.0013cm,y=0.0013cm,font=\small]
+  \coordinate (A) at (0,0); \coordinate (B) at (8300.7,0); \coordinate (T) at (4438.8,3225); \coordinate (R) at (4438.8,0);
+  \fill[gray!25] (2000,0)--(2600,700)--(3000,600)--(3500,1600)--(3900,1500)--(T)--(4900,2300)--(5300,2500)--(5700,1300)--(6300.7,0)--cycle;
+  \draw (2000,0)--(2600,700)--(3000,600)--(3500,1600)--(3900,1500)--(T)--(4900,2300)--(5300,2500)--(5700,1300)--(6300.7,0);
+  \draw (-300,0)--(8700,0); \draw[thick] (2000,0)--(6300.7,0) node[pos=0.25,above,font=\scriptsize]{tunnel};
+  \draw[dashed] (A)--(T)--(B); \draw[dashed] (T)--(R) node[pos=0.4,right]{$h$};
+  \angmark{R}{A}{T}{7mm}{$36^\circ$} \angmark{T}{B}{R}{7mm}{$60^\circ$} \droit{T}{R}{B}
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (T) {$T$}; \node[below] at (R) {$R$};
+  \draw[{Stealth}-{Stealth}] (0,-350)--(2000,-350) node[midway,below]{$2000$\,m};
+  \draw[{Stealth}-{Stealth}] (6300.7,-350)--(8300.7,-350) node[midway,below]{$1500$\,m};
+\end{tikzpicture}
+\end{center}
+
+\begin{rep}
+$\cong2801$\,m
+\end{rep}
+\begin{cor}
+$\tan(36^\circ)=\frac{3225}{AR}\Rightarrow AR=\frac{3225}{\tan(36^\circ)}\cong4438{,}8$\,m ; $\tan(60^\circ)=\frac{3225}{RB}\Rightarrow RB\cong1861{,}9$\,m.
+Longueur du tunnel $=(AR-2000)+(RB-1500)\cong2438{,}8+361{,}9\cong2801$\,m.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+La voûte d'un tunnel est un arc de cercle dont l'angle au centre vaut $230^\circ$. Le rayon du cercle intérieur
+est de $5$\,m et la longueur du tunnel de $2800$\,m. Calculer le volume de pierre (en m$^3$) nécessaire au
+remblai du tunnel.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-018}\begin{tikzpicture}[scale=0.32,font=\scriptsize]
+  \fill[gray!35] (0,0) circle (6); \fill[white] (0,0) circle (5);
+  \fill[pattern=north east lines] (205:5) arc[start angle=205,end angle=335,radius=5]--cycle;
+  \draw (0,0) circle (6); \draw (0,0) circle (5); \draw[thick] (205:5)--(335:5);
+  \coordinate (C) at (0,0); \coordinate (U) at (335:5); \coordinate (V) at (205:5);
+  \draw[dashed] (U)--(C)--(V); \angmark{U}{C}{V}{4mm}{$230^\circ$}
+  \draw (C)--(20:5) node[midway,above]{$r$}; \fill (C) circle (4pt);
+  \draw (-5.7,3)--(-9,4.5) node[left]{béton}; \draw (-3,-2.11)--(-9,-1) node[left]{asphalte};
+  \draw (-2,-3.2)--(-9,-3.5) node[left]{remblai};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\cong52\,600$\,m$^3$
+\end{rep}
+\begin{cor}
+Le remblai est le segment circulaire sous la chaussée, d'angle au centre $360^\circ-230^\circ=130^\circ$.
+Le triangle isocèle formé par le centre et la chaussée a pour demi-angle $65^\circ$ : hauteur $5\cos(65^\circ)\cong2{,}11$\,m et demi-base
+$5\sin(65^\circ)\cong4{,}53$\,m. Aire du segment $=\frac{130}{360}\pi\cdot5^2-4{,}53\cdot2{,}11\cong28{,}36-9{,}58\cong18{,}79$\,m$^2$.
+Volume $\cong18{,}79\cdot2800\cong52\,600$\,m$^3$.
+\end{cor}
+
+\begin{remarque}
+Un \emph{tunnelier} est une machine permettant de percer des tunnels, comme le tunnel sous la Manche. Son
+principe de fonctionnement est celui d'une grosse « râpe à fromage » qui grignote le sol pour réaliser le
+tunnel à raison de $200$ mètres par mois. Au fur et à mesure de l'avancement du tunnelier, on pose des éléments
+préfabriqués en béton (voussoirs) qui constituent le revêtement définitif du tunnel. Les déblais sont extraits
+au moyen d'un tapis roulant que l'on rallonge en fonction de la progression du tunnelier.
+\end{remarque}
+
+%------------------------------------------------------------------------------
+\ifma
+\exercice[*]
+Les pyramides égyptiennes de Gizeh sont des pyramides droites à base carrée. Si on observe le sommet $S$ d'une
+pyramide à partir du point $A$ représenté dans la figure, l'angle d'élévation est $\alpha$. À partir du point
+$B$, plus proche de la pyramide de $d$\,m, l'angle d'élévation est $\beta$.
+\begin{center}
+\tikzsetnextfilename{trigo-019}\begin{tikzpicture}[scale=0.85,font=\small]
+  \coordinate (A) at (0,0); \coordinate (B) at (2.2,0); \coordinate (C) at (6.2,0); \coordinate (S) at (6.2,3.5);
+  \fill[orange!25] (4.2,0)--(S)--(8.2,0)--cycle; \draw (4.2,0)--(S)--(8.2,0);
+  \draw (-0.3,0)--(8.6,0); \draw (A)--(S); \draw (B)--(S); \draw[dashed] (S)--(C) node[pos=0.4,right]{$h$};
+  \angmark{C}{A}{S}{9mm}{$\alpha$} \angmark{C}{B}{S}{7mm}{$\beta$} \droit{S}{C}{B}
+  \node[below] at (A) {$A$}; \node[below] at (B) {$B$}; \node[below right] at (C) {$C$}; \node[above] at (S) {$S$};
+  \draw[{Stealth}-{Stealth}] (0,-0.5)--(2.2,-0.5) node[midway,below]{$d$};
+  \draw[{Stealth}-{Stealth}] (2.2,-0.5)--(6.2,-0.5) node[midway,below]{$x$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Montrer que la hauteur $h$ de la pyramide est donnée par $h=\dfrac{d\cdot\tan(\alpha)\cdot\tan(\beta)}{\tan(\beta)-\tan(\alpha)}$.
+  \item Si $d=41{,}5$\,m, $\alpha=41^\circ$ et $\beta=49^\circ$, calculer la hauteur $h$ de la pyramide de Khéops.
+\end{enumerate}
+\textit{Les pyramides de Gizeh ont été les dernières demeures des pharaons Khéops, Khéphren et Mykérinos. Elles
+ont été construites vers 2600 avant J.-C. La plus grande fut construite pour recevoir le corps de Khéops. L'un
+de ses successeurs, Mykérinos, décida de construire une pyramide dont le volume n'atteint pas le dixième de
+celui de Khéops. Les pyramides font partie des sept merveilles du monde.}
+
+\begin{rep}
+b) $h\cong147{,}6$\,m
+\end{rep}
+\begin{cor}
+\textbf{a)} Dans le triangle $SBC$ : $\tan(\beta)=\frac hx\Rightarrow x=\frac{h}{\tan(\beta)}$ ; dans le triangle $SAC$ :
+$\tan(\alpha)=\frac{h}{d+x}\Rightarrow h=(d+x)\tan(\alpha)=d\tan(\alpha)+\frac{h\tan(\alpha)}{\tan(\beta)}$.
+Donc $h\left(1-\frac{\tan(\alpha)}{\tan(\beta)}\right)=d\tan(\alpha)\ssi h\cdot\frac{\tan(\beta)-\tan(\alpha)}{\tan(\beta)}=d\tan(\alpha)
+\ssi h=\frac{d\tan(\alpha)\tan(\beta)}{\tan(\beta)-\tan(\alpha)}$.\hfill$\square$\\
+\textbf{b)} $h=\frac{41{,}5\tan(41^\circ)\tan(49^\circ)}{\tan(49^\circ)-\tan(41^\circ)}\cong147{,}6$\,m.
+\end{cor}
+\else\sautexo\fi
+%==============================================================================
+\section{Relations trigonométriques de base}\label{sec:tri-rel}
+%==============================================================================
+\begin{encadregris}
+\textbf{Proposition}\quad Pour $0^\circ<\alpha<90^\circ$, on a :
+\begin{multicols}{2}
+\begin{enumerate}[label=\arabic*),itemsep=1mm]
+  \item $0<\sin(\alpha)<1$ et $0<\cos(\alpha)<1$
+  \item $0<\tan(\alpha)<\infty$
+  \item $\tan(\alpha)=\dfrac{\sin(\alpha)}{\cos(\alpha)}$
+  \item $\cos^2(\alpha)+\sin^2(\alpha)=1$
+\end{enumerate}
+\end{multicols}
+\end{encadregris}
+\subsubsection*{Exemples}
+\begin{enumerate}[label=\arabic*),itemsep=0.5mm]
+  \item $0<\sin(30^\circ)=0{,}5<1$ et $0<\cos(30^\circ)\cong0{,}87<1$
+  \item $0<\tan(89{,}99^\circ)\cong5729{,}58<\infty$
+  \item $1=\tan(45^\circ)=\dfrac{\sin(45^\circ)}{\cos(45^\circ)}=\dfrac{0{,}707\ldots}{0{,}707\ldots}=1$
+  \item $\cos^2(30^\circ)+\sin^2(30^\circ)=\left(\frac{\sqrt3}{2}\right)^2+\left(\frac12\right)^2=\frac34+\frac14=1$
+\end{enumerate}
+\subsubsection*{Démonstration}
+\begin{minipage}[t]{0.66\linewidth}
+\begin{enumerate}[label=\arabic*),itemsep=1mm,leftmargin=5mm]
+  \item L'hypoténuse $c$ étant toujours le plus grand côté d'un triangle rectangle, on a, pour tout angle $\alpha$
+  compris entre $0^\circ$ et $90^\circ$ :
+  $0<a<c\ssi0<\frac ac<1\ssi0<\sin(\alpha)<1$ et $0<b<c\ssi0<\frac bc<1\ssi0<\cos(\alpha)<1$.
+  \item Si la longueur du côté adjacent à $\alpha$ est fixe et vaut $b$, la longueur du côté opposé peut varier
+  de $0$ à l'infini : $0<a<\infty\ssi0<\frac ab<\infty\ssi0<\tan(\alpha)<\infty$.
+  \item $\dfrac{\sin(\alpha)}{\cos(\alpha)}=\dfrac{a/c}{b/c}=\dfrac ab=\tan(\alpha)$.
+  \item $\cos^2(\alpha)+\sin^2(\alpha)=\left(\dfrac bc\right)^2+\left(\dfrac ac\right)^2=\dfrac{a^2+b^2}{c^2}=\dfrac{c^2}{c^2}=1$
+  (théorème de Pythagore).
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-020}\begin{tikzpicture}[scale=0.7,font=\small]
+  \coordinate (A) at (0,0); \coordinate (C) at (4,0); \coordinate (B) at (4,2.2);
+  \draw (A)--(C)--(B)--cycle; \droit{B}{C}{A}
+  \angmark{C}{A}{B}{8mm}{$\alpha$} \angmark{A}{B}{C}{6mm}{$\beta$}
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[below] at (2,0) {$b$}; \node[right] at (4,1.1) {$a$}; \node[above left] at (2,1.1) {$c$};
+\end{tikzpicture}
+\end{minipage}
+
+%------------------------------------------------------------------------------
+\exercice
+À l'aide des triangles suivants, déterminer les \emph{valeurs exactes} de :
+\begin{center}
+\tikzsetnextfilename{trigo-021}\begin{tikzpicture}[scale=1.2,font=\small]
+  \coordinate (A) at (0,0); \coordinate (B) at (2,0); \coordinate (C) at (0,2);
+  \draw (A)--(B)--(C)--cycle; \droit{B}{A}{C}
+  \node[below] at (1,0) {$1$}; \node[left] at (0,1) {$1$};
+  \angmark{C}{B}{A}{6mm}{$45^\circ$}
+  \begin{scope}[xshift=4cm]
+  \coordinate (P) at (0,0); \coordinate (Q) at (2.4,0); \coordinate (R) at (1.2,2.078); \coordinate (H) at (1.2,0);
+  \draw (P)--(Q)--(R)--cycle; \draw[dashed] (R)--(H); \droit{Q}{H}{R}
+  \node[left] at (0.6,1.04) {$2$}; \node[right] at (1.8,1.04) {$2$}; \node[below] at (0.6,0) {$1$};
+  \angmark{H}{P}{R}{5mm}{\scriptsize$60^\circ$} \angmark{P}{R}{H}{7mm}{\scriptsize$30^\circ$}
+  \end{scope}
+\end{tikzpicture}
+
+\renewcommand{\arraystretch}{2}
+\begin{tabular}{*{3}{p{4.2cm}}}
+$\sin(30^\circ)=\remp{\dfrac12}$ & $\cos(30^\circ)=\remp{\dfrac{\sqrt3}2}$ & $\tan(30^\circ)=\remp{\dfrac{\sqrt3}3}$\\
+$\sin(60^\circ)=\remp{\dfrac{\sqrt3}2}$ & $\cos(60^\circ)=\remp{\dfrac12}$ & $\tan(60^\circ)=\remp{\sqrt3}$\\
+$\sin(45^\circ)=\remp{\dfrac{\sqrt2}2}$ & $\cos(45^\circ)=\remp{\dfrac{\sqrt2}2}$ & $\tan(45^\circ)=\remp{1}$
+\end{tabular}
+\end{center}
+
+\begin{rep}
+$\sin(30^\circ)=\cos(60^\circ)=\frac12$ ; $\cos(30^\circ)=\sin(60^\circ)=\frac{\sqrt3}2$ ; $\tan(30^\circ)=\frac{\sqrt3}3$ ; $\tan(60^\circ)=\sqrt3$ ;
+$\sin(45^\circ)=\cos(45^\circ)=\frac{\sqrt2}2$ ; $\tan(45^\circ)=1$
+\end{rep}
+\begin{cor}
+Triangle rectangle isocèle de cathètes $1$ : hypoténuse $\sqrt2$, d'où $\sin(45^\circ)=\cos(45^\circ)=\frac1{\sqrt2}=\frac{\sqrt2}2$ et $\tan(45^\circ)=1$.
+Demi-triangle équilatéral de côté $2$ : hauteur $\sqrt{2^2-1^2}=\sqrt3$, d'où $\sin(30^\circ)=\frac12$, $\cos(30^\circ)=\frac{\sqrt3}2$,
+$\tan(30^\circ)=\frac1{\sqrt3}=\frac{\sqrt3}3$, $\sin(60^\circ)=\frac{\sqrt3}2$, $\cos(60^\circ)=\frac12$, $\tan(60^\circ)=\sqrt3$.
+\end{cor}
+
+%==============================================================================
+\section{Réciproques des fonctions trigonométriques}\label{sec:tri-recip}
+%==============================================================================
+\textbf{Problème :} à partir d'un triangle rectangle et de deux côtés, comment déterminer la mesure des angles du
+triangle ?\par
+\textbf{Idée :} calculer les préimages des fonctions trigonométriques, par exemple en utilisant une table.
+
+\begin{minipage}[t]{0.52\linewidth}
+\subsubsection*{Exemples}
+\begin{enumerate}[label=\arabic*),itemsep=2mm]
+  \item Que vaut $\alpha$ ?\\
+  \tikzsetnextfilename{trigo-022}\begin{tikzpicture}[scale=0.12,font=\small]
+    \coordinate (A) at (0,0); \coordinate (C) at (19.21,0); \coordinate (B) at (19.21,16);
+    \draw (A)--(C)--(B)--cycle; \droit{B}{C}{A} \angmark{C}{A}{B}{7mm}{$\alpha$}
+    \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[right] at (C) {$C$};
+    \node[above left] at (9.6,8) {$25$}; \node[right] at (19.21,8) {$16$};
+  \end{tikzpicture}\\
+  \remp{\textit{$\sin(\alpha)=\frac{16}{25}=0{,}64$ ; la table donne $\alpha\approx40^\circ$ (calculatrice : $\alpha\cong39{,}79^\circ$).}}
+  \item Que vaut $\beta$ ?\\
+  \tikzsetnextfilename{trigo-023}\begin{tikzpicture}[scale=0.055,font=\small]
+    \coordinate (A) at (0,0); \coordinate (C) at (71,0); \coordinate (B) at (71,50);
+    \draw (A)--(C)--(B)--cycle; \droit{B}{C}{A} \angmark{A}{B}{C}{6mm}{$\beta$}
+    \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[right] at (C) {$C$};
+    \node[below] at (35.5,0) {$71$}; \node[right] at (71,25) {$50$};
+  \end{tikzpicture}\\
+  \remp{\textit{$\tan(\beta)=\frac{71}{50}=1{,}42$ ; la table donne $\beta\approx55^\circ$ (calculatrice : $\beta\cong54{,}85^\circ$).}}
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}
+\vspace{2mm}\centering\small
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{|c|c|c|c|}\hline
+$\alpha$ [$^\circ$] & $\sin(\alpha)$ & $\cos(\alpha)$ & $\tan(\alpha)$\\ \hline
+$0$ & $0{,}0000$ & $1{,}0000$ & $0{,}0000$\\
+$5$ & $0{,}0872$ & $0{,}9962$ & $0{,}0875$\\
+$10$ & $0{,}1736$ & $0{,}9848$ & $0{,}1763$\\
+$15$ & $0{,}2588$ & $0{,}9659$ & $0{,}2679$\\
+$20$ & $0{,}3420$ & $0{,}9397$ & $0{,}3640$\\
+$25$ & $0{,}4226$ & $0{,}9063$ & $0{,}4663$\\
+$30$ & $0{,}5000$ & $0{,}8660$ & $0{,}5774$\\
+$35$ & $0{,}5736$ & $0{,}8192$ & $0{,}7002$\\
+$40$ & $0{,}6428$ & $0{,}7660$ & $0{,}8391$\\
+$45$ & $0{,}7071$ & $0{,}7071$ & $1{,}0000$\\
+$50$ & $0{,}7660$ & $0{,}6428$ & $1{,}1918$\\
+$55$ & $0{,}8192$ & $0{,}5736$ & $1{,}4281$\\
+$60$ & $0{,}8660$ & $0{,}5000$ & $1{,}7321$\\
+$65$ & $0{,}9063$ & $0{,}4226$ & $2{,}1445$\\
+$70$ & $0{,}9397$ & $0{,}3420$ & $2{,}7475$\\
+$75$ & $0{,}9659$ & $0{,}2588$ & $3{,}7321$\\
+$80$ & $0{,}9848$ & $0{,}1736$ & $5{,}6713$\\
+$85$ & $0{,}9962$ & $0{,}0872$ & $11{,}4301$\\
+$90$ & $1{,}0000$ & $0{,}0000$ & $\text{N.\,D.}$\\
+\hline
+\end{tabular}
+\end{minipage}
+
+\begin{remarque}
+On a cherché à lire les tables trigonométriques dans l'autre sens, c'est-à-dire à calculer un angle en fonction
+d'un rapport trigonométrique. On peut montrer qu'il est possible de définir des fonctions qui accomplissent ce
+travail (voir le cours de deuxième année). De telles fonctions s'appellent des \textbf{fonctions réciproques}.
+\end{remarque}
+
+\begin{definition}
+Pour $\alpha\in\,]0^\circ;90^\circ[$, les fonctions réciproques des fonctions trigonométriques (sinus, cosinus et
+tangente) dans le triangle rectangle sont :\par
+\begin{minipage}[c]{0.66\linewidth}
+\renewcommand{\arraystretch}{2.2}
+\begin{tabular}{@{}ll@{}}
+l'\textbf{arc sinus} ($\sin^{-1}$) : & $\sin(\alpha)=\dfrac ac\ssi\alpha=\sin^{-1}\!\left(\dfrac ac\right)$\\
+l'\textbf{arc cosinus} ($\cos^{-1}$) : & $\cos(\alpha)=\dfrac bc\ssi\alpha=\cos^{-1}\!\left(\dfrac bc\right)$\\
+l'\textbf{arc tangente} ($\tan^{-1}$) : & $\tan(\alpha)=\dfrac ab\ssi\alpha=\tan^{-1}\!\left(\dfrac ab\right)$
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.3\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.7,font=\small]
+  \coordinate (A) at (0,0); \coordinate (C) at (4,0); \coordinate (B) at (4,2.2);
+  \draw (A)--(C)--(B)--cycle; \droit{B}{C}{A}
+  \angmark{C}{A}{B}{8mm}{$\alpha$} \angmark{A}{B}{C}{6mm}{$\beta$}
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[below] at (2,0) {$b$}; \node[right] at (4,1.1) {$a$}; \node[above left] at (2,1.1) {$c$};
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\begin{remarques}
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item D'après la proposition de la section \ref{sec:tri-rel}, les domaines de définition de ces fonctions
+  réciproques (pour $\alpha\in\,]0^\circ;90^\circ[$) sont : $D_{\sin^{-1}}=\,]0;1[$, $D_{\cos^{-1}}=\,]0;1[$ et
+  $D_{\tan^{-1}}=\,]0;\infty[$.
+  \item Les noms arcsin, arccos et arctan sont les noms français de ces fonctions. Les Anglo-Saxons préfèrent
+  utiliser $\sin^{-1}$ pour arcsin, $\cos^{-1}$ pour arccos et $\tan^{-1}$ pour arctan.
+  \item Les touches de la calculatrice sont : \fbox{\textsf{SIN$^{-1}$}}, \fbox{\textsf{COS$^{-1}$}} et \fbox{\textsf{TAN$^{-1}$}}.
+\end{enumerate}
+\end{remarques}
+
+\subsubsection*{À quoi ça sert ?}
+Lorsque l'on connaît la mesure de deux côtés d'un triangle rectangle, on peut calculer tous les angles.
+\subsubsection*{Exemples}
+\begin{enumerate}[label=\alph*),itemsep=2mm]
+  \item \begin{minipage}[t]{0.62\linewidth}
+  On considère un triangle $ABC$ rectangle en $C$ avec $a=3$ et $c=8$. Calculons les mesures des angles $\alpha$
+  et $\beta$ :\\[1mm]
+  \remp{\textit{$\sin(\alpha)=\frac38\Rightarrow\alpha=\sin^{-1}\!\left(\frac38\right)\cong22{,}02^\circ$ ; $\beta=90^\circ-\alpha\cong67{,}98^\circ$.}}
+  \ifprof\else\vspace{2cm}\fi
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}
+  \vspace{0pt}\centering
+  \tikzsetnextfilename{trigo-024}\begin{tikzpicture}[scale=0.42,font=\small]
+  \coordinate (A) at (0,0); \coordinate (C) at (7.42,0); \coordinate (B) at (7.42,3);
+  \draw (A)--(C)--(B)--cycle; \droit{B}{C}{A}
+  \angmark{C}{A}{B}{8mm}{$\alpha$} \angmark{A}{B}{C}{6mm}{$\beta$}
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[below] at (3.71,0) {}; \node[right] at (7.42,1.5) {$3$}; \node[above left] at (3.71,1.5) {$8$};
+\end{tikzpicture}
+  \end{minipage}
+  \item \begin{minipage}[t]{0.62\linewidth}
+  On considère un triangle $ABC$ rectangle en $C$ avec $a=13$ et $b=20$. Calculons les mesures des angles
+  $\alpha$ et $\beta$ :\\[1mm]
+  \remp{\textit{$\tan(\alpha)=\frac{13}{20}\Rightarrow\alpha=\tan^{-1}\!\left(\frac{13}{20}\right)\cong33{,}02^\circ$ ; $\beta=90^\circ-\alpha\cong56{,}98^\circ$.}}
+  \ifprof\else\vspace{2cm}\fi
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}
+  \vspace{0pt}\centering
+  \tikzsetnextfilename{trigo-025}\begin{tikzpicture}[scale=0.16,font=\small]
+  \coordinate (A) at (0,0); \coordinate (C) at (20,0); \coordinate (B) at (20,13);
+  \draw (A)--(C)--(B)--cycle; \droit{B}{C}{A}
+  \angmark{C}{A}{B}{8mm}{$\alpha$} \angmark{A}{B}{C}{6mm}{$\beta$}
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[below] at (10.0,0) {$20$}; \node[right] at (20,6.5) {$13$}; \node[above left] at (10.0,6.5) {};
+\end{tikzpicture}
+  \end{minipage}
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+\exercice
+Déterminer la valeur de chaque angle (arrondir au centième) :\par
+\begin{tabular}{@{}*{3}{p{0.3\linewidth}}@{}}
+1) $\sin(\alpha)=0{,}8$ & 2) $\cos(\beta)=0{,}4$ & 3) $\tan(\chi)=1{,}5$\\
+4) $\sin(\delta)=\frac25$ & 5) $\cos(\varepsilon)=\frac15$ & 6) $\tan(\varphi)=\frac34$
+\end{tabular}
+
+\begin{rep}
+1) $53{,}13^\circ$\quad 2) $66{,}42^\circ$\quad 3) $56{,}31^\circ$\quad 4) $23{,}58^\circ$\quad 5) $78{,}46^\circ$\quad 6) $36{,}87^\circ$
+\end{rep}
+\begin{cor}
+1) $\alpha=\sin^{-1}(0{,}8)\cong53{,}13^\circ$\quad 2) $\beta=\cos^{-1}(0{,}4)\cong66{,}42^\circ$\quad 3) $\chi=\tan^{-1}(1{,}5)\cong56{,}31^\circ$\\
+4) $\delta=\sin^{-1}\!\left(\frac25\right)\cong23{,}58^\circ$\quad 5) $\varepsilon=\cos^{-1}\!\left(\frac15\right)\cong78{,}46^\circ$\quad 6) $\varphi=\tan^{-1}\!\left(\frac34\right)\cong36{,}87^\circ$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Déterminer l'angle $x$ dans les triangles suivants :
+\begin{center}
+\tikzsetnextfilename{trigo-026}\begin{tikzpicture}[font=\small]
+  \node at (-0.4,2.2) {1)};
+  \coordinate (P) at (0,0); \coordinate (Q) at (3.24,0); \coordinate (R) at (0,2.46);
+  \draw (P)--(Q)--(R)--cycle; \droit{Q}{P}{R} \angmark{R}{Q}{P}{7mm}{$x$}
+  \node[below] at (1.62,0) {$54$\,cm}; \node[left] at (0,1.23) {$41$\,cm};
+  \begin{scope}[xshift=4.6cm]
+  \node at (-0.4,2.2) {2)};
+  \coordinate (P) at (0,0); \coordinate (Q) at (2.6,0); \coordinate (R) at (0,1.86);
+  \draw (P)--(Q)--(R)--cycle; \droit{Q}{P}{R} \angmark{P}{R}{Q}{6mm}{$x$}
+  \node[below] at (1.3,0) {$52$\,mm}; \node[above right] at (1.3,0.93) {$64$\,mm};
+  \end{scope}
+  \begin{scope}[xshift=8.8cm]
+  \node at (-0.4,2.2) {3)};
+  \coordinate (P) at (0,0); \coordinate (Q) at (0,1.92); \coordinate (R) at (1.58,1.92);
+  \draw (P)--(Q)--(R)--cycle; \droit{P}{Q}{R} \angmark{R}{P}{Q}{6mm}{$x$}
+  \node[left] at (0,0.96) {$64$\,dm}; \node[below right] at (0.79,0.96) {$83$\,dm};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{rep}
+1) $x\cong37{,}21^\circ$\quad 2) $x\cong54{,}34^\circ$\quad 3) $x\cong39{,}55^\circ$
+\end{rep}
+\begin{cor}
+1) $\tan(x)=\frac{41}{54}\Rightarrow x\cong37{,}21^\circ$\quad 2) $\sin(x)=\frac{52}{64}\Rightarrow x\cong54{,}34^\circ$\quad 3) $\cos(x)=\frac{64}{83}\Rightarrow x\cong39{,}55^\circ$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.64\linewidth}
+Compléter les lignes du tableau suivant en utilisant les rapports trigonométriques (2 décimales) :
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|M{1.3cm}|M{1.3cm}|M{1.3cm}|M{1.2cm}|M{1.2cm}|}\hline
+ & $a$ & $b$ & $c$ & $\alpha$ & $\beta$\\ \hline
+I & $3$\,m & $4$\,m & $5$\,m & & \\ \hline
+II & $8$\,cm & $15$\,cm & $17$\,cm & & \\ \hline
+III & $2$\,mm & & $5$\,mm & & \\ \hline
+IV & $2$\,km & $7$\,km & & & \\ \hline
+\end{tabular}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\vspace{4mm}\centering
+\tikzsetnextfilename{trigo-027}\begin{tikzpicture}[scale=0.7,font=\small]
+  \coordinate (A) at (0,0); \coordinate (C) at (4,0); \coordinate (B) at (4,2.2);
+  \draw (A)--(C)--(B)--cycle; \droit{B}{C}{A}
+  \angmark{C}{A}{B}{8mm}{$\alpha$} \angmark{A}{B}{C}{6mm}{$\beta$}
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[below] at (2,0) {$b$}; \node[right] at (4,1.1) {$a$}; \node[above left] at (2,1.1) {$c$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+\begin{center}\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+ & $a$ & $b$ & $c$ & $\alpha$ & $\beta$\\ \hline
+I & $3$\,m & $4$\,m & $5$\,m & $36{,}87^\circ$ & $53{,}13^\circ$\\ \hline
+II & $8$\,cm & $15$\,cm & $17$\,cm & $28{,}07^\circ$ & $61{,}93^\circ$\\ \hline
+III & $2$\,mm & $4{,}58$\,mm & $5$\,mm & $23{,}58^\circ$ & $66{,}42^\circ$\\ \hline
+IV & $2$\,km & $7$\,km & $7{,}28$\,km & $15{,}95^\circ$ & $74{,}05^\circ$\\ \hline
+\end{tabular}\end{center}
+\end{rep}
+\begin{cor}
+Par exemple : $\alpha=\tan^{-1}\!\left(\frac ab\right)$ (I, II, IV) ou $\alpha=\sin^{-1}\!\left(\frac ac\right)$ (III), puis $\beta=90^\circ-\alpha$ ;
+III : $b=\sqrt{5^2-2^2}=\sqrt{21}$ ; IV : $c=\sqrt{2^2+7^2}=\sqrt{53}$.\begin{center}\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+ & $a$ & $b$ & $c$ & $\alpha$ & $\beta$\\ \hline
+I & $3$\,m & $4$\,m & $5$\,m & $36{,}87^\circ$ & $53{,}13^\circ$\\ \hline
+II & $8$\,cm & $15$\,cm & $17$\,cm & $28{,}07^\circ$ & $61{,}93^\circ$\\ \hline
+III & $2$\,mm & $4{,}58$\,mm & $5$\,mm & $23{,}58^\circ$ & $66{,}42^\circ$\\ \hline
+IV & $2$\,km & $7$\,km & $7{,}28$\,km & $15{,}95^\circ$ & $74{,}05^\circ$\\ \hline
+\end{tabular}\end{center}
+\end{cor}
+
+\begin{encadregris}
+\textbf{Marche à suivre pour résoudre les problèmes}
+\begin{enumerate}[label=\arabic*),itemsep=0mm]
+  \item Représenter la situation à l'aide d'un dessin et identifier le ou les triangles rectangles.
+  \item Indiquer d'abord les rapports trigonométriques et ensuite les réciproques de ces rapports.
+  \item Résoudre algébriquement.
+\end{enumerate}
+\end{encadregris}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.62\linewidth}
+Calculer l'angle d'élévation $\alpha$ du Soleil si une personne haute de $1{,}5$\,m projette une ombre de
+$1{,}2$\,m de long sur le sol (voir figure).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-028}\begin{tikzpicture}[scale=1,font=\small]
+  \coordinate (P) at (0,0); \coordinate (T) at (0,1.5); \coordinate (S) at (1.2,0);
+  \draw (-0.4,0)--(1.8,0); \draw[very thick] (P)--(T); \draw[dashed] (T)--(S); \draw[line width=2pt,gray] (P)--(S);
+  \draw[-{Stealth},orange] (1.9,1.6)--(1.35,0.25);
+  \angmark{T}{S}{P}{5mm}{$\alpha$}
+  \node[left] at (0,0.75) {$1{,}5$\,m}; \node[below] at (0.6,0) {$1{,}2$\,m};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\alpha\cong51{,}34^\circ$
+\end{rep}
+\begin{cor}
+$\tan(\alpha)=\frac{1{,}5}{1{,}2}\Rightarrow\alpha=\tan^{-1}(1{,}25)\cong51{,}34^\circ$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.6\linewidth}
+\textbf{Rappel :} la pente d'une droite $(AB)$ est, par définition, le rapport
+\[\text{pente}=\frac{\text{distance verticale}}{\text{distance horizontale}}=\frac{BH}{AH}.\]
+On exprime généralement la pente en pour cent ; par exemple $\frac{18}{100}=18\,\%$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-029}\begin{tikzpicture}[scale=0.9,font=\small]
+  \coordinate (A) at (0,0); \coordinate (H) at (3,0); \coordinate (B) at (3,1.2);
+  \draw (-0.5,-0.2)--(3.5,1.4); \draw[dashed] (A)--(H)--(B); \droit{B}{H}{A}
+  \node[above left] at (A) {$A$}; \node[above] at (B) {$B$}; \node[below] at (H) {$H$};
+  \begin{scope}[xshift=4.4cm,yshift=0.6cm]
+  \draw[red,line width=2pt,fill=white] (90:0.8)--(210:0.8)--(330:0.8)--cycle;
+  \node[font=\scriptsize,rotate=20] at (0,-0.1) {$18\,\%$};
+  \end{scope}
+\end{tikzpicture}
+\end{minipage}
+\begin{description}[leftmargin=0pt,itemsep=0.5mm]
+  \item[Question I] a) Quel angle la route ainsi signalée (pente de $18\,\%$) fait-elle avec l'horizontale ?\\
+  b) Si on parcourt une distance de $1{,}5$\,km sur cette même route, quelle est la dénivellation (distance verticale) ?
+  \item[Question II] a) Un toit a un angle d'inclinaison de $25^\circ$ ; quelle est sa pente en \% ?\\
+  b) Si la pente d'un toit est de $17\,\%$, quel est son angle d'inclinaison ?
+  \item[Question III] Le pas de Chavanette (piste de ski la plus raide de Suisse) a une pente de $50\,\%$. Comparer cette
+  pente avec les pentes de ski extrêmes qui dépassent les $50^\circ$.
+\end{description}
+
+\begin{rep}
+I a) $\cong10{,}20^\circ$\quad b) $\cong266$\,m\quad II a) $\cong46{,}6\,\%$\quad b) $\cong9{,}65^\circ$\quad III) $50\,\%$ correspond à $\cong26{,}57^\circ$, bien moins que $50^\circ$
+\end{rep}
+\begin{cor}
+\textbf{I} a) $\tan(\alpha)=0{,}18\Rightarrow\alpha\cong10{,}20^\circ$.\quad b) Les $1{,}5$\,km sont mesurés le long de la route (hypoténuse) :
+$1500\sin(10{,}20^\circ)\cong266$\,m. (Si $1{,}5$\,km était la distance horizontale, on aurait $0{,}18\cdot1500=270$\,m.)\\
+\textbf{II} a) $\tan(25^\circ)\cong0{,}466$, soit une pente de $\cong46{,}6\,\%$.\quad b) $\alpha=\tan^{-1}(0{,}17)\cong9{,}65^\circ$.\\
+\textbf{III} Une pente de $50\,\%$ correspond à un angle $\tan^{-1}(0{,}5)\cong26{,}57^\circ$ : c'est bien moins que les pentes
+extrêmes de plus de $50^\circ$ (qui correspondent à des pentes de plus de $119\,\%$).
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Une route a une pente de $11\,\%$. Quelle distance horizontale a-t-on parcourue en suivant la route sur
+  $2300$\,m ? De combien de mètres s'est-on élevé ?
+  \item Un automobiliste roule $500$\,m sur une route faisant un angle de $20^\circ$ avec l'horizontale. Quelle est la
+  pente de cette route et à quelle hauteur au-dessus de son point de départ l'automobiliste se trouve-t-il ?
+\end{enumerate}
+
+\begin{rep}
+a) $\cong2286{,}2$\,m horizontalement ; $\cong251{,}5$\,m d'élévation\quad b) pente $\cong36{,}4\,\%$ ; hauteur $\cong171$\,m
+\end{rep}
+\begin{cor}
+\textbf{a)} $\alpha=\tan^{-1}(0{,}11)\cong6{,}28^\circ$ ; distance horizontale $2300\cos(\alpha)\cong2286{,}2$\,m ; dénivellation $2300\sin(\alpha)\cong251{,}5$\,m.\\
+\textbf{b)} Pente $=\tan(20^\circ)\cong0{,}364=36{,}4\,\%$ ; hauteur $=500\sin(20^\circ)\cong171$\,m.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Les côtés d'un parallélogramme mesurent $25$\,m et $38$\,m et son aire est de $760$\,m$^2$. Calculer les angles du
+parallélogramme (en degrés, avec 2 décimales).
+
+\begin{rep}
+$\cong53{,}13^\circ$ et $\cong126{,}87^\circ$
+\end{rep}
+\begin{cor}
+Aire $=$ base $\times$ hauteur $=38\cdot25\sin(\alpha)=760\Rightarrow\sin(\alpha)=0{,}8\Rightarrow\alpha\cong53{,}13^\circ$ ;
+l'autre angle vaut $180^\circ-53{,}13^\circ=126{,}87^\circ$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Les diagonales d'un losange mesurent $3{,}36$\,cm et $9{,}40$\,cm. Calculer les angles du losange.
+
+\begin{rep}
+$\cong39{,}34^\circ$ et $\cong140{,}66^\circ$
+\end{rep}
+\begin{cor}
+Les diagonales sont perpendiculaires et se coupent en leur milieu : demi-diagonales $1{,}68$ et $4{,}70$\,cm.
+$\tan\left(\frac\alpha2\right)=\frac{1{,}68}{4{,}70}\Rightarrow\frac\alpha2\cong19{,}67^\circ$, donc $\alpha\cong39{,}34^\circ$ et l'autre angle $\cong140{,}66^\circ$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.66\linewidth}
+Un cône en papier a un rayon de $5$\,cm. Calculer, au degré près, l'angle $\beta$ (voir la figure) que devrait
+former le cône pour obtenir un volume de $328$\,cm$^3$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-030}\begin{tikzpicture}[scale=0.17,font=\small]
+  \coordinate (S) at (0,0); \coordinate (L) at (-5,12.53); \coordinate (R) at (5,12.53);
+  \fill[yellow!40] (L)--(S)--(R)--cycle; \draw (L)--(S)--(R); \draw (0,12.53) ellipse (5 and 1.3);
+  \angmark{R}{S}{L}{8mm}{$\beta$}
+  \draw[{Stealth}-{Stealth}] (0,15)--(5,15) node[midway,above]{$5$\,cm};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\beta\cong44^\circ$
+\end{rep}
+\begin{cor}
+$V=\frac{\pi\cdot5^2\cdot h}{3}=328\Rightarrow h=\frac{3\cdot328}{25\pi}\cong12{,}53$\,cm.
+$\tan\left(\frac\beta2\right)=\frac{5}{12{,}53}\Rightarrow\beta\cong43{,}5^\circ$, soit environ $44^\circ$ au degré près.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.62\linewidth}
+La figure représente l'écran d'un jeu vidéo d'arcade dans lequel des canards se déplacent de $A$ vers $B$ à la
+vitesse de $7$\,cm/s. Des balles tirées depuis le point $O$ (situé à la verticale de $A$) se déplacent à
+$25$\,cm/s. Si un joueur tire dès qu'un canard apparaît au point $A$, quel devrait être l'angle de tir
+$\varphi$ (mesuré depuis la verticale) pour atteindre la cible du premier coup ?
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-031}\begin{tikzpicture}[scale=0.7,font=\small]
+  \fill[black!85] (-0.5,-0.4) rectangle (3.6,4.3);
+  \coordinate (O) at (0,0); \coordinate (A) at (0,3.8); \coordinate (D) at (1.1,3.8);
+  \draw[yellow,thick] (A)--(3.2,3.8); \draw[white,dashed] (O)--(A); \draw[white,-{Stealth}] (O)--(D);
+  \angmark{D}{O}{A}{9mm}{\color{white}$\varphi$}
+  \fill[white] (O) circle (2pt) node[below right]{\color{white}$O$}; \node[above] at (A) {\color{white}$A$}; \node[above] at (3.2,3.8) {\color{white}$B$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\varphi\cong16{,}26^\circ$
+\end{rep}
+\begin{cor}
+Si la balle atteint le canard après $t$ secondes, elle a parcouru $25t$ (hypoténuse) et le canard $7t$ (côté opposé à $\varphi$) :
+$\sin(\varphi)=\frac{7t}{25t}=0{,}28\Rightarrow\varphi\cong16{,}26^\circ$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Les dimensions d'une boîte rectangulaire sont $20\,\text{cm}\times15\,\text{cm}\times10\,\text{cm}$. Calculer
+l'angle $\theta$ entre une diagonale de la base et la diagonale de la boîte, comme le montre la figure.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-032}\begin{tikzpicture}[scale=0.15,font=\small,x={(1cm,0)},y={(0.45cm,0.35cm)},z={(0,1cm)}]
+  \coordinate (A) at (0,0,0); \coordinate (B) at (20,0,0); \coordinate (C) at (20,15,0); \coordinate (D) at (0,15,0);
+  \coordinate (G) at (20,15,10);
+  \draw[dashed] (A)--(D)--(C); \draw[dashed] (D)--(0,15,10);
+  \draw (A)--(B)--(C)--(20,15,10)--(0,15,10)--(0,0,10)--cycle; \draw (B)--(20,0,10)--(0,0,10); \draw (20,0,10)--(20,15,10);
+  \draw[magenta,thick] (A)--(C); \draw[magenta,thick] (A)--(G);
+  \angmark{C}{A}{G}{9mm}{$\theta$}
+  \node[below] at (10,0,0) {$20$\,cm}; \node[below right] at (20,7.5,0) {$15$\,cm}; \node[right] at (20,15,5) {$10$\,cm};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\theta\cong21{,}8^\circ$
+\end{rep}
+\begin{cor}
+Diagonale de la base : $\sqrt{20^2+15^2}=25$\,cm ; $\tan(\theta)=\frac{10}{25}\Rightarrow\theta\cong21{,}80^\circ$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Soit $ABC$ le triangle tel que l'angle $\widehat{BAD}$ vaut $60^\circ$, $AB=8$, $CD=11$ et $[BD]\perp[AC]$.
+Calculer $BC$ et $\gamma$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-033}\begin{tikzpicture}[scale=0.3,font=\small]
+  \coordinate (C) at (0,0); \coordinate (D) at (11,0); \coordinate (A) at (15,0); \coordinate (B) at (11,6.93);
+  \draw (C)--(A)--(B)--cycle; \draw[dashed] (B)--(D); \droit{A}{D}{B}
+  \angmark{B}{A}{D}{6mm}{$60^\circ$} \angmark{C}{B}{D}{8mm}{$\gamma$}
+  \node[left] at (C) {$C$}; \node[below] at (D) {$D$}; \node[right] at (A) {$A$}; \node[above] at (B) {$B$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$BC=13$ ; $\gamma\cong57{,}80^\circ$
+\end{rep}
+\begin{cor}
+Dans le triangle $ABD$ : $BD=8\sin(60^\circ)=4\sqrt3\cong6{,}93$. Dans le triangle $BCD$ :
+$\tan(\gamma)=\frac{CD}{BD}=\frac{11}{6{,}93}\Rightarrow\gamma\cong57{,}80^\circ$ et $BC=\frac{CD}{\sin(\gamma)}=13$ (ou par Pythagore : $\sqrt{121+48}=13$).
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Un triangle $ABC$ isocèle en $A$, de base $BC=48$\,cm, est inscrit dans un cercle de rayon $25$\,cm.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Faire un dessin.
+  \item Trouver la longueur des côtés égaux de ce triangle sans utiliser le théorème de Pythagore.
+  \item Calculer l'aire du secteur de disque défini par l'angle $\widehat{BOC}$, où $O$ est le centre du disque.
+\end{enumerate}
+\textit{Remarque : il y a deux solutions.}
+
+\begin{rep}
+b) $AB=AC=40$\,cm ou $AB=AC=30$\,cm\quad c) $\cong804{,}4$\,cm$^2$ (ou $\cong1159{,}1$\,cm$^2$ pour le grand secteur)
+\end{rep}
+\begin{cor}
+\textbf{b)} Soit $H$ le milieu de $[BC]$. Dans le triangle rectangle $OBH$ : $\sin(\widehat{BOH})=\frac{24}{25}\Rightarrow\widehat{BOH}\cong73{,}74^\circ$,
+donc $\widehat{BOC}\cong147{,}48^\circ$.\\
+1\textsuperscript{re} solution ($A$ et $O$ du même côté de $(BC)$) : l'angle inscrit $\widehat{BAC}=\frac12\widehat{BOC}\cong73{,}74^\circ$, donc
+$\widehat{BAH}\cong36{,}87^\circ$ et $AB=\frac{BH}{\sin(36{,}87^\circ)}=\frac{24}{0{,}6}=40$\,cm.\\
+2\textsuperscript{e} solution ($A$ de l'autre côté) : $\widehat{BAC}=180^\circ-73{,}74^\circ=106{,}26^\circ$ (corollaire 3), $\widehat{BAH}\cong53{,}13^\circ$ et
+$AB=\frac{24}{\sin(53{,}13^\circ)}=30$\,cm.\\
+\textbf{c)} $S=\frac{147{,}48}{360}\pi\cdot25^2\cong804{,}4$\,cm$^2$ (le grand secteur, d'angle $212{,}52^\circ$, a une aire $\cong1159{,}1$\,cm$^2$).
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Calculer les angles et longueurs du triangle suivant.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-034}\begin{tikzpicture}[scale=0.35,font=\small]
+  \coordinate (A) at (0,0); \coordinate (B) at (10.43,0); \coordinate (C) at (5.84,3.86);
+  \draw (A)--(B)--(C)--cycle;
+  \angmark{B}{A}{C}{6mm}{$\alpha$} \angmark{C}{B}{A}{6mm}{$40^\circ$} \angmark{A}{C}{B}{4mm}{$\gamma$}
+  \node[above left] at (2.9,1.9) {$7$\,cm}; \node[above right] at (8.1,1.9) {$6$\,cm}; \node[below] at (5.2,0) {$c$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\alpha\cong33{,}47^\circ$ ; $\gamma\cong106{,}53^\circ$ ; $c\cong10{,}43$\,cm
+\end{rep}
+\begin{cor}
+On abaisse la hauteur $h$ issue du sommet de l'angle $\gamma$ : $h=6\sin(40^\circ)\cong3{,}86$\,cm.
+$\sin(\alpha)=\frac h7\Rightarrow\alpha\cong33{,}47^\circ$ ; $\gamma=180^\circ-40^\circ-\alpha\cong106{,}53^\circ$.
+$c=\sqrt{7^2-h^2}+\sqrt{6^2-h^2}\cong5{,}84+4{,}60=10{,}43$\,cm.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\ifma
+\exercice[*] \textbf{Aires de polygones}\par
+\begin{minipage}[t]{0.6\linewidth}
+Considérons un triangle quelconque $ABC$. Appelons $h_a$, $h_b$ et $h_c$ les longueurs des hauteurs issues des
+sommets $A$, $B$ et $C$.
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Démontrer que l'aire $\mathcal A$ du triangle quelconque vaut :
+  $\mathcal A=\dfrac{b\,c\sin(\alpha)}{2}=\dfrac{a\,c\sin(\beta)}{2}=\dfrac{a\,b\sin(\gamma)}{2}$ (voir table CRM).\\
+  Autrement dit : l'aire d'un triangle quelconque est égale au demi-produit de deux côtés par le sinus de l'angle
+  compris entre ces deux côtés.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-035}\begin{tikzpicture}[scale=0.75,font=\small]
+  \coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (C) at (3.4,2.8); \coordinate (H) at (3.4,0);
+  \draw (A)--(B)--(C)--cycle; \draw[dashed] (C)--(H) node[pos=0.6,left]{$h_c$}; \droit{B}{H}{C}
+  \angmark{B}{A}{C}{6mm}{$\alpha$} \angmark{C}{B}{A}{5mm}{$\beta$} \angmark{A}{C}{B}{5mm}{$\gamma$}
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (C) {$C$};
+  \node[below] at (2.5,0) {$c$}; \node[above left] at (1.7,1.4) {$b$}; \node[right] at (4.2,1.4) {$a$};
+\end{tikzpicture}
+\end{minipage}
+\begin{enumerate}[label=\alph*),start=2,itemsep=1mm]
+  \item Démontrer que l'aire du parallélogramme $ABCD$ de côtés $a$, $b$ et d'angle $\alpha$ vaut $\mathcal A=a\,b\sin(\alpha)$.
+  \item Démontrer que l'aire du losange $ABCD$ de côté $a$ et d'angle $\alpha$ vaut $\mathcal A=a^2\sin(\alpha)$.
+  \item Démontrer que l'aire du trapèze $ABCD$ (bases $a=AB$ et $c=CD$, côtés $d=AD$ et $b=BC$, angles $\alpha$ en $A$ et
+  $\beta$ en $B$) vaut $\mathcal A=\dfrac{(a+c)\,d\sin(\alpha)}{2}=\dfrac{(a+c)\,b\sin(\beta)}{2}$.
+  \item Démontrer que l'aire d'un polygone régulier vaut $\mathcal A=\frac12\,n\,r^2\sin(\alpha)=n\,\rho^2\tan\!\left(\frac\alpha2\right)$,
+  où $n$ est le nombre de côtés ($\alpha=\frac{360^\circ}{n}$), $\rho$ le rayon du cercle inscrit (apothème) et $r$ le rayon
+  du cercle circonscrit.
+\end{enumerate}
+
+\begin{rep}
+Démonstrations (voir corrigé).
+\end{rep}
+\begin{cor}
+\textbf{a)} $\mathcal A=\frac{c\cdot h_c}{2}$ et, dans le triangle rectangle de sommet $A$, $\sin(\alpha)=\frac{h_c}{b}\Rightarrow h_c=b\sin(\alpha)$ ; donc
+$\mathcal A=\frac{bc\sin(\alpha)}2$. Avec $h_c=a\sin(\beta)$ on obtient $\frac{ac\sin(\beta)}2$ ; avec la hauteur $h_a=b\sin(\gamma)$, $\frac{ab\sin(\gamma)}2$.
+(Si l'angle est obtus, on utilise $\sin(180^\circ-\alpha)=\sin(\alpha)$.)\\
+\textbf{b)} La diagonale $[BD]$ partage le parallélogramme en deux triangles isométriques d'aire $\frac{ab\sin(\alpha)}2$ : $\mathcal A=ab\sin(\alpha)$.\\
+\textbf{c)} Un losange est un parallélogramme de côtés $a$ et $a$ : $\mathcal A=a^2\sin(\alpha)$.\\
+\textbf{d)} La hauteur du trapèze vaut $h=d\sin(\alpha)=b\sin(\beta)$, et $\mathcal A=\frac{(a+c)h}{2}$.\\
+\textbf{e)} Le polygone est formé de $n$ triangles isocèles de côtés $r$, $r$ et d'angle au sommet $\alpha=\frac{360^\circ}n$ :
+$\mathcal A=n\cdot\frac{r^2\sin(\alpha)}2$. De plus, chacun de ces triangles a pour hauteur $\rho$ et pour demi-base $\rho\tan\left(\frac\alpha2\right)$,
+donc son aire vaut $\rho^2\tan\left(\frac\alpha2\right)$ et $\mathcal A=n\rho^2\tan\left(\frac\alpha2\right)$.\hfill$\square$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice[*] \textbf{Coordonnées géographiques}\par
+\begin{minipage}[t]{0.6\linewidth}
+Pour repérer un point sur le globe terrestre, on utilise deux mesures d'angle :
+\begin{itemize}[itemsep=0mm]
+  \item la \textbf{longitude} Est (E) ou Ouest (W), repérée par rapport au méridien de Greenwich ;
+  \item la \textbf{latitude} Nord (N) ou Sud (S), repérée par rapport à l'équateur.
+\end{itemize}
+On prendra $6370$\,km pour le rayon de la Terre.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-036}\begin{tikzpicture}[scale=1.1,font=\small]
+  \draw (0,0) circle (1.2); \draw[red] (0,0) ellipse (1.2 and 0.3);
+  \draw[green!50!black] (0,0.92) ellipse (0.77 and 0.19);
+  \coordinate (O) at (0,0); \coordinate (M) at (0.77,0.92); \coordinate (H) at (0,0.92); \coordinate (E) at (1.2,0);
+  \draw (O)--(M); \draw (H)--(M); \draw[dashed] (0,-1.2)--(0,1.2); \draw (O)--(E);
+  \angmark{E}{O}{M}{4mm}{\scriptsize$50^\circ$}
+  \fill (M) circle (1pt) node[above right]{$M$}; \node[above left] at (H) {$H$}; \node[left] at (O) {$O$};
+  \node[above] at (0,1.2) {N}; \node[below] at (0,-1.2) {S}; \node[right,font=\scriptsize] at (1.2,0) {équateur};
+\end{tikzpicture}
+\end{minipage}
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Un point $M$ de la surface de la Terre, assimilée à une sphère, est sur le parallèle de latitude $50^\circ$\,N ;
+  $H$ est le centre du cercle correspondant à ce parallèle. Quelle est la longueur du rayon $[HM]$ de ce parallèle ?
+  Quelle est la longueur de ce parallèle ?
+  \item Un point $A$ a pour latitude $60^\circ$\,N. Quel est le rayon $r$ du parallèle passant par $A$ et la longueur de ce parallèle ?
+  \item Oslo (Norvège) et Saint-Pétersbourg (Russie) ont pour coordonnées géographiques respectivement $11^\circ$\,E,
+  $60^\circ$\,N et $20^\circ$\,E, $60^\circ$\,N. Quelle est la distance à la surface de la Terre entre ces deux villes en restant
+  sur le parallèle $60^\circ$\,N ?
+\end{enumerate}
+
+\begin{rep}
+a) $HM\cong4094{,}6$\,km ; longueur $\cong25\,727$\,km\quad b) $r=3185$\,km ; longueur $\cong20\,012$\,km\quad c) $\cong500{,}3$\,km
+\end{rep}
+\begin{cor}
+\textbf{a)} Dans le triangle $OHM$ rectangle en $H$, $\widehat{OMH}=50^\circ$ (angles alternes-internes) :
+$HM=6370\cos(50^\circ)\cong4094{,}6$\,km ; longueur du parallèle $=2\pi\cdot HM\cong25\,727$\,km.\\
+\textbf{b)} $r=6370\cos(60^\circ)=3185$\,km ; longueur $=2\pi\cdot3185\cong20\,012$\,km.\\
+\textbf{c)} Écart de longitude : $20^\circ-11^\circ=9^\circ$ ; $d=\frac{9}{360}\cdot2\pi\cdot3185\cong500{,}3$\,km.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice[*]
+\begin{minipage}[t]{0.6\linewidth}
+On désire ranger trois boules de même rayon $r$ dans une boîte.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Cette boîte peut-elle être carrée ? Justifier.
+  \item Donner les dimensions de cette boîte (rectangulaire) en fonction du rayon $r$.
+  \item Donner les dimensions de la boîte en forme de triangle équilatéral en fonction du rayon $r$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-037}\begin{tikzpicture}[scale=0.4]
+  \draw (-2,-1) rectangle (2,2.732);
+  \foreach \c in {(-1,0),(1,0),(0,1.732)} \draw[fill=gray!40] \c circle (1);
+  \begin{scope}[xshift=5.2cm,yshift=-1cm]
+  \draw (-2.732,0)--(2.732,0)--(0,4.732)--cycle;
+  \foreach \c in {(-1,1),(1,1),(0,2.732)} \draw[fill=gray!40] \c circle (1);
+  \end{scope}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) non\quad b) $4r\times(2+\sqrt3)r$\quad c) côté $2(1+\sqrt3)r$
+\end{rep}
+\begin{cor}
+\textbf{a)} Deux boules côte à côte imposent une largeur $x=4r$. Les centres des trois boules forment un triangle équilatéral de côté $2r$, de
+hauteur $U=\sqrt{(2r)^2-r^2}=\sqrt3\,r$ ; la hauteur de la boîte vaut $y=2r+\sqrt3\,r\cong3{,}73r<4r$ : la boîte ne peut pas être carrée
+(il faudrait $x=y$).\\
+\textbf{b)} $4r$ sur $(2+\sqrt3)r$.\\
+\textbf{c)} Près d'un sommet, le centre de la boule est sur la bissectrice ; la distance du sommet au point de contact sur un côté vérifie
+$\tan(30^\circ)=\frac rx\Rightarrow x=\sqrt3\,r$. Le côté vaut $c=x+2r+x=2r(1+\sqrt3)$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice[*]
+\begin{minipage}[t]{0.55\linewidth}
+En observant le sommet $T$ d'une montagne à partir d'un point $P$ au sud de la montagne, l'angle d'élévation est
+$\alpha$. L'observation à partir d'un point $Q$, situé à $d$\,km à l'est de $P$, donne un angle d'élévation $\beta$.
+On note $R$ le pied de la verticale issue de $T$ ; $R$ est au nord de $P$.
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Montrer que la hauteur $h$ de la montagne est donnée par $h=\dfrac{d}{\sqrt{\dfrac{1}{\sin^2(\beta)}-\dfrac{1}{\sin^2(\alpha)}}}$.
+  \item Si $d=16$\,km, $\alpha=20^\circ$ et $\beta=10^\circ$, calculer la hauteur $h$ de la montagne en mètres.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-038}\begin{tikzpicture}[scale=0.75,font=\small]
+  \coordinate (P) at (0,0); \coordinate (Q) at (4,0); \coordinate (R) at (1.2,1.6); \coordinate (T) at (1.2,4.2);
+  \draw (P)--(Q)--(R)--cycle; \draw (T)--(P); \draw (T)--(Q); \draw[dashed] (T)--(R) node[pos=0.5,right]{$h$};
+  \droit{Q}{P}{R}
+  \angmark{R}{P}{T}{6mm}{$\alpha$} \angmark{T}{Q}{R}{9mm}{$\beta$}
+  \node[below left] at (P) {$P$}; \node[below right] at (Q) {$Q$}; \node[right] at (R) {$R$}; \node[above] at (T) {$T$};
+  \node[below] at (2,0) {$d$}; \node[left] at (0.6,2.1) {$x$}; \node[right] at (2.8,2.2) {$y$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+b) $h\cong3225$\,m
+\end{rep}
+\begin{cor}
+\textbf{a)} $\sin(\alpha)=\frac hx\Rightarrow x=\frac{h}{\sin(\alpha)}$ et $\sin(\beta)=\frac hy\Rightarrow y=\frac h{\sin(\beta)}$
+(triangles $PTR$ et $QTR$ rectangles en $R$). Le triangle $PRQ$ est rectangle en $P$ ; or $PR^2=x^2-h^2$ et $QR^2=y^2-h^2$, donc
+$d^2=QR^2-PR^2=y^2-x^2=h^2\left(\frac1{\sin^2(\beta)}-\frac1{\sin^2(\alpha)}\right)$, d'où
+$h=\dfrac{d}{\sqrt{\frac1{\sin^2(\beta)}-\frac1{\sin^2(\alpha)}}}$.\hfill$\square$\\
+\textbf{b)} $h=\dfrac{16}{\sqrt{\frac1{\sin^2(10^\circ)}-\frac1{\sin^2(20^\circ)}}}\cong3{,}225$\,km $\cong3225$\,m.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice[*]
+\begin{minipage}[t]{0.6\linewidth}
+Un satellite de communication est sur une orbite équatoriale à une altitude $a=35\,700$\,km ; sa vitesse est alors
+identique à la vitesse de rotation de la Terre : pour un observateur situé sur l'équateur, le satellite paraît
+stationnaire ; on dit que son orbite est \emph{synchrone}. On note $\theta$ l'angle au centre de la Terre qui
+délimite la zone desservie (voir figure).
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item En posant $R=6400$\,km pour le rayon de la Terre, déterminer quel pourcentage de l'équateur est à portée de
+  signal de ce satellite.
+  \item Trois satellites sont disposés à distances égales sur des orbites équatoriales synchrones. Utiliser la valeur
+  de $\theta$ obtenue en a) pour expliquer pourquoi tout point de l'équateur est à portée de signal d'au moins un des
+  trois satellites.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-039}\begin{tikzpicture}[scale=0.42,font=\small]
+  \coordinate (O) at (0,0); \coordinate (S) at (0,6.6); \coordinate (T1) at (81.25:1) ;
+  \fill[blue!20] (O) circle (1); \draw (O) circle (1);
+  \coordinate (U) at (8.7:1); \coordinate (V) at (171.3:1);
+  \fill[yellow!60] (S)--(U)--(V)--cycle; \draw (S)--(U); \draw (S)--(V);
+  \draw (O)--(U); \draw (O)--(V); \draw[dashed] (O)--(S) node[pos=0.6,right]{$a$};
+  \angmark{U}{O}{V}{2.5mm}{}
+  \node[right] at (1.1,0.6) {$\theta$}; \node[below] at (0,-1) {$R$};
+  \fill (S) circle (4pt);
+\end{tikzpicture}
+\end{minipage}
+\par
+La portion de surface terrestre couverte par un satellite est une calotte sphérique de hauteur $d$ dont l'aire vaut
+$\mathcal A=2\pi Rd$.
+\begin{enumerate}[label=\alph*),start=3,itemsep=0.5mm]
+  \item Exprimer $d$ en fonction de $R$ et $\theta$.
+  \item Estimer le pourcentage de la surface de la Terre qu'un seul satellite sur une orbite équatoriale synchrone peut couvrir.
+\end{enumerate}
+
+\begin{rep}
+a) $\theta\cong162{,}5^\circ$, soit $\cong45\,\%$\quad b) $\theta>120^\circ$\quad c) $d=R\left(1-\cos\frac\theta2\right)$\quad d) $\cong42{,}4\,\%$
+\end{rep}
+\begin{cor}
+\textbf{a)} Les rayons du signal sont tangents à la Terre : $\cos\left(\frac\theta2\right)=\frac{R}{R+a}=\frac{6400}{42\,100}\Rightarrow\theta\cong162{,}51^\circ$ ;
+pourcentage de l'équateur : $\frac{162{,}51}{360}\cong45\,\%$.\\
+\textbf{b)} Trois satellites équidistants sont séparés de $120^\circ$ ; comme chacun couvre $162{,}5^\circ>120^\circ$, les zones se chevauchent et
+couvrent tout l'équateur.\\
+\textbf{c)} $\cos\left(\frac\theta2\right)=\frac{R-d}{R}\Rightarrow d=R\left(1-\cos\frac\theta2\right)$.\\
+\textbf{d)} $\frac{2\pi Rd}{4\pi R^2}=\frac{1-\cos(\theta/2)}{2}=\frac{1-0{,}152}{2}\cong42{,}4\,\%$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice[*]
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Un polygone régulier à $n$ côtés est inscrit dans un cercle de rayon $r$. Déterminer le périmètre et l'aire du
+  polygone régulier en fonction de $n$ et de $r$.
+  \item Une entreprise fabrique des colonnes en béton de $10$\,m de long. Ces colonnes ont une section circulaire de
+  diamètre $88$\,cm et sont creuses pour en diminuer la masse : le creux est un polygone régulier inscrit dans un cercle
+  de diamètre $56$\,cm (hexagone pour le modèle \emph{régulier}, carré pour le modèle \emph{fort}, triangle équilatéral pour
+  le modèle \emph{extra-fort}). Calculer le volume de béton pour couler une colonne de chaque modèle.
+  \begin{center}
+  \tikzsetnextfilename{trigo-040}\begin{tikzpicture}[scale=0.028,font=\small]
+    \foreach \n/\x/\lab in {6/0/Régulier,4/110/Fort,3/220/Extra-fort}{
+      \begin{scope}[xshift=\x cm]
+      \fill[gray!45] (0,0) circle (44); \draw (0,0) circle (44); \draw[dashed] (0,0) circle (28);
+      \fill[white,draw=black] (90:28) \foreach \k in {1,...,\n} {-- ({90+360/\n*\k}:28)} -- cycle;
+      \node at (0,-55) {\lab};
+      \end{scope}}
+    \draw[{Stealth}-{Stealth}] (-44,52)--(44,52) node[midway,above]{$88$\,cm};
+    \draw[{Stealth}-{Stealth}] (-52,-28)--(-52,28) node[midway,left]{$56$\,cm};
+  \end{tikzpicture}
+  \end{center}
+\end{enumerate}
+
+\begin{rep}
+a) $P=2nr\sin\left(\frac{180^\circ}n\right)$ ; $\mathcal A=\frac12nr^2\sin\left(\frac{360^\circ}n\right)$\quad b) $\cong4{,}05$\,m$^3$ ; $\cong4{,}51$\,m$^3$ ; $\cong5{,}06$\,m$^3$
+\end{rep}
+\begin{cor}
+\textbf{a)} Chaque côté est vu du centre sous $\frac{360^\circ}n$ : $c=2r\sin\left(\frac{180^\circ}n\right)$ et l'apothème vaut $r\cos\left(\frac{180^\circ}n\right)$.
+$P=2nr\sin\left(\frac{180^\circ}n\right)$ ; $\mathcal A=nr^2\sin\left(\frac{180^\circ}n\right)\cos\left(\frac{180^\circ}n\right)=\frac12nr^2\sin\left(\frac{360^\circ}n\right)$.
+(Quand $n\to\infty$, on retrouve $2\pi r$ et $\pi r^2$.)\\
+\textbf{b)} Section $=\pi\cdot44^2-\mathcal A_\text{polygone}$ (avec $r=28$\,cm), longueur $1000$\,cm :
+régulier ($n=6$) : $6082{,}1-2036{,}9\cong4045$\,cm$^2$, $V\cong4{,}05$\,m$^3$ ; fort ($n=4$) : $6082{,}1-1568=4514$\,cm$^2$, $V\cong4{,}51$\,m$^3$ ;
+extra-fort ($n=3$) : $6082{,}1-1018{,}5\cong5064$\,cm$^2$, $V\cong5{,}06$\,m$^3$.
+\end{cor}
+\else\addtocounter{exo}{6}\fi
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.58\linewidth}
+En observant le sommet d'un gratte-ciel depuis le sommet d'un bâtiment haut de $15$\,m, l'angle d'élévation est
+de $59^\circ$. Si on observe ce même sommet au niveau de la route, l'angle d'élévation est de $62^\circ$ (voir figure).
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Calculer la hauteur du gratte-ciel.
+  \item Y a-t-il d'autres moyens plus simples pour mesurer la hauteur du gratte-ciel ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-041}\begin{tikzpicture}[scale=0.03,font=\small]
+  \coordinate (O) at (0,0); \coordinate (P) at (0,15); \coordinate (G) at (69.3,0); \coordinate (S) at (69.3,130.3);
+  \coordinate (G2) at (69.3,15);
+  \draw (-15,0)--(95,0); \draw[fill=gray!20] (-12,0) rectangle (0,15); \draw[fill=gray!35] (69.3,0) rectangle (88,130.3);
+  \draw[dashed] (O)--(S); \draw[dashed] (P)--(S); \draw[dotted] (P)--(G2);
+  \angmark{G}{O}{S}{8mm}{\scriptsize$62^\circ$} \angmark{G2}{P}{S}{13mm}{\scriptsize$59^\circ$}
+  \node[left] at (-12,7.5) {$15$\,m};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $\cong130{,}3$\,m
+\end{rep}
+\begin{cor}
+\textbf{a)} Soit $x$ la distance horizontale et $h$ la hauteur : $\tan(62^\circ)=\frac hx$ et $\tan(59^\circ)=\frac{h-15}{x}$. Donc
+$x\tan(62^\circ)=x\tan(59^\circ)+15\Rightarrow x=\frac{15}{\tan(62^\circ)-\tan(59^\circ)}\cong69{,}3$\,m et $h=x\tan(62^\circ)\cong130{,}3$\,m.\\
+\textbf{b)} Par exemple : compter le nombre d'étages et multiplier par la hauteur d'un étage !
+\end{cor}
+
+%------------------------------------------------------------------------------
+\ifma
+\exercice[*] \textbf{Navigation}\par
+\begin{minipage}[t]{0.58\linewidth}
+Dans certains problèmes de navigation ou de topographie, la \textbf{position} d'un point $Q$ par rapport à un point $P$
+est spécifiée en indiquant :
+\begin{enumerate}[label=\arabic*),itemsep=0mm]
+  \item la mesure de l'angle aigu que le segment $[PQ]$ forme avec la ligne nord-sud passant par $P$ ;
+  \item si $Q$ est au nord ou au sud, et à l'est ou à l'ouest de $P$.
+\end{enumerate}
+\textbf{Exemple :} la position du point $Q_1$ par rapport au point $P$ est à $25^\circ$ au nord-est. Notation : N\,$25^\circ$\,E.\par
+\textbf{Remarques :} les caractères N ou S sont toujours écrits à gauche de l'angle et W ou E à droite. Par convention,
+la valeur de l'angle est donnée en degrés, minutes, secondes : $1^\circ=60'$ et $1'=60''$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-042}\begin{tikzpicture}[scale=1,font=\small]
+  \coordinate (P) at (0,0);
+  \draw (-2,0) node[left]{W}--(2,0) node[right]{E}; \draw (0,-2) node[below]{S}--(0,2) node[above]{N};
+  \coordinate (N) at (0,1); \coordinate (S) at (0,-1);
+  \coordinate (Q1) at (65:1.8); \draw[magenta,thick] (P)--(Q1) node[above]{$Q_1$}; \angmark{Q1}{P}{N}{6mm}{\scriptsize$25^\circ$}
+  \coordinate (Q2) at (160:1.8); \draw[magenta,thick] (P)--(Q2) node[left]{$Q_2$}; \angmark{N}{P}{Q2}{4mm}{\scriptsize$70^\circ$}
+  \coordinate (Q3) at (230:1.8); \draw[magenta,thick] (P)--(Q3) node[below left]{$Q_3$}; \angmark{Q3}{P}{S}{6mm}{\scriptsize$40^\circ$}
+  \coordinate (Q4) at (325:1.8); \draw[magenta,thick] (P)--(Q4) node[below right]{$Q_4$}; \angmark{S}{P}{Q4}{8mm}{\scriptsize$55^\circ$}
+  \node[magenta,font=\scriptsize] at (1.3,1.9) {N\,$25^\circ$\,E}; \node[magenta,font=\scriptsize] at (-1.5,0.9) {N\,$70^\circ$\,W};
+  \node[magenta,font=\scriptsize] at (-1.3,-1.9) {S\,$40^\circ$\,W}; \node[magenta,font=\scriptsize] at (1.5,-1.6) {S\,$55^\circ$\,E};
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{Conversion degrés décimaux $\leftrightarrow$ degrés/minutes/secondes.} Si $x$ est exprimé en degrés, $y$ en
+minutes et $z$ en secondes, on a les relations de proportionnalité $\dfrac{x^\circ}{1^\circ}=\dfrac{y'}{60'}$ et
+$\dfrac{y'}{1'}=\dfrac{z''}{60''}$. Exemples :
+\begin{itemize}[itemsep=0mm]
+  \item $\alpha=135{,}42^\circ$ : $0{,}42^\circ=0{,}42\cdot60'=25{,}2'$ et $0{,}2'=0{,}2\cdot60''=12''$, donc $\alpha=135^\circ25'12''$ ;
+  \item $\alpha=135^\circ25'12''$ : $12''=\frac{12}{60}{}'=0{,}2'$ et $25{,}2'=\frac{25{,}2}{60}{}^\circ=0{,}42^\circ$, donc $\alpha=135{,}42^\circ$.
+\end{itemize}
+
+\begin{enumerate}[label=\textbf{Énoncé \alph*)},leftmargin=0pt,itemindent=*,itemsep=1.5mm]
+  \item \begin{minipage}[t]{0.58\linewidth}
+  a) Déterminer la position de $A$, $B$, $C$ et $D$ par rapport à $P$.\\
+  b) Déterminer la position de $P$ par rapport à chacun des points $A$, $B$, $C$ et $D$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}
+  \vspace{0pt}\centering
+  \tikzsetnextfilename{trigo-043}\begin{tikzpicture}[scale=0.8,font=\small]
+    \coordinate (P) at (0,0); \coordinate (N) at (0,1); \coordinate (S) at (0,-1); \coordinate (W) at (-1,0); \coordinate (E) at (1,0);
+    \draw (-2,0) node[left]{W}--(2,0) node[right]{E}; \draw (0,-2) node[below]{S}--(0,2) node[above]{N};
+    \coordinate (A) at (20:1.9); \coordinate (B) at (130:1.9); \coordinate (C) at (255:1.9); \coordinate (D) at (295:1.9);
+    \foreach \p in {A,B,C,D} {\draw[cyan!70!black,thick] (P)--(\p); \fill[cyan!70!black] (\p) circle (1.5pt);}
+    \node[above] at (A) {$A$}; \node[above] at (B) {$B$}; \node[below] at (C) {$C$}; \node[below right] at (D) {$D$};
+    \angmark{E}{P}{A}{8mm}{\scriptsize$20^\circ$} \angmark{N}{P}{B}{6mm}{\scriptsize$40^\circ$}
+    \angmark{W}{P}{C}{5mm}{\scriptsize$75^\circ$} \angmark{S}{P}{D}{9mm}{\scriptsize$25^\circ$}
+    \node[below right] at (P) {$P$};
+  \end{tikzpicture}
+  \end{minipage}
+  \item Trois navires sont situés comme suit : $A$ se trouve à $325$\,km droit au nord de $C$ ; $B$ se trouve droit à l'est de $C$ ;
+  l'angle en $A$ du triangle $ABC$ est de $59{,}36^\circ$.\\
+  a) Représenter la situation à l'aide d'un dessin. b) Quelle est la position de $B$ par rapport à $A$ ?
+  c) Quelle est la position de $A$ par rapport à $B$ ?
+  \item Trois navires sont situés comme suit : $A$ se trouve à $225$\,km à l'ouest de $C$ ; $B$ se trouve droit au sud de $C$ ;
+  la position de $B$ par rapport à $A$ est S\,$25^\circ10'$\,E.\\
+  a) Représenter la situation à l'aide d'un dessin. b) À quelle distance de $B$ se trouve $A$ ?
+  c) À quelle distance de $C$ se trouve $B$ ? d) Quelle est la position de $A$ par rapport à $B$ ?
+  \item Un bateau quitte le port à 13\,h\,00 et fait route dans la direction N\,$34^\circ$\,W à une vitesse de $38$\,km/h. Un autre
+  bateau quitte le port à 13\,h\,30 et fait route dans la direction N\,$56^\circ$\,E à une vitesse de $30$\,km/h.\\
+  a) Représenter la situation à l'aide d'un dessin. b) Quelle est la distance séparant les deux bateaux à 15\,h\,00 ?
+  \item Un bateau est à $125$\,km au nord de la côte. On lui annonce un naufrage à N\,$13^\circ$\,W par rapport à la côte (point
+  de la côte situé droit au sud du bateau). Il repère alors la catastrophe à S\,$77^\circ$\,W par rapport à sa position.\\
+  a) Représenter la situation à l'aide d'un dessin. b) Sachant que la vitesse du bateau est de $40$\,km/h, au bout de combien
+  de temps pourra-t-il secourir les naufragés ? Réponse en heures, minutes, secondes.
+\end{enumerate}
+
+\begin{rep}
+a) a) $A$ : N\,$70^\circ$\,E ; $B$ : N\,$40^\circ$\,W ; $C$ : S\,$15^\circ$\,W ; $D$ : S\,$25^\circ$\,E\quad
+b) S\,$70^\circ$\,W ; S\,$40^\circ$\,E ; N\,$15^\circ$\,E ; N\,$25^\circ$\,W\\
+b) S\,$59^\circ21'36''$\,E ; N\,$59^\circ21'36''$\,W\quad c) $AB\cong529{,}2$\,km ; $BC\cong479{,}0$\,km ; N\,$25^\circ10'$\,W\quad
+d) $\cong88{,}32$\,km\quad e) $\cong42$\,min\,$10$\,s
+\end{rep}
+\begin{cor}
+\textbf{Énoncé a)} a) $A$ : N\,$70^\circ$\,E ; $B$ : N\,$40^\circ$\,W ; $C$ : S\,$15^\circ$\,W ; $D$ : S\,$25^\circ$\,E.
+b) $P$ par rapport à $A$ : S\,$70^\circ$\,W ; à $B$ : S\,$40^\circ$\,E ; à $C$ : N\,$15^\circ$\,E ; à $D$ : N\,$25^\circ$\,W.\\
+\textbf{Énoncé b)} $59{,}36^\circ=59^\circ21'36''$. b) $B$ par rapport à $A$ : S\,$59^\circ21'36''$\,E ; c) $A$ par rapport à $B$ : N\,$59^\circ21'36''$\,W.\\
+\textbf{Énoncé c)} $25^\circ10'\cong25{,}17^\circ$ : c'est l'angle en $B$ du triangle $ABC$ rectangle en $C$.
+b) $\sin(25{,}17^\circ)=\frac{225}{AB}\Rightarrow AB\cong529{,}2$\,km ; c) $\tan(25{,}17^\circ)=\frac{225}{BC}\Rightarrow BC\cong479{,}0$\,km ;
+d) $A$ par rapport à $B$ : N\,$25^\circ10'$\,W.\\
+\textbf{Énoncé d)} Les deux routes forment un angle de $34^\circ+56^\circ=90^\circ$. À 15\,h\,00 : $38\cdot2=76$\,km et $30\cdot1{,}5=45$\,km ;
+distance $=\sqrt{76^2+45^2}\cong88{,}32$\,km.\\
+\textbf{Énoncé e)} Soit $C$ le point de la côte, $B$ le bateau et $A$ le naufrage : $\widehat{C}=13^\circ$, $\widehat{B}=77^\circ$, donc
+$\widehat A=90^\circ$. $AB=125\sin(13^\circ)\cong28{,}12$\,km ; $t=\frac{28{,}12}{40}\cong0{,}703$\,h $\cong42$\,min\,$10$\,s.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice[*] \textbf{Coordonnées polaires}\par
+\begin{minipage}[t]{0.6\linewidth}
+Dans un plan muni d'un système d'axes, un point $P$ est repéré par son abscisse $x$ et son ordonnée $y$ : ce sont les
+\textbf{coordonnées cartésiennes} de $P$. Chaque point $P$ est aussi situé à une distance $r$ de l'origine, sur une demi-droite
+faisant un angle $\varphi$ avec l'axe horizontal : $r$ et $\varphi$ sont les \textbf{coordonnées polaires} de $P$.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Exprimer $x$ et $y$ en fonction de $r$ et $\varphi$.
+  \item Exprimer $r$ et $\varphi$ en fonction de $x$ et $y$.
+  \item Calculer les coordonnées polaires et cartésiennes des sommets $H_i$ (carré de côté $10$ centré en $O$) et $N_i$
+  (hexagone régulier de côté $7$ centré en $O$). Réponses en valeurs exactes.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-044}\begin{tikzpicture}[scale=0.8,font=\small]
+  \draw[-{Stealth}] (-0.3,0)--(3.5,0) node[below]{$x$}; \draw[-{Stealth}] (0,-0.3)--(0,2.4) node[left]{$y$};
+  \coordinate (O) at (0,0); \coordinate (P) at (3,1.8); \coordinate (X) at (3,0);
+  \draw (O)--(P) node[midway,above left]{$r$}; \draw[dashed] (P)--(3,0); \draw[dashed] (P)--(0,1.8);
+  \angmark{X}{O}{P}{8mm}{$\varphi$} \fill (P) circle (1.5pt) node[above right]{$P$};
+  \node[below left] at (O) {$0$};
+\end{tikzpicture}\\[2mm]
+\tikzsetnextfilename{trigo-045}\begin{tikzpicture}[scale=0.11,font=\scriptsize]
+  \draw[-{Stealth}] (-8,0)--(8,0); \draw[-{Stealth}] (0,-8)--(0,8);
+  \draw (5,5)--(-5,5)--(-5,-5)--(5,-5)--cycle;
+  \node[above right] at (5,5) {$H_1$}; \node[above left] at (-5,5) {$H_2$}; \node[below left] at (-5,-5) {$H_3$}; \node[below right] at (5,-5) {$H_4$};
+  \begin{scope}[xshift=22cm]
+  \draw[-{Stealth}] (-9,0)--(9,0); \draw[-{Stealth}] (0,-8)--(0,8);
+  \draw (0:7) \foreach \k in {1,...,5} {--({60*\k}:7)}--cycle;
+  \foreach \k in {1,...,6} \node at ({60*(\k-1)}:8.6) {$N_{\k}$};
+  \end{scope}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $x=r\cos\varphi$, $y=r\sin\varphi$\quad b) $r=\sqrt{x^2+y^2}$, $\tan\varphi=\frac yx$\quad c) voir corrigé
+\end{rep}
+\begin{cor}
+\textbf{a)} $x=r\cos(\varphi)$ ; $y=r\sin(\varphi)$.\quad \textbf{b)} $r=\sqrt{x^2+y^2}$ (Pythagore) ; $\tan(\varphi)=\frac yx$, donc
+$\varphi=\tan^{-1}\left(\frac yx\right)$ ou $\varphi=\tan^{-1}\left(\frac yx\right)+180^\circ$ selon le quadrant.\\
+\textbf{c)} Carré : $H_1(5;5)$, $H_2(-5;5)$, $H_3(-5;-5)$, $H_4(5;-5)$ ; en polaires $r=5\sqrt2$ et $\varphi=45^\circ$, $135^\circ$, $225^\circ$, $315^\circ$.\\
+Hexagone : $r=7$ et $\varphi=0^\circ,60^\circ,\ldots,300^\circ$ ; $N_1(7;0)$, $N_2\left(\frac72;\frac{7\sqrt3}2\right)$, $N_3\left(-\frac72;\frac{7\sqrt3}2\right)$,
+$N_4(-7;0)$, $N_5\left(-\frac72;-\frac{7\sqrt3}2\right)$, $N_6\left(\frac72;-\frac{7\sqrt3}2\right)$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice[*] \textbf{Plan incliné}\par
+\begin{minipage}[t]{0.6\linewidth}
+Un bloc de masse $m$\,kg (force de pesanteur $F_p=m\cdot g\cong m\cdot10$\,N) repose sur un plan incliné de $\alpha$ degrés.
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Déterminer l'intensité $F_1$ de la force tendant à déplacer le bloc selon le plan incliné ainsi que l'intensité $F_2$
+  de la force exercée par le bloc sur le plan incliné, en fonction de $m$ et $\alpha$.
+  \item Déterminer l'angle d'inclinaison $\alpha$ en fonction de $m$ et de $F_1$.
+  \item Déterminer l'angle d'inclinaison $\alpha$ en fonction de $m$ et de $F_2$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-046}\begin{tikzpicture}[scale=0.9,font=\small]
+  \coordinate (O) at (0,0); \coordinate (E) at (4,0); \coordinate (T) at (4,2.3);
+  \draw (O)--(E)--(T)--cycle; \angmark{E}{O}{T}{8mm}{$\alpha$}
+  \begin{scope}[shift={(2.2,1.265)},rotate=29.9]
+    \draw[fill=gray!40] (-0.4,0) rectangle (0.4,0.6); \node at (0,0.3) {$m$};
+    \coordinate (G) at (0,0.3);
+  \end{scope}
+  \draw[-{Stealth},thick] (G)--++(0,-1.5) node[below]{$F_p$};
+  \draw[-{Stealth},thick] (G)--++(209.9:0.75) node[above left]{$F_1$};
+  \draw[-{Stealth},thick] (G)--++(-60.1:1.3) node[right]{$F_2$};
+\end{tikzpicture}
+\end{minipage}
+\begin{enumerate}[label=\alph*),start=4,itemsep=0.5mm]
+  \item Sur le site de Stonehenge (Angleterre), il a fallu un groupe de $550$ personnes pour tirer un bloc de pierre de
+  $49\,500$\,kg sur une rampe inclinée à $9^\circ$. En ignorant le frottement, calculer la force minimale à fournir par personne.
+  \item On considère un bloc de $100$\,g sur un plan incliné. Quel angle d'inclinaison $\alpha$ doit-on donner au plan si on
+  veut que l'intensité $F_1$ soit de $0{,}5$\,N ?
+\end{enumerate}
+
+\begin{rep}
+a) $F_1=mg\sin\alpha$, $F_2=mg\cos\alpha$\quad b) $\alpha=\sin^{-1}\frac{F_1}{mg}$\quad c) $\alpha=\cos^{-1}\frac{F_2}{mg}$\quad d) $\cong140{,}8$\,N\quad e) $30^\circ$
+\end{rep}
+\begin{cor}
+\textbf{a)} Le triangle des forces a un angle $\alpha$ (angles à côtés perpendiculaires) : $F_1=F_p\sin(\alpha)=mg\sin(\alpha)$ ; $F_2=mg\cos(\alpha)$.\\
+\textbf{b)} $\alpha=\sin^{-1}\left(\frac{F_1}{mg}\right)$.\quad \textbf{c)} $\alpha=\cos^{-1}\left(\frac{F_2}{mg}\right)$.\\
+\textbf{d)} $F_1=49\,500\cdot10\cdot\sin(9^\circ)\cong77\,435$\,N, soit $\frac{77\,435}{550}\cong140{,}8$\,N par personne (le poids d'environ $14$\,kg).\\
+\textbf{e)} $\alpha=\sin^{-1}\left(\frac{0{,}5}{0{,}1\cdot10}\right)=\sin^{-1}(0{,}5)=30^\circ$.
+\end{cor}
+\else\addtocounter{exo}{3}\fi
+%==============================================================================
+\section{Le cas des triangles quelconques}\label{sec:tri-quelc}
+%==============================================================================
+\providecommand{\triq}[1][1]{%
+\begin{tikzpicture}[scale=#1,font=\small]
+  \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (2.8,2.3);
+  \draw (A)--(B)--(C)--cycle;
+  \angmark{B}{A}{C}{6mm}{$\alpha$} \angmark{C}{B}{A}{5mm}{$\beta$} \angmark{A}{C}{B}{5mm}{$\gamma$}
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (C) {$C$};
+  \node[below] at (2,0) {$c$}; \node[above left] at (1.4,1.15) {$b$}; \node[right] at (3.4,1.15) {$a$};
+\end{tikzpicture}}
+\subsection{Le triangle quelconque}
+\begin{minipage}[t]{0.62\linewidth}
+En règle générale, le triangle sera de sommets $A$, $B$ et $C$, d'angles $\alpha$, $\beta$ et $\gamma$, et de côtés de
+longueurs $a$, $b$ et $c$. La longueur $a$ (resp. $b$ et $c$) sera toujours celle du côté opposé à $A$ (resp. $B$ et $C$),
+et l'angle $\alpha$ (resp. $\beta$ et $\gamma$) celui de sommet $A$ (resp. $B$ et $C$).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}
+\vspace{0pt}\centering\tikzsetnextfilename{trigo-047}\triq[0.8]
+\end{minipage}
+
+\subsubsection*{Que « faut-il » pour que le triangle soit bien construit ?}
+Pour bien définir un triangle, il faut connaître trois de ses grandeurs (mesures de côtés ou d'angles), comme dans les
+trois situations classiques suivantes :
+\begin{enumerate}[itemsep=0mm]
+  \item les longueurs des trois côtés sont données ($a$, $b$ et $c$), avec $a+b>c$ où $c$ est le plus grand côté ;
+  \item deux côtés et l'angle compris entre eux sont donnés ($b$, $c$ et $\alpha$) ;
+  \item un côté et les deux angles adjacents sont donnés ($\alpha$, $\beta$ et $c$).
+\end{enumerate}
+Dans ces trois cas, on peut construire le triangle de manière \textbf{unique}. Cependant, il existe des situations où la
+donnée de trois grandeurs ne suffit pas à déterminer un triangle de manière unique.
+
+\begin{minipage}[t]{0.55\linewidth}
+Par exemple, si l'on dispose d'un angle et de deux côtés dont l'un n'est pas adjacent à l'angle (on connaît $\alpha$, $a$
+et $c$), alors plusieurs possibilités peuvent apparaître :
+\begin{itemize}[itemsep=0mm]
+  \item aucune construction possible si $a$ est trop petit ($a<c\cdot\sin(\alpha)$) ;
+  \item deux constructions possibles (voir le croquis ci-contre) si $c\sin(\alpha)<a<c$ ;
+  \item une unique construction si le cercle de centre $B$ et de rayon $a$ est tangent à la droite $(AC)$, ou si $a\geq c$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-048}\begin{tikzpicture}[scale=0.9,font=\small]
+  \coordinate (A) at (0,0); \coordinate (B) at (3.5,0);
+  \draw (A)--(B); \draw (A)--(30:5.2);
+  \draw[gray] (B) circle (2.1);
+  \coordinate (C1) at (30:1.36); \coordinate (C2) at (30:4.70);
+  \draw[dashed] (B)--(C1); \draw[dashed] (B)--(C2);
+  \fill (C1) circle (1.3pt) node[above left]{$C'$}; \fill (C2) circle (1.3pt) node[above left]{$C$};
+  \angmark{B}{A}{C2}{7mm}{$\alpha$}
+  \node[below] at (A) {$A$}; \node[below] at (B) {$B$}; \node[below] at (1.75,0) {$c$};
+  \node[right] at ($(B)!0.5!(C2)$) {$a$}; \node[right] at ($(B)!0.5!(C1)$) {$a$};
+\end{tikzpicture}
+\end{minipage}
+
+%------------------------------------------------------------------------------
+\exercice
+Pour chacun des jeux de trois données ci-dessous, répondre aux questions suivantes :
+\begin{itemize}[itemsep=0mm]
+  \item Les trois données permettent-elles de construire au moins un triangle ?
+  \item Si oui, les trois données permettent-elles de construire un unique triangle ?
+\end{itemize}
+\begin{tabular}{@{}p{0.48\linewidth}p{0.48\linewidth}@{}}
+a) $a=70{,}24$ ; $b=82{,}12$ ; $\gamma=30{,}69^\circ$ & b) $a=20{,}46$ ; $\beta=58{,}25^\circ$ ; $\gamma=39{,}38^\circ$\\
+c) $a=41{,}94$ ; $b=33{,}92$ ; $c=107{,}26$ & d) $a=460{,}14$ ; $b=335{,}59$ ; $\beta=39{,}37^\circ$\\
+e) $a=60{,}44$ ; $b=93{,}83$ ; $c=37{,}85$ & f) $a=98{,}06$ ; $b=364{,}04$ ; $\beta=30{,}65^\circ$
+\end{tabular}
+
+\begin{rep}
+a) un unique triangle\quad b) un unique triangle\quad c) aucun triangle\quad d) deux triangles\quad e) un unique triangle\quad f) un unique triangle
+\end{rep}
+\begin{cor}
+\textbf{a)} Deux côtés et l'angle compris : un unique triangle.\quad \textbf{b)} Un côté et deux angles ($\beta+\gamma<180^\circ$) : un unique triangle.\\
+\textbf{c)} $a+b=75{,}86<c=107{,}26$ : aucun triangle.\\
+\textbf{d)} $\beta$ est opposé à $b$ : $a\sin(\beta)\cong291{,}9<b=335{,}59<a$ : deux triangles.\\
+\textbf{e)} $a+c=98{,}29>b=93{,}83$ (plus grand côté) : un unique triangle.\\
+\textbf{f)} $\beta$ est opposé à $b$ et $b>a$ : un unique triangle.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\subsection{Trigonométrie dans le triangle quelconque}
+\subsubsection*{Application classique}
+\begin{minipage}[t]{0.62\linewidth}
+La trigonométrie a été très utilisée pour résoudre des problèmes de cartographie. En effet, on peut \emph{trianguler}
+n'importe quelle surface polygonale, c'est-à-dire la décomposer en triangles. La carte d'un pays est décomposée en
+triangles dont les sommets sont matérialisés par des bornes.\par
+Le problème de cartographie est le suivant : nous connaissons la position de deux bornes et nous voulons calculer la
+position d'une troisième borne en utilisant les angles formés entre les deux bornes connues et la troisième.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-049}\begin{tikzpicture}[scale=0.55,font=\small]
+  \draw (0,0)--(2,2.5)--(4,1.5)--(3,-0.8)--cycle; \draw[dashed] (0,0)--(4,1.5); \draw (4,1.5)--(5.5,3)--(2,2.5);
+  \foreach \p in {(0,0),(2,2.5),(4,1.5),(3,-0.8),(5.5,3)} \fill \p circle (2.5pt);
+\end{tikzpicture}\\[2mm]
+\qrlien{https://youtu.be/fbqFWDyQK6s}
+\end{minipage}
+
+\subsubsection*{Fonctions trigonométriques pour des angles quelconques}
+On souhaite pouvoir définir les fonctions trigonométriques pour les angles d'un triangle quelconque. Le problème est
+que, si le triangle n'est pas rectangle, il peut y avoir un angle compris entre $90^\circ$ et $180^\circ$.\par
+\textbf{Question :} comment définir $\sin(\alpha)$, $\cos(\alpha)$ et $\tan(\alpha)$ pour $0^\circ\leq\alpha\leq180^\circ$ ?\par
+\textbf{Solution :} le cercle trigonométrique !
+
+\begin{minipage}[t]{0.55\linewidth}
+\begin{definition}
+On appelle \textbf{cercle trigonométrique}, ou \textbf{cercle unité}, le cercle de rayon $1$ centré à l'origine.
+\end{definition}
+\begin{remarque}
+On représente un angle dans le cercle trigonométrique en plaçant son sommet au centre du cercle et l'un de ses côtés sur
+la demi-droite $Ox$ positive. La mesure d'un angle peut alors être identifiée à un point du cercle trigonométrique.
+\end{remarque}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-050}\begin{tikzpicture}[scale=1.5,font=\scriptsize]
+  \draw[-{Stealth}] (-1.3,0)--(1.35,0) node[below]{$x$}; \draw[-{Stealth}] (0,-1.3)--(0,1.35) node[left]{$y$};
+  \draw (0,0) circle (1);
+  \foreach \a in {0,45,...,315} {\draw[gray] (0,0)--(\a:1); \fill (\a:1) circle (0.6pt); \node at (\a:1.17) {$\a^\circ$};}
+  \node[below left] at (0,0) {$0$}; \node[below right] at (1,0) {$1$}; \node[below left] at (-1,0) {$-1$};
+\end{tikzpicture}
+\end{minipage}
+
+\subsubsection*{$\sin(\alpha)$, $\cos(\alpha)$ et $\tan(\alpha)$ pour $0^\circ\leq\alpha\leq180^\circ$}
+\begin{minipage}[t]{0.52\linewidth}
+\begin{remarque}
+Si on place dans le cercle trigonométrique un triangle rectangle d'hypoténuse $1$ comme ci-contre, alors les coordonnées
+des points $P$ et $T$ sont $P\big(\cos(\alpha);\sin(\alpha)\big)$ et $T\big(1;\tan(\alpha)\big)$. En effet, si on note $P(a;b)$ et
+$T(1;t)$, on a $\sin(\alpha)=\frac b1$, $\cos(\alpha)=\frac a1$ et $\tan(\alpha)=\frac t1$.
+\end{remarque}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-051}\begin{tikzpicture}[scale=1.9,font=\scriptsize]
+  \draw[-{Stealth}] (-1.2,0)--(1.3,0) node[below]{$x$}; \draw[-{Stealth}] (0,-0.3)--(0,1.35) node[left]{$y$};
+  \draw (1,0) arc[start angle=0,end angle=180,radius=1];
+  \coordinate (O) at (0,0); \coordinate (P) at (40:1); \coordinate (T) at (1,0.839); \coordinate (X) at (1,0);
+  \draw (1,-0.2)--(1,1.2); \draw[thick] (O)--(T); \draw[dashed] (P)--(0.766,0); \draw[dashed] (P)--(0,0.643); \draw[dashed] (T)--(0,0.839);
+  \angmark{X}{O}{P}{5mm}{$\alpha$}
+  \fill (P) circle (0.8pt) node[above left]{$P$}; \fill (T) circle (0.8pt) node[right]{$T$};
+  \node[below] at (0.766,0) {$\cos(\alpha)$}; \node[left] at (0,0.62) {$\sin(\alpha)$}; \node[left] at (0,0.86) {$\tan(\alpha)$};
+  \node[below left] at (O) {$0$}; \node[below right] at (1,0) {$1$}; \node[below] at (-1,0) {$-1$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{definition}
+Soit $P$ le point d'intersection du cercle trigonométrique avec le second côté de l'angle $\alpha$, et $T$ le point
+d'intersection de la tangente au cercle au point $(1;0)$ avec la droite qui prolonge ce côté. Alors :
+\begin{enumerate}[label=\arabic*),itemsep=0mm]
+  \item le \textbf{cosinus} de l'angle $\alpha$, noté $\cos(\alpha)$, est la première coordonnée du point $P$ ;
+  \item le \textbf{sinus} de l'angle $\alpha$, noté $\sin(\alpha)$, est la deuxième coordonnée du point $P$ ;
+  \item la \textbf{tangente} de l'angle $\alpha$, notée $\tan(\alpha)$, est la deuxième coordonnée du point $T$.
+\end{enumerate}
+\end{definition}
+
+\begin{remarques}
+\begin{minipage}[t]{0.62\linewidth}
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Deux angles supplémentaires (de somme égale à $180^\circ$) ont le même sinus :
+  \[\sin(\alpha)=\sin(180^\circ-\alpha).\]
+  \item Si on a une équation trigonométrique avec $0^\circ\leq\alpha\leq180^\circ$ et $0<x<1$, alors elle a deux solutions :
+  \[\sin(\alpha)=x\ssi\alpha=\sin^{-1}(x)\ \text{ou}\ \alpha=180^\circ-\sin^{-1}(x).\]
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[scale=1.3,font=\scriptsize]
+  \draw[-{Stealth}] (-1.2,0)--(1.2,0); \draw[-{Stealth}] (0,-0.2)--(0,1.2);
+  \draw (1,0) arc[start angle=0,end angle=180,radius=1];
+  \coordinate (O) at (0,0); \coordinate (P) at (35:1); \coordinate (Q) at (145:1); \coordinate (X) at (1,0);
+  \draw (O)--(P); \draw (O)--(Q); \draw[dashed] (Q)--(P);
+  \angmark{X}{O}{P}{4mm}{$\alpha$}
+  \fill (P) circle (0.8pt); \fill (Q) circle (0.8pt);
+  \node[above,font=\tiny] at (0.1,0.6) {$\sin(\alpha)=\sin(180^\circ-\alpha)$};
+\end{tikzpicture}
+\end{minipage}
+\end{remarques}
+
+\subsubsection*{Exemples}
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item $\sin(137^\circ)=\sin(180^\circ-137^\circ)=\sin(43^\circ)=0{,}68\ldots$
+  \item $\sin(\alpha)=0{,}5$ avec $0^\circ\leq\alpha\leq180^\circ$ :
+  \remp{\textit{$\alpha=\sin^{-1}(0{,}5)=30^\circ$ ou $\alpha=180^\circ-30^\circ=150^\circ$.}}
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+\subsection{Le théorème du sinus}\label{sec:sinus}
+\begin{minipage}[t]{0.6\linewidth}
+\begin{theo}{thm:sinus}
+\textbf{(Théorème du sinus)}\quad Dans un triangle quelconque $ABC$ de côtés $a$, $b$, $c$ et d'angles $\alpha$, $\beta$, $\gamma$ :
+\[\frac{\sin(\alpha)}{a}=\frac{\sin(\beta)}{b}=\frac{\sin(\gamma)}{c}\]
+\end{theo}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}\centering\tikzsetnextfilename{trigo-052}\triq[0.8]
+\end{minipage}
+
+\subsubsection*{Démonstration}
+\begin{minipage}[t]{0.6\linewidth}
+\begin{itemize}[itemsep=1mm]
+  \item Construisons la hauteur $h_c$ issue du sommet $C$ ; elle coupe la droite $(AB)$ en un point $H$.
+  \item On obtient deux triangles rectangles $AHC$ et $BHC$, et on a
+  $\sin(\alpha)=\frac{h_c}{b}\Rightarrow h_c=b\sin(\alpha)$ et $\sin(\beta)=\frac{h_c}{a}\Rightarrow h_c=a\sin(\beta)$.
+  \item Remarque : si $\alpha$ (ou $\beta$) est obtus, les relations restent valables car, dans le triangle rectangle, on
+  utilise $180^\circ-\alpha$ et $\sin(\alpha)=\sin(180^\circ-\alpha)$.
+  \item En comparant, on a $b\sin(\alpha)=a\sin(\beta)\ssi\dfrac{\sin(\alpha)}a=\dfrac{\sin(\beta)}b$.
+  \item En faisant le même raisonnement avec une autre hauteur ($h_a$ ou $h_b$), on obtient l'égalité manquante.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-053}\begin{tikzpicture}[scale=0.8,font=\small]
+  \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (2.8,2.3); \coordinate (H) at (2.8,0);
+  \draw (A)--(B)--(C)--cycle; \draw[dashed] (C)--(H) node[pos=0.5,left]{$h_c$}; \droit{B}{H}{C}
+  \angmark{B}{A}{C}{6mm}{$\alpha$} \angmark{C}{B}{A}{5mm}{$\beta$}
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (C) {$C$}; \node[below] at (H) {$H$};
+  \node[above left] at (1.4,1.15) {$b$}; \node[right] at (3.4,1.15) {$a$};
+\end{tikzpicture}\\[2mm]
+\qrlien{https://youtu.be/isf6If-0g5s}
+\end{minipage}
+
+\begin{remarques}
+\begin{enumerate}[label=\arabic*),itemsep=0.5mm]
+  \item Si $\gamma=90^\circ$, alors $\dfrac{\sin(\alpha)}a=\dfrac{\sin(90^\circ)}c=\dfrac1c\Rightarrow\sin(\alpha)=\dfrac ac$ : on retrouve la
+  définition du sinus dans le triangle rectangle !
+  \item Pour appliquer le théorème du sinus, il faut s'assurer que le triangle est bien construit et faire attention au cas
+  des angles obtus.
+\end{enumerate}
+\end{remarques}
+
+\subsubsection*{À quoi ça sert ?}
+À \textbf{résoudre des triangles quelconques}, c'est-à-dire à déterminer les trois côtés et les trois angles à partir
+d'informations partielles (côtés et angles).
+\begin{encadreblanc}
+\textbf{Conditions d'utilisation :}
+\begin{itemize}[itemsep=0mm]
+  \item on connaît deux angles et un côté d'un triangle quelconque ;
+  \item on connaît deux côtés et un angle opposé à l'un des côtés connus.\\
+  $\to$ C'est le cas qui peut poser problème : parfois un, deux ou aucun triangle est constructible
+  (voir la section \ref{sec:tri-quelc}).
+\end{itemize}
+\end{encadreblanc}
+
+\subsubsection*{Exemples}
+\begin{enumerate}[label=\alph*),start=3,itemsep=2mm]
+  \item On considère un triangle $ABC$ avec $a=10$, $\beta=102^\circ$ et $\gamma=35^\circ$. Résolvons le triangle $ABC$,
+  c'est-à-dire calculons les mesures manquantes (angles et côtés) :\\
+  \remp{\textit{$\alpha=180^\circ-102^\circ-35^\circ=43^\circ$ ; théorème du sinus :
+  $b=\frac{a\sin(\beta)}{\sin(\alpha)}=\frac{10\sin(102^\circ)}{\sin(43^\circ)}\cong14{,}34$ et $c=\frac{10\sin(35^\circ)}{\sin(43^\circ)}\cong8{,}41$.}}
+  \ifprof\else\vspace{3cm}\fi
+  \item On considère un triangle $ABC$ avec $a=13$, $b=20$ et $\alpha=32^\circ$. Résolvons le triangle $ABC$ :\\
+  \remp{\textit{$\sin(\beta)=\frac{b\sin(\alpha)}{a}=\frac{20\sin(32^\circ)}{13}\cong0{,}815$, d'où deux solutions :
+  $\beta\cong54{,}61^\circ$, $\gamma\cong93{,}39^\circ$, $c=\frac{13\sin(\gamma)}{\sin(32^\circ)}\cong24{,}49$ ;
+  ou $\beta\cong125{,}39^\circ$, $\gamma\cong22{,}61^\circ$, $c\cong9{,}43$.}}
+  \ifprof\else\vspace{3.5cm}\fi
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+\exercice
+Résoudre les triangles suivants :\par
+a) $\alpha=35^\circ$ ; $\beta=70^\circ$ et $c=9$\,cm\qquad b) $a=8$\,cm ; $\alpha=40^\circ$ et $c=11$\,cm\qquad
+c) $\alpha=35^\circ$ ; $\beta=70^\circ$ et $b=9$\,cm
+
+\begin{rep}
+a) $\gamma=75^\circ$ ; $a\cong5{,}34$\,cm ; $b\cong8{,}76$\,cm\quad
+b) $\gamma\cong62{,}11^\circ$, $\beta\cong77{,}89^\circ$, $b\cong12{,}17$\,cm ou $\gamma\cong117{,}89^\circ$, $\beta\cong22{,}11^\circ$, $b\cong4{,}68$\,cm\quad
+c) $\gamma=75^\circ$ ; $a\cong5{,}49$\,cm ; $c\cong9{,}25$\,cm
+\end{rep}
+\begin{cor}
+\textbf{a)} $\gamma=180^\circ-35^\circ-70^\circ=75^\circ$ ; $a=\frac{9\sin(35^\circ)}{\sin(75^\circ)}\cong5{,}34$\,cm ; $b=\frac{9\sin(70^\circ)}{\sin(75^\circ)}\cong8{,}76$\,cm.\\
+\textbf{b)} $\sin(\gamma)=\frac{11\sin(40^\circ)}{8}\cong0{,}884$ : deux solutions. $\gamma\cong62{,}11^\circ$, $\beta\cong77{,}89^\circ$,
+$b=\frac{8\sin(\beta)}{\sin(40^\circ)}\cong12{,}17$\,cm ; ou $\gamma\cong117{,}89^\circ$, $\beta\cong22{,}11^\circ$, $b\cong4{,}68$\,cm.\\
+\textbf{c)} $\gamma=75^\circ$ ; $a=\frac{9\sin(35^\circ)}{\sin(70^\circ)}\cong5{,}49$\,cm ; $c=\frac{9\sin(75^\circ)}{\sin(70^\circ)}\cong9{,}25$\,cm.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\subsection{Le théorème du cosinus}\label{sec:cosinus}
+\begin{minipage}[t]{0.6\linewidth}
+\begin{theo}{thm:cosinus}
+\textbf{(Théorème du cosinus)}\quad Dans un triangle quelconque $ABC$ de côtés $a$, $b$, $c$ et d'angles $\alpha$, $\beta$, $\gamma$ :
+\begin{align*}
+a^2&=b^2+c^2-2bc\cos(\alpha)\\
+b^2&=a^2+c^2-2ac\cos(\beta)\\
+c^2&=a^2+b^2-2ab\cos(\gamma)
+\end{align*}
+\end{theo}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}\centering\tikzsetnextfilename{trigo-054}\triq[0.8]
+\end{minipage}
+
+\subsubsection*{Démonstration} (dans le cas où tous les angles sont aigus)\par
+\begin{minipage}[t]{0.6\linewidth}
+\begin{itemize}[itemsep=1mm]
+  \item Construisons la hauteur $h_c$ issue de $C$ ; elle coupe le côté $[AB]$ en un point $H$ qui le divise en deux parties :
+  $AH=c_1$ et $HB=c-c_1$.
+  \item Appliquons le théorème de Pythagore aux triangles rectangles $AHC$ et $BHC$ :
+  $h_c^2=b^2-c_1^2$ et $h_c^2=a^2-(c-c_1)^2$, donc
+  $b^2-c_1^2=a^2-c^2+2cc_1-c_1^2\ssi a^2=b^2+c^2-2cc_1$.
+  \item Enfin, $\cos(\alpha)=\frac{c_1}b\Rightarrow c_1=b\cos(\alpha)$, d'où : $a^2=b^2+c^2-2bc\cos(\alpha)$.
+  \item Le même raisonnement avec une autre hauteur donne les deux autres égalités.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-055}\begin{tikzpicture}[scale=0.8,font=\small]
+  \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (2.8,2.3); \coordinate (H) at (2.8,0);
+  \draw (A)--(B)--(C)--cycle; \draw[dashed] (C)--(H) node[pos=0.5,left]{$h_c$}; \droit{B}{H}{C}
+  \angmark{B}{A}{C}{6mm}{$\alpha$}
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (C) {$C$}; \node[below] at (H) {$H$};
+  \node[above left] at (1.4,1.15) {$b$}; \node[right] at (3.4,1.15) {$a$};
+  \node[below] at (1.4,0) {$c_1$}; \node[below] at (3.45,0) {\scriptsize$c-c_1$};
+\end{tikzpicture}\\[2mm]
+\qrlien{https://youtu.be/Q7wryy4VDag}
+\end{minipage}
+
+\begin{remarques}
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Si $\gamma=90^\circ$, alors $c^2=a^2+b^2-2ab\cos(90^\circ)=a^2+b^2$ : on retrouve le théorème de Pythagore !
+  \item La démonstration est présentée ici pour un triangle ayant trois angles aigus. Si un angle est obtus, on obtient les mêmes
+  relations ; la démonstration dans ce cas est laissée en exercice (voir la vidéo).
+\end{enumerate}
+\end{remarques}
+
+\subsubsection*{À quoi ça sert ?}
+À \textbf{résoudre des triangles quelconques}.
+\begin{encadreblanc}
+\textbf{Conditions d'utilisation :}
+\begin{itemize}[itemsep=0mm]
+  \item on connaît les trois côtés d'un triangle quelconque ;
+  \item on connaît deux côtés et l'angle compris entre eux (non opposé à l'un des côtés connus).
+\end{itemize}
+\end{encadreblanc}
+
+\subsubsection*{Exemples}
+\begin{enumerate}[label=\alph*),start=5,itemsep=2mm]
+  \item On considère un triangle $ABC$ avec $a=14$, $b=18$ et $c=31$. Résolvons le triangle $ABC$ :\\
+  \remp{\textit{$\cos(\gamma)=\frac{a^2+b^2-c^2}{2ab}=\frac{196+324-961}{504}=-0{,}875\Rightarrow\gamma\cong151{,}04^\circ$ ;
+  $\cos(\alpha)=\frac{b^2+c^2-a^2}{2bc}\Rightarrow\alpha\cong12{,}63^\circ$ ; $\beta=180^\circ-\alpha-\gamma\cong16{,}33^\circ$.}}
+  \ifprof\else\vspace{3cm}\fi
+  \item On considère un triangle $ABC$ avec $b=20$, $c=9$ et $\alpha=22^\circ$. Résolvons le triangle $ABC$ :\\
+  \remp{\textit{$a^2=20^2+9^2-2\cdot20\cdot9\cos(22^\circ)\Rightarrow a\cong12{,}13$ ; théorème du sinus pour l'angle opposé au plus petit côté
+  (forcément aigu) : $\sin(\gamma)=\frac{9\sin(22^\circ)}{12{,}13}\Rightarrow\gamma\cong16{,}13^\circ$ ; $\beta\cong141{,}87^\circ$.}}
+  \ifprof\else\vspace{3cm}\fi
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+\exercice
+Résoudre les triangles suivants :\par
+a) $a=6$\,cm ; $b=8{,}5$\,cm ; $\gamma=110^\circ$\qquad b) $a=6$\,cm ; $\beta=100^\circ$ ; $c=8$\,cm\qquad
+c) $a=4{,}95$ ; $b=5{,}83$ ; $c=3{,}73$
+
+\begin{rep}
+a) $c\cong11{,}96$\,cm ; $\alpha\cong28{,}12^\circ$ ; $\beta\cong41{,}88^\circ$\quad b) $b\cong10{,}80$\,cm ; $\alpha\cong33{,}16^\circ$ ; $\gamma\cong46{,}84^\circ$\quad
+c) $\alpha\cong57{,}45^\circ$ ; $\beta\cong83{,}12^\circ$ ; $\gamma\cong39{,}43^\circ$
+\end{rep}
+\begin{cor}
+\textbf{a)} $c^2=6^2+8{,}5^2-2\cdot6\cdot8{,}5\cos(110^\circ)\Rightarrow c\cong11{,}96$\,cm ; $\sin(\alpha)=\frac{6\sin(110^\circ)}{c}\Rightarrow\alpha\cong28{,}12^\circ$ ;
+$\beta\cong41{,}88^\circ$.\\
+\textbf{b)} $b^2=6^2+8^2-2\cdot6\cdot8\cos(100^\circ)\Rightarrow b\cong10{,}80$\,cm ; $\sin(\alpha)=\frac{6\sin(100^\circ)}{b}\Rightarrow\alpha\cong33{,}16^\circ$ ;
+$\gamma\cong46{,}84^\circ$.\\
+\textbf{c)} $\cos(\alpha)=\frac{b^2+c^2-a^2}{2bc}\Rightarrow\alpha\cong57{,}45^\circ$ ; $\cos(\beta)=\frac{a^2+c^2-b^2}{2ac}\Rightarrow\beta\cong83{,}12^\circ$ ;
+$\gamma\cong39{,}43^\circ$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.6\linewidth}
+Résoudre les triangles suivants (réponses avec 2 décimales) :
+\par\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}ll@{}}
+1) $\alpha=28^\circ$, $b=40$, $c=60$ & 5) $\alpha=15^\circ$, $a=8$, $b=10$\\
+2) $a=11$, $b=8$, $c=11$ & 6) $a=4$, $b=7$, $c=2$\\
+3) $\gamma=70^\circ$, $a=18$, $c=36$ & 7) $\alpha=20^\circ$, $\beta=20^\circ$, $c=11$\\
+4) $\alpha=60^\circ$, $\gamma=45^\circ$, $c=20$ & 8) $\alpha=60^\circ$, $\beta=40^\circ$, $\gamma=80^\circ$
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}\centering\tikzsetnextfilename{trigo-056}\triq[0.8]
+\end{minipage}
+
+\begin{rep}
+1) $a\cong31{,}01$ ; $\beta\cong37{,}26^\circ$ ; $\gamma\cong114{,}74^\circ$\quad
+2) $\alpha=\gamma\cong68{,}68^\circ$ ; $\beta\cong42{,}65^\circ$\quad
+3) $\alpha\cong28{,}02^\circ$ ; $\beta\cong81{,}98^\circ$ ; $b\cong37{,}94$\quad
+4) $\beta=75^\circ$ ; $a\cong24{,}49$ ; $b\cong27{,}32$\quad
+5) $\beta\cong18{,}88^\circ$, $\gamma\cong146{,}12^\circ$, $c\cong17{,}23$ ou $\beta\cong161{,}12^\circ$, $\gamma\cong3{,}88^\circ$, $c\cong2{,}09$\quad
+6) impossible\quad 7) $\gamma=140^\circ$ ; $a=b\cong5{,}85$\quad 8) une infinité de triangles (tous semblables)
+\end{rep}
+\begin{cor}
+1) Cosinus : $a^2=40^2+60^2-2\cdot40\cdot60\cos(28^\circ)\Rightarrow a\cong31{,}01$ ; sinus (angle opposé au plus petit côté, aigu) :
+$\beta\cong37{,}26^\circ$ ; $\gamma\cong114{,}74^\circ$.\\
+2) Le triangle est isocèle ($a=c$) : $\cos(\beta)=\frac{11^2+11^2-8^2}{2\cdot11\cdot11}\Rightarrow\beta\cong42{,}65^\circ$, $\alpha=\gamma\cong68{,}68^\circ$.\\
+3) $\sin(\alpha)=\frac{18\sin(70^\circ)}{36}\Rightarrow\alpha\cong28{,}02^\circ$ (unique car $a<c$) ; $\beta\cong81{,}98^\circ$ ; $b=\frac{36\sin(\beta)}{\sin(70^\circ)}\cong37{,}94$.\\
+4) $\beta=75^\circ$ ; $a=\frac{20\sin(60^\circ)}{\sin(45^\circ)}\cong24{,}49$ ; $b=\frac{20\sin(75^\circ)}{\sin(45^\circ)}\cong27{,}32$.\\
+5) $\sin(\beta)=\frac{10\sin(15^\circ)}{8}\cong0{,}324$ : deux solutions, $\beta\cong18{,}88^\circ$, $\gamma\cong146{,}12^\circ$, $c=\frac{8\sin(\gamma)}{\sin(15^\circ)}\cong17{,}23$ ;
+ou $\beta\cong161{,}12^\circ$, $\gamma\cong3{,}88^\circ$, $c\cong2{,}09$.\\
+6) $a+c=6<b=7$ : le triangle n'existe pas.\\
+7) $\gamma=140^\circ$ ; $a=b=\frac{11\sin(20^\circ)}{\sin(140^\circ)}\cong5{,}85$.\\
+8) Les trois angles ne déterminent que la forme : il y a une infinité de triangles semblables solutions.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\subsection*{Trigonométrie : applications}
+\exercice
+\begin{minipage}[t]{0.6\linewidth}
+La tour de Pise mesure $56$\,m. Du pied de la tour, un visiteur recule d'environ $69$\,mètres et aperçoit alors le
+sommet de la tour sous un angle de $45^\circ$. Quel est approximativement l'angle $\alpha$ que fait la tour avec l'horizontale ?
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-057}\begin{tikzpicture}[scale=0.045,font=\small]
+  \coordinate (P) at (0,0); \coordinate (V) at (69,0); \coordinate (S) at (15.04,53.94);
+  \draw (-5,0)--(75,0); \draw[line width=5pt,gray!50] (P)--(S); \draw[cyan!70!black,thick] (P)--(S)--(V);
+  \angmark{V}{P}{S}{5mm}{$\alpha$} \angmark{S}{V}{P}{7mm}{$45^\circ$}
+  \node[left] at (7.5,27) {$56$\,m}; \node[below] at (34.5,0) {$69$\,m};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\alpha\cong74{,}4^\circ$
+\end{rep}
+\begin{cor}
+Théorème du sinus dans le triangle (tour, visiteur, sommet) : l'angle au sommet $\varepsilon$ vérifie
+$\sin(\varepsilon)=\frac{69\sin(45^\circ)}{56}\cong0{,}871\Rightarrow\varepsilon\cong60{,}6^\circ$ (l'autre solution, $119{,}4^\circ$, donnerait une tour
+penchée de $15{,}6^\circ$ seulement, irréaliste). Donc $\alpha=180^\circ-45^\circ-60{,}6^\circ\cong74{,}4^\circ$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Un parallélogramme a des côtés de $30$\,cm et de $70$\,cm et un angle de $65^\circ$. Calculer la longueur de chaque
+diagonale au cm près.
+
+\begin{rep}
+$\cong63$\,cm et $\cong87$\,cm
+\end{rep}
+\begin{cor}
+Les angles du parallélogramme valent $65^\circ$ et $115^\circ$. Théorème du cosinus :
+$d_1^2=70^2+30^2-2\cdot70\cdot30\cos(65^\circ)\Rightarrow d_1\cong63$\,cm ; $d_2^2=70^2+30^2-2\cdot70\cdot30\cos(115^\circ)\Rightarrow d_2\cong87$\,cm.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.52\linewidth}
+Calculer la hauteur $h$ du phare à l'aide des données du problème.\\
+\textit{Remarque : le dessin est en perspective et on considère comme négligeable la hauteur du rocher sur lequel le phare
+est construit. Le triangle $ACD$ est rectangle en $C$.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-058}\begin{tikzpicture}[scale=0.055,font=\small]
+  \coordinate (A) at (0,0); \coordinate (B) at (87.5,0); \coordinate (C) at (50,22); \coordinate (D) at (50,62);
+  \fill[gray!15] (-8,-6)--(95,-6)--(80,40)--(15,40)--cycle;
+  \draw (A)--(B)--(C)--cycle; \draw (A)--(D); \draw[thick] (C)--(D) node[pos=0.5,right]{$h$};
+  \draw[fill=gray!40] (47,22) rectangle (53,58); \draw[thick] (C)--(D);
+  \angmark{B}{A}{C}{7mm}{\scriptsize$57^\circ$} \angmark{C}{B}{A}{7mm}{\scriptsize$43^\circ$} \angmark{C}{A}{D}{12mm}{\scriptsize$41^\circ$}
+  \node[below] at (A) {$A$}; \node[below] at (B) {$B$}; \node[right] at (C) {$C$}; \node[above] at (D) {$D$};
+  \node[below] at (43.75,0) {$87{,}5$\,m};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$h\cong52{,}7$\,m
+\end{rep}
+\begin{cor}
+$\widehat{ACB}=180^\circ-57^\circ-43^\circ=80^\circ$. Théorème du sinus dans $ABC$ : $AC=\frac{87{,}5\sin(43^\circ)}{\sin(80^\circ)}\cong60{,}6$\,m.
+Triangle $ACD$ rectangle en $C$ : $h=AC\tan(41^\circ)\cong52{,}7$\,m.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.58\linewidth}
+Les angles d'élévation d'un ballon à partir de deux points $A$ et $B$ au sol sont respectivement $\alpha=47^\circ$ et
+$\beta=24^\circ$. Les points $A$ et $B$ sont distants de $8{,}4$\,km et le ballon se situe entre ces points, dans un même plan
+vertical. Calculer l'altitude $h$ du ballon en mètres.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-059}\begin{tikzpicture}[scale=0.55,font=\small]
+  \coordinate (A) at (0,0); \coordinate (B) at (8.4,0); \coordinate (C) at (2.46,2.64); \coordinate (H) at (2.46,0);
+  \draw (A)--(B)--(C)--cycle; \draw[dashed] (C)--(H) node[pos=0.5,right]{$h$}; \droit{B}{H}{C}
+  \angmark{B}{A}{C}{6mm}{$\alpha$} \angmark{C}{B}{A}{10mm}{$\beta$}
+  \fill[gray] (C)++(0,0.4) circle (0.35);
+  \node[below] at (A) {$A$}; \node[below] at (B) {$B$}; \node[below] at (H) {$H$}; \node[left] at (C) {$C$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$h\cong2643$\,m
+\end{rep}
+\begin{cor}
+$\widehat{ACB}=180^\circ-47^\circ-24^\circ=109^\circ$. Théorème du sinus : $AC=\frac{8{,}4\sin(24^\circ)}{\sin(109^\circ)}\cong3{,}613$\,km.
+Triangle $ACH$ rectangle en $H$ : $h=AC\sin(47^\circ)\cong2{,}643$\,km $\cong2643$\,m.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Un enfant est prisonnier au fond du puits d'une mine, dont le couloir mesure $13$\,m et forme un angle de $78^\circ$ avec
+l'horizontale. Un tunnel de sauvetage est creusé à $15$\,m de l'ouverture de la mine (voir figure).
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Selon quel angle $\theta$ (avec l'horizontale) le tunnel de sauvetage doit-il être creusé ?
+  \item Si on peut creuser le tunnel de sauvetage à la vitesse de $10$\,m/h, combien d'heures seront nécessaires pour
+  atteindre l'enfant ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-060}\begin{tikzpicture}[scale=0.2,font=\small]
+  \coordinate (O) at (0,0); \coordinate (S) at (15,0); \coordinate (E) at (2.70,-12.72);
+  \fill[blue!10] (-3,0) rectangle (19,-15); \draw (-3,0)--(19,0);
+  \draw[very thick,gray] (O)--(E); \draw[very thick,gray,dashed] (S)--(E);
+  \coordinate (Xl) at (-3,0); \coordinate (Xr) at (19,0);
+  \angmark{E}{O}{S}{6mm}{\scriptsize$78^\circ$} \angmark{Xl}{S}{E}{6mm}{$\theta$}
+  \draw[{Stealth}-{Stealth}] (0,2)--(15,2) node[midway,above]{$15$\,m}; \node[left] at (1.2,-6.5) {$13$\,m};
+  \fill (E) circle (10pt);
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $\theta\cong46^\circ$\quad b) $\cong1{,}77$\,h, soit environ 1\,h\,46\,min
+\end{rep}
+\begin{cor}
+\textbf{a)} Dans le triangle (ouverture, départ du tunnel, enfant), l'angle à l'ouverture vaut $78^\circ$. Théorème du cosinus : longueur du tunnel
+$x^2=15^2+13^2-2\cdot15\cdot13\cos(78^\circ)\Rightarrow x\cong17{,}69$\,m. Théorème du sinus : $\sin(\theta)=\frac{13\sin(78^\circ)}{17{,}69}\Rightarrow\theta\cong45{,}96^\circ\cong46^\circ$.\\
+\textbf{b)} $t=\frac{17{,}69}{10}\cong1{,}77$\,h $\cong1$\,h\,$46$\,min.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+La figure représente une boîte de dimensions $8\,\text{cm}\times6\,\text{cm}\times4\,\text{cm}$ ; les faces sont perpendiculaires
+deux à deux. Calculer l'angle $\theta$ formé par la diagonale $[AC]$ de la base ($8\times6$) et la diagonale $[AE]$ de la face
+$6\,\text{cm}\times4\,\text{cm}$.\\
+\textit{Remarque : ce dessin est en perspective.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-061}\begin{tikzpicture}[scale=0.45,font=\small,x={(1cm,0)},y={(0.55cm,0.4cm)},z={(0,1cm)}]
+  \coordinate (A) at (0,0,0); \coordinate (B) at (8,0,0); \coordinate (C) at (8,6,0); \coordinate (D) at (0,6,0);
+  \coordinate (F) at (0,0,4); \coordinate (E) at (0,6,4); \coordinate (G) at (8,0,4); \coordinate (H) at (8,6,4);
+  \draw[dashed] (A)--(D)--(C); \draw[dashed] (D)--(E);
+  \draw (A)--(B)--(C)--(H)--(E)--(F)--cycle; \draw (B)--(G)--(F); \draw (G)--(H);
+  \draw[magenta,thick] (A)--(C); \draw[magenta,thick] (A)--(E); \draw[magenta,thick,dashed] (E)--(C);
+  \angmark{C}{A}{E}{6mm}{$\theta$}
+  \foreach \p in {A,B,C,E,F,G,H} \node[font=\scriptsize] at ($(\p)+(-0.4,0,0.35)$) {$\p$};
+  \node[below] at (4,0,0) {$8$\,cm}; \node[below right] at (8,3,0) {$6$\,cm}; \node[right] at (8,6,2) {$4$\,cm};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\theta\cong60^\circ$
+\end{rep}
+\begin{cor}
+Pythagore : $AC=\sqrt{8^2+6^2}=10$, $AE=\sqrt{6^2+4^2}=\sqrt{52}$, $EC=\sqrt{8^2+4^2}=\sqrt{80}$. Théorème du cosinus dans $ACE$ :
+$\cos(\theta)=\frac{AC^2+AE^2-EC^2}{2\cdot AC\cdot AE}=\frac{100+52-80}{20\sqrt{52}}\cong0{,}499\Rightarrow\theta\cong60{,}05^\circ$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Pour mesurer la hauteur d'une montagne par triangulation, un observateur mesure l'angle d'élévation $\alpha$ de son sommet. Il se
+rapproche de la montagne d'une distance $k$ puis mesure à nouveau l'angle d'élévation $\beta$.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Calculer la hauteur de la montagne avec $k=2$\,km, $\alpha=21^\circ$ et $\beta=65^\circ$.
+  \ifma\item[\textbf{b*)}] Calculer la hauteur $h$ de la montagne en fonction des paramètres $k$, $\alpha$ et $\beta$.\fi
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-062}\begin{tikzpicture}[scale=0.65,font=\small]
+  \coordinate (P) at (0,0); \coordinate (Q) at (4,0); \coordinate (R) at (4.87,0); \coordinate (T) at (4.87,1.87);
+  \fill[gray!30] (3.6,0)--(T)--(6.2,0)--cycle;
+  \draw (-0.3,0)--(6.5,0); \draw (P)--(T); \draw (Q)--(T); \draw[dashed] (T)--(R);
+  \angmark{R}{P}{T}{10mm}{$\alpha$} \angmark{R}{Q}{T}{6mm}{$\beta$}
+  \draw[{Stealth}-{Stealth}] (0,-0.4)--(4,-0.4) node[midway,below]{$k$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $\cong935$\,m\quad \ifma b*) $h=\dfrac{k\sin(\alpha)\sin(\beta)}{\sin(\beta-\alpha)}$\fi
+\end{rep}
+\begin{cor}
+\textbf{a)} Dans le triangle formé par les deux points d'observation et le sommet, l'angle au second point vaut $180^\circ-65^\circ=115^\circ$ et l'angle au
+sommet $180^\circ-21^\circ-115^\circ=44^\circ$. Théorème du sinus : distance du premier point au sommet $b=\frac{2\sin(115^\circ)}{\sin(44^\circ)}\cong2{,}609$\,km ;
+$h=b\sin(21^\circ)\cong0{,}935$\,km $\cong935$\,m.\\
+\ifma\textbf{b*)} L'angle au sommet vaut $\beta-\alpha$ ; $b=\frac{k\sin(180^\circ-\beta)}{\sin(\beta-\alpha)}=\frac{k\sin(\beta)}{\sin(\beta-\alpha)}$ et
+$h=b\sin(\alpha)=\dfrac{k\sin(\alpha)\sin(\beta)}{\sin(\beta-\alpha)}$.\fi
+\end{cor}
+
+%------------------------------------------------------------------------------
+\ifma
+\exercice[*]
+\begin{minipage}[t]{0.55\linewidth}
+La \emph{réfraction} est la déviation des rayons lumineux passant d'un milieu transparent d'indice $n_1$ dans un autre d'indice
+$n_2$. La loi de Snell-Descartes décrit le comportement de la lumière entre ces deux milieux :
+\[n_1\cdot\sin(\alpha_1)=n_2\cdot\sin(\alpha_2)\]
+avec $\alpha_1$ l'angle d'incidence et $\alpha_2$ l'angle de réfraction, mesurés par rapport à la normale (la perpendiculaire au plan
+séparant les deux milieux).\par
+Un rayon lumineux parallèle à la base d'un prisme (triangle rectangle isocèle) traverse celui-ci de part en part. Calculer
+l'angle d'incidence $\alpha_1$ (à l'entrée) et l'angle de réfraction $\alpha_2$ (à la sortie) si l'indice de réfraction de l'air est
+$n_1=1$ et celui du cristal $n_2=2$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-063}\begin{tikzpicture}[scale=0.9,font=\small]
+  \draw[gray] (-1.2,0)--(1.2,0); \draw[gray] (0,-1.2)--(0,1.2) node[above,font=\scriptsize]{normale};
+  \draw[red,-{Stealth}] (130:1.3)--(0,0); \draw[red,-{Stealth}] (0,0)--(-65:1.3);
+  \coordinate (O) at (0,0); \coordinate (U) at (0,1); \coordinate (Dn) at (0,-1); \coordinate (I) at (130:1); \coordinate (R) at (-65:1);
+  \angmark{U}{O}{I}{6mm}{\scriptsize$\alpha_1$} \angmark{Dn}{O}{R}{6mm}{\scriptsize$\alpha_2$}
+  \node[left,font=\scriptsize] at (-1.1,0.2) {$n_1$}; \node[left,font=\scriptsize] at (-1.1,-0.2) {$n_2$};
+  \begin{scope}[yshift=-3.6cm,xshift=-0.6cm]
+  \coordinate (A) at (0,0); \coordinate (B) at (2.6,0); \coordinate (C) at (2.6,2.6);
+  \draw[thick] (A)--(B)--(C)--cycle; \droit{C}{B}{A}
+  \angmark{B}{A}{C}{5mm}{\scriptsize$45^\circ$} \angmark{A}{C}{B}{5mm}{\scriptsize$45^\circ$}
+  \coordinate (In) at (1.2,1.2); \coordinate (Out) at (2.6,0.568);
+  \draw[red,-{Stealth}] (-0.8,1.2)--(In); \draw[red] (In)--(Out); \draw[red,-{Stealth}] (Out)--++(-55:1.1);
+  \draw[dashed,gray] ($(In)+(-0.6,0.6)$)--($(In)+(0.5,-0.5)$); \draw[dashed,gray] ($(Out)+(-0.6,0)$)--($(Out)+(0.8,0)$);
+  \end{scope}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\alpha_1=45^\circ$ ; $\alpha_2\cong55{,}37^\circ$
+\end{rep}
+\begin{cor}
+À l'entrée, le rayon horizontal arrive sur la face inclinée à $45^\circ$ : $\alpha_1=45^\circ$.
+Réfraction : $\sin(r)=\frac{\sin(45^\circ)}{2}\Rightarrow r\cong20{,}70^\circ$. Le rayon intérieur fait alors un angle de $45^\circ-20{,}70^\circ=24{,}30^\circ$ avec
+l'horizontale, c'est-à-dire avec la normale à la face verticale de sortie. À la sortie : $1\cdot\sin(\alpha_2)=2\sin(24{,}30^\circ)\Rightarrow\alpha_2\cong55{,}37^\circ$.
+\end{cor}
+\else\sautexo\fi
+%==============================================================================
+\section{Calcul d'aires}\label{sec:tri-aires}
+%==============================================================================
+\subsubsection*{Motivation}
+\begin{minipage}[t]{0.66\linewidth}
+\begin{enumerate}[label=\arabic*),itemsep=0mm]
+  \item Un champ dont le pourtour est un polygone peut être « divisé » en plusieurs triangles en menant des segments d'un sommet
+  à tous les autres.
+  \item L'aire d'un champ polygonal se ramène donc toujours au calcul d'aires de triangles.
+  \item On cherche alors diverses formules qui permettent de calculer l'aire des triangles constituant le champ en fonction des
+  angles et/ou des côtés.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-064}\begin{tikzpicture}[scale=0.55,font=\small]
+  \coordinate (P1) at (0,0); \coordinate (P2) at (3.5,-0.6); \coordinate (P3) at (4.4,1.6); \coordinate (P4) at (3.2,3.4); \coordinate (P5) at (0.6,2.8);
+  \draw (P1)--(P2)--(P3)--(P4)--(P5)--cycle; \draw[dashed] (P1)--(P3); \draw[dashed] (P1)--(P4);
+  \node at (2.6,0.3) {$T_1$}; \node at (2.7,1.7) {$T_2$}; \node at (1.4,2.2) {$T_3$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|m{7cm}|m{7.5cm}|}\hline
+\textbf{Données connues} & \textbf{Comment calculer l'aire du triangle ?}\\ \hline
+la longueur \textbf{d'un côté} et la \textbf{hauteur} issue de ce côté & avec la formule $\mathcal A=\dfrac{b\cdot h_b}{2}$\\ \hline
+la longueur de \textbf{deux côtés} et de l'\textbf{angle compris} entre eux & avec les rapports trigonométriques (théorème i) ci-dessous)\\ \hline
+la longueur des \textbf{trois côtés} & avec la formule de Héron (ii) ci-dessous)\\ \hline
+\end{tabular}
+\end{center}
+
+\subsubsection*{i) Théorème}
+\begin{minipage}[t]{0.6\linewidth}
+\begin{theo}{thm:aire-sinus}
+L'aire $\mathcal A$ d'un triangle quelconque $ABC$ vaut :
+\[\mathcal A=\frac{b\,c\sin(\alpha)}{2}=\frac{a\,c\sin(\beta)}{2}=\frac{a\,b\sin(\gamma)}{2}\]
+Autrement dit : l'aire d'un triangle quelconque est égale au demi-produit de deux côtés par le sinus de l'angle compris entre
+ces deux côtés.
+\end{theo}
+\textbf{Démonstration.} $\mathcal A=\frac{c\cdot h_c}{2}$ et $\sin(\alpha)=\frac{h_c}{b}\ssi h_c=b\sin(\alpha)$ (rapport trigonométrique dans le
+triangle rectangle), donc $\mathcal A=\frac{c\cdot b\sin(\alpha)}{2}$. Pour obtenir les autres relations, il faut considérer les hauteurs
+$h_a$ et $h_b$.\hfill$\square$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-065}\begin{tikzpicture}[scale=0.8,font=\small]
+  \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (2.8,2.3); \coordinate (H) at (2.8,0);
+  \draw (A)--(B)--(C)--cycle; \draw[dashed] (C)--(H) node[pos=0.5,left]{$h_c$}; \droit{B}{H}{C}
+  \angmark{B}{A}{C}{6mm}{$\alpha$} \angmark{C}{B}{A}{5mm}{$\beta$} \angmark{A}{C}{B}{5mm}{$\gamma$}
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (C) {$C$};
+  \node[below] at (2,0) {$c$}; \node[above left] at (1.4,1.15) {$b$}; \node[right] at (3.4,1.15) {$a$};
+\end{tikzpicture}
+\end{minipage}
+
+\subsubsection*{Exemple}
+\begin{minipage}[t]{0.6\linewidth}
+L'aire du parallélogramme $ABCD$ vaut
+\[\mathcal A=\text{Aire}(T_1)+\text{Aire}(T_2)=\frac{ab\sin(\alpha)}{2}+\frac{ab\sin(\alpha)}{2}=ab\sin(\alpha).\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-066}\begin{tikzpicture}[scale=0.8,font=\small]
+  \coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (4,1.8); \coordinate (D) at (1,1.8);
+  \draw (A)--(B)--(C)--(D)--cycle; \draw (B)--(D);
+  \angmark{B}{A}{D}{5mm}{$\alpha$} \angmark{D}{C}{B}{5mm}{$\alpha$}
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above right] at (C) {$C$}; \node[above left] at (D) {$D$};
+  \node[below] at (1.5,0) {$a$}; \node[left] at (0.5,0.9) {$b$}; \node at (1.3,0.6) {$T_1$}; \node at (2.7,1.2) {$T_2$};
+\end{tikzpicture}
+\end{minipage}
+
+\subsubsection*{ii) La formule de Héron}
+\begin{theo}{thm:heron}
+\textbf{(Formule de Héron)}\quad L'aire $\mathcal A$ d'un triangle de côtés $a$, $b$, $c$ vaut
+\[\mathcal A=\sqrt{p(p-a)(p-b)(p-c)}\qquad\text{où }p=\frac{a+b+c}{2}\text{ est le demi-périmètre du triangle.}\]
+\end{theo}
+
+\ifma
+\subsubsection*{Démonstration *}
+D'après le théorème i) et la relation $\sin^2(\alpha)+\cos^2(\alpha)=1$ :
+\[\mathcal A=\tfrac12bc\sin(\alpha)=\sqrt{\tfrac14b^2c^2\sin^2(\alpha)}=\sqrt{\tfrac14b^2c^2\big(1-\cos^2(\alpha)\big)}
+=\sqrt{\tfrac12bc\big(1+\cos(\alpha)\big)\cdot\tfrac12bc\big(1-\cos(\alpha)\big)}\]
+(identité remarquable $x^2-y^2=(x-y)(x+y)$). En substituant $\cos(\alpha)=\frac{b^2+c^2-a^2}{2bc}$ (théorème du cosinus) :
+\[\tfrac12bc\big(1+\cos(\alpha)\big)=\frac{2bc+b^2+c^2-a^2}{4}=\frac{(b+c)^2-a^2}{4}=\frac{b+c+a}{2}\cdot\frac{b+c-a}{2}\]
+et de même $\tfrac12bc\big(1-\cos(\alpha)\big)=\frac{a^2-(b-c)^2}{4}=\frac{a-b+c}{2}\cdot\frac{a+b-c}{2}$. Donc
+\[\mathcal A=\sqrt{\frac{a+b+c}2\cdot\frac{b+c-a}2\cdot\frac{a-b+c}2\cdot\frac{a+b-c}2}=\sqrt{p(p-a)(p-b)(p-c)}.\qquad\square\]
+\fi
+
+%------------------------------------------------------------------------------
+\exercice
+Un champ triangulaire a des côtés de $125$\,m, $160$\,m et $225$\,m.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Calculer l'aire du champ en hectares ($1$\,ha $=10\,000$\,m$^2$) \textbf{sans} utiliser la formule de Héron.
+  \item Calculer l'aire du champ en hectares \textbf{en} utilisant la formule de Héron.
+\end{enumerate}
+
+\begin{rep}
+a) et b) $\mathcal A\cong9720$\,m$^2\cong0{,}97$\,ha
+\end{rep}
+\begin{cor}
+\textbf{a)} Théorème du cosinus (angle $\alpha$ opposé au côté $125$) : $\cos(\alpha)=\frac{160^2+225^2-125^2}{2\cdot160\cdot225}\Rightarrow\alpha\cong32{,}68^\circ$ ;
+$\mathcal A=\frac{160\cdot225\sin(\alpha)}{2}\cong9720$\,m$^2\cong0{,}97$\,ha.\\
+\textbf{b)} $p=\frac{125+160+225}{2}=255$ ; $\mathcal A=\sqrt{255\cdot130\cdot95\cdot30}\cong9720$\,m$^2\cong0{,}97$\,ha.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.58\linewidth}
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Calculer la distance entre le point $A$ et le point $B$ en mètres.
+  \item Calculer l'aire du champ $ABC$ en km$^2$ \textbf{sans} utiliser la formule de Héron.
+  \item Calculer l'aire du champ $ABC$ en km$^2$ \textbf{en} utilisant la formule de Héron.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-067}\begin{tikzpicture}[x=0.0035cm,y=0.0035cm,font=\small]
+  \coordinate (C) at (0,0); \coordinate (A) at (136:610.2); \coordinate (B) at (34:1044.1);
+  \draw (A)--(B)--(C)--cycle; \angmark{B}{C}{A}{4mm}{\scriptsize$102^\circ$}
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[below] at (C) {$C$};
+  \node[below left] at ($(A)!0.5!(C)$) {$610{,}2$\,m}; \node[below right] at ($(B)!0.5!(C)$) {$1044{,}1$\,m};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $AB\cong1314{,}31$\,m\quad b) et c) $\mathcal A\cong0{,}31$\,km$^2$
+\end{rep}
+\begin{cor}
+\textbf{a)} Théorème du cosinus : $AB^2=610{,}2^2+1044{,}1^2-2\cdot610{,}2\cdot1044{,}1\cos(102^\circ)\Rightarrow AB\cong1314{,}31$\,m.\\
+\textbf{b)} $\mathcal A=\frac{610{,}2\cdot1044{,}1\sin(102^\circ)}{2}\cong311\,594$\,m$^2\cong0{,}31$\,km$^2$.\\
+\textbf{c)} $p\cong1484{,}31$ ; $\mathcal A=\sqrt{p(p-610{,}2)(p-1044{,}1)(p-1314{,}31)}\cong0{,}31$\,km$^2$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.52\linewidth}
+Un promoteur immobilier désire acquérir un terrain polygonal limité par une rue et une forêt. Le prix du terrain est de
+$50$\,Fr/m$^2$. Calculer le prix du terrain en francs.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-068}\begin{tikzpicture}[x=0.022cm,y=0.022cm,font=\small]
+  \coordinate (P1) at (0,0); \coordinate (P2) at (160,0);
+  \coordinate (P4) at (-29.4,121.5);
+  \coordinate (P3) at (118.3,101.8);
+  \fill[green!10] (P1)--(P2)--(P3)--(P4)--cycle;
+  \draw[very thick] (-20,-6)--(190,-6) node[right,font=\scriptsize]{rue};
+  \draw (P1)--(P2)--(P3)--(P4)--cycle; \draw[dashed] (P4)--(P2);
+  \angmark{P3}{P2}{P4}{7mm}{\scriptsize$35^\circ$}
+  \node[below] at (80,0) {$160$\,m}; \node[left] at (-15,60) {$125$\,m}; \node[above right] at (55,55) {$225$\,m};
+  \node[right] at (140,50) {$110$\,m};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\cong840\,900$\,Fr
+\end{rep}
+\begin{cor}
+Le terrain est formé de deux triangles. Triangle de côtés $125$, $160$, $225$ (Héron, voir ex.~340) : $\cong9720{,}0$\,m$^2$.
+Triangle de côtés $225$ et $110$ et d'angle compris $35^\circ$ : $\frac{225\cdot110\sin(35^\circ)}{2}\cong7098{,}0$\,m$^2$.
+Aire totale $\cong16\,818$\,m$^2$ ; prix $\cong16\,818\cdot50\cong840\,900$\,Fr.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Les pavés de Penrose ont la forme d'un losange $ABCD$ dont les côtés mesurent $1$ et dont un angle intérieur mesure $72^\circ$
+(en $A$). On place un point $P$ sur la diagonale $[AC]$ à une distance $1$ du sommet $C$. De ce point partent les segments $[PB]$ et
+$[PD]$ rejoignant les deux autres sommets du losange, comme le montre la figure. Les deux pavés ainsi formés sont appelés
+« fer de lance » ($ABPD$) et « cerf-volant » ($BCDP$). On utilise des composés analogues, mais en trois dimensions, en chimie
+moléculaire (Sir Roger Penrose, né en 1931).
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Calculer les mesures en degrés des angles $\widehat{BPC}$, $\widehat{APB}$ et $\widehat{ABP}$.
+  \item Calculer la longueur du segment $[BP]$.
+  \item Calculer l'aire du fer de lance et du cerf-volant.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-069}\begin{tikzpicture}[scale=2.6,font=\small]
+  \coordinate (A) at (0,0); \coordinate (D) at (1,0); \coordinate (B) at (72:1); \coordinate (C) at ($(B)+(1,0)$);
+  \coordinate (P) at ($(C)!1/1.618!(A)$);
+  \fill[orange!30] (A)--(B)--(P)--(D)--cycle; \fill[yellow!40] (B)--(C)--(D)--(P)--cycle;
+  \draw (A)--(B)--(C)--(D)--cycle; \draw (B)--(P)--(D); \draw (P)--(C); \draw[dashed] (A)--(P);
+  \angmark{D}{A}{B}{4mm}{\scriptsize$72^\circ$}
+  \node[below left] at (A) {$A$}; \node[above] at (B) {$B$}; \node[above right] at (C) {$C$}; \node[below right] at (D) {$D$};
+  \node[left] at (P) {$P$}; \node[below] at (0.5,0) {$1$}; \node[left] at ($(A)!0.5!(B)$) {$1$}; \node[above] at ($(B)!0.5!(C)$) {$1$};
+  \node[right] at ($(C)!0.5!(D)$) {$1$}; \node[above left,font=\scriptsize] at ($(P)!0.5!(C)$) {$1$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $\widehat{BPC}=72^\circ$ ; $\widehat{APB}=108^\circ$ ; $\widehat{ABP}=36^\circ$\quad b) $BP\cong0{,}62$\quad c) fer de lance $\cong0{,}36$ ; cerf-volant $\cong0{,}59$
+\end{rep}
+\begin{cor}
+\textbf{a)} La diagonale $[AC]$ est bissectrice : $\widehat{BCA}=\widehat{BAC}=36^\circ$. Le triangle $BCP$ est isocèle en $C$ ($CB=CP=1$) :
+$\widehat{BPC}=\frac{180^\circ-36^\circ}{2}=72^\circ$ ; $\widehat{APB}=180^\circ-72^\circ=108^\circ$ ; $\widehat{ABP}=180^\circ-36^\circ-108^\circ=36^\circ$.\\
+\textbf{b)} Le triangle $ABP$ est isocèle en $P$ ($\widehat{PAB}=\widehat{PBA}=36^\circ$), donc $BP=AP$. $AC=2\cos(36^\circ)\cong1{,}618$ (dans le triangle isocèle
+$ABC$), d'où $BP=AP=AC-1\cong0{,}618$.\\
+\textbf{c)} Fer de lance $=2\cdot\text{Aire}(ABP)=2\cdot\frac{1\cdot0{,}618\sin(36^\circ)}{2}\cong0{,}36$ ;
+cerf-volant $=2\cdot\text{Aire}(BCP)=2\cdot\frac{1\cdot1\cdot\sin(36^\circ)}{2}\cong0{,}59$. (Vérification : somme $=\sin(72^\circ)\cong0{,}95$, aire du losange.)
+\end{cor}
+
+%------------------------------------------------------------------------------
+\ifma
+\exercice[*]
+\begin{minipage}[t]{0.55\linewidth}
+Trois cercles de rayons respectifs $18$, $21$ et $29$\,cm sont tangents deux à deux extérieurement. Calculer l'aire de la surface
+hachurée (comprise entre les trois cercles).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{trigo-070}\begin{tikzpicture}[scale=0.045]
+  \coordinate (O1) at (0,0); \coordinate (O3) at (47,0); \coordinate (O2) at (13.09,-36.74);
+  \begin{scope}
+    \clip (O1)--(O2)--(O3)--cycle;
+    \fill[pattern=north east lines] (O1)--(O2)--(O3)--cycle;
+    \fill[white] (O1) circle (18); \fill[white] (O2) circle (21); \fill[white] (O3) circle (29);
+  \end{scope}
+  \draw (O1) circle (18); \draw (O2) circle (21); \draw (O3) circle (29); \draw (O1)--(O2)--(O3)--cycle;
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\cong77{,}46$\,cm$^2$
+\end{rep}
+\begin{cor}
+Les centres forment un triangle de côtés $18+21=39$, $18+29=47$ et $21+29=50$\,cm. Héron : $p=68$,
+$\mathcal A_\triangle=\sqrt{68\cdot29\cdot21\cdot18}\cong863{,}37$\,cm$^2$. Angles (théorème du cosinus) : $\cong70{,}40^\circ$ au centre du cercle de rayon $18$,
+$\cong62{,}31^\circ$ au centre du cercle de rayon $21$ et $\cong47{,}29^\circ$ au centre du cercle de rayon $29$.
+Aire hachurée $=\mathcal A_\triangle-\frac{\pi}{360}\left(70{,}40\cdot18^2+62{,}31\cdot21^2+47{,}29\cdot29^2\right)\cong863{,}37-785{,}92\cong77{,}46$\,cm$^2$.
+\end{cor}
+\else\sautexo\fi
+
+\clearpage
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\section{Solutions aux exercices}
+%==============================================================================
+\input{reponses11}
+
+\ifprof
+\clearpage
+%==============================================================================
+\section{Corrigés détaillés}
+%==============================================================================
+\input{corriges11}
+\fi

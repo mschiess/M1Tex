@@ -1,0 +1,2159 @@
+%==============================================================================
+%  CHAPITRE 9 — GÉOMÉTRIE DU TRIANGLE
+%  Recopie du polycopié « 9._geometrie_dans_le_triangle_1e.pdf » et de son
+%  corrigé enseignant. Exercices du polycopié 208–256 renumérotés 213–261 (+5).
+%  Exercices marqués * : version MA2 seulement (\ifma).
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\Opensolutionfile{reponses}[reponses9]
+\Opensolutionfile{corriges}[corriges9]
+
+\chapter{Géométrie du triangle}
+\chaptermark{Géométrie du triangle}
+\setcounter{exo}{212}
+\providecommand{\sautexo}{\stepcounter{exo}}
+\providecommand{\remp}[1]{\ifprof #1\fi}
+\providecommand{\grille}[4]{%
+  \draw[gray!30,very thin] (#1,#3) grid (#2,#4);
+  \draw[-{Stealth[length=2mm]},thin] ({#1-0.3},0)--({#2+0.5},0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,{#3-0.3})--(0,{#4+0.5}) node[below left=-1pt,font=\scriptsize]{$y$};
+  \foreach \i in {#1,...,#2}{\ifnum\i=0\else\draw (\i,2pt)--(\i,-2pt) node[below,font=\tiny,inner sep=1pt]{$\i$};\fi}
+  \foreach \i in {#3,...,#4}{\ifnum\i=0\else\draw (2pt,\i)--(-2pt,\i) node[left,font=\tiny,inner sep=1pt]{$\i$};\fi}
+  \node[below left,font=\tiny,inner sep=1pt] at (0,0) {$0$};}
+\providecommand{\axes}[4]{%
+  \draw[-{Stealth[length=2mm]},thin] (#1,0)--(#2,0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,#3)--(0,#4) node[below left=-1pt,font=\scriptsize]{$y$};}
+% Variante pour les grands repères : graduations paires seulement
+\providecommand{\grilleb}[4]{%
+  \draw[gray!30,very thin] (#1,#3) grid (#2,#4);
+  \draw[-{Stealth[length=2mm]},thin] ({#1-0.3},0)--({#2+0.5},0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,{#3-0.3})--(0,{#4+0.5}) node[below left=-1pt,font=\scriptsize]{$y$};
+  \foreach \i in {#1,...,#2}{\ifodd\i\else\ifnum\i=0\else\draw (\i,2pt)--(\i,-2pt) node[below,font=\tiny,inner sep=1pt]{$\i$};\fi\fi}
+  \foreach \i in {#3,...,#4}{\ifodd\i\else\ifnum\i=0\else\draw (2pt,\i)--(-2pt,\i) node[left,font=\tiny,inner sep=1pt]{$\i$};\fi\fi}
+  \node[below left,font=\tiny,inner sep=1pt] at (0,0) {$0$};}
+\colorlet{courbe}{blue!70!black}
+\providecommand{\sys}[1]{\left\{\begin{array}{@{}r@{\;}l@{}}#1\end{array}\right.}
+% Angle marqué : \angmark{B}{A}{C}{rayon}{étiquette} (arc en A de B vers C)
+\providecommand{\angmark}[5]{\pic[draw,angle radius=#4,angle eccentricity=1.45,"#5"]{angle=#1--#2--#3};}
+% Angle droit : \droit{B}{A}{C} (marque en A)
+\providecommand{\droit}[3]{\pic[draw,angle radius=2.2mm]{right angle=#1--#2--#3};}
+%==============================================================================
+\section{Qu'est-ce que la géométrie ?}\label{sec:tri-intro}
+%==============================================================================
+Ce mot vient du grec et signifie à peu près « mesure de la terre », à comprendre
+dans le sens « mesure des champs ». Au début, elle servait à mesurer la taille
+des champs à cultiver et les dimensions de certains objets. Par exemple, quelle
+est la longueur du cerceau métallique qui entoure un tonneau d'un diamètre connu ?
+Au \textsc{vi}\ieme{} siècle avant J.-C., Thalès de Milet déduit la hauteur de la
+grande pyramide de Khéops par un raisonnement géométrique. Plus tard, les Grecs
+ont étudié de façon plus abstraite les propriétés des figures dans un plan. C'est
+la naissance des mathématiques rigoureuses : on cherche à démontrer certaines
+formules, on ne se contente plus de simplement les utiliser.
+
+Trois noms célèbres de la Grèce antique vont jalonner cette approche des
+fondements de la géométrie :
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ccc}
+\textbf{Pythagore} de Samos & \textbf{Thalès} de Milet & \textbf{Euclide} d'Alexandrie\\
+(environ 565--495 av. J.-C.) & (environ 625--547 av. J.-C.) & (environ 330--275 av. J.-C.)
+\end{tabular}
+\end{center}
+
+\subsubsection*{Situation géographique}
+\begin{center}
+\tikzsetnextfilename{tri-001}\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \fill[cyan!12,rounded corners=10pt] (0,0) rectangle (9,4.5);
+  \fill[yellow!20] (0,0) -- (9,0) -- (9,1.1) .. controls (7.5,1.4) and (6,1.0) .. (4.6,1.25)
+    .. controls (3,1.5) and (1.5,1.1) .. (0,1.2) -- cycle;
+  \fill[yellow!20] (4.2,4.5) .. controls (4.4,3.6) and (5.2,3.2) .. (5.6,3.6) .. controls (6.2,3.3) and (6.8,3.4) .. (7.2,2.9)
+    .. controls (7.8,2.6) and (8.6,2.8) .. (9,2.6) -- (9,4.5) -- cycle;
+  \fill (7.0,3.0) circle (2pt) node[above left]{Samos};
+  \fill (7.35,2.7) circle (2pt) node[below right]{Milet};
+  \fill (6.4,1.25) circle (2pt) node[below]{Alexandrie};
+  \node[draw,fill=white] at (3.2,2.4) {Mer Méditerranée};
+  \node[font=\scriptsize\itshape] at (4.5,4.2) {Grèce};
+  \node[font=\scriptsize\itshape] at (8.4,3.9) {Asie Mineure};
+  \node[font=\scriptsize\itshape] at (6.5,0.5) {Égypte};
+\end{tikzpicture}
+\end{center}
+
+%==============================================================================
+\section{Les axiomes}\label{sec:tri-axiomes}
+%==============================================================================
+\subsubsection*{Objets géométriques fondamentaux}
+Avant de parler de quelque chose, il faut le définir. Par exemple, on peut
+définir le parallélisme comme suit : \emph{deux droites sont parallèles si elles
+ne se coupent pas} (définition du parallélisme).
+
+Dans toute définition, il y aurait d'autres définitions à donner (par exemple,
+dans la définition précédente, il faudrait définir ce qu'est un point), mais il
+n'est pas possible de remonter ainsi indéfiniment. Ainsi, au départ, nous avons
+des \textbf{notions fondamentales} ou \textbf{objets géométriques fondamentaux},
+dont l'existence est admise sans faire référence à une autre notion. Ce sont des
+objets si simples qu'il nous faut supposer leur existence pour pouvoir construire
+notre théorie. En géométrie, ces objets sont les suivants :
+\begin{itemize}[itemsep=2mm]
+  \item \textbf{Les points :} les points sont désignés par des lettres majuscules
+  ($A$, $B$, $C$, etc.).\hfill
+  \tikz[baseline=0pt,font=\small]{\fill (0,0) circle (1.5pt) node[left]{$B$}; \fill (1,0.1) circle (1.5pt) node[right]{$A$}; \fill (0.4,0.4) circle (1.5pt) node[above]{$C$};}
+  \item \textbf{Les segments :} le segment qui relie $A$ à $B$ se note $[AB]$ ;
+  la longueur du segment $[AB]$ se note $AB$.\hfill
+  \tikz[baseline=0pt,font=\small]{\draw (0,0.3)--(2,0); \fill (0,0.3) circle (1.5pt) node[left]{$B$}; \fill (2,0) circle (1.5pt) node[right]{$A$};}
+  \item \textbf{Les droites :} la droite passant par $A$ et $B$ se note $(AB)$ ou $d_{AB}$.\hfill
+  \tikz[baseline=0pt,font=\small]{\draw[dashed] (-0.6,0.42)--(3.2,-0.15); \draw (-0.4,0.39)--(3,-0.12) node[above]{$d_{AB}$}; \fill (0.3,0.3) circle (1.5pt) node[below]{$B$}; \fill (2,0.04) circle (1.5pt) node[below]{$A$};}
+  \item \textbf{Les demi-droites :} la demi-droite d'extrémité $A$ et passant par $B$ se note $[AB)$.\hfill
+  \tikz[baseline=0pt,font=\small]{\draw[dashed] (-1,0)--(-0.4,0); \draw (-0.4,0)--(2,0); \fill (0.6,0) circle (1.5pt) node[below]{$B$}; \fill (2,0) circle (1.5pt) node[below]{$A$};}
+\end{itemize}
+
+\subsubsection*{Les axiomes}
+Les objets géométriques fondamentaux constituent, d'une certaine manière, les
+briques de notre théorie. Il nous reste à savoir comment ces briques peuvent
+« s'assembler » pour élaborer de nouvelles constructions et quelles en sont les
+propriétés. Ces règles de construction s'appellent les \textbf{axiomes}. Dans le
+cadre de la géométrie, ces axiomes sont des faits géométriques admis comme vrais
+sans apporter de preuve (démonstration).
+
+\begin{definition}
+Du grec \emph{axioma} : « j'estime, je crois vrai », l'\textbf{axiome} est une
+vérité admise sans démonstration et sur laquelle se fondent les théories mathématiques.
+\end{definition}
+
+\subsubsection*{Exemples d'axiomes pour la géométrie}
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item \textbf{Axiomes d'incidence}
+  \begin{enumerate}[label=\arabic*.,itemsep=0mm]
+    \item Par deux points distincts du plan passe toujours une droite et une seule.
+    \item Chaque droite contient au moins deux points.
+    \item Il existe trois points non alignés.
+  \end{enumerate}
+  \item \textbf{Axiome des parallèles :} par un point quelconque du plan passe une
+  et une seule droite parallèle à une droite donnée.
+  \item \textbf{Axiome d'isométrie des triangles :} deux triangles qui ont
+  respectivement un angle et les côtés adjacents isométriques (de mêmes longueurs)
+  sont isométriques (mêmes angles et mêmes longueurs).
+  \item \textbf{Axiome de report :} le transport des segments et des angles ne
+  change pas leur mesure.
+\end{enumerate}
+
+\begin{remarques}
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Ces axiomes nous permettent de « faire » de la géométrie (tracer des
+  parallèles, des cercles\ldots) afin de créer de nouveaux objets (triangles,
+  polygones) et d'en déduire des propriétés (la somme des angles d'un triangle vaut $180^\circ$).
+  \item Les axiomes ci-dessus représentent un petit échantillon de ceux proposés
+  dans l'axiomatique développée par le mathématicien allemand David Hilbert
+  (1862--1943) pour définir la géométrie de manière formellement (logiquement) rigoureuse.
+  \item La première axiomatique de la géométrie a été proposée par Euclide
+  (environ 330--275 av. J.-C.). C'est pour cette raison qu'on parle de
+  \textbf{géométrie euclidienne}.
+  \item En modifiant certains axiomes, on peut obtenir d'autres géométries, qui
+  peuvent paraître contre-intuitives. Par exemple, on peut définir des géométries
+  qui ne satisfont pas l'axiome des parallèles ci-dessus : on parle de
+  \textbf{géométries non euclidiennes}.
+  \item Une axiomatique permet de s'assurer qu'on peut « construire » de nouveaux
+  objets et qu'ils sont « bien définis ». De plus, les axiomes sont utilisés pour
+  démontrer des propriétés.
+\end{enumerate}
+\end{remarques}
+
+%==============================================================================
+\section{Premières définitions : angles et triangles}\label{sec:tri-angles}
+%==============================================================================
+\begin{definition}
+Un \textbf{angle} est une figure formée par deux demi-droites issues d'un même
+point, appelé \textbf{sommet} de l'angle. Dans le dessin ci-dessous, le point $O$
+est le sommet de l'angle ; $[OA)$ et $[OB)$ sont les \emph{côtés} de l'angle.
+\end{definition}
+
+\begin{minipage}[c]{0.62\linewidth}
+\textbf{Remarque.} L'alphabet grec se trouve dans la table CRM.
+
+Les angles sont désignés par les lettres grecques minuscules $\alpha$, $\beta$,
+$\gamma$, $\delta$, etc. On peut aussi désigner les angles au moyen de $3$ points ;
+on place dans ce cas le point-sommet au milieu et on note $\widehat{AOB}$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.35\linewidth}
+\centering
+\tikzsetnextfilename{tri-002}\begin{tikzpicture}[font=\small]
+  \coordinate (O) at (0,0); \coordinate (A) at (2.6,-0.4); \coordinate (B) at (2.4,1.1);
+  \draw (O)--(A) (O)--(B);
+  \fill (O) circle (1.5pt) node[left]{$O$}; \fill (A) circle (1.5pt) node[below]{$A$}; \fill (B) circle (1.5pt) node[above]{$B$};
+  \angmark{A}{O}{B}{8mm}{$\alpha$}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{definition}
+Un \textbf{degré} est la mesure d'un angle dont le sommet est au centre d'un
+cercle et dont les côtés interceptent un arc de cercle égal à $\frac{1}{360}$ de
+la circonférence. Notation : $1$ degré $=1^\circ$.
+\end{definition}
+
+\begin{minipage}[c]{0.65\linewidth}
+\begin{remarques}
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Afin de ne pas alourdir la notation, on note de la même façon un angle et
+  sa mesure. Autrement dit, on parlera « d'angle $\alpha$ de $45^\circ$ » ou
+  « $\alpha=45^\circ$ », par exemple.
+  \item L'instrument le plus utilisé pour mesurer un angle est le
+  \textbf{rapporteur} (demi-cercle subdivisé en $180$ parties égales).
+\end{enumerate}
+\end{remarques}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.32\linewidth}
+\centering
+\tikzsetnextfilename{tri-003}\begin{tikzpicture}[scale=1.5]
+  \draw[thick,fill=yellow!8] (-1,0) arc (180:0:1) -- cycle;
+  \foreach \a in {0,10,...,180} \draw (\a:1)--(\a:0.85);
+  \foreach \a in {5,15,...,175} \draw (\a:1)--(\a:0.92);
+  \foreach \a in {0,30,...,180} \node[font=\tiny] at (\a:0.72) {\a};
+  \draw (0,0)--(0,0.12);
+\end{tikzpicture}
+\end{minipage}
+
+\subsubsection*{Angles particuliers}
+\begin{enumerate}[label=\arabic*),itemsep=2mm]
+  \item Un \textbf{angle plat} est un angle dont le sommet est situé sur une droite
+  et dont les deux côtés sont les deux demi-droites formant la droite. Un angle plat
+  mesure $180^\circ$.\hfill
+  \tikz[baseline=0pt]{\draw (-1.2,0)--(1.2,0); \draw (0.4,0) arc (0:180:0.4); \node[font=\small] at (0,0.6) {$\alpha$};}
+  \item Un \textbf{angle droit} est la « moitié » d'un angle plat. Il mesure donc
+  $90^\circ$. Notations :\hfill
+  \tikz[baseline=0pt,font=\small]{
+    \draw (0,1)--(0,0)--(1,0); \draw (0.35,0) arc (0:90:0.35); \node at (0.45,0.4) {$\alpha$};
+    \draw (1.6,1)--(1.6,0)--(2.6,0); \draw (1.6,0.25)--(1.85,0.25)--(1.85,0);
+    \draw (3.2,1)--(3.2,0)--(4.2,0); \draw (3.55,0) arc (0:90:0.35); \fill (3.33,0.13) circle (1pt);}
+  \item Deux angles $\alpha$ et $\beta$ sont dits \textbf{supplémentaires} quand leur
+  somme donne un angle plat : $\alpha+\beta=180^\circ$.\hfill
+  \tikz[baseline=0pt,font=\small]{\draw (-1.2,0)--(1.2,0); \draw (0,0)--(50:1.1); \draw (0.35,0) arc (0:50:0.35); \draw (50:0.45) arc (50:180:0.45); \node at (25:0.6) {$\alpha$}; \node at (120:0.7) {$\beta$};}
+  \item Deux angles $\alpha$ et $\beta$ sont dits \textbf{complémentaires} quand leur
+  somme donne un angle droit : $\alpha+\beta=90^\circ$.\hfill
+  \tikz[baseline=0pt,font=\small]{\draw (0,1.1)--(0,0)--(1.1,0); \draw (0,0)--(35:1.1); \draw (0.4,0) arc (0:35:0.4); \draw (35:0.55) arc (35:90:0.55); \node at (17:0.62) {$\alpha$}; \node at (65:0.78) {$\beta$};}
+  \item Dans la situation suivante, si les droites $d$ et $d'$ sont parallèles et
+  si $s$ est une sécante, on dit que :
+
+  \begin{minipage}[c]{0.45\linewidth}
+  \begin{itemize}[itemsep=0mm]
+    \item $\alpha$ et $\gamma$ sont \textbf{correspondants} ;
+    \item $\beta$ et $\delta$ sont \textbf{correspondants} ;
+    \item $\beta$ et $\gamma$ sont \textbf{alternes-internes} ;
+    \item $\alpha$ et $\delta$ sont \textbf{alternes-externes} ;
+    \item $\alpha$ et $\beta$ sont \textbf{opposés par le sommet} ;
+    \item $\gamma$ et $\delta$ sont \textbf{opposés par le sommet}.
+  \end{itemize}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.5\linewidth}
+  \centering
+  \tikzsetnextfilename{tri-004}\begin{tikzpicture}[font=\small]
+    \draw (-0.5,0)--(5,0) node[right]{$d'$}; \draw (-0.5,1.5)--(5,1.5) node[right]{$d$};
+    \draw (0,-0.9)--(3.6,2.4) node[above]{$s$};
+    \coordinate (P) at (0.98,0); \coordinate (Q) at (2.62,1.5);
+    \draw (P) ++(0.45,0) arc (0:42.5:0.45); \node at ($(P)+(21:0.68)$) {$\beta$};
+    \draw (P) ++(-0.45,0) arc (180:222.5:0.45); \node at ($(P)+(201:0.68)$) {$\alpha$};
+    \draw (Q) ++(-0.45,0) arc (180:222.5:0.45); \node at ($(Q)+(201:0.68)$) {$\gamma$};
+    \draw (Q) ++(0.45,0) arc (0:42.5:0.45); \node at ($(Q)+(21:0.68)$) {$\delta$};
+  \end{tikzpicture}
+  \end{minipage}
+
+  De plus : $\alpha=\beta=\gamma=\delta$ (cette relation est un théorème qui ne
+  sera pas démontré dans ce cours).
+\end{enumerate}
+
+\subsubsection*{Les triangles}
+\begin{definition}
+Un \textbf{triangle} est un polygone à trois côtés.
+\end{definition}
+
+\begin{minipage}[c]{0.62\linewidth}
+Pour désigner ses différentes composantes, on utilise les conventions suivantes :
+\begin{itemize}[itemsep=0.5mm]
+  \item les lettres majuscules désignent les \textbf{sommets} du triangle (souvent
+  $A$, $B$ et $C$) ; ils sont placés dans le sens inverse des aiguilles d'une montre ;
+  \item les lettres minuscules désignent les \textbf{côtés} ou leur longueur : le
+  côté $a$ est le côté opposé au sommet $A$, le côté $b$ est le côté opposé au sommet $B$, etc. ;
+  \item les lettres grecques minuscules désignent les \textbf{angles} : l'angle
+  $\alpha$ (alpha) se trouve au sommet $A$, l'angle $\beta$ (bêta) au sommet $B$,
+  l'angle $\gamma$ (gamma) au sommet $C$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.35\linewidth}
+\centering
+\tikzsetnextfilename{tri-005}\begin{tikzpicture}[font=\small]
+  \coordinate (A) at (0,0); \coordinate (B) at (3.6,0); \coordinate (C) at (2.4,2.2);
+  \draw (A)--(B)--(C)--cycle;
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
+  \node[below] at (1.8,0) {$c$}; \node[above left] at (1.2,1.1) {$b$}; \node[right] at (3,1.1) {$a$};
+  \angmark{B}{A}{C}{6mm}{$\alpha$} \angmark{C}{B}{A}{5mm}{$\beta$} \angmark{A}{C}{B}{5mm}{$\gamma$}
+\end{tikzpicture}
+\end{minipage}
+
+\subsubsection*{Triangles particuliers}
+Trois types de triangles portent un nom particulier :
+\begin{itemize}[itemsep=1mm]
+  \item un triangle \textbf{rectangle} est un triangle qui possède un angle droit ;
+  \item un triangle \textbf{isocèle} est un triangle qui possède au moins deux
+  angles égaux ($\ssi$ deux côtés égaux) ;
+  \item un triangle \textbf{équilatéral} est un triangle qui possède trois angles
+  égaux ($\ssi$ trois côtés égaux).
+\end{itemize}
+
+\begin{encadregris}
+\textbf{Rappel.} Dans un triangle, la somme des angles vaut $180^\circ$ :
+\[\alpha+\beta+\gamma=180^\circ.\]
+\end{encadregris}
+\textbf{Remarque.} Ce résultat est un théorème (voir ci-dessous), qui sera démontré ultérieurement.
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.5\linewidth}
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Calculer la valeur des angles $\alpha$, $\beta$ et $\lambda$ sachant que $\gamma=30^\circ$.
+  \item Que peut-on dire des angles des triangles $ACH$, $BCH$ et $ABC$ ?
+\end{enumerate}
+\textit{Remarque : le dessin n'est pas à l'échelle.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-006}\begin{tikzpicture}[scale=0.9,font=\small]
+  \coordinate (A) at (0,0); \coordinate (B) at (5.2,0); \coordinate (H) at (3.9,0); \coordinate (C) at (3.9,2.25);
+  \draw (A)--(B)--(C)--cycle; \draw (C)--(H);
+  \node[below] at (A) {$A$}; \node[below] at (B) {$B$}; \node[below] at (H) {$H$}; \node[above] at (C) {$C$};
+  \droit{C}{H}{A} \droit{A}{C}{B}
+  \angmark{B}{A}{C}{9mm}{$\gamma$} \angmark{A}{C}{H}{9mm}{$\beta$} \angmark{H}{C}{B}{7mm}{$\alpha$}
+  \angmark{C}{B}{A}{5mm}{$\lambda$}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $\alpha=30^\circ$, $\beta=60^\circ$, $\lambda=60^\circ$\quad b) les triangles $ACH$, $BCH$ et $ABC$ ont les mêmes angles
+\end{rep}
+\begin{cor}
+\textbf{a)} Somme des angles dans le triangle $ACH$ : $\beta+\gamma+90^\circ=180^\circ\Rightarrow\beta=60^\circ$.
+Angles complémentaires en $C$ : $\alpha+\beta=90^\circ\Rightarrow\alpha=30^\circ$.
+Somme des angles dans le triangle $BCH$ : $\alpha+\lambda+90^\circ=180^\circ\Rightarrow\lambda=60^\circ$.\\
+\textbf{b)} Les trois triangles ont les mêmes angles ($30^\circ$, $60^\circ$, $90^\circ$) : ils sont semblables.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.4\linewidth}
+Calculer la valeur des angles $\delta_1$ et $\delta_2$ sachant que $\alpha=34^\circ$.
+
+\textit{Remarque : le dessin n'est pas à l'échelle.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-007}\begin{tikzpicture}[scale=1.1,font=\small]
+  \coordinate (P) at (4.55,1.82); \coordinate (R) at (8.38,3.72); \coordinate (S) at (9.50,1.45);
+  \coordinate (T) at (4.32,3.48); \coordinate (U) at (9.45,2.88); \coordinate (V) at (7.73,0.75);
+  \draw[thick] (P)--(R)--(S)--cycle; \draw[thick] (T)--(U)--(V)--cycle;
+  \droit{P}{R}{S} \droit{U}{V}{T}
+  \node at (5.05,1.92) {$\alpha$}; \node at (6.0,1.9) {$\alpha$};
+  \node at (8.2,1.92) {$\delta_1$}; \node at (8.82,2.25) {$\delta_2$};
+  \node at (8.78,2.78) {$\delta_3$}; \node at (7.28,2.73) {$\delta_4$}; \node at (6.1,2.4) {$\delta_5$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\delta_1=124^\circ$ ; $\delta_2=112^\circ$
+\end{rep}
+\begin{cor}
+On note $\gamma_1,\ldots,\gamma_5$ les angles intérieurs utiles.
+\begin{itemize}[itemsep=0mm]
+  \item $\gamma_1=\alpha=34^\circ$ (angles opposés par le sommet), puis dans le triangle rectangle qui le contient :
+  $\gamma_2=180^\circ-90^\circ-34^\circ=56^\circ$ ; $\gamma_3=\gamma_2=56^\circ$ (opposés par le sommet).
+  \item $\delta_1+\gamma_3=180^\circ$ (angles supplémentaires) : $\delta_1=124^\circ$.
+  \item Dans l'autre triangle rectangle : $\gamma_4=180^\circ-90^\circ-34^\circ=56^\circ$ ;
+  dans le petit triangle : $\gamma_5=180^\circ-56^\circ-56^\circ=68^\circ$.
+  \item $\delta_2+\gamma_5=180^\circ$ : $\delta_2=112^\circ$.
+\end{itemize}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.45\linewidth}
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Calculer $\varphi$ si $\alpha=36^\circ$.
+  \ifma\item[\textbf{b*)}] Calculer $\varphi$ pour un angle $\alpha$ quelconque.\fi
+\end{enumerate}
+\textit{Remarque : le dessin n'est pas à l'échelle.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.52\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-008}\begin{tikzpicture}[scale=0.95,font=\small]
+  \coordinate (A) at (0,0); \coordinate (D) at (0,3); \coordinate (C) at (6,0);
+  \coordinate (B) at (1.854,0); \coordinate (F) at (1.2,2.4); \coordinate (E) at (0.829,1.658);
+  \draw (A)--(D)--(C)--cycle; \draw (D)--(B); \draw (A)--(F);
+  \node[below] at (A) {$A$}; \node[below] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[above] at (D) {$D$}; \node[above right] at (F) {$F$}; \node[left] at (E) {$E$};
+  \droit{C}{A}{D} \droit{D}{F}{A}
+  \angmark{A}{D}{B}{9mm}{$\beta$} \angmark{B}{D}{C}{11mm}{$\beta$}
+  \angmark{D}{C}{A}{11mm}{$\alpha$} \angmark{B}{E}{F}{4mm}{$\varphi$}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $\varphi=117^\circ$\quad \ifma b*) $\varphi=135^\circ-\frac\alpha2$\fi
+\end{rep}
+\begin{cor}
+\textbf{a)} Dans le triangle $ADC$ rectangle en $A$ : $\widehat{ADC}=90^\circ-\alpha=54^\circ$, donc $\beta=27^\circ$
+($[DB]$ est la bissectrice). Dans le triangle $DEF$ rectangle en $F$ : $\widehat{DEF}=90^\circ-\beta=63^\circ$.
+$\varphi$ et $\widehat{DEF}$ sont supplémentaires : $\varphi=180^\circ-63^\circ=117^\circ$.\\
+\ifma\textbf{b*)} De même : $\beta=\frac{90^\circ-\alpha}{2}$ et $\varphi=180^\circ-(90^\circ-\beta)=90^\circ+\beta=
+135^\circ-\frac\alpha2$.\fi
+\end{cor}
+%==============================================================================
+\section{Notions de démonstration et de théorème}\label{sec:tri-demo}
+%==============================================================================
+\begin{definition}
+En mathématiques, une \textbf{assertion} est un énoncé mathématique, susceptible
+d'être démontré ou réfuté, pour lequel il fait sens de parler de vérité.
+\end{definition}
+
+\begin{remarques}
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Une assertion est \textbf{vraie} si elle est vraie pour tous les cas
+  qu'elle considère. « Si $n$ est un nombre entier relatif (positif ou négatif),
+  alors $n^2$ est un nombre entier positif » est une assertion vraie (elle est
+  vraie pour tous les nombres entiers relatifs).
+  \item Une assertion est \textbf{fausse} si elle n'est pas vraie pour tous les cas
+  qu'elle considère. En effet, on n'admet pas d'exception : une assertion qui est
+  vraie pour certains cas et fausse pour d'autres est mathématiquement fausse
+  (\textbf{principe de non-contradiction}). « Si $n$ est un nombre entier relatif,
+  alors $n^2$ est un nombre entier naturel non nul » est une assertion fausse, car
+  elle est fausse pour $n=0$ ($0$ est un entier relatif, mais $0^2=0$ n'est pas un
+  entier non nul).
+
+  $\to$ \textbf{Pour montrer qu'une assertion est fausse, il suffit de trouver un
+  \emph{contre-exemple}, pour lequel l'assertion n'est pas vérifiée.}
+  \item Si une assertion n'est pas vraie, alors elle est fausse (et si elle n'est
+  pas fausse, alors elle est vraie). On appelle cette règle le \textbf{principe du
+  tiers exclu}\footnote{Ce principe a suscité beaucoup de controverses à travers
+  l'histoire, notamment parce que certains philosophes ont affirmé qu'il était
+  possible de construire des propositions qui ne seraient ni vraies, ni fausses.
+  Par exemple, la phrase « cette phrase est fausse » mène à une situation
+  paradoxale : si elle est vraie, alors elle est fausse et, réciproquement, si
+  elle est fausse, alors elle est vraie ! Les logiciens ont clarifié la situation
+  en construisant un formalisme qui interdit ce genre de construction.}.
+\end{enumerate}
+\end{remarques}
+
+%------------------------------------------------------------------------------
+\exercice
+Pour chacune des assertions suivantes :
+\begin{itemize}[itemsep=0mm]
+  \item assertion 1 : « Si un nombre est multiple de $4$, alors il est pair. »
+  \item assertion 2 : « Si un nombre est pair, alors il est multiple de $4$. »
+  \item assertion 3 : « Si un nombre est premier, alors il est impair. »
+  \item assertion 4 : « Si un nombre supérieur à $3$ est premier, alors il est impair. »
+  \item assertion 5 : « Si le président des États-Unis est un poulet, alors il n'a pas de dents. »
+\end{itemize}
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Que pourrait être un contre-exemple ?
+  \item Y a-t-il (au moins) un contre-exemple ?
+  \item L'assertion est-elle vraie ?
+\end{enumerate}
+
+\begin{rep}
+Assertions 1 et 4 : vraies (pas de contre-exemple possible) ; assertion 2 : fausse (contre-exemple : $6$) ;
+assertion 3 : fausse (contre-exemple : $2$) ; assertion 5 : vraie (« vide de sens »)
+\end{rep}
+\begin{cor}
+\begin{itemize}[itemsep=0.5mm]
+  \item \textbf{Assertion 1 :} un contre-exemple serait un multiple de $4$ qui n'est pas pair ; c'est impossible
+  ($4k=2\cdot2k$), donc l'assertion est vraie.
+  \item \textbf{Assertion 2 :} un contre-exemple serait un nombre pair qui n'est pas multiple de $4$ : $6$ convient,
+  l'assertion est fausse.
+  \item \textbf{Assertion 3 :} un contre-exemple serait un nombre premier pair : $2$ convient, l'assertion est fausse.
+  \item \textbf{Assertion 4 :} un contre-exemple serait un nombre premier supérieur à $3$ et pair ; c'est impossible
+  (un nombre pair supérieur à $2$ est divisible par $2$), donc l'assertion est vraie.
+  \item \textbf{Assertion 5 :} un contre-exemple serait un président des États-Unis qui soit un poulet \emph{et} qui
+  ait des dents ; c'est impossible, donc l'assertion est (logiquement) vraie, même si elle n'a guère de sens !
+\end{itemize}
+\end{cor}
+
+\begin{definitions}
+\begin{itemize}[itemsep=0.5mm]
+  \item Une \textbf{démonstration} est un raisonnement établissant la véracité
+  d'une assertion à partir des axiomes posés, des définitions connues et des
+  résultats déjà démontrés.
+  \item Un \textbf{théorème} est une assertion qui a pu être démontrée.
+\end{itemize}
+\end{definitions}
+
+\subsubsection*{Exemples}
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item « Dans un triangle, la somme des angles vaut $180^\circ$. »
+  \item « Si $m$ est divisible par $9$, alors $m$ est divisible par $3$. »
+\end{enumerate}
+
+\begin{remarques}
+\begin{enumerate}[label=\roman*),itemsep=1mm]
+  \item Un théorème est composé d'une \textbf{hypothèse}, d'une \textbf{conclusion}
+  et d'une \textbf{démonstration}. L'hypothèse est constituée des données et de
+  leurs propriétés connues ; elle doit permettre de démontrer la conclusion du
+  théorème. La conclusion d'un théorème est la propriété découlant logiquement des
+  hypothèses.
+
+  Exemple a) : hypothèse : « dans un triangle » ; conclusion : « la somme des angles vaut $180^\circ$ ».\\
+  Exemple b) : hypothèse : « un nombre $m$ est divisible par $9$ » ; conclusion : « $m$ est divisible par $3$ ».
+  \item La formulation mathématique habituelle d'un théorème est de la forme
+  « hypothèse implique conclusion », qu'on écrira :
+  \begin{center}
+  « \textbf{Si} hypothèse(s) \textbf{alors} conclusion » \quad ou \quad « hypothèse(s) $\Rightarrow$ conclusion ».
+  \end{center}
+  \item Une démonstration est une suite de raisonnements logiques justifiés par les
+  hypothèses, des axiomes, des définitions et des théorèmes déjà démontrés. On
+  appelle cette approche la \textbf{méthode hypothético-déductive}.
+
+  Exemple b) : si $m$ est divisible par $9$, alors on peut écrire $m=k\cdot9$
+  avec $k\in\N$ ; mais $9=3\cdot3$, donc $m=\underbrace{k\cdot3}_{p}\cdot3=p\cdot3$
+  avec $p\in\N$. Autrement dit, $m$ est divisible par $3$.
+\end{enumerate}
+\end{remarques}
+
+\subsubsection*{Exemple}
+\textbf{Proposition :} si $n$ est un nombre impair, alors $n^2$ est aussi un nombre impair.
+
+\textit{Démonstration.} On cherche à démontrer « $n$ impair $\Rightarrow$ $n^2$ impair ».
+On pose $P$ : « l'entier $n$ est impair » et $Q$ : « l'entier $n^2$ est impair ».
+On fait l'hypothèse que $P$ est vraie et on veut montrer que $Q$ doit être vraie.
+$n$ est impair, ce qui implique (définition d'un nombre impair) que $n=2k+1$, où
+$k\in\N$. Alors
+\[n^2=(2k+1)^2=4k^2+4k+1=2(2k^2+2k)+1=2t+1,\]
+où $t=2k^2+2k$ est un entier. Conclusion : $2t+1$ est impair (par définition),
+donc $n^2$ est impair. C'est ce qu'il fallait démontrer (C.Q.F.D.).
+
+\subsubsection*{Remarque}
+Dans les exemples ci-dessus, on parle de \textbf{démonstration directe} : on
+construit une suite d'implications qui part de l'hypothèse $P$ vraie pour aboutir
+à la conclusion $Q$, qui doit donc nécessairement être vraie. Formellement,
+$P\Rightarrow Q$ est décomposée en $P\Rightarrow E_1\Rightarrow E_2\Rightarrow\ldots\Rightarrow E_n\Rightarrow Q$.
+
+%------------------------------------------------------------------------------
+\exercice
+On considère les propositions suivantes :
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Un rectangle qui a quatre côtés égaux est un carré.
+  \item Le produit de deux nombres pairs est encore un nombre pair.
+  \item $2n(2n+2)$ est un multiple de $4$ pour tout nombre entier $n$.
+  \item Le produit de trois nombres consécutifs est toujours pair.
+  \ifma\item[\textbf{e*)}] $\sqrt2$ est un nombre irrationnel. \textit{Indication :
+  relire la définition d'un nombre rationnel et d'un nombre irrationnel.}\fi
+\end{enumerate}
+Pour chacune des propositions ci-dessus :
+\begin{enumerate}[label=\arabic*),itemsep=0mm]
+  \item déterminer quelles sont l'hypothèse (ou les hypothèses) et la conclusion ;
+  \item écrire la proposition sous forme d'une implication ;
+  \item déterminer si la proposition est vraie ou fausse, en justifiant.
+\end{enumerate}
+
+\begin{rep}
+a) vraie (définition du carré)\quad b) vraie\quad c) vraie\quad d) vraie\quad \ifma e*) vraie\fi
+\end{rep}
+\begin{cor}
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Hypothèse : un rectangle a quatre côtés égaux ; conclusion : c'est un carré. « Si un rectangle a quatre côtés
+  égaux, alors c'est un carré. » Vraie, par définition du carré.
+  \item « Si $p$ et $q$ sont pairs, alors $pq$ est pair. » Vraie : $p=2k$, donc $pq=2(kq)$ est pair.
+  \item « Si $n$ est un nombre entier, alors $2n(2n+2)$ est un multiple de $4$. » Vraie : $2n(2n+2)=4(n^2+n)$.
+  \item « Si $n$ est un nombre entier, alors $n(n+1)(n+2)$ est pair. » Vraie : parmi deux nombres consécutifs, l'un
+  est pair, donc le produit est pair.
+  \ifma\item[e*)] « Si $p$ et $q$ sont des entiers avec $q\neq0$, alors $\sqrt2\neq\frac pq$. » Vraie
+  (démonstration par l'absurde : si $\sqrt2=\frac pq$ avec une fraction irréductible, alors $p^2=2q^2$ est pair,
+  donc $p$ est pair, $p=2k$, puis $q^2=2k^2$ est pair, donc $q$ aussi : contradiction).\fi
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Démontrer la proposition suivante : si $n$ est un nombre pair, alors $n^2$ est
+aussi un nombre pair.
+
+\begin{rep}
+Si $n=2k$ ($k\in\N$), alors $n^2=4k^2=2(2k^2)$ est pair.
+\end{rep}
+\begin{cor}
+On veut démontrer « $n$ pair $\Rightarrow$ $n^2$ pair ». On pose $P$ : « $n$ est pair » et $Q$ : « $n^2$ est pair »,
+et on suppose $P$ vraie. Comme $n$ est pair, $n=2k$ avec $k\in\N$. Alors $n^2=(2k)^2=4k^2=2(2k^2)=2t$, où
+$t=2k^2$ est un entier. Donc $n^2$ est pair (par définition). C.Q.F.D.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\subsection{Premiers théorèmes}
+%------------------------------------------------------------------------------
+\begin{theo}{thm:somme-angles}
+\textbf{(Somme des angles d'un triangle)}\quad
+$\underbrace{\text{Dans un triangle,}}_{\text{hypothèse}}\
+\underbrace{\text{la somme des angles vaut } 180^\circ.}_{\text{conclusion}}$
+\qquad$\alpha+\beta+\gamma=180^\circ$
+\end{theo}
+
+\subsubsection*{Démonstration}
+\begin{minipage}[c]{0.55\linewidth}
+\begin{enumerate}[label=\roman*),itemsep=0.5mm]
+  \item On trace la droite $d$ parallèle au côté $[AB]$ (situé sur la droite $d'$)
+  passant par $C$.
+  \item On a $\delta+\gamma+\varepsilon=180^\circ$ (angle plat).
+  \item On a $\alpha=\delta$ et $\beta=\varepsilon$ (angles alternes-internes).
+\end{enumerate}
+$\Rightarrow\alpha+\beta+\gamma=180^\circ$.\hfill$\square$
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+\centering
+\tikzsetnextfilename{tri-009}\begin{tikzpicture}[font=\small]
+  \coordinate (A) at (0.6,0); \coordinate (B) at (4,0); \coordinate (C) at (2.6,2);
+  \draw (-0.2,0)--(5,0) node[right]{$d'$}; \draw (-0.2,2)--(5,2) node[right]{$d$};
+  \draw (A)--(C)--(B);
+  \coordinate (L) at (0,2); \coordinate (R) at (5,2);
+  \angmark{B}{A}{C}{6mm}{$\alpha$} \angmark{C}{B}{A}{6mm}{$\beta$} \angmark{A}{C}{B}{5mm}{$\gamma$}
+  \angmark{L}{C}{A}{6mm}{$\delta$} \angmark{B}{C}{R}{6mm}{$\varepsilon$}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{Remarque.} La démonstration de ce théorème est attribuée à Pythagore lui-même.
+
+\begin{encadregris}
+\textbf{Corollaire.}\quad
+$\underbrace{\text{Dans un quadrilatère,}}_{\text{hypothèse}}\
+\underbrace{\text{la somme des angles vaut } 360^\circ.}_{\text{conclusion}}$
+\end{encadregris}
+
+\subsubsection*{Démonstration}
+\begin{minipage}[c]{0.55\linewidth}
+\begin{enumerate}[label=\roman*),itemsep=0.5mm]
+  \item Un quadrilatère est toujours la réunion de deux triangles $T_1$ et $T_2$.
+  \item On utilise le théorème : « dans un triangle, la somme des angles vaut $180^\circ$ » :
+  $\alpha+\beta+\gamma=180^\circ$ et $\delta+\lambda+\varphi=180^\circ$.
+\end{enumerate}
+$\Rightarrow(\alpha+\varphi)+\beta+(\gamma+\delta)+\lambda=360^\circ$.\hfill$\square$
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+\centering
+\tikzsetnextfilename{tri-010}\begin{tikzpicture}[font=\small,scale=0.9]
+  \coordinate (P) at (0,1.6); \coordinate (Q) at (5,2.2); \coordinate (R) at (4.3,0.2); \coordinate (S) at (1.8,0);
+  \draw (P)--(Q)--(R)--(S)--cycle; \draw (P)--(R);
+  \angmark{R}{P}{Q}{9mm}{$\alpha$} \angmark{S}{P}{R}{9mm}{$\varphi$}
+  \angmark{P}{Q}{R}{5mm}{$\beta$} \angmark{Q}{R}{P}{6mm}{$\gamma$} \angmark{P}{R}{S}{6mm}{$\delta$}
+  \angmark{R}{S}{P}{5mm}{$\lambda$}
+  \node at (3.2,1.6) {$T_2$}; \node at (2.2,0.55) {$T_1$};
+\end{tikzpicture}
+\end{minipage}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Le triangle $ABC$ est rectangle en $C$ et $[CD]$ est la hauteur issue du sommet $C$.
+Démontrer que, dans un triangle rectangle, les angles $\alpha_1$ et $\alpha_2$
+sont égaux, ainsi que les angles $\beta_1$ et $\beta_2$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-011}\begin{tikzpicture}[font=\small,scale=0.95]
+  \coordinate (C) at (0,2.6); \coordinate (A) at (0.4,0); \coordinate (B) at (4.6,3.308);
+  \coordinate (D) at ($(A)!(C)!(B)$);
+  \draw (A)--(B)--(C)--cycle; \draw (C)--(D);
+  \node[left] at (C) {$C$}; \node[below] at (A) {$A$}; \node[right] at (B) {$B$}; \node[below right] at (D) {$D$};
+  \droit{A}{C}{B} \droit{B}{D}{C}
+  \angmark{B}{A}{C}{6mm}{$\alpha_1$} \angmark{C}{B}{A}{9mm}{$\beta_1$}
+  \angmark{D}{C}{B}{9mm}{$\alpha_2$} \angmark{A}{C}{D}{7mm}{$\beta_2$}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+Démonstration (voir corrigé).
+\end{rep}
+\begin{cor}
+Dans le triangle $ABC$ : $\alpha_1+\beta_1=90^\circ$. Dans le triangle $ADC$ (rectangle en $D$) :
+$\alpha_1+\beta_2=90^\circ$. Donc $\beta_2=90^\circ-\alpha_1=\beta_1$.
+Dans le triangle $BDC$ (rectangle en $D$) : $\beta_1+\alpha_2=90^\circ$, donc $\alpha_2=90^\circ-\beta_1=\alpha_1$.\hfill$\square$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+La droite $d$ est perpendiculaire à la droite $b$ et la droite $c$ est
+perpendiculaire à la droite $a$. Démontrer que, dans ce cas, l'angle $\alpha$ est
+égal à l'angle $\beta$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-012}\begin{tikzpicture}[font=\small,scale=0.85]
+  \coordinate (I) at (3,4); \coordinate (J) at (1.833,1.5);
+  \draw (3,-0.5)--(3,4.4) node[above]{$a$};
+  \draw (-0.4,-0.533)--(3.3,4.4) node[above]{$b$};
+  \draw (-0.5,1.5)--(5,1.5) node[right]{$c$};
+  \draw (-0.3,3.1)--(4.6,-0.575) node[right]{$d$};
+  \coordinate (Ia) at (3,3); \coordinate (Ib) at (2.4,3.2); \coordinate (Jc) at (3,1.5); \coordinate (Jd) at (2.633,0.9);
+  \angmark{Ib}{I}{Ia}{9mm}{$\alpha$} \angmark{Jd}{J}{Jc}{9mm}{$\beta$}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+Démonstration (voir corrigé).
+\end{rep}
+\begin{cor}
+Soit $I$ le point d'intersection de $a$ et $b$ et $J$ celui de $c$ et $d$ ; on note $K$ l'intersection de $a$ et $c$
+et $L$ celle de $b$ et $d$. Dans le quadrilatère $IKJL$, les angles en $K$ et en $L$ sont droits ($c\perp a$ et
+$d\perp b$). La somme des angles d'un quadrilatère vaut $360^\circ$ : $\widehat{I}+\widehat{J}=180^\circ$.
+Or $\widehat J$ et $\beta$ sont supplémentaires ($\beta=180^\circ-\widehat J$), donc $\beta=\widehat I=\alpha$.\hfill$\square$\\
+\textit{(Autre méthode : dans le triangle rectangle formé par $a$, $b$ et $d$ et dans celui formé par $a$, $c$ et $d$,
+les deux angles cherchés sont complémentaires du même angle.)}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+On sait que, dans un triangle, la somme des angles intérieurs vaut $180^\circ$.
+À l'aide de ce résultat, démontrer que :
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item la somme des angles intérieurs d'un pentagone vaut $540^\circ$ ;
+  \item la somme des angles intérieurs d'un quadrilatère vaut $360^\circ$ ;
+  \item la somme des angles intérieurs d'un polygone à $n$ côtés vaut $(n-2)\cdot180^\circ$.
+\end{enumerate}
+
+\begin{rep}
+Démonstration (voir corrigé).
+\end{rep}
+\begin{cor}
+\textbf{a)} En joignant un sommet du pentagone aux deux sommets non adjacents, on découpe le pentagone en
+$3$ triangles ; la somme des angles intérieurs vaut $3\cdot180^\circ=540^\circ$.\\
+\textbf{b)} Une diagonale découpe le quadrilatère en $2$ triangles : $2\cdot180^\circ=360^\circ$.\\
+\textbf{c)} Depuis un sommet d'un polygone (convexe) à $n$ côtés, on peut tracer $n-3$ diagonales, qui découpent le
+polygone en $n-2$ triangles. La somme des angles intérieurs vaut donc $(n-2)\cdot180^\circ$.\hfill$\square$
+\end{cor}
+%==============================================================================
+\section{Le théorème de Pythagore}\label{sec:tri-pythagore}
+%==============================================================================
+\begin{definition}
+Dans un triangle rectangle, le côté opposé à l'angle droit s'appelle
+l'\textbf{hypoténuse} ; c'est le côté le plus long. Les deux autres côtés
+s'appellent les \textbf{cathètes}.
+\end{definition}
+
+\subsubsection*{Activité 2}
+\begin{enumerate}[label=\alph*),itemsep=1.5mm]
+  \item Lire le texte ci-dessous :
+  \begin{quote}\itshape\small
+  « Dans un triangle rectangle, le carré construit sur l'hypoténuse est égal à la
+  somme des carrés construits sur les côtés de l'angle droit. » Parmi les gens qui
+  prétendent écrire l'histoire des temps anciens, il en est pour attribuer ce
+  théorème à Pythagore et pour dire qu'il sacrifia un bœuf à l'occasion de cette
+  découverte.\hfill\upshape(Proclus, \emph{Commentaire sur le premier livre des
+  Éléments d'Euclide})
+  \end{quote}
+  Énoncer le théorème dont il est ici question. Comment s'appelle ce théorème ?\\
+  \remp{\textit{Le théorème de Pythagore : dans un triangle rectangle, l'aire du
+  carré construit sur l'hypoténuse est égale à la somme des aires des carrés
+  construits sur les deux cathètes.}}
+  \item Énoncer le théorème de Pythagore en identifiant clairement hypothèse(s) et conclusion(s).\\
+  \remp{\textit{Si un triangle est rectangle (hypothèse), alors la somme des
+  carrés des cathètes est égale au carré de l'hypoténuse : $a^2+b^2=c^2$ (conclusion).}}
+
+  \begin{minipage}[t]{0.62\linewidth}
+  \item À partir de quatre triangles rectangles identiques, on obtient la figure
+  ci-contre, sur laquelle $A,M,B$ ; $B,N,C$ ; $C,O,D$ et $D,P,A$ sont alignés.
+  $a$, $b$ et $c$ désignent les longueurs des côtés des triangles rectangles.
+  Quelle est la nature du quadrilatère $ABCD$ ? Justifier.\\
+  \remp{\textit{Chaque côté de $ABCD$ mesure $a+b$ et ses angles sont droits
+  (angles droits des triangles) : c'est un carré.}}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}
+  \vspace{0pt}\centering
+  \tikzsetnextfilename{tri-013}\begin{tikzpicture}[scale=0.55,font=\scriptsize]
+    \coordinate (D) at (0,0); \coordinate (C) at (5,0); \coordinate (B) at (5,5); \coordinate (A) at (0,5);
+    \coordinate (M) at (2,5); \coordinate (N) at (5,2); \coordinate (O) at (3,0); \coordinate (P) at (0,3);
+    \fill[violet!30] (M)--(N)--(O)--(P)--cycle;
+    \draw (A)--(B)--(C)--(D)--cycle; \draw (M)--(N)--(O)--(P)--cycle;
+    \node[above left] at (A) {$A$}; \node[above right] at (B) {$B$}; \node[below right] at (C) {$C$}; \node[below left] at (D) {$D$};
+    \node[above] at (M) {$M$}; \node[right] at (N) {$N$}; \node[below] at (O) {$O$}; \node[left] at (P) {$P$};
+    \node[above] at (1,5) {$b$}; \node[above] at (3.5,5) {$a$}; \node[right] at (5,3.5) {$b$}; \node[right] at (5,1) {$a$};
+    \node[below] at (4,0) {$b$}; \node[below] at (1.5,0) {$a$}; \node[left] at (0,1.5) {$b$}; \node[left] at (0,4) {$a$};
+    \node at (2.3,3.9) {$c$}; \node at (4,3) {$c$}; \node at (2.7,1.1) {$c$}; \node at (1,2.1) {$c$};
+  \end{tikzpicture}
+  \end{minipage}
+  \item Démontrer que l'angle $\widehat{PMN}$ est un angle droit. En déduire la
+  nature du quadrilatère $MNOP$.\\
+  \remp{\textit{En $M$ : $\widehat{AMP}+\widehat{PMN}+\widehat{NMB}=180^\circ$ et
+  $\widehat{AMP}+\widehat{NMB}=90^\circ$ (ce sont les deux angles aigus d'un même
+  triangle rectangle) ; donc $\widehat{PMN}=90^\circ$. $MNOP$ a quatre côtés de
+  longueur $c$ et quatre angles droits : c'est un carré.}}
+  \item Exprimer l'aire du quadrilatère $ABCD$ de deux manières différentes.
+  Utiliser ce résultat pour démontrer le théorème de Pythagore.\\
+  \remp{\textit{$\mathcal A=(a+b)^2$ et $\mathcal A=4\cdot\frac{ab}{2}+c^2$ ;
+  donc $a^2+2ab+b^2=2ab+c^2\ssi a^2+b^2=c^2$.}}\ifprof\else\vspace{2cm}\fi
+\end{enumerate}
+
+\begin{theo}{thm:pythagore}
+\textbf{(Théorème de Pythagore)}\quad Si un triangle est rectangle, alors la
+somme des carrés des cathètes est égale au carré de l'hypoténuse :
+\[a^2+b^2=c^2.\]
+\end{theo}
+\begin{center}
+\tikzsetnextfilename{tri-014}\begin{tikzpicture}[scale=0.45,font=\small]
+  \coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (0,4);
+  \fill[pattern=north east lines] (A)--(B)--(3,-3)--(0,-3)--cycle;
+  \fill[pattern=north east lines] (A)--(C)--(-4,4)--(-4,0)--cycle;
+  \fill[pattern=north east lines] (B)--(C)--(4,7)--(7,3)--cycle;
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw (A)--(B)--(3,-3)--(0,-3)--cycle; \draw (A)--(C)--(-4,4)--(-4,0)--cycle; \draw (B)--(C)--(4,7)--(7,3)--cycle;
+  \node[fill=white,inner sep=1pt] at (1.5,-1.5) {$b^2$}; \node[fill=white,inner sep=1pt] at (-2,2) {$a^2$}; \node[fill=white,inner sep=1pt] at (3.5,3.5) {$c^2$};
+  \node[left] at (0,2) {$a$}; \node[below] at (1.5,0) {$b$}; \node[above right] at (1.5,2) {$c$};
+\end{tikzpicture}
+\end{center}
+
+\begin{remarques}
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Hypothèse : « un triangle est rectangle ». Conclusion : « la somme des
+  carrés des cathètes est égale au carré de l'hypoténuse ».
+  \item $a+b>c$ ; $a<c$ ; $b<c$.
+\end{enumerate}
+\end{remarques}
+
+\subsubsection*{Démonstration (esquisse de la preuve, voir l'activité 2)}
+\begin{enumerate}[label=\arabic*),itemsep=0.5mm]
+  \item On construit deux carrés ; on obtient aussi quatre triangles rectangles
+  (voir la figure de l'activité 2). Les côtés de ces carrés mesurent respectivement $a+b$ et $c$.
+  \item On calcule l'aire du « grand carré » de deux manières différentes :
+  \[\underbrace{(a+b)^2}_{\text{aire du carré de côté } a+b}=
+  4\cdot\underbrace{\frac{a\cdot b}{2}}_{\text{aire d'un triangle rectangle}}+
+  \underbrace{c^2}_{\text{aire du carré de côté } c}\]
+  \item On développe et on simplifie cette relation :
+  $a^2+2ab+b^2=2ab+c^2\ssi a^2+b^2=c^2$.\hfill$\square$
+\end{enumerate}
+
+\subsubsection*{Histoire}
+Pythagore de Samos (environ 565--495 av. J.-C.) est considéré comme le père des
+mathématiques grecques. Son éducation de base porta surtout sur les disciplines
+littéraires et artistiques : il apprit la poésie, en particulier l'œuvre d'Homère,
+et la pratique de la lyre. Il eut comme professeurs trois philosophes qui
+l'influencèrent beaucoup : le plus marquant fut Phérécyde, mais il aurait aussi
+été l'élève de Thalès et d'Anaximandre, qui l'initièrent aux mathématiques.
+L'école pythagoricienne (une secte) était une académie où l'on étudiait la
+philosophie, les mathématiques et les sciences naturelles, en plus de pratiquer
+des rites secrets.
+
+\begin{encadregris}
+\textbf{Remarque :} la \textbf{réciproque} du théorème de Pythagore est également
+vraie : si $a^2+b^2=c^2$, alors le triangle dont les côtés mesurent $a$, $b$ et $c$
+est rectangle.
+\end{encadregris}
+
+\begin{encadregris}
+\textbf{Marche à suivre pour résoudre les problèmes}
+\begin{enumerate}[label=\arabic*),itemsep=0mm]
+  \item Faire un dessin avec des légendes ; indiquer les données du problème.
+  \item Identifier et noter dans le dessin les triangles rectangles (\emph{hypothèse
+  du théorème de Pythagore}).
+  \item Écrire les égalités entre les longueurs des côtés des triangles rectangles
+  (\emph{conclusion du théorème de Pythagore}).
+  \item Utiliser ces égalités pour calculer les longueurs désirées (\emph{résolution d'une équation}).
+\end{enumerate}
+\textbf{De manière générale :} indiquer systématiquement le nom du théorème utilisé.
+\end{encadregris}
+
+%------------------------------------------------------------------------------
+\exercice\quad\textit{(spirale de Théodore de Cyrène)}
+
+\begin{minipage}[t]{0.5\linewidth}
+Sachant que $OA=AB=BC=CD=DE=EF=1$\,cm, calculer en valeur exacte les longueurs
+$OB$, $OC$, $OD$, $OE$ et $OF$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-015}\begin{tikzpicture}[scale=1.15,font=\small]
+  \coordinate (O) at (0,0); \coordinate (A) at (-1,0);
+  \draw (O)--(A); \node[below] at (A) {$A$}; \node[below] at (O) {$O$};
+  % points calculés : angle cumulé theta_n = sum atan(1/sqrt(k))
+  \coordinate (B) at ({-sqrt(2)*cos(45)},{sqrt(2)*sin(45)});
+  \coordinate (C) at ({-sqrt(3)*cos(80.264)},{sqrt(3)*sin(80.264)});
+  \coordinate (D) at ({-sqrt(4)*cos(110.264)},{sqrt(4)*sin(110.264)});
+  \coordinate (E) at ({-sqrt(5)*cos(136.83)},{sqrt(5)*sin(136.83)});
+  \coordinate (F) at ({-sqrt(6)*cos(160.9)},{sqrt(6)*sin(160.9)});
+  \draw (A)--(B)--(C)--(D)--(E)--(F);
+  \foreach \P in {B,C,D,E,F} \draw (O)--(\P);
+  \node[left] at (B) {$B$}; \node[above left] at (C) {$C$}; \node[above] at (D) {$D$};
+  \node[above right] at (E) {$E$}; \node[right] at (F) {$F$};
+  \droit{O}{A}{B} \droit{O}{B}{C} \droit{O}{C}{D} \droit{O}{D}{E} \droit{O}{E}{F}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$OB=\sqrt2$ ; $OC=\sqrt3$ ; $OD=\sqrt4=2$ ; $OE=\sqrt5$ ; $OF=\sqrt6$ (en cm)
+\end{rep}
+\begin{cor}
+Théorème de Pythagore dans le triangle $OAB$ rectangle en $A$ : $OB^2=1^2+1^2=2$, donc $OB=\sqrt2$.
+Dans le triangle $OBC$ rectangle en $B$ : $OC^2=OB^2+1=3$, donc $OC=\sqrt3$. De même :
+$OD=\sqrt4=2$, $OE=\sqrt5$ et $OF=\sqrt6$ (en cm).
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Calculer l'aire et le périmètre du trapèze $ABCD$.
+
+$AB=35$\,cm,\quad $BC=47$\,cm,\quad $AD=82$\,cm,\quad $h=25$\,cm.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-016}\begin{tikzpicture}[scale=0.055,font=\small]
+  \coordinate (A) at (0,0); \coordinate (D) at (82,0); \coordinate (B) at (24.49,25); \coordinate (C) at (71.49,25);
+  \draw (A)--(B)--(C)--(D)--cycle; \draw[<->] (24.49,25)--(24.49,0) node[midway,right]{$h$};
+  \node[left] at (A) {$A$}; \node[above] at (B) {$B$}; \node[above] at (C) {$C$}; \node[right] at (D) {$D$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+Périmètre $\approx191{,}12$\,cm ; aire $=1612{,}5$\,cm$^2$
+\end{rep}
+\begin{cor}
+On abaisse les hauteurs depuis $B$ et $C$ ; elles découpent $[AD]$ en $x+47+y=82$.
+Pythagore (côté gauche) : $35^2=25^2+x^2\Rightarrow x=\sqrt{600}\approx24{,}49$\,cm ; d'où $y\approx82-47-24{,}49=10{,}51$\,cm.
+Pythagore (côté droit) : $CD=\sqrt{25^2+y^2}\approx27{,}12$\,cm.\\
+Périmètre $\approx35+47+27{,}12+82=191{,}12$\,cm ; aire $=\frac{47+82}{2}\cdot25=1612{,}5$\,cm$^2$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Calculer l'aire de la figure hachurée (deux carrés de côtés $a$ et $b$ et un
+triangle rectangle).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-017}\begin{tikzpicture}[scale=0.35,font=\small]
+  \fill[pattern=north east lines] (0,4) rectangle (3,7); \draw (0,4) rectangle (3,7);
+  \fill[pattern=north east lines] (3,0) rectangle (7,4); \draw (3,0) rectangle (7,4);
+  \draw (3,7)--(7,4); \draw (3,4)--(3,4.6)--(3.6,4.6)--(3.6,4);
+  \node[left] at (0,5.5) {$a$}; \node[below] at (1.5,4) {$a$};
+  \node[right] at (7,2) {$b$}; \node[below] at (5,0) {$b$};
+  \node[above right] at (5,5.5) {$17$\,cm};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$\mathcal A=289$\,cm$^2$
+\end{rep}
+\begin{cor}
+L'aire hachurée vaut $a^2+b^2$. Le triangle est rectangle, d'hypoténuse $17$\,cm : par le théorème de Pythagore,
+$a^2+b^2=17^2=289$. Donc $\mathcal A=289$\,cm$^2$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Les deux cercles ont $5$\,cm de diamètre. Calculer la hauteur $h$.
+
+\textit{Indication : utiliser le centre des cercles.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-018}\begin{tikzpicture}[scale=0.4,font=\small]
+  \draw (0,9.6)--(0,0)--(8,0)--(8,9.6);
+  \draw (2.5,6.5) circle (2.5); \draw (5.5,2.5) circle (2.5);
+  \fill (2.5,6.5) circle (3pt) (5.5,2.5) circle (3pt); \draw[dashed] (2.5,6.5)--(5.5,2.5);
+  \draw[<->] (-0.8,0)--(-0.8,9) node[midway,left]{$h$}; \draw[dotted] (-1,9)--(2.5,9);
+  \draw[<->] (0,-0.8)--(8,-0.8) node[midway,below]{$8$\,cm};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$h=9$\,cm
+\end{rep}
+\begin{cor}
+Les centres des cercles sont à $2{,}5$\,cm des bords. Le segment qui les relie mesure $2{,}5+2{,}5=5$\,cm (cercles
+tangents) ; son « écart horizontal » vaut $8-2\cdot2{,}5=3$\,cm. Pythagore : écart vertical $=\sqrt{5^2-3^2}=4$\,cm.
+Donc $h=2{,}5+4+2{,}5=9$\,cm.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Un triangle dont les côtés mesurent $3$\,m, $4$\,m et $5$\,m est-il rectangle ?
+  \item Un triangle dont les côtés mesurent $12$\,m, $13$\,m et $14$\,m est-il rectangle ?
+  \item Calculer $x$.\hfill
+  \tikz[scale=0.5,font=\small,baseline=0pt]{\draw (0,0)--(5,0)--(5,1.4)--cycle; \node[below] at (2.5,0) {$5$}; \node[right] at (5,0.7) {$3$}; \node[above] at (2.3,0.75) {$x$};}
+\end{enumerate}
+
+\begin{rep}
+a) oui\quad b) non\quad c) on ne peut pas calculer $x$ (on ne sait pas si le triangle est rectangle)
+\end{rep}
+\begin{cor}
+On utilise la réciproque du théorème de Pythagore.
+\textbf{a)} $3^2+4^2=25=5^2$ : le triangle est rectangle.
+\textbf{b)} $12^2+13^2=313\neq14^2=196$ : le triangle n'est pas rectangle.
+\textbf{c)} On ne sait pas si le triangle est rectangle : on ne peut pas appliquer le théorème de Pythagore.
+(Si l'angle opposé à $x$ était droit, on aurait $x=\sqrt{34}\approx5{,}83$.)
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Quelle distance sépare deux sommets opposés d'un échiquier dont les $64$ cases
+sont des carrés de $4$\,cm de côté ?
+
+\begin{rep}
+$32\sqrt2\approx45{,}25$\,cm
+\end{rep}
+\begin{cor}
+L'échiquier est un carré de $8\cdot4=32$\,cm de côté. Pythagore : $d^2=32^2+32^2=2048$, donc
+$d=32\sqrt2\approx45{,}25$\,cm.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Compléter le tableau.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|M{4.5cm}|M{4cm}|M{2cm}|}\hline
+\textbf{Voici des corps} & \textbf{On sait que} & \textbf{Calculer}\\ \hline
+\tikzsetnextfilename{tri-019}\begin{tikzpicture}[scale=0.55,font=\small]
+  \draw (-1.5,0) arc (180:360:1.5 and 0.4); \draw[dashed] (1.5,0) arc (0:180:1.5 and 0.4);
+  \draw (-1.5,0)--(0,3.2)--(1.5,0); \draw[dashed] (0,3.2)--(0,0) (-1.5,0)--(1.5,0);
+  \node[left] at (-1.5,0) {$A$}; \node[right] at (1.5,0) {$B$}; \node[above] at (0,3.2) {$C$}; \node[below] at (0,0) {$D$};
+\end{tikzpicture} & ceci est un cône droit ;\par $AB=BC=26$\,m & $CD$\\ \hline
+\tikzsetnextfilename{tri-020}\begin{tikzpicture}[scale=0.55,font=\small]
+  \draw (0,0) rectangle (2.4,2.4); \draw (2.4,0)--(3.3,0.9)--(3.3,3.3)--(0.9,3.3)--(0,2.4) (2.4,2.4)--(3.3,3.3);
+  \draw[dashed] (0,0)--(0.9,0.9)--(3.3,0.9) (0.9,0.9)--(0.9,3.3); \draw[dashed] (0,2.4)--(3.3,0.9);
+  \node[left] at (0,2.4) {$A$}; \node[below left] at (0,0) {$B$}; \node[below] at (2.4,0) {$C$}; \node[right] at (3.3,0.9) {$D$};
+\end{tikzpicture} & ceci est un cube ;\par $AD=125$\,m & $AB$\\ \hline
+\end{tabular}
+\end{center}
+
+\begin{rep}
+Cône : $CD=\sqrt{507}\approx22{,}52$\,m\quad Cube : $AB=\frac{125}{\sqrt3}\approx72{,}17$\,m
+\end{rep}
+\begin{cor}
+\textbf{Cône :} $D$ est le milieu de $[AB]$, donc $DB=13$\,m. Pythagore dans le triangle $CDB$ rectangle en $D$ :
+$CD^2=26^2-13^2=507$, donc $CD=\sqrt{507}\approx22{,}52$\,m.\\
+\textbf{Cube :} la diagonale d'une face vaut $AC^2=AB^2+BC^2=2AB^2$ ; puis $AD^2=AC^2+CD^2=3AB^2$.
+$125^2=3AB^2\Rightarrow AB=\frac{125}{\sqrt3}\approx72{,}17$\,m.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Peut-on ranger une règle de $75$\,cm de long dans une boîte à outils (un
+parallélépipède rectangle) de $60$\,cm de long, $30$\,cm de large et $20$\,cm de
+haut ? Justifier votre réponse avec des calculs ; un dessin est exigé.
+
+\begin{rep}
+Non : la plus grande diagonale de la boîte mesure $70$\,cm.
+\end{rep}
+\begin{cor}
+La règle entre si la diagonale de la boîte dépasse $75$\,cm. Diagonale du fond :
+$x=\sqrt{60^2+30^2}=\sqrt{4500}\approx67{,}08$\,cm ; diagonale de la boîte :
+$y=\sqrt{x^2+20^2}=\sqrt{4900}=70$\,cm $<75$\,cm. La règle ne rentre pas dans la boîte.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Les pyramides égyptiennes de Gizeh sont des pyramides droites à base carrée.
+La pyramide de Khéops a une base carrée de $231$\,m de côté et ses arêtes
+latérales mesurent $220$\,m.
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Calculer la hauteur $DH$ et le volume de la pyramide de Khéops.
+  \item Quelles seraient les dimensions d'un cube (longueur d'une arête) ayant le
+  même volume que la pyramide de Khéops ?
+  \item Si le cube représentait un immeuble d'habitation, combien aurait-il d'étages ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-021}\begin{tikzpicture}[scale=0.8,font=\small]
+  \coordinate (A) at (0,0); \coordinate (B) at (2.6,0); \coordinate (C) at (3.8,0.9); \coordinate (E) at (1.2,0.9);
+  \coordinate (H) at (1.9,0.45); \coordinate (D) at (1.9,2.8);
+  \draw (A)--(B)--(C) (A)--(D)--(B) (D)--(C); \draw[dashed] (A)--(E)--(C) (E)--(D) (D)--(H) (A)--(C);
+  \node[below] at (A) {$A$}; \node[below] at (B) {$B$}; \node[right] at (C) {$C$}; \node[above] at (D) {$D$};
+  \node[below] at (H) {$H$}; \node[right] at (3,1.9) {$220$\,m}; \node[below right] at (3.2,0.45) {$231$\,m};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $DH\approx147{,}38$\,m ; $V\approx2\,621\,448$\,m$^3$\quad b) arête $\approx137{,}88$\,m\quad c) environ $46$ étages
+\end{rep}
+\begin{cor}
+\textbf{a)} $H$ est le centre du carré : $CH=\frac{231\sqrt2}{2}$, donc $CH^2=\frac{231^2}{2}=26\,680{,}5$.
+Pythagore dans le triangle $DHC$ rectangle en $H$ : $DH^2=220^2-26\,680{,}5=21\,719{,}5$, $DH\approx147{,}38$\,m.
+$V=\frac{231^2\cdot147{,}38}{3}\approx2\,621\,448$\,m$^3$.\\
+\textbf{b)} Arête $=\sqrt[3]{V}\approx137{,}88$\,m.\quad
+\textbf{c)} Avec des étages de $3$\,m : $\frac{138}{3}=46$ étages.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\arabic*),itemsep=0mm]
+  \item Calculer la longueur $d$ de la diagonale d'un carré de côté $a$.
+  \item Calculer la longueur $d$ de la diagonale d'un cube d'arête $c$.
+  \item Calculer la longueur $c$ de l'arête d'un cube de diagonale $d$.
+  \item Calculer la hauteur $h$ d'un triangle équilatéral de côté $a$.
+  \item Calculer l'aire $\mathcal A$ d'un triangle équilatéral de côté $a$.
+\end{enumerate}
+Simplifier au maximum toutes les relations obtenues.
+
+\begin{rep}
+1) $d=\sqrt2\,a$\quad 2) $d=\sqrt3\,c$\quad 3) $c=\frac{d}{\sqrt3}=\frac{\sqrt3}{3}d$\quad 4) $h=\frac{\sqrt3}{2}a$\quad
+5) $\mathcal A=\frac{\sqrt3}{4}a^2$
+\end{rep}
+\begin{cor}
+\textbf{1)} $d^2=a^2+a^2=2a^2\Rightarrow d=\sqrt2\,a$.\quad
+\textbf{2)} La diagonale d'une face vaut $\sqrt2\,c$, puis $d^2=c^2+2c^2=3c^2\Rightarrow d=\sqrt3\,c$.\quad
+\textbf{3)} $c=\frac{d}{\sqrt3}=\frac{\sqrt3}{3}d$.\\
+\textbf{4)} La hauteur coupe la base en son milieu : $a^2=h^2+\left(\frac a2\right)^2\Rightarrow h^2=\frac34a^2
+\Rightarrow h=\frac{\sqrt3}2a$.\quad
+\textbf{5)} $\mathcal A=\frac{a\cdot h}{2}=\frac{\sqrt3}{4}a^2$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\ifma
+\exercice[*]
+\begin{minipage}[t]{0.55\linewidth}
+Démontrer le théorème de Pythagore à l'aide du dessin ci-contre, qui comporte deux carrés.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-022}\begin{tikzpicture}[scale=0.42,font=\scriptsize]
+  \draw (0,0) rectangle (7,7);
+  \coordinate (P) at (3,0); \coordinate (Q) at (7,3); \coordinate (R) at (4,7); \coordinate (S) at (0,4);
+  \draw (P)--(Q)--(R)--(S)--cycle;
+  \coordinate (P2) at (4,3); \coordinate (Q2) at (4,4); \coordinate (R2) at (3,4); \coordinate (S2) at (3,3);
+  \fill[pattern=north east lines] (S2)--(P2)--(Q2)--(R2)--cycle;
+  \draw (P)--(4,3) (Q)--(4,4) (R)--(3,4) (S)--(3,3);
+  \node[below] at (1.5,0) {$a$}; \node[below] at (5,0) {$b$}; \node[right] at (7,1.5) {$a$}; \node[right] at (7,5) {$b$};
+  \node[above] at (5.5,7) {$a$}; \node[above] at (2,7) {$b$}; \node[left] at (0,5.5) {$a$}; \node[left] at (0,2) {$b$};
+  \node at (5.3,1.1) {$c$}; \node at (6,5.2) {$c$}; \node at (1.6,5.9) {$c$}; \node at (1,1.6) {$c$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+Démonstration (voir corrigé).
+\end{rep}
+\begin{cor}
+Le grand carré a pour côté $c$ ; il contient quatre triangles rectangles de cathètes $a$ et $b$ et un petit carré
+de côté $b-a$. En calculant l'aire du grand carré de deux façons :
+$c^2=(b-a)^2+4\cdot\frac{ab}{2}=b^2-2ab+a^2+2ab=a^2+b^2$.\hfill$\square$
+\end{cor}
+
+\exercice[*]
+\begin{minipage}[t]{0.55\linewidth}
+Les cercles sont tangents entre eux. Démontrer que $x=\dfrac R3$, où $x$ est le
+rayon du petit cercle et $R$ le rayon du grand demi-cercle.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-023}\begin{tikzpicture}[scale=0.9,font=\small]
+  \fill[pattern=north east lines] (-2,0) arc (180:0:2) -- cycle;
+  \fill[white] (-2,0) arc (180:0:1) -- cycle; \fill[white] (0,0) arc (180:0:1) -- cycle;
+  \fill[white] (0,1.333) circle (0.667);
+  \draw (-2,0) arc (180:0:2) -- cycle; \draw (-2,0) arc (180:0:1); \draw (0,0) arc (180:0:1);
+  \draw (0,1.333) circle (0.667); \draw (0,1.333)--(0.667,1.333) node[midway,above]{$x$};
+  \fill (0,0) circle (1.5pt) (-1,0) circle (1.5pt) (1,0) circle (1.5pt) (0,1.333) circle (1.5pt);
+  \draw[<->] (-2,-0.3)--(2,-0.3) node[midway,below]{$2R$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+Démonstration (voir corrigé).
+\end{rep}
+\begin{cor}
+Soit $O$ le centre du grand demi-cercle, $O'$ le centre d'un petit demi-cercle ($OO'=\frac R2$, rayon $\frac R2$) et
+$P$ le centre du petit cercle, de rayon $x$ ; $P$ est sur la perpendiculaire en $O$ et $OP=R-x$ (tangence intérieure),
+$O'P=\frac R2+x$ (tangence extérieure). Pythagore dans le triangle $OO'P$ rectangle en $O$ :
+$\left(\frac R2+x\right)^2=(R-x)^2+\left(\frac R2\right)^2\ssi Rx=R^2-2Rx\ssi3Rx=R^2\ssi x=\frac R3$.\hfill$\square$
+\end{cor}
+
+\exercice[*]
+\begin{minipage}[t]{0.55\linewidth}
+$ABC$ est un triangle rectangle en $A$. On a construit un demi-cercle sur chacun
+de ses côtés pris comme diamètre, puis on a ombré les « lunules » $C_1$ et $C_2$
+comprises entre le grand demi-cercle et les deux autres.
+
+Démontrer que $\text{Aire}(C_1)+\text{Aire}(C_2)=\text{Aire}(T)$, où $T$ est le triangle $ABC$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-024}\begin{tikzpicture}[scale=0.55,font=\small]
+  \coordinate (C) at (-3,0); \coordinate (B) at (3,0); \coordinate (A) at (1.2,2.75);
+  % demi-cercles sur AC et AB (extérieurs)
+  \begin{scope}
+    \clip (C)--(A)--(1.2,6)--(-6,6)--(-6,0)--cycle;
+    \fill[pattern=north east lines] ($(C)!0.5!(A)$) circle ({0.5*sqrt(4.2^2+2.75^2)});
+  \end{scope}
+  \begin{scope}
+    \clip (A)--(B)--(6,0)--(6,6)--(1.2,6)--cycle;
+    \fill[pattern=north east lines] ($(A)!0.5!(B)$) circle ({0.5*sqrt(1.8^2+2.75^2)});
+  \end{scope}
+  \fill[white] (3,0) arc (0:180:3);
+  \draw (3,0) arc (0:180:3);
+  \draw (A)--(B)--(C)--cycle;
+  \begin{scope}\clip (C)--(A)--(1.2,6)--(-6,6)--(-6,0)--cycle; \draw ($(C)!0.5!(A)$) circle ({0.5*sqrt(4.2^2+2.75^2)}); \end{scope}
+  \begin{scope}\clip (A)--(B)--(6,0)--(6,6)--(1.2,6)--cycle; \draw ($(A)!0.5!(B)$) circle ({0.5*sqrt(1.8^2+2.75^2)}); \end{scope}
+  \node[below] at (C) {$C$}; \node[below] at (B) {$B$}; \node[above] at (A) {$A$}; \node[below] at (0,0) {$O$};
+  \node at (-2.6,2.8) {$C_1$}; \node at (3.1,2.3) {$C_2$}; \node at (0.2,1) {$T$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+Démonstration (voir corrigé).
+\end{rep}
+\begin{cor}
+$\text{Aire}(C_1)+\text{Aire}(C_2)$ = aire des demi-disques de diamètres $AC$ et $AB$ + aire du triangle $T$
+$-$ aire du demi-disque de diamètre $BC$ :
+\[\frac\pi2\left(\frac{AC}{2}\right)^2+\frac\pi2\left(\frac{AB}{2}\right)^2-\frac\pi2\left(\frac{BC}{2}\right)^2+\text{Aire}(T)
+=\frac\pi8\big(AC^2+AB^2-BC^2\big)+\text{Aire}(T)=\text{Aire}(T),\]
+car $AC^2+AB^2=BC^2$ (Pythagore, triangle rectangle en $A$).\hfill$\square$
+\end{cor}
+
+\exercice[*]
+Deux randonneurs munis d'émetteurs-récepteurs quittent le même point à 9\,h,
+l'un marchant plein sud à $4$\,km/h et l'autre plein ouest à $3$\,km/h. Pendant
+combien de temps pourront-ils communiquer l'un avec l'autre si chaque radio a une
+portée maximale de $2$\,km ? Réponse en heures, minutes et secondes.
+
+\begin{rep}
+$24$ minutes (jusqu'à 9\,h\,24)
+\end{rep}
+\begin{cor}
+Après $t$ heures, les randonneurs ont parcouru $4t$ et $3t$\,km dans des directions perpendiculaires.
+Pythagore : distance $=\sqrt{(4t)^2+(3t)^2}=5t$. $5t=2\ssi t=0{,}4$\,h $=24$\,min. Ils peuvent communiquer
+pendant $24$\,min $0$\,s, c'est-à-dire jusqu'à 9\,h\,24.
+\end{cor}
+
+\exercice[*]
+\begin{minipage}[t]{0.5\linewidth}
+Un champ est composé de deux carrés et d'un triangle rectangle (voir la figure).
+Déterminer la valeur de $x$ afin que l'aire totale du champ soit égale à $200$\,m$^2$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-025}\begin{tikzpicture}[scale=0.32,font=\small]
+  \coordinate (P) at (0,0); \coordinate (Q) at (4,0); \coordinate (R) at (4,-4); \coordinate (S) at (0,-4);
+  \draw (P)--(Q)--(R)--(S)--cycle;
+  \coordinate (T) at (9,0);
+  \draw (Q)--(T)--(R);
+  \draw ($(Q)+(0,-0.6)$)--++(0.6,0)--++(0,0.6);
+  \draw (R)--($(R)+(4,-5)$)--($(T)+(4,-5)$)--(T);
+  \draw[<->] (0,0.7)--(4,0.7) node[midway,above]{$4$\,m};
+  \draw[<->] (4,0.7)--(9,0.7) node[midway,above]{$x$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$x=12$\,m
+\end{rep}
+\begin{cor}
+Aire $=4^2+\frac{4x}{2}+(\text{hypoténuse})^2$ ; par Pythagore, l'hypoténuse au carré vaut $16+x^2$.
+$16+2x+16+x^2=200\ssi x^2+2x-168=0$ ; $\Delta=676$ ; $x=\frac{-2\pm26}{2}$ : $x=12$ ($x=-14<0$ impossible).
+Réponse : $x=12$\,m.
+\end{cor}
+\else
+\addtocounter{exo}{5}
+\fi
+%==============================================================================
+\section{Le théorème de Thalès}\label{sec:tri-thales}
+%==============================================================================
+Thalès de Milet (environ 625--547 av. J.-C.), l'un des sept sages de l'Antiquité,
+était un savant grec, astronome, philosophe et mathématicien. Le théorème de
+Thalès est connu et utilisé depuis l'Antiquité : il permet de calculer des
+longueurs inaccessibles, par exemple la hauteur d'une pyramide ou la profondeur d'un puits.
+
+\begin{definitions}
+\begin{itemize}[itemsep=0.5mm]
+  \item Deux triangles sont \textbf{semblables} s'ils possèdent les mêmes angles.
+  \item Deux côtés appartenant respectivement à deux triangles semblables sont dits
+  \textbf{correspondants} s'ils sont opposés au même angle.
+\end{itemize}
+\end{definitions}
+
+\subsubsection*{Exemple : $(BC)\parallel(DE)$}
+\begin{minipage}[c]{0.55\linewidth}
+\begin{itemize}[itemsep=0.5mm]
+  \item Les triangles $ABC$ et $ADE$ sont \emph{semblables} car :
+  \begin{itemize}[itemsep=0mm]
+    \item les angles $\widehat{AED}$ et $\widehat{ACB}$ sont correspondants ;
+    \item les angles $\widehat{ADE}$ et $\widehat{ABC}$ sont correspondants.
+  \end{itemize}
+  On note alors : $\triangle ABC\sim\triangle ADE$.
+  \item Les côtés $[AC]$ et $[AE]$ sont \emph{correspondants}, car ils sont opposés
+  à l'angle $\beta$ (bêta).
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+\centering
+\tikzsetnextfilename{tri-026}\begin{tikzpicture}[font=\small]
+  \coordinate (A) at (1,4.2); \coordinate (B) at (0,0); \coordinate (C) at (6,0.8);
+  \coordinate (D) at ($(A)!0.46!(B)$); \coordinate (E) at ($(A)!0.46!(C)$);
+  \draw (A)--(B)--(C)--cycle; \draw (D)--(E);
+  \node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[left] at (D) {$D$}; \node[above right] at (E) {$E$};
+  \angmark{B}{A}{C}{6mm}{$\alpha$} \angmark{E}{D}{A}{4mm}{$\beta$} \angmark{C}{B}{A}{4mm}{$\beta$}
+  \angmark{A}{E}{D}{5mm}{$\gamma$} \angmark{A}{C}{B}{7mm}{$\gamma$}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{definitions}
+\begin{itemize}[itemsep=0.5mm]
+  \item Le \textbf{rapport} de deux nombres $a$ et $b$ est le quotient de ces deux nombres.
+  \item On dit que $\frac ab$ est égal à $\frac cd$ si :
+  $\boxed{\frac ab=\frac cd}\ssi ad=bc$ \quad ($a,b,c,d\in\R^*$).
+\end{itemize}
+\end{definitions}
+\textit{Exemple :} le rapport de $3$ et $4$ est $\frac34$, et $\frac34$ est égal à $\frac68$ car
+$\frac34=\frac68\ssi3\cdot8=4\cdot6$.
+
+\subsubsection*{Activité 3}
+Prendre les mesures nécessaires sur les triangles semblables ci-dessus pour
+compléter le tableau suivant (unité : le cm) :
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|l|M{3cm}|M{3cm}|M{3cm}|}\hline
+Côtés du triangle $ADE$ & $AD\approx\remp{2{,}0}$ & $AE\approx\remp{2{,}8}$ & $DE\approx\remp{2{,}8}$\\ \hline
+Côtés du triangle $ABC$ & $AB\approx\remp{4{,}3}$ & $AC\approx\remp{6{,}0}$ & $BC\approx\remp{6{,}1}$\\ \hline
+Rapports des côtés correspondants & $\dfrac{AD}{AB}\approx\remp{0{,}46}$ & $\dfrac{AE}{AC}\approx\remp{0{,}46}$ & $\dfrac{DE}{BC}\approx\remp{0{,}46}$\\ \hline
+\end{tabular}
+\end{center}
+Que constate-t-on ?\quad\remp{\textit{Les rapports des côtés correspondants sont
+égaux : $\frac{AD}{AB}=\frac{AE}{AC}=\frac{DE}{BC}$.}}
+
+\begin{theo}{thm:thales}
+\textbf{(Théorème de Thalès)}\quad Si deux triangles sont semblables, alors les
+rapports des côtés correspondants sont égaux :
+\[\begin{array}{r}\triangle ADE\to\\\triangle ABC\to\end{array}\
+\frac{AD}{AB}=\frac{AE}{AC}=\frac{DE}{BC}\qquad
+\text{(côtés opposés respectivement à $\gamma$, $\beta$ et $\alpha$).}\]
+\end{theo}
+
+\subsubsection*{Démonstration}
+\begin{minipage}[t]{0.6\linewidth}
+Si le triangle $ADE$ est semblable au triangle $ABC$, alors la droite $(DE)$ est
+parallèle à la droite $(BC)$. Le triangle $BDE$ a la même aire que le triangle
+$CDE$, parce qu'ils ont la même base $[DE]$ et qu'ils sont compris entre les mêmes
+parallèles $(DE)$ et $(BC)$. En leur ajoutant à tous deux le triangle $ADE$, on
+obtient deux nouveaux triangles de mêmes aires, à savoir $ABE$ et $ACD$.
+On peut donc écrire ($h_1$ et $h_2$ sont les hauteurs issues de $E$ et de $D$) :
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-027}\begin{tikzpicture}[font=\small,scale=0.75]
+  \coordinate (A) at (1,4.2); \coordinate (B) at (0,0); \coordinate (C) at (6,0.8);
+  \coordinate (D) at ($(A)!0.46!(B)$); \coordinate (E) at ($(A)!0.46!(C)$);
+  \draw (A)--(B)--(C)--cycle; \draw (D)--(E); \draw (B)--(E) (C)--(D);
+  \coordinate (H1) at ($(A)!(E)!(B)$); \coordinate (H2) at ($(A)!(D)!(C)$);
+  \draw[dashed] (E)--(H1) node[midway,above]{$h_1$}; \draw[dashed] (D)--(H2) node[midway,below]{$h_2$};
+  \node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[left] at (D) {$D$}; \node[above right] at (E) {$E$};
+\end{tikzpicture}
+\qrlien{https://www.geogebra.org/m/svrmqv8r}
+\end{minipage}
+\[\frac{\text{aire}(ADE)}{\text{aire}(ABE)}=\frac{\text{aire}(ADE)}{\text{aire}(ACD)}\ssi
+\frac{\frac{AD\cdot h_1}{2}}{\frac{AB\cdot h_1}{2}}=\frac{\frac{AE\cdot h_2}{2}}{\frac{AC\cdot h_2}{2}}\ssi
+\frac{AD}{AB}=\frac{AE}{AC}.\]
+Un argument similaire permet d'établir l'égalité $\frac{AE}{AC}=\frac{DE}{BC}$.\hfill$\square$
+
+\begin{encadregris}
+\textbf{Remarque :} la \textbf{réciproque} du théorème de Thalès est également vraie :
+si $\frac{AD}{AB}=\frac{AE}{AC}=\frac{DE}{BC}$, alors les triangles $ABC$ et $ADE$ sont semblables.
+\end{encadregris}
+
+\begin{encadregris}
+\textbf{Marche à suivre pour résoudre les problèmes}
+\begin{enumerate}[label=\arabic*),itemsep=0mm]
+  \item Faire un dessin avec des légendes ; indiquer les données du problème.
+  \item Identifier dans le dessin les triangles semblables (\emph{hypothèse du
+  théorème de Thalès}). Vérifier à l'aide des propriétés des angles que les
+  triangles présents sont bien semblables.
+  \item Écrire les égalités entre les rapports des côtés correspondants
+  (\emph{conclusion du théorème de Thalès}).
+  \item Utiliser ces égalités pour calculer les longueurs désirées (\emph{résolution d'une équation}).
+\end{enumerate}
+\textbf{De manière générale :} indiquer systématiquement le nom du théorème utilisé.
+\end{encadregris}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.58\linewidth}
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Les droites $d_{AB}$ et $d_{CD}$ sont parallèles ; $AS=8$\,cm, $BS=12$\,cm,
+  $DS=18$\,cm, $AB=9$\,cm. Calculer $CS$ et $CD$.
+  \item Les droites $d_{AB}$ et $d_{CD}$ ne sont pas parallèles ; $BS=4$\,m,
+  $DS=10$\,m, $AB=8$\,m, $AS=9$\,m, $AC=9$\,m. Calculer $CD$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-028}\begin{tikzpicture}[font=\small,scale=0.9]
+  \coordinate (S) at (0,3.2);
+  \coordinate (A) at ($(S)+(0.476,-1.278)$); \coordinate (C) at ($(S)+(0.714,-1.918)$);
+  \coordinate (B) at ($(S)+(1.918,-0.694)$); \coordinate (D) at ($(S)+(2.877,-1.04)$);
+  \draw (S)--($(S)!1.35!(C)$); \draw (S)--($(S)!1.3!(D)$);
+  \draw ($(A)!-0.3!(B)$)--($(A)!1.3!(B)$); \draw ($(C)!-0.25!(D)$)--($(C)!1.25!(D)$);
+  \node[above] at (S) {$S$}; \node[left] at (A) {$A$}; \node[above] at (B) {$B$};
+  \node[left] at (C) {$C$}; \node[above right] at (D) {$D$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $CS=12$\,cm, $CD=13{,}5$\,cm\quad b) on ne peut pas utiliser le théorème de Thalès (les droites ne sont pas parallèles)
+\end{rep}
+\begin{cor}
+\textbf{a)} $(AB)\parallel(CD)$ : $\triangle SAB\sim\triangle SCD$ (angles correspondants). Thalès :
+$\frac{SA}{SC}=\frac{SB}{SD}=\frac{AB}{CD}\ssi\frac{8}{SC}=\frac{12}{18}=\frac{9}{CD}$, d'où $SC=12$\,cm et $CD=13{,}5$\,cm.\\
+\textbf{b)} On ne sait pas si $(AB)\parallel(CD)$ : on ne peut pas montrer que les triangles sont semblables, et on ne
+peut donc pas utiliser les rapports de Thalès pour calculer $CD$. On peut seulement dessiner la figure à l'échelle et mesurer.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.5\linewidth}
+Les droites $d_{AB}$, $d_{CD}$ et $d_{EF}$ sont parallèles.
+$AB=126$, $EF=210$, $BF=98$, $AC=20$, $CE=8$. Calculer $BD$ et $CD$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-029}\begin{tikzpicture}[font=\small,scale=0.85]
+  \coordinate (A) at (0,2.8); \coordinate (C) at (0,0.8); \coordinate (E) at (0,0);
+  \coordinate (B) at (3.78,2.8); \coordinate (D) at (5.58,0.8); \coordinate (F) at (6.3,0);
+  \draw (-0.4,2.8)--(4.4,2.8) (-0.4,0.8)--(6.2,0.8) (-0.4,0)--(6.9,0);
+  \draw (0,3.2)--(0,-0.4); \draw ($(B)!-0.2!(F)$)--($(B)!1.15!(F)$);
+  \draw[dashed] (A)--(2.52,0);
+  \fill (1.8,0.8) circle (1.2pt) node[above right]{$D'$}; \fill (2.52,0) circle (1.2pt) node[below]{$E'$};
+  \node[above left] at (A) {$A$}; \node[above left] at (C) {$C$}; \node[below left] at (E) {$E$};
+  \node[above] at (B) {$B$}; \node[above right] at (D) {$D$}; \node[below right] at (F) {$F$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$BD=70$ ; $CD=186$
+\end{rep}
+\begin{cor}
+\textbf{$BD$ :} les parallèles découpent les deux sécantes proportionnellement :
+$\frac{BD}{BF}=\frac{AC}{AE}=\frac{20}{28}\Rightarrow BD=98\cdot\frac57=70$.\\
+\textbf{$CD$ :} on trace par $A$ la parallèle à $(BF)$, qui coupe $(CD)$ en $D'$ et $(EF)$ en $E'$. Alors
+$D'D=E'F=AB=126$ (parallélogrammes) et $E'E=210-126=84$. Thalès dans les triangles $ACD'$ et $AEE'$ :
+$\frac{CD'}{EE'}=\frac{AC}{AE}\Rightarrow CD'=84\cdot\frac{20}{28}=60$. Donc $CD=60+126=186$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+$[ED]\parallel[BC]$ ; $AD=32$\,m, $AC=51$\,m, $DE=38$\,m, $AB=45$\,m.
+Calculer $BC$ et $AE$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-030}\begin{tikzpicture}[font=\small,scale=0.045]
+  \coordinate (A) at (0,0);
+  \coordinate (E) at ($(A)+(-8.11,27.05)$); \coordinate (B) at ($(A)+(12.93,-43.1)$);
+  \coordinate (D) at ($(A)+(-31.04,-7.76)$); \coordinate (C) at ($(A)+(49.48,12.37)$);
+  \draw (E)--(B) (D)--(C) (E)--(D) (B)--(C);
+  \node[above] at (E) {$E$}; \node[below] at (B) {$B$}; \node[left] at (D) {$D$}; \node[right] at (C) {$C$};
+  \node[above right] at (A) {$A$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$AE\approx28{,}24$\,m ; $BC\approx60{,}56$\,m
+\end{rep}
+\begin{cor}
+$(ED)\parallel(BC)$ : $\triangle AED\sim\triangle ABC$ (angles alternes-internes et opposés par le sommet), le côté $[AE]$
+correspondant à $[AB]$ et $[AD]$ à $[AC]$. Thalès : $\frac{AE}{AB}=\frac{AD}{AC}=\frac{ED}{BC}\ssi\frac{AE}{45}=\frac{32}{51}=\frac{38}{BC}$.
+Donc $AE=\frac{45\cdot32}{51}\approx28{,}24$\,m et $BC=\frac{38\cdot51}{32}\approx60{,}56$\,m.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+$AC=5$\,m, $AE=11$\,m, $BC=4$\,m, $DE=12$\,m ; les points $B$, $C$, $D$ sont
+alignés, ainsi que les points $A$, $C$, $E$. Calculer $AB$ et $CD$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-031}\begin{tikzpicture}[font=\small,scale=0.42]
+  \coordinate (C) at (0,0); \coordinate (B) at (-4,0.4); \coordinate (D) at (7.46,-0.75);
+  \coordinate (A) at (-2.75,4.16); \coordinate (E) at (3.3,-5);
+  \draw (A)--(B)--(D)--(E)--cycle;
+  \node[above] at (A) {$A$}; \node[left] at (B) {$B$}; \node[above] at (C) {$C$}; \node[right] at (D) {$D$}; \node[below] at (E) {$E$};
+  \angmark{C}{B}{A}{8mm}{$\alpha$} \angmark{D}{E}{C}{8mm}{$\alpha$}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$AB=8$\,m ; $CD=7{,}5$\,m
+\end{rep}
+\begin{cor}
+$CE=AE-AC=6$\,m. Les triangles $ABC$ et $DEC$ ont l'angle $\alpha$ en commun ($B$ et $E$) et des angles opposés
+par le sommet en $C$ : ils sont semblables, $[AB]$ correspondant à $[DE]$, $[BC]$ à $[EC]$ et $[AC]$ à $[DC]$.
+Thalès : $\frac{AB}{DE}=\frac{BC}{EC}=\frac{AC}{DC}\ssi\frac{AB}{12}=\frac46=\frac{5}{CD}$. Donc $AB=8$\,m et $CD=7{,}5$\,m.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.5\linewidth}
+Le triangle $ABC$ est rectangle en $B$ ; le point $E$ est sur $[BC]$ et le point
+$D$ sur $[AC]$, avec $(ED)\perp(AC)$. Sachant que $AB=8$\,mm, $BE=7$\,mm et
+$BC=12$\,mm, calculer $AC$, $CD$ et $DE$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-032}\begin{tikzpicture}[font=\small,scale=1.25]
+  \coordinate (A) at (4.327,0); \coordinate (B) at (2.995,1.997); \coordinate (C) at (0,0);
+  \coordinate (E) at (1.248,0.832); \coordinate (D) at (1.248,0);
+  \draw (A)--(B)--(C)--cycle; \draw (E)--(D);
+  \droit{C}{B}{A} \droit{E}{D}{C}
+  \node[right] at (A) {$A$}; \node[above] at (B) {$B$}; \node[left] at (C) {$C$}; \node[above left] at (E) {$E$}; \node[below] at (D) {$D$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$AC\approx14{,}42$\,mm ; $CD\approx4{,}16$\,mm ; $DE\approx2{,}77$\,mm
+\end{rep}
+\begin{cor}
+Pythagore : $AC=\sqrt{8^2+12^2}=\sqrt{208}\approx14{,}42$\,mm. $CE=12-7=5$\,mm.
+Les triangles $CDE$ et $CBA$ sont rectangles et ont l'angle en $C$ en commun : ils sont semblables. Thalès :
+$\frac{CD}{CB}=\frac{CE}{CA}=\frac{DE}{BA}$, donc $CD=\frac{12\cdot5}{\sqrt{208}}\approx4{,}16$\,mm et
+$DE=\frac{8\cdot5}{\sqrt{208}}\approx2{,}77$\,mm.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.5\linewidth}
+Les triangles $ABC$ et $CDE$ sont rectangles en $B$ et en $D$ ; les points $A$,
+$C$, $E$ sont alignés, ainsi que $B$, $C$, $D$. $CE=111$\,km, $BC=35$\,km, $ED=36$\,km.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Calculer $AB$ et $BD$.
+  \item Calculer l'aire de la surface hachurée.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-033}\begin{tikzpicture}[font=\small,scale=0.032]
+  \coordinate (C) at (0,0); \coordinate (B) at ($(C)+(-32.9,-11.97)$); \coordinate (D) at ($(C)+(98.67,35.91)$);
+  \coordinate (A) at ($(B)+(-4.1,11.28)$); \coordinate (E) at ($(D)+(12.31,-33.83)$);
+  \fill[pattern=north east lines] (A)--(B)--(C)--cycle; \fill[pattern=north east lines] (C)--(D)--(E)--cycle;
+  \draw (A)--(B)--(D)--(E)--cycle;
+  \droit{C}{B}{A} \droit{C}{D}{E}
+  \node[left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[above] at (C) {$C$}; \node[above] at (D) {$D$}; \node[right] at (E) {$E$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $AB=12$\,km ; $BD=140$\,km\quad b) $2100$\,km$^2$
+\end{rep}
+\begin{cor}
+\textbf{a)} Pythagore dans $CDE$ : $CD=\sqrt{111^2-36^2}=105$\,km, donc $BD=35+105=140$\,km.
+Les triangles $ABC$ et $EDC$ sont semblables (angles droits, angles opposés par le sommet en $C$) :
+$\frac{AB}{ED}=\frac{BC}{DC}\Rightarrow AB=36\cdot\frac{35}{105}=12$\,km.\\
+\textbf{b)} Aire $=\frac{35\cdot12}{2}+\frac{105\cdot36}{2}=210+1890=2100$\,km$^2$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.5\linewidth}
+$[AF]\parallel[BE]$ et $[AC]\parallel[FE]$ ; les points $F$, $D$, $C$ sont alignés,
+ainsi que $A$, $B$, $C$ et $B$, $D$, $E$.
+
+$BC=54$\,cm, $CD=45$\,cm, $EF=18$\,cm, $AF=100$\,cm. Calculer $FD$ et $BD$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-034}\begin{tikzpicture}[font=\small,scale=0.85]
+  \coordinate (F) at (0,3); \coordinate (C) at (4,3.8); \coordinate (A) at (1.6,-1);
+  \coordinate (D) at (1,3.2); \coordinate (B) at (2.2,0.2); \coordinate (E) at (0.6,4.2);
+  \draw (F)--(C)--(A)--cycle; \draw (B)--(E)--(F);
+  \node[left] at (F) {$F$}; \node[right] at (C) {$C$}; \node[below] at (A) {$A$};
+  \node[below right] at (D) {$D$}; \node[right] at (B) {$B$}; \node[above] at (E) {$E$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$FD=15$\,cm ; $BD=75$\,cm
+\end{rep}
+\begin{cor}
+$[AF]\parallel[BE]$ : $\triangle DBC\sim\triangle FAC$ (angles correspondants). $[AC]\parallel[FE]$ : $\triangle FED\sim\triangle DBC$
+(angles alternes-internes). Thalès :
+$\frac{FD}{DC}=\frac{FE}{BC}\Rightarrow FD=45\cdot\frac{18}{54}=15$\,cm ; puis $CF=60$\,cm et
+$\frac{BD}{AF}=\frac{CD}{CF}\Rightarrow BD=100\cdot\frac{45}{60}=75$\,cm.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.5\linewidth}
+$[BC]\parallel[DE]$ ; $F$ est le point d'intersection de $[BE]$ et $[CD]$.
+$AD=5$, $BD=10$, $FE=4$, $BC=18$. Calculer $BF$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-035}\begin{tikzpicture}[font=\small,scale=0.8]
+  \coordinate (A) at (2.4,3); \coordinate (B) at (0,0); \coordinate (C) at (5.4,0);
+  \coordinate (D) at ($(A)!0.3333!(B)$); \coordinate (E) at ($(A)!0.3333!(C)$);
+  \draw (A)--(B)--(C)--cycle; \draw (D)--(E) (B)--(E) (C)--(D);
+  \coordinate (F) at (intersection of B--E and C--D);
+  \node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below right] at (C) {$C$};
+  \node[left] at (D) {$D$}; \node[right] at (E) {$E$}; \node[below] at (F) {$F$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$BF=12$
+\end{rep}
+\begin{cor}
+$[BC]\parallel[DE]$ : $\triangle ADE\sim\triangle ABC$ (angles correspondants) : $\frac{AD}{AB}=\frac{DE}{BC}\ssi\frac5{15}=\frac{DE}{18}$,
+donc $DE=6$. De plus $\triangle FED\sim\triangle FBC$ (angles alternes-internes) : $\frac{DE}{BC}=\frac{FE}{FB}\ssi\frac6{18}=\frac4{BF}$,
+donc $BF=12$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.5\linewidth}
+$[AD]\parallel[BC]$ ; $AD=8$\,m, $BC=24$\,m et la distance entre les droites
+$(AD)$ et $(BC)$ vaut $16$\,m. $E$ est le point d'intersection de $[AB]$ et $[CD]$.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Montrer à l'aide du théorème de Thalès que $\frac{h_1}{h_2}=\frac{8}{24}$.
+  \item Calculer l'aire de la surface hachurée.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-036}\begin{tikzpicture}[font=\small,scale=0.17]
+  \coordinate (A) at (8,16); \coordinate (D) at (16,16); \coordinate (C) at (0,0); \coordinate (B) at (24,0);
+  \coordinate (E) at (intersection of A--B and C--D);
+  \fill[pattern=north east lines] (A)--(D)--(E)--cycle; \fill[pattern=north east lines] (B)--(C)--(E)--cycle;
+  \draw (A)--(D)--(C)--(B)--cycle;
+  \draw[dashed] (E)--(12,16) node[midway,right]{$h_1$}; \draw[dashed] (E)--(12,0) node[midway,right]{$h_2$};
+  \node[left] at (A) {$A$}; \node[right] at (D) {$D$}; \node[left] at (C) {$C$}; \node[right] at (B) {$B$}; \node[left=2pt] at (E) {$E$};
+  \draw[<->] (-3,0)--(-3,16) node[midway,left]{$16$\,m};
+  \draw[<->] (0,-2)--(24,-2) node[midway,below]{$24$\,m}; \draw[<->] (8,18)--(16,18) node[midway,above]{$8$\,m};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+b) $160$\,m$^2$
+\end{rep}
+\begin{cor}
+\textbf{a)} $(AD)\parallel(BC)$ : $\triangle ADE\sim\triangle BCE$ (angles alternes-internes). Les hauteurs $h_1$ et $h_2$ issues
+de $E$ sont aussi dans le même rapport (triangles rectangles semblables) : $\frac{h_1}{h_2}=\frac{AD}{BC}=\frac{8}{24}$.\\
+\textbf{b)} $h_2=3h_1$ et $h_1+h_2=16$ : $h_1=4$\,m, $h_2=12$\,m.
+Aire $=\frac{8\cdot4}{2}+\frac{24\cdot12}{2}=16+144=160$\,m$^2$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+$ABC$ est un triangle rectangle en $B$. Les côtés de l'angle droit mesurent $36$\,cm
+et $46$\,cm. Calculer la longueur du côté du carré inscrit dans le triangle $ABC$
+(deux côtés du carré sont portés par les côtés de l'angle droit).
+\begin{center}
+\tikzsetnextfilename{tri-037}\begin{tikzpicture}[font=\small,scale=0.06]
+  \coordinate (B) at (0,0); \coordinate (A) at (0,36); \coordinate (C) at (46,0);
+  \draw (A)--(B)--(C)--cycle; \draw (0,20.2)--(20.2,20.2)--(20.2,0);
+  \node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[right] at (C) {$C$};
+\end{tikzpicture}
+\end{center}
+
+\begin{rep}
+$x=\frac{36\cdot46}{82}\approx20{,}2$\,cm
+\end{rep}
+\begin{cor}
+Soit $x$ le côté du carré ($BA=36$, $BC=46$). Le petit triangle au-dessus du carré est semblable à $ABC$ :
+$\frac{36-x}{36}=\frac{x}{46}\ssi46(36-x)=36x\ssi x=\frac{1656}{82}\approx20{,}2$\,cm.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Calculer la profondeur $p$ du puits.
+\begin{center}
+\tikzsetnextfilename{tri-038}\begin{tikzpicture}[font=\small,scale=0.55]
+  \fill[brown!25] (-3,0) rectangle (0,-0.4); \fill[brown!25] (1.2,0) rectangle (4,-0.4);
+  \fill[brown!25] (-0.3,0) rectangle (0,-10.6); \fill[brown!25] (1.2,0) rectangle (1.5,-10.6); \fill[brown!25] (-0.3,-10.2) rectangle (1.5,-10.6);
+  \draw (-3,0)--(0,0)--(0,-10.2)--(1.2,-10.2)--(1.2,0)--(4,0);
+  \draw[thick] (1.4,0)--(1.4,1.7); \fill (1.4,1.7) circle (3pt);
+  \draw[dashed] (1.4,1.7)--(0,-10.2);
+  \draw[<->] (4.5,0)--(4.5,1.7) node[midway,right]{$1{,}7$\,m};
+  \draw[<->] (1.2,0.25)--(1.4,0.25); \node[right] at (1.5,0.45) {$0{,}2$\,m};
+  \draw[<->] (0,-10.9)--(1.2,-10.9) node[midway,below]{$1{,}2$\,m};
+  \draw[<->] (2,0)--(2,-10.2) node[midway,right]{$p$};
+\end{tikzpicture}
+\end{center}
+
+\begin{rep}
+$p=10{,}2$\,m
+\end{rep}
+\begin{cor}
+Le rayon visuel passe par le bord du puits. Les triangles formés par l'œil (hauteur $1{,}7$\,m, à $0{,}2$\,m du bord)
+et par le puits ($p$, largeur $1{,}2$\,m) sont semblables : $\frac{p}{1{,}2}=\frac{1{,}7}{0{,}2}\Rightarrow p=10{,}2$\,m.
+\end{cor}
+%------------------------------------------------------------------------------
+\exercice
+Pour mesurer la hauteur $H$ de la pyramide de Khéops, Thalès recourt à un bâton de
+longueur $p=2$\,m, qu'il tient verticalement par rapport au sol. Il fait mesurer la
+base $b=230$\,m de la pyramide, la longueur $S=300$\,m de son ombre, ainsi que
+l'ombre $s=5{,}7$\,m du bâton. Calculer la hauteur $H$ de cette pyramide.
+\begin{center}
+\tikzsetnextfilename{tri-039}\begin{tikzpicture}[font=\small,scale=0.95]
+  \fill[yellow!25] (-1,-0.15) rectangle (10.2,0);
+  \fill[brown!20] (0,0)--(1.6,2.6)--(3.2,0)--cycle; \draw (0,0)--(1.6,2.6)--(3.2,0);
+  \draw[dashed] (1.6,0)--(1.6,2.6) node[midway,left]{$H$};
+  \draw (-1,0)--(10.2,0);
+  \draw[thick] (8.2,0)--(8.2,0.75) node[midway,left]{$p$};
+  \draw[dashed] (1.6,2.6)--(9.8,0); \draw[dashed] (8.2,0.75)--(9.8,0);
+  \draw[dashed,->] (3.5,3)--(5.7,2.2); \node[above right] at (4.5,2.6) {rayons du Soleil (supposés parallèles)};
+  \draw[<->] (1.6,-0.45)--(3.2,-0.45) node[midway,below]{$b/2$};
+  \draw[<->] (3.2,-0.45)--(8.2,-0.45) node[midway,below]{$S$};
+  \draw[<->] (8.2,-0.45)--(9.8,-0.45) node[midway,below]{$s$};
+\end{tikzpicture}
+\end{center}
+\textit{Remarque : c'est en hommage à cette idée, qui permit cette mesure, que le
+théorème correspondant fut attribué à Thalès par les mathématiciens du \textsc{xviii}\ieme{} siècle.}
+
+\begin{rep}
+$H\approx146$\,m
+\end{rep}
+\begin{cor}
+Les rayons du Soleil étant parallèles, le triangle formé par la hauteur de la pyramide et son ombre totale
+($\frac b2+S=415$\,m) est semblable à celui formé par le bâton et son ombre :
+$\frac{H}{415}=\frac{2}{5{,}7}\Rightarrow H\approx145{,}6$\,m, soit environ $146$\,m.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Le mathématicien et astronome Ératosthène (environ 280--198 av. J.-C.) avait évalué
+le rayon de la Terre à partir des observations suivantes. À midi, le jour du
+solstice d'été, dans deux villes de l'actuelle Égypte, Syène (aujourd'hui Assouan,
+sur le Nil) et Alexandrie, il observe les ombres. À Syène, le Soleil est au zénith :
+les rayons du Soleil sont verticaux et l'on peut voir l'image du Soleil au fond
+d'un puits. À Alexandrie, ville située sur le même méridien que Syène mais $800$\,km
+plus au nord, le Soleil est très haut dans le ciel, mais pas au zénith : l'ombre
+d'un obélisque vertical a une longueur égale au $\frac18$ de sa hauteur.
+\begin{center}
+\tikzsetnextfilename{tri-040}\begin{tikzpicture}[font=\small]
+  \coordinate (O) at (0,0);
+  \fill[pattern=north east lines,pattern color=gray] (O)--(90:4) arc (90:120:4)--cycle;
+  \draw (60:4) arc (60:135:4);
+  \coordinate (S) at (120:4); \coordinate (Al) at (90:4);
+  \draw (O)--(S) node[midway,left]{$r$}; \draw (O)--(Al) node[midway,right]{$r$};
+  \fill (S) circle (2pt) node[left]{Syène}; \fill (Al) circle (2pt) node[above right]{Alexandrie};
+  \fill (O) circle (2pt) node[below]{centre de la Terre};
+  \node at (106:4.35) {$800$};
+  \draw[->,dashed] ($(S)+(120:2)$)--($(S)+(120:0.1)$);
+  \draw[->,dashed] ($(Al)+(120:2)$)--($(Al)+(120:0.1)$);
+  \node[above] at ($(Al)+(120:2)$) {rayons du Soleil (supposés parallèles)};
+  \draw[thick] (Al)--++(90:0.8) node[right]{obélisque ($8$)};
+  \draw[very thick,gray] (Al)--++(0:-0.1);
+  \node[font=\scriptsize] at ($(Al)+(0.35,0.2)$) {$1$};
+\end{tikzpicture}
+\end{center}
+Comme Ératosthène, vous avez tous les éléments pour déterminer approximativement
+le rayon, puis le diamètre et le périmètre de la Terre.
+
+\begin{rep}
+$r\approx6400$\,km ; $d\approx12\,800$\,km ; $P\approx40\,212$\,km
+\end{rep}
+\begin{cor}
+Les rayons du Soleil étant parallèles, l'angle au centre entre Syène et Alexandrie est égal à l'angle des rayons
+avec l'obélisque. Le petit triangle (obélisque de hauteur $8$, ombre $1$) est approximativement semblable au
+« triangle » formé par le centre de la Terre, Alexandrie et l'arc de $800$\,km :
+$\frac{800}{r}\approx\frac18\Rightarrow r\approx6400$\,km. Diamètre $\approx12\,800$\,km ; périmètre
+$=2\pi r\approx40\,212$\,km.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice\quad\textit{(introduction au théorème d'Euclide et de la hauteur)}
+
+\begin{minipage}[t]{0.5\linewidth}
+Compléter le tableau suivant (2 décimales) :
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|*{6}{M{0.8cm}|}}\hline
+$a$ & $b$ & $c$ & $a'$ & $b'$ & $h$\\ \hline
+$3$ & $4$ & & & & \\ \hline
+\end{tabular}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-041}\begin{tikzpicture}[font=\small,scale=0.9]
+  \coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (C) at (3.2,2.4); \coordinate (H) at (3.2,0);
+  \draw (A)--(B)--(C)--cycle; \draw (C)--(H); \droit{B}{H}{C} \droit{A}{C}{B}
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (C) {$C$}; \node[below] at (H) {$H$};
+  \node[above left] at (1.6,1.2) {$b$}; \node[above right] at (4.1,1.2) {$a$}; \node[right] at (3.2,1.1) {$h$};
+  \node[above] at (1.6,0) {$b'$}; \node[above] at (4.1,0) {$a'$}; \draw[<->] (0,-0.5)--(5,-0.5) node[midway,below]{$c$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$c=5$ ; $a'=1{,}8$ ; $b'=3{,}2$ ; $h=2{,}4$
+\end{rep}
+\begin{cor}
+Pythagore : $c=\sqrt{9+16}=5$. Aire : $\frac{ab}{2}=\frac{ch}{2}\Rightarrow h=\frac{12}{5}=2{,}4$.
+Pythagore dans les petits triangles : $a'=\sqrt{a^2-h^2}=\sqrt{9-5{,}76}=1{,}8$ et $b'=c-a'=3{,}2$.
+\textit{On remarque que $a^2=9=a'\cdot c$, $b^2=16=b'\cdot c$ et $h^2=5{,}76=a'\cdot b'$.}
+\end{cor}
+
+%==============================================================================
+\section{Le théorème d'Euclide et de la hauteur}\label{sec:tri-euclide}
+%==============================================================================
+Euclide (environ 330--275 av. J.-C.) est le fondateur de l'école de mathématiques
+d'Alexandrie. Il est essentiellement connu pour avoir publié les
+\emph{Éléments}, treize livres contenant une compilation de travaux antérieurs et
+traitant de géométrie, de théorie des nombres et d'algèbre élémentaire.
+
+\begin{theo}{thm:euclide}
+\textbf{(Théorème d'Euclide et de la hauteur)}\quad Dans un triangle rectangle
+$ABC$ d'hypoténuse $c$ et de hauteur $h$, on désigne respectivement par $a'$ et $b'$
+les projections des cathètes $a$ et $b$ sur l'hypoténuse. Sous ces hypothèses :
+\[a^2=a'\cdot c\quad\text{et}\quad b^2=b'\cdot c\qquad\text{(théorème d'Euclide)}\]
+\[h^2=a'\cdot b'\qquad\text{(théorème de la hauteur)}\]
+\end{theo}
+
+%------------------------------------------------------------------------------
+\ifma
+\exercice[*]
+\begin{minipage}[t]{0.55\linewidth}
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Démontrer le théorème d'Euclide et de la hauteur.\\
+  \textit{Indication : utiliser le théorème de Thalès.}
+  \item Démontrer algébriquement ou géométriquement le théorème de Pythagore à
+  l'aide du théorème d'Euclide.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-042}\begin{tikzpicture}[font=\small,scale=0.8]
+  \coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (C) at (3.2,2.4); \coordinate (H) at (3.2,0);
+  \draw (A)--(B)--(C)--cycle; \draw (C)--(H); \droit{B}{H}{C} \droit{A}{C}{B}
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (C) {$C$}; \node[below] at (H) {$H$};
+  \node[above left] at (1.6,1.2) {$b$}; \node[above right] at (4.1,1.2) {$a$}; \node[right] at (3.2,1.1) {$h$};
+  \node[above] at (1.6,0) {$b'$}; \node[above] at (4.1,0) {$a'$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+Démonstration (voir corrigé).
+\end{rep}
+\begin{cor}
+\textbf{a)} Les triangles $ABC$, $ACH$ et $CBH$ sont semblables (ils ont un angle droit et un angle en commun deux à deux).
+Thalès dans $CBH\sim ABC$ : $\frac{a'}{a}=\frac{a}{c}\Rightarrow a^2=a'c$ ; dans $ACH\sim ABC$ :
+$\frac{b'}{b}=\frac bc\Rightarrow b^2=b'c$ ; dans $ACH\sim CBH$ : $\frac{h}{a'}=\frac{b'}{h}\Rightarrow h^2=a'b'$.\\
+\textbf{b)} En additionnant : $a^2+b^2=a'c+b'c=(a'+b')c=c\cdot c=c^2$.\hfill$\square$
+\end{cor}
+\else\sautexo\fi
+
+%------------------------------------------------------------------------------
+\exercice
+Compléter les lignes du tableau suivant en utilisant le théorème d'Euclide et de
+la hauteur (2 décimales) :
+\begin{center}
+\begin{minipage}[c]{0.55\linewidth}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|*{6}{M{1.05cm}|}}\hline
+ & $x$ & $y$ & $z$ & $u$ & $w$ & $k$\\ \hline
+I & & $20$\,m & & & $5$\,m & \\ \hline
+II & & & $18$\,cm & $10$\,cm & & \\ \hline
+III & & & & $24$\,mm & $8$\,mm & \\ \hline
+IV & & $15$\,km & $12$\,km & & & \\ \hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.4\linewidth}
+\centering
+\tikzsetnextfilename{tri-043}\begin{tikzpicture}[font=\small,scale=0.8]
+  \coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (C) at (3.2,2.4); \coordinate (H) at (3.2,0);
+  \draw (A)--(B)--(C)--cycle; \draw (C)--(H); \droit{B}{H}{C} \droit{A}{C}{B}
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (C) {$C$}; \node[below] at (H) {$H$};
+  \node[above left] at (1.6,1.2) {$z$}; \node[above right] at (4.1,1.2) {$x$}; \node[right] at (3.2,1.1) {$k$};
+  \node[above] at (1.6,0) {$u$}; \node[above] at (4.1,0) {$w$}; \draw[<->] (0,-0.5)--(5,-0.5) node[midway,below]{$y$};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+\begin{rep}
+\begin{center}\renewcommand{\arraystretch}{1.3}\small
+\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+ & $x$ & $y$ & $z$ & $u$ & $w$ & $k$\\ \hline
+I & $10$\,m & $20$\,m & $\approx17{,}32$\,m & $15$\,m & $5$\,m & $\approx8{,}66$\,m\\ \hline
+II & $\approx26{,}94$\,cm & $32{,}4$\,cm & $18$\,cm & $10$\,cm & $22{,}4$\,cm & $\approx14{,}97$\,cm\\ \hline
+III & $16$\,mm & $32$\,mm & $\approx27{,}71$\,mm & $24$\,mm & $8$\,mm & $\approx13{,}86$\,mm\\ \hline
+IV & $9$\,km & $15$\,km & $12$\,km & $9{,}6$\,km & $5{,}4$\,km & $7{,}2$\,km\\ \hline
+\end{tabular}\end{center}
+\end{rep}
+\begin{cor}
+Notations : hypoténuse $y$, cathètes $x$ (côté $B$) et $z$ (côté $A$), projections $w$ et $u$, hauteur $k$.
+Euclide : $x^2=wy$, $z^2=uy$ ; hauteur : $k^2=uw$ ; et $u+w=y$. Par exemple, ligne II : $z^2=uy\Rightarrow y=\frac{324}{10}=32{,}4$\,cm,
+$w=y-u=22{,}4$\,cm, $x=\sqrt{wy}\approx26{,}94$\,cm, $k=\sqrt{uw}\approx14{,}97$\,cm.\begin{center}\renewcommand{\arraystretch}{1.3}\small
+\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+ & $x$ & $y$ & $z$ & $u$ & $w$ & $k$\\ \hline
+I & $10$\,m & $20$\,m & $\approx17{,}32$\,m & $15$\,m & $5$\,m & $\approx8{,}66$\,m\\ \hline
+II & $\approx26{,}94$\,cm & $32{,}4$\,cm & $18$\,cm & $10$\,cm & $22{,}4$\,cm & $\approx14{,}97$\,cm\\ \hline
+III & $16$\,mm & $32$\,mm & $\approx27{,}71$\,mm & $24$\,mm & $8$\,mm & $\approx13{,}86$\,mm\\ \hline
+IV & $9$\,km & $15$\,km & $12$\,km & $9{,}6$\,km & $5{,}4$\,km & $7{,}2$\,km\\ \hline
+\end{tabular}\end{center}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+$ABCD$ est un rectangle de diagonale $DB=3$ ; les points $E$ et $F$ sont sur la
+diagonale, avec $DE=EF=FB=1$, $(AE)\perp(DB)$ et $(CF)\perp(DB)$.
+Sans utiliser le théorème de Pythagore :
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item calculer les dimensions du rectangle ;
+  \item calculer l'aire du triangle $ADE$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-044}\begin{tikzpicture}[font=\small,scale=1.25]
+  \coordinate (A) at (0,0); \coordinate (B) at (2.449,0); \coordinate (C) at (2.449,1.732); \coordinate (D) at (0,1.732);
+  \coordinate (E) at ($(D)!0.3333!(B)$); \coordinate (F) at ($(D)!0.6667!(B)$);
+  \fill[pattern=north east lines] (A)--(D)--(E)--cycle;
+  \draw (A)--(B)--(C)--(D)--cycle; \draw (D)--(B) (A)--(E) (C)--(F);
+  \droit{D}{E}{A} \droit{B}{F}{C}
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above right] at (C) {$C$}; \node[above left] at (D) {$D$};
+  \node[above right] at (E) {$E$}; \node[below left] at (F) {$F$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $AD=\sqrt3$ et $AB=\sqrt6$\quad b) $\frac{\sqrt2}{2}$
+\end{rep}
+\begin{cor}
+\textbf{a)} Dans le triangle $ABD$ rectangle en $A$, de hauteur $[AE]$ : $DE=1$ et $EB=2$. Euclide :
+$AD^2=DE\cdot DB=3\Rightarrow AD=\sqrt3$ et $AB^2=EB\cdot DB=6\Rightarrow AB=\sqrt6$.\\
+\textbf{b)} Théorème de la hauteur : $AE^2=DE\cdot EB=2\Rightarrow AE=\sqrt2$ ; aire $(ADE)=\frac{1\cdot\sqrt2}{2}=\frac{\sqrt2}{2}$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Le trapèze $ABCD$ est rectangle en $A$ et en $B$. Ses diagonales se coupent à angle
+droit en $E$. De plus, $AB=6$ et $BC=8$.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Calculer $AC$, $EC$, $AE$ et $BE$.
+  \item Calculer l'aire du triangle $CDE$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-045}\begin{tikzpicture}[font=\small,scale=0.42]
+  \coordinate (B) at (0,0); \coordinate (C) at (8,0); \coordinate (A) at (0,6); \coordinate (D) at (4.5,6);
+  \coordinate (E) at (intersection of A--C and B--D);
+  \fill[pattern=north east lines] (C)--(D)--(E)--cycle;
+  \draw (A)--(B)--(C)--(D)--cycle; \draw (A)--(C) (B)--(D);
+  \droit{B}{A}{D} \droit{C}{B}{A} \droit{C}{E}{D}
+  \node[above left] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below right] at (C) {$C$}; \node[above right] at (D) {$D$};
+  \node[left] at (E) {$E$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $AC=10$ ; $EC=6{,}4$ ; $AE=3{,}6$ ; $BE=4{,}8$\quad b) $8{,}64$
+\end{rep}
+\begin{cor}
+\textbf{a)} Pythagore : $AC=\sqrt{36+64}=10$. Dans le triangle $ABC$ rectangle en $B$ de hauteur $[BE]$ :
+Euclide : $AB^2=AE\cdot AC\Rightarrow AE=3{,}6$ ; $EC=10-3{,}6=6{,}4$ ; hauteur : $BE^2=AE\cdot EC=23{,}04\Rightarrow BE=4{,}8$.\\
+\textbf{b)} Dans le triangle $ABD$ rectangle en $A$ de hauteur $[AE]$ : $AE^2=BE\cdot ED\Rightarrow ED=\frac{12{,}96}{4{,}8}=2{,}7$.
+Aire $(CDE)=\frac{EC\cdot ED}{2}=\frac{6{,}4\cdot2{,}7}{2}=8{,}64$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\ifma
+\exercice[*]
+\begin{minipage}[t]{0.55\linewidth}
+Démontrer le théorème suivant : si les triangles $ABC$ et $ADE$ sont semblables
+(avec $D\in[AB]$ et $E\in[AC]$), alors
+\[\frac{AE}{AD}=\frac{EC}{DB}=\frac{AC}{AB}.\]
+\textit{Indication : ce résultat est une conséquence du théorème de Thalès (c'est un corollaire).}\\
+\textit{Remarque : la réciproque de ce corollaire est également vraie.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-046}\begin{tikzpicture}[font=\small,scale=0.75]
+  \coordinate (A) at (1,4.2); \coordinate (B) at (0,0); \coordinate (C) at (6,0.8);
+  \coordinate (D) at ($(A)!0.46!(B)$); \coordinate (E) at ($(A)!0.46!(C)$);
+  \draw (A)--(B)--(C)--cycle; \draw (D)--(E);
+  \node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[left] at (D) {$D$}; \node[above right] at (E) {$E$};
+  \angmark{B}{A}{C}{6mm}{$\alpha$} \angmark{E}{D}{A}{4mm}{$\beta$} \angmark{C}{B}{A}{4mm}{$\beta$}
+  \angmark{A}{E}{D}{5mm}{$\gamma$} \angmark{A}{C}{B}{7mm}{$\gamma$}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+Démonstration (voir corrigé).
+\end{rep}
+\begin{cor}
+Thalès : $\frac{AD}{AB}=\frac{AE}{AC}$. Donc $\frac{AB}{AD}=\frac{AC}{AE}$ et, en soustrayant $1$ :
+$\frac{AB-AD}{AD}=\frac{AC-AE}{AE}\ssi\frac{DB}{AD}=\frac{EC}{AE}\ssi\frac{AE}{AD}=\frac{EC}{DB}$.
+Enfin $\frac{AE}{AD}=\frac{AC}{AB}$ (Thalès). Donc $\frac{AE}{AD}=\frac{EC}{DB}=\frac{AC}{AB}$.\hfill$\square$
+\end{cor}
+
+\exercice[*]
+\begin{minipage}[t]{0.55\linewidth}
+Démontrer le théorème suivant : si $(AA')\parallel(BB')\parallel(CC')$, alors
+\[\frac{A'B'}{AB}=\frac{B'C'}{BC}=\frac{A'C'}{AC}.\]
+Autrement dit : des parallèles déterminent sur deux sécantes des segments proportionnels.
+
+\textit{Indication : ce résultat est une conséquence du théorème de Thalès (c'est un corollaire).}\\
+\textit{Remarque : la réciproque de ce corollaire est également vraie.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-047}\begin{tikzpicture}[font=\small,scale=0.8]
+  \draw (-0.3,3.3)--(1.6,-0.5); \draw (1.9,3.6)--(5.6,-0.2);
+  \coordinate (A) at (0,2.7); \coordinate (B) at (0.6,1.5); \coordinate (C) at (1.2,0.3);
+  \coordinate (A') at (2.45,3.04); \coordinate (B') at (3.66,1.79); \coordinate (C') at (4.88,0.54);
+  \draw (-0.4,2.6)--(2.9,3.1) (0.2,1.4)--(4.2,1.85) (0.8,0.2)--(5.4,0.6);
+  \draw[dashed] (A)--(C');
+  \node[left] at (A) {$A$}; \node[left] at (B) {$B$}; \node[left] at (C) {$C$};
+  \node[above] at (A') {$A'$}; \node[above right] at (B') {$B'$}; \node[above right] at (C') {$C'$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+Démonstration (voir corrigé).
+\end{rep}
+\begin{cor}
+On trace par $A$ la parallèle à $(A'C')$, qui coupe $(BB')$ en $B''$ et $(CC')$ en $C''$ ; alors $AB''=A'B'$,
+$B''C''=B'C'$ et $AC''=A'C'$ (parallélogrammes). Les triangles $ABB''$ et $ACC''$ sont semblables ; d'après
+l'exercice précédent : $\frac{AB''}{AB}=\frac{B''C''}{BC}=\frac{AC''}{AC}$, c'est-à-dire
+$\frac{A'B'}{AB}=\frac{B'C'}{BC}=\frac{A'C'}{AC}$.\hfill$\square$
+\end{cor}
+
+\exercice[*]
+\begin{minipage}[t]{0.55\linewidth}
+Les segments $[AD]$ (de longueur $a$) et $[BC]$ (de longueur $c$) sont
+perpendiculaires au segment $[AB]$, de longueur $x$ ; $E$ est le point
+d'intersection de $[AC]$ et $[BD]$, et $F$ le pied de la perpendiculaire à $[AB]$
+issue de $E$ ; on note $b=EF$. Démontrer que la longueur du segment $[EF]$ ne dépend
+pas de l'écart $x$ entre les segments $[AD]$ et $[BC]$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-048}\begin{tikzpicture}[font=\small,scale=0.6]
+  \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (D) at (0,4.5); \coordinate (C) at (4,2.5);
+  \coordinate (E) at (intersection of A--C and B--D); \coordinate (F) at (E |- A);
+  \draw[very thick] (A)--(D) (B)--(C); \draw (A)--(B) (A)--(C) (B)--(D); \draw[very thick] (E)--(F);
+  \node[below] at (A) {$A$}; \node[below] at (B) {$B$}; \node[above] at (D) {$D$}; \node[right] at (C) {$C$};
+  \node[above] at (E) {$E$}; \node[below] at (F) {$F$};
+  \node[left] at (0,2.25) {$a$}; \node[right] at (4,1.25) {$c$}; \node[left] at ($(E)!0.5!(F)$) {$b$};
+  \draw[<->] (0,-0.9)--(4,-0.9) node[midway,below]{$x$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$b=\frac{ac}{a+c}$ ne dépend pas de $x$
+\end{rep}
+\begin{cor}
+Soit $v=FB$. Thalès dans $\triangle ABD\sim\triangle FBE$ : $\frac ba=\frac vx$ ; dans $\triangle ABC\sim\triangle AFE$ :
+$\frac bc=\frac{x-v}{x}$. En additionnant : $\frac ba+\frac bc=\frac vx+\frac{x-v}{x}=1$, donc $b\left(\frac1a+\frac1c\right)=1$
+et $b=\frac{ac}{a+c}$, qui ne dépend pas de $x$.\hfill$\square$
+\end{cor}
+
+\exercice[*]
+\begin{minipage}[t]{0.55\linewidth}
+Démontrer le théorème de Pierre Varignon (1654--1722) : « en joignant les milieux
+des côtés d'un quadrilatère $ABCD$ quelconque, on obtient un parallélogramme $IJKL$ ».
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-049}\begin{tikzpicture}[font=\small,scale=0.6]
+  \coordinate (A) at (1.2,-1.6); \coordinate (B) at (5.5,0.8); \coordinate (C) at (3,2.6); \coordinate (D) at (-0.8,1.2);
+  \draw (A)--(B)--(C)--(D)--cycle;
+  \coordinate (I) at ($(A)!0.5!(B)$); \coordinate (J) at ($(B)!0.5!(C)$); \coordinate (K) at ($(C)!0.5!(D)$); \coordinate (L) at ($(D)!0.5!(A)$);
+  \draw[thick] (I)--(J)--(K)--(L)--cycle;
+  \foreach \P/\p in {A/below,B/right,C/above,D/left,I/below right,J/above right,K/above left,L/below left} \fill (\P) circle (1.5pt) node[\p]{$\P$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+Démonstration (voir corrigé).
+\end{rep}
+\begin{cor}
+$L$ et $K$ sont les milieux de $[DA]$ et $[DC]$ : $\frac{DL}{DA}=\frac{DK}{DC}=\frac12$. Par la réciproque du
+théorème de Thalès, $(LK)\parallel(AC)$. De même, $I$ et $J$ sont les milieux de $[AB]$ et $[BC]$, donc $(IJ)\parallel(AC)$.
+Ainsi $(LK)\parallel(IJ)$. On montre de la même façon que $(LI)\parallel(KJ)$ (parallèles à $(DB)$).
+Un quadrilatère dont les côtés opposés sont parallèles est un parallélogramme.\hfill$\square$
+\end{cor}
+
+\exercice[*]\quad\textit{Ne tombez pas dans le trou !}
+
+Quel est le diamètre du plus grand trou circulaire que l'on peut recouvrir à
+l'aide de trois plaques carrées de $3$\,m de côté chacune, sans qu'elles se chevauchent ?
+
+\begin{rep}
+$3{,}75$\,m
+\end{rep}
+\begin{cor}
+Configuration optimale : on place deux plaques côte à côte et la troisième au-dessus, centrée ; le trou est le
+cercle circonscrit au triangle dont un côté est le bord de la plaque supérieure ($a=3$) et dont le sommet opposé est
+à distance $x=a$ de ce bord. Théorème de la hauteur dans le triangle rectangle inscrit dans le cercle :
+$h^2=x\cdot y$ avec $h=\frac a2$ et $x=a$, donc $y=\frac{a}{4}$. Diamètre $=x+y=\frac54a=3{,}75$\,m.
+\end{cor}
+
+\exercice[*]
+\begin{minipage}[t]{0.55\linewidth}
+Dans le triangle $ABC$ rectangle en $C$, de hauteur $[CH]$, on sait que $a=1237$
+et $b'=3781$. Calculer $b$, $c$, $h$ et $a'$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-050}\begin{tikzpicture}[font=\small,scale=0.8]
+  \coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (C) at (3.2,2.4); \coordinate (H) at (3.2,0);
+  \draw (A)--(B)--(C)--cycle; \draw (C)--(H); \droit{B}{H}{C} \droit{A}{C}{B}
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (C) {$C$}; \node[below] at (H) {$H$};
+  \node[above left] at (1.6,1.2) {$b$}; \node[above right] at (4.1,1.2) {$a$}; \node[right] at (3.2,1.1) {$h$};
+  \node[above] at (1.6,0) {$b'$}; \node[above] at (4.1,0) {$a'$}; \draw[<->] (0,-0.5)--(5,-0.5) node[midway,below]{$c$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$a'\approx369$ ; $c\approx4150$ ; $h\approx1181$ ; $b\approx3961$
+\end{rep}
+\begin{cor}
+Euclide : $a^2=a'c=a'(a'+b')\ssi a'^2+3781\,a'-1237^2=0$. Formule de Viète :
+$a'=\frac{-3781+\sqrt{3781^2+4\cdot1237^2}}{2}\approx369$. Puis $c=a'+b'\approx4150$ ; $h=\sqrt{a'b'}\approx1181$ ;
+$b=\sqrt{c^2-a^2}\approx3961$.
+\end{cor}
+
+\exercice[*]
+\begin{minipage}[t]{0.55\linewidth}
+Considérons un cercle de diamètre $d$, une corde de longueur $c$ et la flèche $f$
+correspondante (distance entre le milieu de la corde et le cercle, mesurée
+perpendiculairement à la corde). Établir une formule donnant la flèche $f$ en
+fonction du diamètre $d$ et de la corde $c$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{tri-051}\begin{tikzpicture}[font=\small,scale=0.6]
+  \draw (0,0) circle (2.5);
+  \draw (-2.5,0)--(2.5,0) node[midway,below]{$d$};
+  \draw (-1.5,2)--(1.5,2) node[pos=0.25,below]{$c$};
+  \draw[thick] (0,2)--(0,2.5) node[midway,right]{$f$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$f=\frac{d-\sqrt{d^2-c^2}}{2}$ (ou $f=\frac{d+\sqrt{d^2-c^2}}{2}$ pour l'autre arc)
+\end{rep}
+\begin{cor}
+Le diamètre perpendiculaire à la corde la coupe en son milieu et est partagé en $f$ et $d-f$. Théorème de la
+hauteur dans le triangle rectangle inscrit dans le demi-cercle : $\left(\frac c2\right)^2=f(d-f)\ssi f^2-df+\frac{c^2}{4}=0$.
+Viète : $f=\frac{d\pm\sqrt{d^2-c^2}}{2}$. La petite flèche est $f=\frac{d-\sqrt{d^2-c^2}}{2}$ ; l'autre solution
+correspond à la flèche de l'autre arc ($d-f$).
+\end{cor}
+\else
+\addtocounter{exo}{7}
+\fi
+
+\clearpage
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\section{Solutions aux exercices}
+%==============================================================================
+\input{reponses9}
+
+\ifprof
+\clearpage
+%==============================================================================
+\section{Corrigés détaillés}
+%==============================================================================
+\input{corriges9}
+\fi
