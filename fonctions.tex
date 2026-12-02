@@ -1,0 +1,1699 @@
+%==============================================================================
+%  CHAPITRE 5 — GÉNÉRALITÉS SUR LES FONCTIONS
+%  Recopie du polycopié « 5.Fonctions_generalites_1e.pdf » (M.S. adapté de
+%  P.S.) et de son corrigé enseignant. Exercices numérotés comme dans le
+%  polycopié (124 à 146).
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\Opensolutionfile{reponses}[reponses5]
+\Opensolutionfile{corriges}[corriges5]
+
+\chapter{Généralités sur les fonctions}
+\chaptermark{Fonctions}
+\setcounter{exo}{123}
+\providecommand{\remp}[1]{\ifprof #1\fi}
+\providecommand{\sautexo}{\stepcounter{exo}}
+% Repère quadrillé : \grille{xmin}{xmax}{ymin}{ymax} (graduations entières)
+\providecommand{\grille}[4]{%
+  \draw[gray!30,very thin] (#1,#3) grid (#2,#4);
+  \draw[-{Stealth[length=2mm]},thin] ({#1-0.3},0)--({#2+0.5},0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,{#3-0.3})--(0,{#4+0.5}) node[below left=-1pt,font=\scriptsize]{$y$};
+  \foreach \i in {#1,...,#2}{\ifnum\i=0\else\draw (\i,2pt)--(\i,-2pt) node[below,font=\tiny,inner sep=1pt]{$\i$};\fi}
+  \foreach \i in {#3,...,#4}{\ifnum\i=0\else\draw (2pt,\i)--(-2pt,\i) node[left,font=\tiny,inner sep=1pt]{$\i$};\fi}
+  \node[below left,font=\tiny,inner sep=1pt] at (0,0) {$0$};}
+% Repère sans quadrillage : \axes{xmin}{xmax}{ymin}{ymax}
+\providecommand{\axes}[4]{%
+  \draw[-{Stealth[length=2mm]},thin] (#1,0)--(#2,0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,#3)--(0,#4) node[below left=-1pt,font=\scriptsize]{$y$};}
+% Variante pour les grands repères : graduations paires seulement
+\providecommand{\grilleb}[4]{%
+  \draw[gray!30,very thin] (#1,#3) grid (#2,#4);
+  \draw[-{Stealth[length=2mm]},thin] ({#1-0.3},0)--({#2+0.5},0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,{#3-0.3})--(0,{#4+0.5}) node[below left=-1pt,font=\scriptsize]{$y$};
+  \foreach \i in {#1,...,#2}{\ifodd\i\else\ifnum\i=0\else\draw (\i,2pt)--(\i,-2pt) node[below,font=\tiny,inner sep=1pt]{$\i$};\fi\fi}
+  \foreach \i in {#3,...,#4}{\ifodd\i\else\ifnum\i=0\else\draw (2pt,\i)--(-2pt,\i) node[left,font=\tiny,inner sep=1pt]{$\i$};\fi\fi}
+  \node[below left,font=\tiny,inner sep=1pt] at (0,0) {$0$};}
+\colorlet{courbe}{blue!70!black}
+%==============================================================================
+\section{Définition « intuitive » d'une fonction}\label{sec:fct-intuitive}
+%==============================================================================
+\subsubsection*{Exemples de fonctions au quotidien}
+\begin{itemize}[itemsep=1mm]
+  \item À une station-essence, le prix $f$, en francs, payé à la caisse par un
+  automobiliste dépend du nombre de litres $x$ d'essence qu'il a versés dans le
+  réservoir de sa voiture. Si le prix par litre est de $1{,}60$ franc, le montant
+  payé à la caisse sera simplement $f(x)=1{,}6\cdot x$. Cette relation donne le
+  prix à payer en fonction du nombre de litres. De même, le prix d'un billet de
+  train dépend de la longueur du trajet : on dit que le prix est fonction de
+  cette longueur.
+  \item L'aire d'un disque dépend de son rayon ; l'aire du disque est donc
+  fonction du rayon.
+  \item Le coût $C$ pour envoyer un colis par la poste dépend de son poids $p$.
+  \item Etc.
+\end{itemize}
+
+\begin{encadreblanc}
+\textbf{Première définition :} une grandeur $y$ est \textbf{fonction} d'une
+grandeur $x$ lorsque sa valeur dépend des valeurs attribuées à $x$. On dit que
+$y$ (ou $f(x)$) est fonction de $x$. La variable $x$ s'appelle la
+\textbf{variable indépendante} et $y$ (ou $f(x)$) la \textbf{variable dépendante}.
+\end{encadreblanc}
+
+\begin{remarque}
+La notion de \textbf{fonction} est \textbf{fondamentale} en mathématiques. La
+compréhension de cette notion et des concepts qui s'y rattachent permet de
+décrire les relations entre grandeurs et prend de ce fait \textbf{une place
+centrale lors de l'étude de la physique, de l'économie, de la médecine, etc.}
+\end{remarque}
+
+\subsubsection*{Activité 1}
+Un enfant débouche subitement dans la rue devant une voiture. Le conducteur
+pourra-t-il s'arrêter à temps ? Cela dépend bien sûr de sa vitesse, car la
+distance de freinage est fonction de la vitesse. Le tableau ci-dessous donne des
+distances de freinage à différentes vitesses, pour une route sèche et horizontale :
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|*{7}{c|}}\hline
+Vitesse [km/h] & $0$ & $20$ & $40$ & $60$ & $80$ & $100$ & $120$\\ \hline
+Distance de freinage [m] & $0$ & $9$ & $24$ & $45$ & $72$ & $105$ & $144$\\ \hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Dans cette situation, quelle est la variable indépendante et quelle est
+  la variable dépendante ?\\
+  \remp{\textit{Variable indépendante : la vitesse ; variable dépendante : la
+  distance de freinage.}}
+  \item Représenter graphiquement cette fonction. (Convention : on place la
+  variable indépendante sur l'axe horizontal et la variable dépendante sur
+  l'axe vertical.)
+  \item Peut-on relier les points ? Pourquoi ?\\
+  \remp{\textit{Oui : la vitesse peut prendre toutes les valeurs entre $0$ et
+  $120$\,km/h et la distance de freinage varie sans saut.}}
+  \item Estimer la distance de freinage d'une voiture roulant à $30$\,km/h,
+  $50$\,km/h, $140$\,km/h, $200$\,km/h.\\
+  \remp{\textit{Lecture sur le graphique : environ $16$\,m et $34$\,m ; par
+  prolongement de la courbe : environ $190$\,m et $360$\,m (extrapolation
+  incertaine).}}
+\end{enumerate}
+\begin{center}
+\ifprof
+\tikzsetnextfilename{fct-001-prof}\begin{tikzpicture}[x=0.06cm,y=0.025cm,font=\scriptsize]
+  \draw[gray!30,very thin,xstep=10,ystep=10] (0,0) grid (150,200);
+  \draw[-{Stealth[length=2mm]}] (0,0)--(158,0) node[below=3mm,left]{vitesse [km/h]};
+  \draw[-{Stealth[length=2mm]}] (0,0)--(0,212) node[left]{distance [m]};
+  \foreach \v in {20,40,...,140} \draw (\v,0)--(\v,-3) node[below,font=\tiny]{$\v$};
+  \foreach \d in {20,40,...,200} \draw (0,\d)--(-2,\d) node[left,font=\tiny]{$\d$};
+  \draw[courbe,thick,domain=0:150,samples=40] plot (\x,{0.0075*\x*\x+0.3*\x});
+  \foreach \v/\d in {0/0,20/9,40/24,60/45,80/72,100/105,120/144} \fill[red] (\v,\d) circle (1.8pt);
+\end{tikzpicture}
+\else
+\tikzsetnextfilename{fct-001}\begin{tikzpicture}[x=0.06cm,y=0.025cm,font=\scriptsize]
+  \draw[gray!30,very thin,xstep=10,ystep=10] (0,0) grid (150,200);
+  \draw[-{Stealth[length=2mm]}] (0,0)--(158,0) node[below=3mm,left]{vitesse [km/h]};
+  \draw[-{Stealth[length=2mm]}] (0,0)--(0,212) node[left]{distance [m]};
+  \foreach \v in {20,40,...,140} \draw (\v,0)--(\v,-3) node[below,font=\tiny]{$\v$};
+  \foreach \d in {20,40,...,200} \draw (0,\d)--(-2,\d) node[left,font=\tiny]{$\d$};
+\end{tikzpicture}
+\fi
+\end{center}
+
+%------------------------------------------------------------------------------
+\exercice
+\par\noindent\begin{minipage}[t]{0.5\linewidth}
+Deux coureurs A et B partent en même temps du village pour se rendre à la ville
+par la même route. Leur course est caractérisée par le graphique ci-contre.
+
+Vrai ou faux ?
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item La route monte du village à la ville.
+  \item A est toujours devant B.
+  \item B a perdu ses clés et rebrousse chemin.
+  \item B zigzague d'un côté à l'autre de la route.
+  \item A et B ont mis le même temps pour relier le village à la ville.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{fct-002}\begin{tikzpicture}[x=1.3cm,y=1.3cm,font=\small]
+  \draw[-{Stealth[length=2mm]}] (0,0)--(4.4,0) node[above left]{durée};
+  \draw[-{Stealth[length=2mm]}] (0,0)--(0,2.9) node[right,align=left,font=\scriptsize]{distance jusqu'au\\village (en km)};
+  \draw[orange,thick] (0,0)--(3.6,2.4) node[pos=0.62,above left]{A};
+  \draw[cyan!70!blue,thick] plot[smooth,tension=0.7] coordinates
+    {(0,0) (0.4,0.45) (0.9,0.75) (1.5,0.55) (2.1,0.48) (2.6,0.8) (3.1,1.9) (3.6,2.4)};
+  \node[cyan!70!blue] at (2.8,0.95) {B};
+  \draw[fill=white] (3.6,2.4) circle (1.5pt);
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) Faux\quad b) Faux\quad c) Vrai\quad d) Faux\quad e) Vrai
+\end{rep}
+\begin{cor}
+\textbf{a)} Faux : le graphique donne la \emph{distance} au village en fonction de la durée, pas l'altitude.
+\textbf{b)} Faux : au début, B est devant A (sa courbe est au-dessus), puis A passe devant.
+\textbf{c)} Vrai : la distance de B au village diminue pendant un moment, il revient donc sur ses pas.
+\textbf{d)} Faux : le graphique ne donne aucune information sur la position latérale sur la route.
+\textbf{e)} Vrai : les deux courbes arrivent au même point (même distance, même durée).
+\end{cor}
+
+%------------------------------------------------------------------------------
+\par\vspace{0pt plus 15\baselineskip}\penalty-300\vspace{0pt plus -15\baselineskip}
+\exercice
+Le graphique ci-dessous est celui de la vitesse d'une voiture de course à plein
+régime lors de son troisième tour de circuit (un tour mesure $3$\,km).
+\begin{center}
+\tikzsetnextfilename{fct-003}\begin{tikzpicture}[x=4.2cm,y=0.026cm,font=\scriptsize]
+  \draw[gray!30,very thin,xstep=0.1,ystep=10] (0,0) grid (3,180);
+  \draw[-{Stealth[length=2mm]}] (0,0)--(3.12,0) node[below]{km};
+  \draw[-{Stealth[length=2mm]}] (0,0)--(0,195) node[left]{km/h};
+  \foreach \d in {0.2,0.4,...,3.0} \node[below,font=\tiny] at (\d,0) {$\pgfmathprintnumber[precision=1,fixed,use comma]{\d}$};
+  \foreach \v in {20,40,...,180} \node[left,font=\tiny] at (0,\v) {$\v$};
+  \draw[thick] plot[smooth,tension=0.5] coordinates {(0,150) (0.1,120) (0.2,90) (0.3,120) (0.42,160)}
+    -- (1.2,160) plot[smooth,tension=0.5] coordinates {(1.2,160) (1.3,110) (1.4,70) (1.5,110) (1.62,160)}
+    -- (2.24,160) plot[smooth,tension=0.5] coordinates {(2.24,160) (2.32,130) (2.4,110) (2.48,130) (2.56,160)}
+    -- (3,160);
+\end{tikzpicture}
+\end{center}
+Les circuits possibles sont donnés ci-dessous (ils ne sont pas tous à la même échelle).
+\begin{center}
+\tikzsetnextfilename{fct-004}\begin{tikzpicture}[font=\small,piste/.style={line width=2.2pt,line join=round,fill=orange!25}]
+  % 1 : circuit en « haricot » à deux virages
+  \begin{scope}[shift={(0,0)}]
+    \draw[piste,rounded corners=12pt] (0,0) -- (2.4,0) -- (2.4,1.1) -- (0,1.1) -- cycle;
+    \node at (1.2,-0.45) {1};
+  \end{scope}
+  % 2 : quadrilatère
+  \begin{scope}[shift={(3.3,0)}]
+    \draw[piste,rounded corners=6pt] (0,0) -- (2.3,0.2) -- (1.9,1.3) -- (0.3,1.1) -- cycle;
+    \node at (1.1,-0.45) {2};
+  \end{scope}
+  % 3 : triangle (côtés 1,2 km ; 1 km ; 0,8 km)
+  \begin{scope}[shift={(6.4,0)},scale=2]
+    \draw[piste,rounded corners=4pt] (0,0) -- (1.2,0) -- (0.45,0.661) -- cycle;
+    \node at (0.6,-0.22) {3};
+  \end{scope}
+  % 4 : circuit à cinq virages
+  \begin{scope}[shift={(9.7,0)}]
+    \draw[piste,rounded corners=5pt] (0,0) -- (2,0) -- (2.2,0.9) -- (1.4,0.6) -- (0.9,1.3) -- (0.2,0.8) -- cycle;
+    \node at (1.1,-0.45) {4};
+  \end{scope}
+  % 5 : circuit en créneaux
+  \begin{scope}[shift={(12.6,0)}]
+    \draw[piste,rounded corners=4pt] (0,0) -- (2.4,0) -- (2.4,1.2) -- (1.8,1.2) -- (1.8,0.6) -- (1.3,0.6)
+      -- (1.3,1.2) -- (0.6,1.2) -- (0.6,0.6) -- (0,0.6) -- cycle;
+    \node at (1.2,-0.45) {5};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\textbf{Questions}
+\begin{enumerate}[label=\arabic*.,itemsep=0.5mm]
+  \item Sur quel circuit est-on ?
+  \item Dans quel sens tourne la voiture ?
+  \item Où se trouve la ligne de départ ?
+\end{enumerate}
+\textit{Pour aller plus loin :} \url{https://www.experiencingmaths.org/construire/}
+
+\begin{rep}
+1. Circuit 3 (trois virages).\quad 2. Sens inverse des aiguilles d'une montre.\quad
+3. Sur le côté gauche (côté de $0{,}8$\,km), à $0{,}2$\,km avant le virage en bas à gauche.
+\end{rep}
+\begin{cor}
+Le graphique montre trois ralentissements par tour : le circuit possède donc trois virages, c'est le
+\textbf{circuit 3}. Plus un virage est serré, plus la voiture doit ralentir :
+\begin{itemize}[itemsep=0mm]
+  \item virage le plus serré (environ $41^\circ$, en bas à droite) : vitesse minimale $70$\,km/h (vers $1{,}4$\,km) ;
+  \item virage moyen (environ $56^\circ$, en bas à gauche) : $90$\,km/h (vers $0{,}2$\,km) ;
+  \item virage le plus ouvert (environ $83^\circ$, en haut) : $110$\,km/h (vers $2{,}4$\,km).
+\end{itemize}
+Les lignes droites mesurent $1{,}2$\,km (entre $0{,}2$ et $1{,}4$), $1$\,km (entre $1{,}4$ et $2{,}4$)
+et $0{,}8$\,km (de $2{,}4$ à $3$, puis de $0$ à $0{,}2$) : la plus longue est le côté du bas, la plus courte
+le côté gauche. La voiture parcourt donc le virage en bas à gauche, puis celui en bas à droite, puis celui
+du haut : elle tourne \textbf{dans le sens inverse des aiguilles d'une montre}. La \textbf{ligne de départ}
+est sur le côté gauche, à $0{,}2$\,km avant le virage en bas à gauche.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Cinq bouteilles de même volume et de même hauteur sont remplies à l'aide de
+robinets qui ont tous le même débit :
+\begin{center}
+\tikzsetnextfilename{fct-005}\begin{tikzpicture}[font=\small,bt/.style={draw,thick,fill=gray!15}]
+  % A : cône (large en bas)
+  \draw[bt] (0,0) -- (1.4,0) -- (0.8,2.2) -- (0.8,2.5) -- (0.6,2.5) -- (0.6,2.2) -- cycle;
+  \node at (0.7,-0.35) {$A$};
+  % B : cylindre étroit avec goulot
+  \draw[bt] (2.2,0) -- (2.9,0) -- (2.9,1.6) .. controls (2.9,1.9) and (2.65,1.9) .. (2.65,2.2) -- (2.65,2.5)
+    -- (2.45,2.5) -- (2.45,2.2) .. controls (2.45,1.9) and (2.2,1.9) .. (2.2,1.6) -- cycle;
+  \node at (2.55,-0.35) {$B$};
+  % C : ballon aplati
+  \draw[bt] (3.6,0) -- (5.6,0) .. controls (5.6,0.9) and (4.75,0.9) .. (4.7,1.4) -- (4.7,2.5) -- (4.5,2.5)
+    -- (4.5,1.4) .. controls (4.45,0.9) and (3.6,0.9) .. (3.6,0) -- cycle;
+  \node at (4.6,-0.35) {$C$};
+  % D : cylindre
+  \draw[bt] (6.3,0) rectangle (6.9,2.5);
+  \node at (6.6,-0.35) {$D$};
+  % E : vase (étroit en bas, large au milieu)
+  \draw[bt] (7.9,0) -- (8.5,0) .. controls (8.95,0.8) and (8.95,1.6) .. (8.4,2.2) -- (8.4,2.5) -- (8.0,2.5)
+    -- (8.0,2.2) .. controls (7.45,1.6) and (7.45,0.8) .. (7.9,0) -- cycle;
+  \node at (8.2,-0.35) {$E$};
+\end{tikzpicture}
+\end{center}
+Faire correspondre chaque bouteille à son graphe indiquant la hauteur $h$ de
+l'eau dans la bouteille en fonction du temps écoulé $t$.
+\begin{center}
+\tikzsetnextfilename{fct-006}\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \foreach \k/\n in {0/1,1/2,2/3,3/4,4/5}{
+    \begin{scope}[shift={(\k*2.7,0)}]
+      \draw[-{Stealth[length=1.6mm]}] (0,0)--(2.1,0) node[below]{$t$};
+      \draw[-{Stealth[length=1.6mm]}] (0,0)--(0,1.9) node[left]{$h$};
+      \node at (1,-0.4) {\n};
+    \end{scope}}
+  \draw[cyan!70!blue,thick] plot[smooth] coordinates {(0,0) (0.8,0.15) (1.3,0.45) (1.6,0.85) (1.85,1.5)};
+  \draw[cyan!70!blue,thick,shift={(2.7,0)}] plot[smooth] coordinates {(0,0) (0.3,0.55) (0.9,0.85) (1.4,1.05) (1.85,1.55)};
+  \draw[cyan!70!blue,thick,shift={(5.4,0)}] (0,0)--(1.85,1.5);
+  \draw[cyan!70!blue,thick,shift={(8.1,0)}] plot[smooth] coordinates {(0,0) (0.2,0.15) (0.9,0.2) (1.4,0.4) (1.7,0.8) (1.82,1.55)};
+  \draw[cyan!70!blue,thick,shift={(10.8,0)}] (0,0)--(1.65,1.15) .. controls (1.75,1.22) and (1.8,1.3) .. (1.82,1.55);
+\end{tikzpicture}
+\end{center}
+
+\begin{rep}
+$A\to1$ ;\quad $B\to5$ ;\quad $C\to4$ ;\quad $D\to3$ ;\quad $E\to2$
+\end{rep}
+\begin{cor}
+À débit constant, la hauteur monte d'autant plus vite que la bouteille est étroite.
+\begin{itemize}[itemsep=0mm]
+  \item $D$ (cylindre) : largeur constante, la hauteur augmente régulièrement : graphe \textbf{3}.
+  \item $B$ (cylindre avec goulot) : régulier, puis très rapide dans le goulot : graphe \textbf{5}.
+  \item $A$ (cône, large en bas) : lent au début, de plus en plus rapide : graphe \textbf{1}.
+  \item $C$ (très large et plat en bas, long col) : très lent au début, puis très rapide : graphe \textbf{4}.
+  \item $E$ (étroit en bas, large au milieu, étroit en haut) : rapide, lent, puis rapide : graphe \textbf{2}.
+\end{itemize}
+\end{cor}
+%==============================================================================
+\section{Définition formelle d'une fonction}\label{sec:fct-def}
+%==============================================================================
+\begin{minipage}[c]{0.6\linewidth}
+\begin{definition}
+Une \textbf{fonction} $f$ est définie par :
+\begin{enumerate}[label=\arabic*),itemsep=0.5mm]
+  \item un ensemble $D$ appelé \textbf{ensemble de départ} (ou source) ;
+  \item un ensemble $E$ appelé \textbf{ensemble d'arrivée} (ou but) ;
+  \item une \textbf{règle de correspondance}, notée $x\mapsto f(x)$, qui à chaque
+  élément de l'ensemble de départ $x\in D$ fait correspondre un \textbf{unique}
+  élément de l'ensemble d'arrivée $y\in E$.
+\end{enumerate}
+\end{definition}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\linewidth}
+\centering
+\tikzsetnextfilename{fct-007}\begin{tikzpicture}[font=\small,>={Stealth[length=2mm]}]
+  \draw (0,0) ellipse (0.55 and 1.2); \draw (2.6,0) ellipse (0.55 and 1.2);
+  \node at (0,1.45) {$D$}; \node at (2.6,1.45) {$E$}; \node at (1.3,1.35) {$f$};
+  \foreach \i/\y in {1/0.75,2/0.25,3/-0.25,4/-0.75}{
+    \fill (0.05,\y) circle (1.2pt) node[left,font=\scriptsize]{$x_\i$};
+    \fill (2.55,\y) circle (1.2pt) node[right,font=\scriptsize]{$y_\i$};}
+  \draw[->] (0.1,0.75)--(2.5,0.25); \draw[->] (0.1,0.25)--(2.5,0.75);
+  \draw[->] (0.1,-0.25)--(2.5,-0.75); \draw[->] (0.1,-0.75)--(2.5,-0.25);
+\end{tikzpicture}
+\end{minipage}
+
+\begin{remarques}
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Autrement dit, on est en présence d'une fonction quand on a :
+  \begin{itemize}[itemsep=0mm]
+    \item une variable indépendante qui prend ses valeurs dans un ensemble de départ ;
+    \item une variable dépendante qui prend ses valeurs dans un ensemble d'arrivée ;
+    \item une règle de correspondance qui indique comment la variable dépendante
+    varie en fonction de la variable indépendante, donnée par un tableau de valeurs,
+    une phrase, une représentation graphique, une expression algébrique, \ldots
+  \end{itemize}
+  \item Nous étudierons surtout les \emph{fonctions réelles}, c'est-à-dire les
+  fonctions dont l'ensemble de départ et l'ensemble d'arrivée sont des
+  sous-ensembles des nombres réels $\R$ ($D\subseteq\R$ et $E\subseteq\R$).
+  \item On peut interpréter les fonctions réelles comme des machines qui
+  transforment des nombres.
+\end{enumerate}
+\end{remarques}
+
+\subsubsection*{Notation}
+\begin{encadreblanc}
+\begin{itemize}[itemsep=1mm]
+  \item On désigne souvent les fonctions par les lettres $f$, $g$ ou $h$.
+  \item Pour exprimer qu'il existe une relation entre la variable indépendante
+  $x$ et la variable dépendante $y$, on écrit $y=f(x)$ ou $x\mapsto y$ ou
+  $x\mapsto f(x)$.
+  \item La notation complète est
+  $\begin{array}{rcl}f:D&\to&E\\ \underset{\text{préimage}}{x}&\mapsto&\underset{\text{image}}{f(x)=y}\end{array}$
+  et on parle d'une \textbf{fonction $f$ de $D$ dans $E$}.
+\end{itemize}
+\end{encadreblanc}
+
+\subsubsection*{Exemple}
+La fonction $\begin{array}{rcl}f:[-1\,;10]&\to&\R\\x&\mapsto&y=\sqrt{2x+3}\end{array}$
+transforme la variable indépendante $x$, qui doit être un nombre entre $-1$ et
+$10$, en une variable dépendante $y$, qui est un nombre réel, de la manière
+suivante : « je prends le nombre $x$, je le multiplie par $2$ puis j'ajoute $3$,
+et finalement je prends la racine carrée du résultat ».
+\begin{itemize}[itemsep=1.5mm]
+  \item Si $x=-1$ alors $y=\remp{\sqrt{2\cdot(-1)+3}=\sqrt1=1}$
+  \item Si $x=3$ alors $y=\remp{\sqrt{9}=3}$
+  \item Si $x=10$ alors $y=\remp{\sqrt{23}\approx4{,}80}$
+  \item Si $x=100$ alors $y$ \remp{n'existe pas : $100\notin[-1\,;10]$ n'appartient pas à l'ensemble de départ.}
+\end{itemize}
+
+%------------------------------------------------------------------------------
+\subsection{Différentes représentations d'une fonction}\label{sec:fct-repr}
+%------------------------------------------------------------------------------
+\subsubsection*{La représentation algébrique}
+\begin{definition}
+Soit la fonction $\begin{array}{rcl}f:D&\to&E\\x&\mapsto&y=f(x)\end{array}$ ;
+alors l'expression algébrique $f(x)$ qui permet de déterminer la valeur de la
+variable dépendante $y$ à partir d'une valeur de la variable indépendante $x$
+est appelée l'\textbf{expression fonctionnelle} de la fonction $f$.
+\end{definition}
+
+\subsubsection*{Exemple}
+Soit la fonction $\begin{array}{rcl}f:D&\to&E\\x&\mapsto&\sqrt2/(x-6)^3\end{array}$ ;
+alors $f(x)=\dfrac{\sqrt2}{(x-6)^3}$ est l'expression fonctionnelle de la fonction $f$.
+
+\subsubsection*{Le tableau de valeurs}
+\begin{encadreblanc}
+Soit $f:D\to E$ et $x\in D$ une valeur de l'ensemble de départ.
+
+Un \textbf{tableau de valeurs} d'une fonction $f:D\to E$ donne, sur la première
+ligne (ou colonne), différentes valeurs de la variable $x$ (où $x$ prend des
+valeurs dans $D$) et, en vis-à-vis sur la deuxième ligne (ou colonne), la valeur
+$f(x)$ qui lui est associée.
+\end{encadreblanc}
+
+\subsubsection*{Exemple}
+Dresser un tableau de valeurs de la fonction $g:\R\setminus\{7\}\to\R$ définie par
+$g(x)=\dfrac{(3-x)^2}{x-7}+5$ à partir de $x=-4$ jusqu'à $x=6$ avec un pas de $1$
+(le pas de $1$ signifie qu'il y a une différence de $1$ entre les valeurs de $x$
+de la première ligne).
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|*{11}{M{0.85cm}|}}\hline
+$x$ & $-4$ & $-3$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$\\ \hline
+$g(x)$ & \remp{$\frac{6}{11}$} & \remp{$\frac{7}{5}$} & \remp{$\frac{20}{9}$} & \remp{$3$} & \remp{$\frac{26}{7}$} & \remp{$\frac{13}{3}$} & \remp{$\frac{24}{5}$} & \remp{$5$} & \remp{$\frac{14}{3}$} & \remp{$3$} & \remp{$-4$}\\ \hline
+\end{tabular}
+\end{center}
+
+\begin{remarques}
+\begin{itemize}[itemsep=1mm]
+  \item La calculatrice TI-30X permet de générer des tableaux de valeurs
+  automatiquement en utilisant la touche « table ».
+  \item Un tableau de valeurs n'est pas unique. Il dépend du choix des valeurs
+  de $x$ sur la première ligne (ou colonne). Si on connaît l'expression
+  algébrique $f(x)$, on choisit les valeurs qu'on souhaite calculer pour produire
+  le tableau. Si on est dans une situation où des données sont mesurées ou
+  fournies, on peut les représenter dans un tableau qui servira de base pour
+  essayer de trouver l'expression algébrique $f(x)$ qui modélisera le mieux cette
+  situation. Le plus souvent, on devra se contenter d'une approximation\ldots
+\end{itemize}
+\end{remarques}
+
+\subsubsection*{La représentation graphique}
+\begin{definitions}
+Soit $f$ une fonction, $D$ son ensemble de départ et $x\in D$.
+
+La \textbf{courbe représentative} (ou \textbf{graphe}) de la fonction $f$ dans un
+repère est l'ensemble des points de coordonnées $(x\,;f(x))$ où $x$ parcourt
+l'ensemble de départ $D$.
+
+\textbf{Représenter graphiquement} une fonction $f$, c'est tracer une courbe
+représentative de $f$ dans un repère.
+
+L'axe horizontal s'appelle \textbf{l'axe des abscisses}. Il représente souvent la
+variable $x$, ou $t$ pour les fonctions du temps.
+
+L'axe vertical s'appelle \textbf{l'axe des ordonnées}. Il représente souvent la
+variable $y$.
+\end{definitions}
+
+\begin{remarques}
+\begin{enumerate}[label=\arabic*.,itemsep=1mm]
+  \item La notation rigoureuse pour une courbe représentative est $C_f$ ou
+  $\Gamma_f$, mais le plus souvent, dans notre contexte, on notera plus
+  simplement $f$ pour nommer cette courbe.
+  \item Pour représenter graphiquement une fonction, nous nous aidons d'un
+  tableau de valeurs ; nous plaçons ensuite les couples obtenus dans un repère et
+  nous relions les points obtenus. Plus le nombre de points augmente, plus la
+  représentation est précise (fidèle).
+\end{enumerate}
+\end{remarques}
+
+\subsubsection*{Exemple}
+\begin{minipage}[t]{0.83\linewidth}
+Nous voulons représenter la fonction $g:\R\setminus\{7\}\to\R$ d'expression
+$g(x)=\dfrac{(3-x)^2}{x-7}+5$. Nous utilisons le tableau de valeurs ci-dessus.
+Ce tableau nous donne les coordonnées suivantes à placer :
+\end{minipage}\hfill
+\begin{minipage}[t]{0.15\linewidth}
+\vspace{0pt}\centering\qrlien{https://www.geogebra.org/graphing}
+\end{minipage}
+\begin{center}
+\begin{minipage}[c]{0.2\linewidth}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l@{}}\ifprof$(-4\,;\frac{6}{11})$\else$(\ldots\ldots\,;\ldots\ldots)$\fi\\\ifprof$(-3\,;\frac{7}{5})$\else$(\ldots\ldots\,;\ldots\ldots)$\fi\\\ifprof$(-2\,;\frac{20}{9})$\else$(\ldots\ldots\,;\ldots\ldots)$\fi\\\ifprof$(-1\,;3)$\else$(\ldots\ldots\,;\ldots\ldots)$\fi\\\ifprof$(0\,;\frac{26}{7})$\else$(\ldots\ldots\,;\ldots\ldots)$\fi\\\ifprof$(1\,;\frac{13}{3})$\else$(\ldots\ldots\,;\ldots\ldots)$\fi\\\ifprof$(2\,;\frac{24}{5})$\else$(\ldots\ldots\,;\ldots\ldots)$\fi\\\ifprof$(3\,;5)$\else$(\ldots\ldots\,;\ldots\ldots)$\fi\\\ifprof$(4\,;\frac{14}{3})$\else$(\ldots\ldots\,;\ldots\ldots)$\fi\\\ifprof$(5\,;3)$\else$(\ldots\ldots\,;\ldots\ldots)$\fi\\\ifprof$(6\,;-4)$\else$(\ldots\ldots\,;\ldots\ldots)$\fi\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.78\linewidth}
+\centering
+\ifprof
+\tikzsetnextfilename{fct-008-prof}\begin{tikzpicture}[x=0.95cm,y=0.6cm]
+  \grille{-4}{7}{-5}{6}
+  \draw[dashed,gray] (7,-5)--(7,6);
+  \begin{scope}
+  \clip (-4.3,-5.2) rectangle (7.2,6.2);
+  \draw[courbe,thick,domain=-4.3:6.1,samples=80] plot (\x,{(3-\x)^2/(\x-7)+5});
+  \end{scope}
+  \foreach \a/\b in {-4/0.5455,-3/1.4000,-2/2.2222,-1/3.0000,0/3.7143,1/4.3333,2/4.8000,3/5.0000,4/4.6667,5/3.0000,6/-4.0000} \fill[red] (\a,\b) circle (1.6pt);
+\end{tikzpicture}
+\else
+\tikzsetnextfilename{fct-008}\begin{tikzpicture}[x=0.95cm,y=0.6cm]
+  \grille{-4}{7}{-5}{6}
+  \draw[dashed,gray] (7,-5)--(7,6);
+\end{tikzpicture}
+\fi
+\end{minipage}
+\end{center}
+
+\subsubsection*{Remarque}
+Attention, il existe des courbes qui ne sont pas des représentations d'une
+fonction. En effet, pour qu'une fonction soit bien définie, il faut que chaque
+élément de l'ensemble de départ possède une \textbf{unique} image\footnote{L'image
+d'un nombre $a$ de l'ensemble de départ d'une fonction $f$ est le nombre $f(a)$.}.
+Donc s'il y a plusieurs points de la courbe qui possèdent la même abscisse, cette
+courbe ne peut pas représenter une fonction. Visuellement, il faut que toutes les
+droites verticales coupent la courbe en au plus un point pour que la courbe soit
+représentative d'une fonction.
+\begin{center}
+\tikzsetnextfilename{fct-009}\begin{tikzpicture}[x=0.8cm,y=0.8cm,font=\scriptsize]
+  \axes{-1}{5}{-0.6}{2.6}
+  \draw[courbe,thick] plot[smooth] coordinates {(-0.8,0.6) (0,1.5) (0.6,1.6) (1.2,0.9) (1.7,0.5) (2.4,1.4) (3,2.1) (3.6,1.3) (4.3,0.8)};
+  \draw[dashed] (1.3,-0.4)--(1.3,2.4) node[above,font=\scriptsize]{$x=a$};
+  \fill (1.3,0.8) circle (1.5pt) node[above right]{$(a\,;b)$};
+  \node[below,font=\scriptsize] at (1.3,0) {$a$};
+  \node[below=6mm,font=\small\itshape] at (2,-0.4) {La courbe représente une fonction.};
+\end{tikzpicture}\hspace{1cm}
+\tikzsetnextfilename{fct-010}\begin{tikzpicture}[x=0.8cm,y=0.8cm,font=\scriptsize]
+  \axes{-1}{5}{-0.6}{2.6}
+  \draw[courbe,thick] plot[smooth] coordinates {(-0.8,0.5) (0.5,0.8) (1.8,1.6) (2.7,1.9) (3.4,1.6) (3.6,1.1) (3.2,0.6) (2.6,0.5)};
+  \draw[dashed] (3.3,-0.4)--(3.3,2.4) node[above,font=\scriptsize]{$x=a$};
+  \fill (3.3,1.7) circle (1.5pt) node[above right]{$(a\,;c)$};
+  \fill (3.3,0.67) circle (1.5pt) node[below right]{$(a\,;b)$};
+  \node[below,font=\scriptsize] at (3.3,0) {$a$};
+  \node[below=6mm,font=\small\itshape] at (2,-0.4) {La courbe ne représente pas une fonction.};
+\end{tikzpicture}
+\end{center}
+
+\subsubsection*{La représentation textuelle}
+\begin{center}
+\fbox{$\to$ Une fonction peut être décrite avec des mots.}
+\end{center}
+
+\subsubsection*{Exemple}
+Soit une fonction $f$ déterminée par le programme de calcul suivant : choisir un
+nombre, lui ôter $6$ et prendre le carré du résultat. On note $f$ la fonction qui
+à un nombre $x$ associe le résultat du programme de calcul.
+
+Après avoir choisi un nombre $x$, le programme lui ôte $6$ : on obtient donc
+\remp{$x-6$}\ifprof\else\ldots\ldots\fi. Le programme élève ensuite ce nombre au
+carré, soit : \remp{$(x-6)^2$}\ifprof\else\ldots\ldots\fi. La fonction liée à ce
+programme est définie par l'expression algébrique
+$f(x)=\remp{(x-6)^2}\ifprof\else\ldots\ldots\fi$.
+%------------------------------------------------------------------------------
+\exercice
+Le tableau suivant présente deux façons d'écrire ou d'exprimer des fonctions ;
+le compléter :
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{8.5cm}|M{4cm}|}\hline
+\multicolumn{1}{|c|}{\textbf{Représentation textuelle}} & \textbf{Représentation algébrique}\\ \hline
+« doubler, puis ajouter $5$ » & \\ \hline
+ & $f(u)=3(u+4)$\\ \hline
+« prendre le carré, puis ajouter un » & \\ \hline
+ & $f(t)=(t+1)^3$\\ \hline
+« prendre le triple, puis ajouter $10$, puis multiplier par $-3$ » & \\ \hline
+ & $f(t)=t^3+1$\\ \hline
+\end{tabular}
+\end{center}
+
+\begin{rep}
+\begin{center}\renewcommand{\arraystretch}{1.3}\small
+\begin{tabular}{|l|l|}\hline
+\textbf{Représentation textuelle} & \textbf{Représentation algébrique}\\ \hline
+« doubler, puis ajouter $5$ » & $f(x)=2x+5$\\ \hline
+« ajouter $4$, puis tripler » & $f(u)=3(u+4)$\\ \hline
+« prendre le carré, puis ajouter un » & $f(x)=x^2+1$\\ \hline
+« ajouter $1$, puis mettre au cube » & $f(t)=(t+1)^3$\\ \hline
+« prendre le triple, puis ajouter $10$, puis multiplier par $-3$ » & $f(x)=-3(3x+10)$\\ \hline
+« mettre au cube, puis ajouter $1$ » & $f(t)=t^3+1$\\ \hline
+\end{tabular}\end{center}
+\end{rep}
+\begin{cor}
+\begin{center}\renewcommand{\arraystretch}{1.3}\small
+\begin{tabular}{|l|l|}\hline
+\textbf{Représentation textuelle} & \textbf{Représentation algébrique}\\ \hline
+« doubler, puis ajouter $5$ » & $f(x)=2x+5$\\ \hline
+« ajouter $4$, puis tripler » & $f(u)=3(u+4)$\\ \hline
+« prendre le carré, puis ajouter un » & $f(x)=x^2+1$\\ \hline
+« ajouter $1$, puis mettre au cube » & $f(t)=(t+1)^3$\\ \hline
+« prendre le triple, puis ajouter $10$, puis multiplier par $-3$ » & $f(x)=-3(3x+10)$\\ \hline
+« mettre au cube, puis ajouter $1$ » & $f(t)=t^3+1$\\ \hline
+\end{tabular}\end{center}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\par\noindent\begin{minipage}[t]{0.5\linewidth}
+Voici, ci-contre, une représentation graphique d'une fonction $h$.
+
+Recopier et compléter le tableau suivant :
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|*{4}{M{1cm}|}}\hline
+$x$ & $-1{,}25$ & & $-1$ & \\ \hline
+$h(x)$ & & $1{,}5$ & & $1{,}25$\\ \hline
+\end{tabular}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{fct-011}\begin{tikzpicture}[x=1.6cm,y=1cm,font=\tiny]
+  \draw[gray!25,very thin,xstep=0.25,ystep=0.25] (-2,-1.5) grid (2,3);
+  \draw[gray!55,thin] (-2,-1.5) grid (2,3);
+  \draw[-{Stealth[length=2mm]}] (-2.1,0)--(2.2,0) node[below left]{$x$};
+  \draw[-{Stealth[length=2mm]}] (0,-1.6)--(0,3.2) node[below left]{$y$};
+  \foreach \i in {-2,-1,1,2} \node[below] at (\i,0) {$\i$};
+  \foreach \i in {-1,1,2,3} \node[left] at (0,\i) {$\i$};
+  \draw[courbe,thick] plot[smooth,tension=0.6] coordinates
+    {(-1.45,-1.2) (-1.25,0) (-1,0.75) (-0.75,1.25) (-0.4,1.46) (0,1.5) (0.4,1.55) (0.75,1.75) (1,2.25) (1.2,3)};
+  \node[courbe,font=\small] at (1.45,2.6) {$h$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|c|c|c|c|}\hline
+$x$ & $-1{,}25$ & $0$ & $-1$ & $-0{,}75$\\ \hline $h(x)$ & $0$ & $1{,}5$ & $0{,}75$ & $1{,}25$\\ \hline\end{tabular}
+\end{rep}
+\begin{cor}
+On lit les images en partant de l'axe des abscisses (verticale, puis horizontale) et les
+préimages en partant de l'axe des ordonnées (horizontale, puis verticale) :
+\begin{center}\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|c|c|c|c|}\hline
+$x$ & $-1{,}25$ & $0$ & $-1$ & $-0{,}75$\\ \hline $h(x)$ & $0$ & $1{,}5$ & $0{,}75$ & $1{,}25$\\ \hline\end{tabular}\end{center}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Voici cinq fonctions :
+\[\begin{array}{rcl}f:\R&\to&\R\\x&\mapsto&\frac12x+1\end{array}\ ;\qquad
+\begin{array}{rcl}g:\R&\to&\R\\x&\mapsto&\frac{x^2}{4}-3\end{array}\ ;\qquad
+\begin{array}{rcl}h:\R&\to&\R\\x&\mapsto&-1{,}5x\end{array}\ ;\]
+\[\begin{array}{rcl}p:\R\setminus\{0\}&\to&\R\\x&\mapsto&\frac6x\end{array}\ ;\qquad
+\begin{array}{rcl}q:[-3\,;+\infty[&\to&\R\\x&\mapsto&\sqrt{x+3}\end{array}\]
+et voici cinq tableaux de valeurs, chacun associé à l'une d'entre elles :
+\begin{center}
+\renewcommand{\arraystretch}{1.3}\small
+\begin{tabular}{|c|c|}\hline $x$ & $p(x)$\\ \hline $-3$ & \\ \hline $-2$ & $-3$\\ \hline $-1$ & \\ \hline $0$ & \scriptsize non définie\\ \hline $1$ & \\ \hline $2$ & \\ \hline $3$ & $2$\\ \hline\end{tabular}\hfill
+\begin{tabular}{|c|M{1cm}|}\hline $x$ & \\ \hline $-3$ & \\ \hline $-2$ & \\ \hline $-1$ & \\ \hline $0$ & $1$\\ \hline $1$ & \\ \hline $2$ & \\ \hline $3$ & $2{,}5$\\ \hline\end{tabular}\hfill
+\begin{tabular}{|c|M{1cm}|}\hline $x$ & \\ \hline $-3$ & $4{,}5$\\ \hline $-2$ & \\ \hline $-1$ & \\ \hline $0$ & \\ \hline $1$ & $-1{,}5$\\ \hline $2$ & \\ \hline $3$ & \\ \hline\end{tabular}\hfill
+\begin{tabular}{|c|M{1cm}|}\hline $x$ & $g(x)$\\ \hline $-3$ & \\ \hline $-2$ & \\ \hline $-1$ & \\ \hline $0$ & $-3$\\ \hline $1$ & \\ \hline $2$ & \\ \hline $3$ & \\ \hline\end{tabular}\hfill
+\begin{tabular}{|c|M{1cm}|}\hline $x$ & \\ \hline $-3$ & \\ \hline $-2$ & $1$\\ \hline $-1$ & \\ \hline $0$ & \\ \hline $1$ & $2$\\ \hline $2$ & \\ \hline $3$ & \\ \hline\end{tabular}
+\end{center}
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Compléter les tableaux de valeurs (trouver les images !).
+  \item En vous aidant des informations obtenues précédemment, représenter
+  graphiquement ces fonctions sur l'intervalle $[-6\,;6]$.
+\end{enumerate}
+{\small
+\textit{Rappel :} un \emph{repère orthonormé} est constitué de deux axes gradués
+avec la même unité, perpendiculaires et ayant la même origine $O$.
+
+\textit{Remarques :} lorsque l'on représente le graphique d'une fonction,
+\begin{itemize}[itemsep=0mm]
+  \item on utilise une feuille A4 quadrillée ;
+  \item on choisit une graduation et une échelle adaptées à la représentation de
+  la fonction (par exemple : $2$ carreaux pour une unité) ;
+  \item on indique le nom de la fonction, son expression et plusieurs couples $(x\,;f(x))$.
+\end{itemize}}
+
+\begin{rep}
+a) Le $1^{\text{er}}$ tableau est celui de $p$, le $2^{\text{e}}$ celui de $f$, le $3^{\text{e}}$ celui de $h$,
+le $4^{\text{e}}$ celui de $g$ et le $5^{\text{e}}$ celui de $q$ :\begin{center}\renewcommand{\arraystretch}{1.2}\small
+\begin{tabular}{|c|c|}\hline $x$ & $p(x)$\\ \hline $-3$&$-2$\\ \hline $-2$&$-3$\\ \hline $-1$&$-6$\\ \hline $0$&\scriptsize non déf.\\ \hline $1$&$6$\\ \hline $2$&$3$\\ \hline $3$&$2$\\ \hline\end{tabular}\hfill
+\begin{tabular}{|c|c|}\hline $x$ & $f(x)$\\ \hline $-3$&$-0{,}5$\\ \hline $-2$&$0$\\ \hline $-1$&$0{,}5$\\ \hline $0$&$1$\\ \hline $1$&$1{,}5$\\ \hline $2$&$2$\\ \hline $3$&$2{,}5$\\ \hline\end{tabular}\hfill
+\begin{tabular}{|c|c|}\hline $x$ & $h(x)$\\ \hline $-3$&$4{,}5$\\ \hline $-2$&$3$\\ \hline $-1$&$1{,}5$\\ \hline $0$&$0$\\ \hline $1$&$-1{,}5$\\ \hline $2$&$-3$\\ \hline $3$&$-4{,}5$\\ \hline\end{tabular}\hfill
+\begin{tabular}{|c|c|}\hline $x$ & $g(x)$\\ \hline $-3$&$-0{,}75$\\ \hline $-2$&$-2$\\ \hline $-1$&$-2{,}75$\\ \hline $0$&$-3$\\ \hline $1$&$-2{,}75$\\ \hline $2$&$-2$\\ \hline $3$&$-0{,}75$\\ \hline\end{tabular}\hfill
+\begin{tabular}{|c|c|}\hline $x$ & $q(x)$\\ \hline $-3$&$0$\\ \hline $-2$&$1$\\ \hline $-1$&$\sqrt2\approx1{,}4$\\ \hline $0$&$\sqrt3\approx1{,}7$\\ \hline $1$&$2$\\ \hline $2$&$\sqrt5\approx2{,}2$\\ \hline $3$&$\sqrt6\approx2{,}4$\\ \hline\end{tabular}
+\end{center}b)\begin{center}
+\tikzsetnextfilename{fct-012}\begin{tikzpicture}[x=0.55cm,y=0.42cm]
+  \grille{-6}{6}{-7}{7}
+  \begin{scope}\clip (-6,-7) rectangle (6,7);
+  \draw[blue,thick] (-6,-2)--(6,4);
+  \draw[red,thick,domain=-6:6,samples=50] plot (\x,{\x*\x/4-3});
+  \draw[green!50!black,thick] (-4.67,7)--(4.67,-7);
+  \draw[orange,thick,domain=0.86:6,samples=40] plot (\x,{6/\x});
+  \draw[orange,thick,domain=-6:-0.86,samples=40] plot (\x,{6/\x});
+  \draw[violet,thick,domain=-3:6,samples=60] plot (\x,{sqrt(\x+3)});
+  \end{scope}
+  \node[blue] at (5.4,4.6) {$f$}; \node[red] at (4.4,6.3) {$g$}; \node[green!50!black] at (-4,6.3) {$h$};
+  \node[orange] at (1.4,5.5) {$p$}; \node[orange] at (-1.4,-5.5) {$p$}; \node[violet] at (5.4,2.4) {$q$};
+\end{tikzpicture}
+\end{center}
+\end{rep}
+\begin{cor}
+\textbf{a)} On identifie chaque tableau grâce aux valeurs données : $p(-2)=\frac{6}{-2}=-3$ ;
+$f(0)=1$ et $f(3)=2{,}5$ ; $h(-3)=-1{,}5\cdot(-3)=4{,}5$ ; $g(0)=-3$ ; $q(-2)=\sqrt1=1$ et $q(1)=\sqrt4=2$.
+On complète par substitution, par exemple $g(-1)=\frac{(-1)^2}{4}-3=-2{,}75$ ou $q(-1)=\sqrt{2}\approx1{,}41$.\begin{center}\renewcommand{\arraystretch}{1.2}\small
+\begin{tabular}{|c|c|}\hline $x$ & $p(x)$\\ \hline $-3$&$-2$\\ \hline $-2$&$-3$\\ \hline $-1$&$-6$\\ \hline $0$&\scriptsize non déf.\\ \hline $1$&$6$\\ \hline $2$&$3$\\ \hline $3$&$2$\\ \hline\end{tabular}\hfill
+\begin{tabular}{|c|c|}\hline $x$ & $f(x)$\\ \hline $-3$&$-0{,}5$\\ \hline $-2$&$0$\\ \hline $-1$&$0{,}5$\\ \hline $0$&$1$\\ \hline $1$&$1{,}5$\\ \hline $2$&$2$\\ \hline $3$&$2{,}5$\\ \hline\end{tabular}\hfill
+\begin{tabular}{|c|c|}\hline $x$ & $h(x)$\\ \hline $-3$&$4{,}5$\\ \hline $-2$&$3$\\ \hline $-1$&$1{,}5$\\ \hline $0$&$0$\\ \hline $1$&$-1{,}5$\\ \hline $2$&$-3$\\ \hline $3$&$-4{,}5$\\ \hline\end{tabular}\hfill
+\begin{tabular}{|c|c|}\hline $x$ & $g(x)$\\ \hline $-3$&$-0{,}75$\\ \hline $-2$&$-2$\\ \hline $-1$&$-2{,}75$\\ \hline $0$&$-3$\\ \hline $1$&$-2{,}75$\\ \hline $2$&$-2$\\ \hline $3$&$-0{,}75$\\ \hline\end{tabular}\hfill
+\begin{tabular}{|c|c|}\hline $x$ & $q(x)$\\ \hline $-3$&$0$\\ \hline $-2$&$1$\\ \hline $-1$&$\sqrt2\approx1{,}4$\\ \hline $0$&$\sqrt3\approx1{,}7$\\ \hline $1$&$2$\\ \hline $2$&$\sqrt5\approx2{,}2$\\ \hline $3$&$\sqrt6\approx2{,}4$\\ \hline\end{tabular}
+\end{center}\textbf{b)}\begin{center}
+\tikzsetnextfilename{fct-013}\begin{tikzpicture}[x=0.55cm,y=0.42cm]
+  \grille{-6}{6}{-7}{7}
+  \begin{scope}\clip (-6,-7) rectangle (6,7);
+  \draw[blue,thick] (-6,-2)--(6,4);
+  \draw[red,thick,domain=-6:6,samples=50] plot (\x,{\x*\x/4-3});
+  \draw[green!50!black,thick] (-4.67,7)--(4.67,-7);
+  \draw[orange,thick,domain=0.86:6,samples=40] plot (\x,{6/\x});
+  \draw[orange,thick,domain=-6:-0.86,samples=40] plot (\x,{6/\x});
+  \draw[violet,thick,domain=-3:6,samples=60] plot (\x,{sqrt(\x+3)});
+  \end{scope}
+  \node[blue] at (5.4,4.6) {$f$}; \node[red] at (4.4,6.3) {$g$}; \node[green!50!black] at (-4,6.3) {$h$};
+  \node[orange] at (1.4,5.5) {$p$}; \node[orange] at (-1.4,-5.5) {$p$}; \node[violet] at (5.4,2.4) {$q$};
+\end{tikzpicture}
+\end{center}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Parmi les fonctions de $\R$ dans $\R$ définies ci-dessous, laquelle a un graphe
+passant par le point $(2\,;3)$ ?
+\[\textbf{a)}\ f(x)=\frac12x+1\qquad\textbf{b)}\ h(x)=-3x+2\qquad
+\textbf{c)}\ g(x)=\frac14(x+2)^2-4\qquad\textbf{d)}\ j(x)=\frac6x\]
+
+\begin{rep}
+a) Non\quad b) Non\quad c) Non\quad d) Oui
+\end{rep}
+\begin{cor}
+Il faut calculer l'image de $2$ et la comparer à $3$ :
+\textbf{a)} $f(2)=1+1=2\neq3$ : non.\quad \textbf{b)} $h(2)=-6+2=-4\neq3$ : non.\quad
+\textbf{c)} $g(2)=\frac14\cdot16-4=0\neq3$ : non.\quad \textbf{d)} $j(2)=\frac62=3$ : oui.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice\quad\textit{(exercice du cours de B. Gisin)}
+
+Parmi les courbes suivantes, lesquelles sont représentatives d'une fonction
+réelle ? Justifier !
+\begin{center}
+\tikzsetnextfilename{fct-014}\begin{tikzpicture}[x=0.75cm,y=0.75cm,font=\scriptsize]
+  \tikzset{cadre/.style={draw,gray}}
+  \foreach \cx/\cy/\l in {0/0/a,8/0/b,0/-5.2/c,8/-5.2/d}{
+    \draw[gray] (\cx-3,\cy-2.2) rectangle (\cx+4.8,\cy+2.8);
+    \node[font=\small\bfseries] at (\cx-2.6,\cy+2.4) {\l)};
+    \draw[-{Stealth[length=1.6mm]}] (\cx-2.8,\cy)--(\cx+4.5,\cy) node[below left]{$x$};
+    \draw[-{Stealth[length=1.6mm]}] (\cx,\cy-2)--(\cx,\cy+2.6) node[below left]{$y$};
+    \draw (\cx+1,\cy+0.1)--(\cx+1,\cy-0.1) node[below]{$1$};
+    \draw (\cx+0.1,\cy+1)--(\cx-0.1,\cy+1) node[left]{$1$};
+    \node[below left] at (\cx,\cy) {$0$};}
+  % a) fonction affine par morceaux
+  \draw[courbe,thick] (-2.4,-1.4)--(-1.3,1)--(1.4,1)--(2.1,1.8)--(2.8,0.1)--(3.8,0.1);
+  % b) boucle : pas une fonction
+  \draw[courbe,thick] plot[smooth] coordinates {(8.2,0.1) (9.3,0.5) (10.4,1.6) (10,2.4) (8.4,2.5) (6.4,1.7) (5.8,0.2) (6.6,-1.4) (8.6,-1.9) (10.6,-1.6) (11.8,-0.8)};
+  % c) fonction croissante
+  \begin{scope}[shift={(0,-5.2)}]
+    \draw[courbe,thick] plot[smooth] coordinates {(-2.6,-0.4) (-2.2,0.6) (-1.3,1.15) (0,1.45) (1.5,1.75) (3,2) (4.3,2.2)};
+  \end{scope}
+  % d) deux images pour x=1 : pas une fonction
+  \begin{scope}[shift={(8,-5.2)}]
+    \draw[courbe,thick] (-2.6,-0.6) .. controls (-1.5,-0.9) and (0,-1) .. (1,-1.2);
+    \draw[courbe,thick] (1,1)--(2.2,2.2)--(4.3,2.2);
+    \fill[courbe] (1,-1.2) circle (2.2pt) (1,1) circle (2.2pt);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{rep}
+Les courbes a) et c) sont représentatives d'une fonction ; b) et d) ne le sont pas.
+\end{rep}
+\begin{cor}
+On utilise le test des droites verticales : chaque droite verticale doit couper la courbe en au plus un point.
+\begin{itemize}[itemsep=0mm]
+  \item a) et c) : toute droite verticale coupe la courbe en au plus un point : ce sont des fonctions.
+  \item b) : certaines verticales (par exemple $x=1$) coupent la courbe en deux points : ce n'est pas une fonction.
+  \item d) : le nombre $1$ possède deux images (les deux points pleins) : ce n'est pas une fonction.
+\end{itemize}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Dans chaque cas, donner une fonction $x\mapsto f(x)$ qui donne toutes les
+valeurs indiquées.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|*{6}{r@{\;$\mapsto$\;}l|}}\hline
+\textbf{a)}\ $0$ & $4$ & \textbf{b)}\ $6$ & $10$ & \textbf{c)}\ $-6$ & $-3$ & \textbf{d)}\ $4$ & $3$ & \textbf{e)}\ $7$ & $3$ & \textbf{f)}\ $3$ & $7$\\
+$-2$ & $-2$ & $4$ & $6$ & $6$ & $3$ & $8$ & $5$ & $5$ & $5$ & $-2$ & $2$\\
+$4$ & $16$ & $3$ & $4$ & $0$ & $0$ & $-2$ & $0$ & $10$ & $0$ & $-3$ & $7$\\
+$2$ & $10$ & $-1$ & $-4$ & $2$ & $1$ & $-6$ & $-2$ & $-1$ & $11$ & $1$ & $-1$\\
+$1$ & $7$ & $1$ & $0$ & $-3$ & $-1{,}5$ & $6$ & $4$ & $4$ & $6$ & $4$ & $14$\\ \hline
+\end{tabular}
+\end{center}
+
+\begin{rep}
+a) $f(x)=3x+4$\quad b) $f(x)=2x-2$\quad c) $f(x)=\frac x2$\quad d) $f(x)=\frac x2+1$\quad
+e) $f(x)=-x+10$\quad f) $f(x)=x^2-2$
+\end{rep}
+\begin{cor}
+On cherche une règle simple (par exemple de la forme $ax+b$) et on la vérifie sur toutes les valeurs.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item $f(0)=4$, puis quand $x$ augmente de $1$, $f(x)$ augmente de $3$ : $f(x)=3x+4$ (contrôle : $f(-2)=-2$, $f(4)=16$).
+  \item $f(1)=0$, $f(3)=4$ : $f(x)=2x-2$ (contrôle : $f(6)=10$, $f(-1)=-4$).
+  \item Chaque image est la moitié du nombre : $f(x)=\frac x2$.
+  \item $f(x)=\frac x2+1$ (contrôle : $f(4)=3$, $f(-6)=-2$).
+  \item La somme $x+f(x)$ vaut toujours $10$ : $f(x)=-x+10$.
+  \item $3$ et $-3$ ont la même image : on pense à un carré ; $f(x)=x^2-2$ (contrôle : $f(4)=14$, $f(1)=-1$).
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Dire si, pour chaque couple de fonctions $f$ et $g$ de $\R$ dans $\R$, les
+fonctions sont égales :
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lll}
+\textbf{a)} $f:y\mapsto y-1$ & et & $g:z\mapsto z-1$\\
+\textbf{b)} $f:y\mapsto y^2-1$ & et & $g:z\mapsto(z+1)(z-1)$\\
+\textbf{c)} $f:y\mapsto(y+3)^2$ & et & $g:z\mapsto z^2+3^2$
+\end{tabular}
+\end{center}
+
+\begin{rep}
+a) Oui\quad b) Oui\quad c) Non
+\end{rep}
+\begin{cor}
+Deux fonctions sont égales si elles ont le même ensemble de départ, le même ensemble d'arrivée et associent
+la même image à chaque nombre ; le nom de la variable ne joue aucun rôle.
+\textbf{a)} Oui.\quad \textbf{b)} Oui, car $z^2-1=(z+1)(z-1)$.\quad
+\textbf{c)} Non : $(y+3)^2=y^2+6y+9\neq y^2+9$ ; par exemple $f(1)=16$ mais $g(1)=10$.
+\end{cor}
+%==============================================================================
+\par\vspace{0pt plus 10\baselineskip}\penalty-300\vspace{0pt plus -10\baselineskip}
+\section{Calcul d'images et de préimages}\label{sec:fct-images}
+%==============================================================================
+\begin{definition}
+Soit $f:D\to E$ une fonction, $a\in D$ un nombre de l'ensemble de départ et
+$b\in E$ un élément de l'ensemble d'arrivée tels que $f(a)=b$ ; alors on dit que
+\begin{itemize}[itemsep=0mm]
+  \item $b$ est \textbf{l'image} de $a$ par $f$ ;
+  \item $a$ est \textbf{une préimage} de $b$ par $f$.
+\end{itemize}
+\end{definition}
+
+\begin{remarques}
+\begin{enumerate}[label=\arabic*.,itemsep=1mm]
+  \item Le nombre $b$ peut posséder zéro, une ou plusieurs préimages.
+  \item Une image est un nombre alors que la (les) préimage(s) forment un
+  ensemble : on parle de \textbf{l'ensemble des préimages de $b$ par $f$} et on
+  le note $f^{-1}(\{b\})=\{a_1\,;a_2\,;\ldots\,;a_n\}$ où $a_1$, $a_2$, \ldots,
+  $a_n$ sont les préimages de $b$ par $f$.
+  \item On a équivalence entre :
+  \begin{itemize}[itemsep=0mm]
+    \item $b=f(a)$ ;
+    \item $b$ est l'image de $a$ par $f$ ;
+    \item $a$ est une préimage de $b$ par $f$ ;
+    \item $a\in f^{-1}(\{b\})$.
+  \end{itemize}
+\end{enumerate}
+\end{remarques}
+
+%------------------------------------------------------------------------------
+\subsection{Calcul d'images et de préimages}
+%------------------------------------------------------------------------------
+\subsubsection*{Exemple 1 : calcul à partir d'une représentation graphique}
+\begin{enumerate}[label=\alph*),itemsep=2mm]
+  \item Soit une représentation graphique d'une fonction $f$ ; déterminer l'image de $-1$.
+
+  \begin{minipage}[c]{0.3\linewidth}
+  \centering
+  \tikzsetnextfilename{fct-015}\begin{tikzpicture}[x=0.8cm,y=0.5cm,font=\scriptsize]
+    \axes{-2.3}{2.5}{-2.8}{3.3}
+    \draw[courbe,thick,domain=-2.05:2.05,samples=50] plot (\x,{\x*\x*\x-3*\x});
+    \draw[red,dashed,thick,->] (-1,0)--(-1,1.95);
+    \draw[green!50!black,dashed,thick,->] (-1,2)--(0,2);
+    \node[below] at (-1,0) {$-1$}; \node[right] at (0,2) {$2$};
+    \draw (1,0.1)--(1,-0.1) node[below]{$1$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.66\linewidth}
+  On trace (en rouge) la droite parallèle à l'axe des ordonnées passant par le
+  point $(-1\,;0)$, puis (en vert) la droite parallèle à l'axe des abscisses qui
+  passe par le point d'intersection de la courbe et de la droite précédente.
+  Elle coupe l'axe des ordonnées approximativement au point $(0\,;2)$.
+  On en déduit que $f(-1)\approx2$.
+  \end{minipage}
+
+  \item Soit une représentation graphique d'une fonction $g$ ; déterminer $g^{-1}(\{5\})$.
+
+  \begin{minipage}[c]{0.3\linewidth}
+  \centering
+  \tikzsetnextfilename{fct-016}\begin{tikzpicture}[x=0.5cm,y=0.3cm,font=\scriptsize]
+    \axes{-3.5}{5.3}{-3}{8.5}
+    \draw[courbe,thick,domain=-2.9:4.6,samples=50] plot (\x,{0.6*(\x+2.3)*(\x-4)+5});
+    \draw[green!50!black,dashed,thick] (-3.3,5)--(5,5);
+    \draw[red,dashed,thick,->] (-2.3,5)--(-2.3,0);
+    \draw[red,dashed,thick,->] (4,5)--(4,0);
+    \node[below] at (-2.3,0) {$-2{,}3$}; \node[below] at (4,0) {$4$};
+    \node[above left] at (0,5) {$5$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.66\linewidth}
+  On trace (en vert) la droite parallèle à l'axe des abscisses passant par le
+  point $(0\,;5)$, puis (en rouge) la (ou les) droite(s) parallèle(s) à l'axe des
+  ordonnées passant par le(s) point(s) d'intersection de la courbe et de la
+  droite précédente. Ces parallèles (deux, ici) coupent l'axe des abscisses
+  approximativement aux points $(4\,;0)$ et $(-2{,}3\,;0)$. Donc $5$ a deux
+  préimages par la fonction $g$ qui sont, environ, $4$ et $-2{,}3$.
+  On écrit $g^{-1}(\{5\})\approx\{-2{,}3\,;4\}$.
+  \end{minipage}
+\end{enumerate}
+
+\subsubsection*{Exemple 2 : calcul à partir d'une expression algébrique}
+\begin{enumerate}[label=\alph*),itemsep=2mm]
+  \item Soit la fonction $f:\R\to\R$ définie par $f(x)=3x^2-7x-12$. Quelle est
+  l'image de $-5$ ?
+  \begin{encadreblanc}
+  Calcul de l'image de $-5$ par $f$ :
+  \[\begin{aligned}
+  f(-5)&=3\cdot(-5)^2-7\cdot(-5)-12 &&\text{\small\itshape on remplace $x$ par $-5$ ;}\\
+  f(-5)&=75+35-12 &&\text{\small\itshape on calcule.}\\
+  f(-5)&=98
+  \end{aligned}\]
+  Donc l'image de $-5$ par la fonction $f$ est $98$. On écrit aussi $f(-5)=98$.
+  \end{encadreblanc}
+  \item Soit la fonction $f:\R\to\R$ définie par $f(x)=x^2+5x+6$. Quel est
+  l'ensemble des préimages de $2$ ?
+  \begin{encadreblanc}
+  On cherche les nombres $x$ tels que $f(x)=2$.
+
+  $\to$ Il faut résoudre l'équation $x^2+5x+6=2$ :
+  \[x^2+5x+4=0\ssi(x+4)(x+1)=0\ssi x=-4\ \text{ ou }\ x=-1\]
+  $\to$ $f^{-1}(\{2\})=\{-4\,;-1\}$.
+  \end{encadreblanc}
+\end{enumerate}
+
+\begin{encadregris}
+\textbf{Résumé}
+\begin{itemize}[itemsep=0mm]
+  \item Pour calculer une \textbf{image}, on effectue une \textbf{substitution}.
+  \item Pour calculer des \textbf{préimages}, il faut \textbf{résoudre une équation}.
+\end{itemize}
+\end{encadregris}
+
+\subsubsection*{Entraînement}
+Soit la fonction $f:\R\to\R$ définie par $f(x)=6x^2-7x$.
+\begin{enumerate}[label=\arabic*),itemsep=1mm]
+  \item Calculer l'image de $-2$ par $f$.\\
+  \remp{$f(-2)=6\cdot(-2)^2-7\cdot(-2)=24+14=38$.}\ifprof\else\vspace{1.5cm}\fi
+  \item Calculer les préimages de $3$ par $f$.\\
+  \remp{$6x^2-7x=3\ssi6x^2-7x-3=0$ ; $\Delta=49+72=121$ ;
+  $x=\frac{7\pm11}{12}$, donc $f^{-1}(\{3\})=\left\{-\frac13\,;\frac32\right\}$.}\ifprof\else\vspace{2cm}\fi
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+\subsection{Zéros et ordonnée à l'origine}\label{sec:fct-zeros}
+%------------------------------------------------------------------------------
+\begin{definition}
+Soit $f:D\to E$ une fonction réelle.
+\begin{itemize}[itemsep=0mm]
+  \item L'\textbf{ordonnée à l'origine} de $f$, parfois notée o.o., est l'image
+  de $0$ par $f$, soit $f(0)$.
+  \item L'\textbf{ensemble des zéros} de $f$, noté $Z_f$, est l'ensemble des
+  préimages de $0$ par $f$, c'est-à-dire $f^{-1}(\{0\})$.
+\end{itemize}
+\end{definition}
+
+\subsubsection*{Exemple}
+\begin{minipage}[t]{0.55\linewidth}
+Déterminer l'ordonnée à l'origine et l'ensemble des zéros de la fonction
+$g:\R\to\R$ définie par $g(x)=0{,}25x^2+x-3$.
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Calcul de l'ordonnée à l'origine :\\
+  \remp{$g(0)=0{,}25\cdot0^2+0-3=-3$.}\ifprof\else\vspace{1.5cm}\fi
+  \item Calcul de l'ensemble des zéros :\\
+  \remp{$0{,}25x^2+x-3=0\ssi x^2+4x-12=0\ssi(x+6)(x-2)=0$, donc
+  $Z_g=\{-6\,;2\}$.}\ifprof\else\vspace{2cm}\fi
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{fct-017}\begin{tikzpicture}[x=0.5cm,y=0.42cm]
+  \grille{-9}{3}{-4}{7}
+  \begin{scope}\clip (-9,-4.2) rectangle (3.2,7.2);
+  \draw[courbe,thick,domain=-9:3.2,samples=60] plot (\x,{0.25*\x*\x+\x-3});
+  \end{scope}
+  \node[courbe,font=\small] at (2.2,5.6) {$g$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{remarques}
+\begin{enumerate}[label=\arabic*.,itemsep=0.5mm]
+  \item L'ordonnée à l'origine, si elle existe, est la seconde coordonnée du
+  point d'intersection de la courbe représentative de $f$ avec l'axe $Oy$ (l'axe
+  des ordonnées).
+  \item L'ensemble des zéros donne la (les) première(s) coordonnée(s) du (des)
+  point(s) d'intersection de la courbe représentative de $f$ avec l'axe $Ox$.
+\end{enumerate}
+\end{remarques}
+
+%------------------------------------------------------------------------------
+\exercice
+Soit la fonction $f:\R\to\R$ définie par $f(x)=4x-2$ (ou : $f:x\mapsto4x-2$).
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Calculer $f(2)$ et $f\left(\frac13\right)$.
+  \item Quelle est l'image de $-5$ par la fonction $f$ ?
+  \item Quelles sont les préimages de $16$ par la fonction $f$ ?
+  \item Calculer $f^{-1}(\{2\})$.
+  \item Calculer l'ordonnée à l'origine de $f$.
+  \item Calculer les zéros de $f$.
+\end{enumerate}
+
+\begin{rep}
+a) $f(2)=6$, $f\left(\frac13\right)=-\frac23$\quad b) $-22$\quad c) $\left\{\frac92\right\}$\quad
+d) $\{1\}$\quad e) $-2$\quad f) $Z_f=\left\{\frac12\right\}$
+\end{rep}
+\begin{cor}
+\textbf{a)} $f(2)=4\cdot2-2=6$ ; $f\left(\frac13\right)=\frac43-2=-\frac23$.\quad
+\textbf{b)} $f(-5)=-20-2=-22$.\\
+\textbf{c)} $4x-2=16\ssi4x=18\ssi x=\frac92$ : $f^{-1}(\{16\})=\left\{\frac92\right\}$.\quad
+\textbf{d)} $4x-2=2\ssi x=1$ : $f^{-1}(\{2\})=\{1\}$.\\
+\textbf{e)} $f(0)=-2$.\quad
+\textbf{f)} $4x-2=0\ssi x=\frac12$ : $Z_f=\left\{\frac12\right\}$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Soient $f:\R\to\R$ et $g:\R\to\R$ deux fonctions réelles représentées sur le
+graphique ci-dessous.
+\begin{center}
+\tikzsetnextfilename{fct-018}\begin{tikzpicture}[x=0.65cm,y=0.5cm]
+  \grille{-2}{8}{-2}{7}
+  \begin{scope}\clip (-2,-2) rectangle (8,7);
+  \draw[courbe,thick,domain=-1:5,samples=50] plot (\x,{(\x-2)^2+1});
+  \draw[red!70!black,thick] (-2,-5)--(8,5);
+  \end{scope}
+  \node[courbe] at (4.6,6.5) {$f$}; \node[red!70!black] at (7.4,5.5) {$g$};
+\end{tikzpicture}
+\end{center}
+Lire sur le graphique de $f$ et de $g$ les images et les ensembles de préimages
+suivants :
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{l*{5}{p{2.4cm}}}
+\textbf{a)} & $f(1)=$ & $f(3)=$ & $f(4)=$ & $g(2)=$ & $g(10)=$\\
+\textbf{b)} & $f^{-1}(\{-1\})=$ & $f^{-1}(\{2\})=$ & $f^{-1}(\{5\})=$ & $g^{-1}(\{0\})=$ & $g^{-1}(\{8\})=$
+\end{tabular}
+\end{center}
+
+\begin{rep}
+a) $f(1)=2$, $f(3)=2$, $f(4)=5$, $g(2)=-1$, $g(10)=7$ (on prolonge la droite)\quad
+b) $f^{-1}(\{-1\})=\varnothing$, $f^{-1}(\{2\})=\{1\,;3\}$, $f^{-1}(\{5\})=\{0\,;4\}$, $g^{-1}(\{0\})=\{3\}$,
+$g^{-1}(\{8\})=\{11\}$ (on prolonge la droite)
+\end{rep}
+\begin{cor}
+\textbf{a)} $f(1)=2$ ; $f(3)=2$ ; $f(4)=5$ ; $g(2)=-1$ ; $g(10)=7$ ($10$ est hors du graphique : on prolonge
+la droite, qui monte de $1$ quand $x$ augmente de $1$).\\
+\textbf{b)} $f^{-1}(\{-1\})=\varnothing$ (la courbe de $f$ ne descend pas sous $1$) ; $f^{-1}(\{2\})=\{1\,;3\}$ ;
+$f^{-1}(\{5\})=\{0\,;4\}$ ; $g^{-1}(\{0\})=\{3\}$ ; $g^{-1}(\{8\})=\{11\}$ (en prolongeant la droite).
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Considérons la fonction $f:\R\to\R$ définie par l'expression $f(x)=5x-2$.
+\begin{multicols}{2}
+\begin{enumerate}[label=\arabic*),itemsep=0.5mm]
+  \item Calculer l'image de $1$ par $f$.
+  \item Y a-t-il une préimage de $2$ par $f$ ?
+  \item Quelle est la valeur de $f$ en $1$ ?
+  \item Y a-t-il des préimages de $-2$ par $f$ ?
+  \item Calculer $f(3)$ et $f^{-1}(\{3\})$.
+  \item Calculer $f^{-1}(\{-2\})$.
+\end{enumerate}
+\end{multicols}
+\begin{enumerate}[label=\arabic*),start=7]
+  \item Lequel de ces graphiques correspond à la fonction $f$ ? Justifier.
+\end{enumerate}
+\begin{center}
+\textbf{a)}\ \tikzsetnextfilename{fct-019}\begin{tikzpicture}[x=0.55cm,y=0.5cm,baseline=(current bounding box.north)]
+  \grille{-2}{6}{-2}{6}
+  \draw[courbe,thick] (-2,1.5)--(6,5.5);
+\end{tikzpicture}\hspace{1cm}
+\textbf{b)}\ \tikzsetnextfilename{fct-020}\begin{tikzpicture}[x=0.55cm,y=0.5cm,baseline=(current bounding box.north)]
+  \grille{-2}{6}{-2}{6}
+  \draw[courbe,thick] (0,-2)--(1.6,6);
+\end{tikzpicture}
+\end{center}
+
+\begin{rep}
+1) $f(1)=3$\quad 2) oui : $f^{-1}(\{2\})=\left\{\frac45\right\}$\quad 3) $f(1)=3$\quad
+4) oui : $f^{-1}(\{-2\})=\{0\}$\quad 5) $f(3)=13$ ; $f^{-1}(\{3\})=\{1\}$\quad 6) $f^{-1}(\{-2\})=\{0\}$\quad
+7) le graphique b)
+\end{rep}
+\begin{cor}
+\begin{enumerate}[label=\arabic*),itemsep=0.5mm]
+  \item $f(1)=5\cdot1-2=3$.
+  \item $f(x)=2\ssi5x-2=2\ssi5x=4\ssi x=\frac45$ : oui, $f^{-1}(\{2\})=\left\{\frac45\right\}$.
+  \item La valeur de $f$ en $1$ est $f(1)=3$.
+  \item $f(x)=-2\ssi5x-2=-2\ssi x=0$ : oui, une seule, $f^{-1}(\{-2\})=\{0\}$.
+  \item $f(3)=15-2=13$ ; $f(x)=3\ssi5x=5\ssi x=1$ : $f^{-1}(\{3\})=\{1\}$.
+  \item $f^{-1}(\{-2\})=\{0\}$ (voir 4).
+  \item Le graphique b) : il passe par $(0\,;-2)$ et $(1\,;3)$, qui sont des points du graphe de $f$ car $f(0)=-2$
+  et $f(1)=3$. Le graphique a) passe par $(0\,;2{,}5)$, or $f(0)=-2\neq2{,}5$.
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Soit la fonction $f:\R\to\R$ définie par $f(x)=x^2-2x-8$.
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Trouver l'ensemble des préimages de $16$ par la fonction $f$.
+  \item Trouver l'ensemble des préimages de $-10$ par la fonction $f$.
+  \item Trouver l'ensemble des zéros de $f$.
+  \item Déterminer $f^{-1}(\{16\})$ et $f^{-1}(\{1\})$.
+  \item Pour quelles valeurs de $x$ la fonction $f$ a-t-elle des images
+  strictement négatives ?
+\end{enumerate}
+
+\begin{rep}
+a) $\{-4\,;6\}$\quad b) $\varnothing$\quad c) $\{-2\,;4\}$\\ d) $f^{-1}(\{16\})=\{-4\,;6\}$ ;
+$f^{-1}(\{1\})=\left\{1-\sqrt{10}\,;1+\sqrt{10}\right\}$\quad e) $x\in\,]-2\,;4[$
+\end{rep}
+\begin{cor}
+\textbf{a)} $x^2-2x-8=16\ssi x^2-2x-24=0\ssi(x-6)(x+4)=0$ : $f^{-1}(\{16\})=\{-4\,;6\}$.\\
+\textbf{b)} $x^2-2x-8=-10\ssi x^2-2x+2=0$ ; $\Delta=4-8=-4<0$ : $f^{-1}(\{-10\})=\varnothing$.\\
+\textbf{c)} $x^2-2x-8=0\ssi(x-4)(x+2)=0$ : $Z_f=\{-2\,;4\}$.\\
+\textbf{d)} $f^{-1}(\{16\})=\{-4\,;6\}$ (voir a) ; $x^2-2x-8=1\ssi x^2-2x-9=0$ ; $\Delta=4+36=40$ ;
+$x=\frac{2\pm\sqrt{40}}{2}=1\pm\sqrt{10}$ : $f^{-1}(\{1\})=\left\{1-\sqrt{10}\,;1+\sqrt{10}\right\}$.\\
+\textbf{e)} $f(x)<0\ssi(x-4)(x+2)<0$. Tableau des signes : le produit est négatif entre les zéros,
+donc $S=\,]-2\,;4[$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice\quad\textit{(exercice du cours de G. Vorpe)}
+
+Voici une représentation graphique de la fonction $f:[-10\,;11]\to\R$.
+\begin{center}
+\tikzsetnextfilename{fct-021}\begin{tikzpicture}[x=0.62cm,y=0.62cm]
+  \draw[gray!25,very thin,step=0.5] (-10,-4) grid (11,6);
+  \draw[-{Stealth[length=2mm]},thin] (-10.3,0)--(11.5,0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,-4.3)--(0,6.5) node[below left=-1pt,font=\scriptsize]{$y$};
+  \foreach \i in {-10,...,11}{\ifnum\i=0\else\draw (\i,2pt)--(\i,-2pt) node[below,font=\tiny,inner sep=1pt]{$\i$};\fi}
+  \foreach \i in {-4,...,6}{\ifnum\i=0\else\draw (2pt,\i)--(-2pt,\i) node[left,font=\tiny,inner sep=1pt]{$\i$};\fi}
+  \draw[red,thick] (-10,-2.5)--(-6,1.5)--(-4,5.5)--(1,5.5)--(4,-3.5)--(8,-1.5)--(11,-1.5);
+  \fill[red] (-10,-2.5) circle (2pt) (11,-1.5) circle (2pt);
+  \node[red,font=\small] at (-7.3,3) {$y=f(x)$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\arabic*),itemsep=1mm]
+  \item Déterminer à l'aide du graphique les images suivantes :\\
+  \textbf{a)} $f(2)$\quad \textbf{b)} $f(-6)$\quad \textbf{c)} $f(0)$\quad
+  \textbf{d)} $f(1{,}5)$\quad \textbf{e)} $f(3)$\quad \textbf{f)} $f\left(-\frac12\right)$\quad
+  \textbf{g)} $f(-7)$\quad \textbf{h)} $f(7)$
+  \item Déterminer à l'aide du graphique les ensembles de préimages suivants :\\
+  \textbf{a)} $f^{-1}(\{1\})$\quad \textbf{b)} $f^{-1}(\{2{,}5\})$\quad
+  \textbf{c)} $f^{-1}(\{-2\})$\quad \textbf{d)} $f^{-1}(\{-3{,}5\})$\quad
+  \textbf{e)} $f^{-1}(\{5{,}5\})$
+  \item Combien de zéros la fonction $f$ a-t-elle ?
+\end{enumerate}
+
+\begin{rep}
+1) a) $2{,}5$\quad b) $1{,}5$\quad c) $5{,}5$\quad d) $4$\quad e) $-0{,}5$\quad f) $5{,}5$\quad g) $0{,}5$\quad h) $-2$\\
+2) a) $\{-6{,}5\,;2{,}5\}$\quad b) $\{-5{,}5\,;2\}$\quad c) $\{-9{,}5\,;3{,}5\,;7\}$\quad d) $\{4\}$\quad e) $[-4\,;1]$\quad
+3) deux zéros : $-7{,}5$ et environ $2{,}8$ (exactement $\frac{17}{6}$)
+\end{rep}
+\begin{cor}
+1) a) $2{,}5$\quad b) $1{,}5$\quad c) $5{,}5$\quad d) $4$\quad e) $-0{,}5$\quad f) $5{,}5$\quad g) $0{,}5$\quad h) $-2$\\
+2) a) $\{-6{,}5\,;2{,}5\}$\quad b) $\{-5{,}5\,;2\}$\quad c) $\{-9{,}5\,;3{,}5\,;7\}$\quad d) $\{4\}$\quad e) $[-4\,;1]$\quad
+3) deux zéros : $-7{,}5$ et environ $2{,}8$ (exactement $\frac{17}{6}$)
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Soit la fonction $f:\R\to\R$ définie par $f(x)=x^2-5x+4$. Calculer :
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{p{3.8cm}p{3.8cm}p{3.8cm}}
+\textbf{a)} $f(0)$ & \textbf{b)} $f(4)$ & \textbf{c)} $f(-3)$\\
+\textbf{d)} $f(a)$ & \textbf{e)} $f(-x)$ & \textbf{f)} $f\left(\frac x2\right)$\\
+\textbf{g)} $f(3x)$ & \textbf{h)} $f(b+1)$ & \textbf{i)} $\dfrac{f(x+a)-f(x)}{a}$ \ ($a\neq0$)
+\end{tabular}
+\end{center}
+
+\begin{rep}
+a) $4$\quad b) $0$\quad c) $28$\quad d) $a^2-5a+4$\quad e) $x^2+5x+4$\quad f) $\frac{x^2-10x+16}{4}$\quad
+g) $9x^2-15x+4$\quad h) $b^2-3b$\quad i) $2x+a-5$
+\end{rep}
+\begin{cor}
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item $f(0)=4$.\quad \textbf{b)} $f(4)=16-20+4=0$.\quad \textbf{c)} $f(-3)=9+15+4=28$.
+  \setcounter{enumi}{3}
+  \item $f(a)=a^2-5a+4$.
+  \item $f(-x)=(-x)^2-5(-x)+4=x^2+5x+4$.
+  \item $f\left(\frac x2\right)=\frac{x^2}{4}-\frac{5x}{2}+4=\frac{x^2-10x+16}{4}$.
+  \item $f(3x)=9x^2-15x+4$.
+  \item $f(b+1)=(b+1)^2-5(b+1)+4=b^2+2b+1-5b-5+4=b^2-3b$.
+  \item $\dfrac{f(x+a)-f(x)}{a}=\dfrac{(x+a)^2-5(x+a)+4-(x^2-5x+4)}{a}=\dfrac{2ax+a^2-5a}{a}=2x+a-5$.
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice\quad\textit{(exercice du cours de B. Gisin)}
+
+Représenter graphiquement une fonction $f$ ayant simultanément toutes les
+propriétés suivantes :
+\begin{multicols}{2}
+\begin{itemize}[itemsep=0.5mm]
+  \item l'image de $1$ vaut $2$ ;
+  \item $f(-2)=1$ ;
+  \item $f(-3)=0$ ;
+  \item l'image de $6$ vaut $0$ ;
+  \item $3$ ne possède qu'une seule préimage, qui est $5$ ;
+  \item $-1$ possède $3$ préimages qui sont $-5$, $0$ et $7$.
+\end{itemize}
+\end{multicols}
+
+\begin{rep}
+Par exemple (il existe une infinité de réponses) :\begin{center}
+\tikzsetnextfilename{fct-022}\begin{tikzpicture}[x=0.55cm,y=0.5cm]
+  \grille{-6}{8}{-2}{4}
+  \draw[courbe,thick] (-6,-2)--(-5,-1)--(-3,0)--(-2,1)--(0,-1)--(1,2)--(5,3)--(6,0)--(7,-1)--(8,-2);
+  \foreach \a/\b in {-5/-1,-3/0,-2/1,0/-1,1/2,5/3,6/0,7/-1} \fill[red] (\a,\b) circle (2pt);
+  \draw[dashed,red] (-6,-1)--(8,-1);
+\end{tikzpicture}
+\end{center}
+\end{rep}
+\begin{cor}
+On place d'abord les points imposés : $(1\,;2)$, $(-2\,;1)$, $(-3\,;0)$, $(6\,;0)$, $(5\,;3)$, $(-5\,;-1)$,
+$(0\,;-1)$ et $(7\,;-1)$. On les relie de sorte que :
+la droite horizontale $y=-1$ coupe la courbe exactement en $-5$, $0$ et $7$, et que la valeur $3$ ne soit
+atteinte qu'en $5$ (la courbe reste sous $y=3$ ailleurs). Par exemple :\begin{center}
+\tikzsetnextfilename{fct-023}\begin{tikzpicture}[x=0.55cm,y=0.5cm]
+  \grille{-6}{8}{-2}{4}
+  \draw[courbe,thick] (-6,-2)--(-5,-1)--(-3,0)--(-2,1)--(0,-1)--(1,2)--(5,3)--(6,0)--(7,-1)--(8,-2);
+  \foreach \a/\b in {-5/-1,-3/0,-2/1,0/-1,1/2,5/3,6/0,7/-1} \fill[red] (\a,\b) circle (2pt);
+  \draw[dashed,red] (-6,-1)--(8,-1);
+\end{tikzpicture}
+\end{center}
+\end{cor}
+%==============================================================================
+\section{Domaine de définition}\label{sec:fct-domaine}
+%==============================================================================
+On souhaite définir une fonction réelle à partir d'une expression $f(x)$. Le
+choix le plus évident comme ensemble de départ est de considérer le plus grand
+sous-ensemble de $\R$ possible, c'est-à-dire l'ensemble de tous les nombres
+$x\in\R$ pour lesquels $f(x)$ \textbf{existe} ou est calculable. On appelle cet
+ensemble le \textbf{domaine} ou \textbf{ensemble de définition} de $f$ et on le
+note $D_f$.
+
+\begin{encadregris}
+\textbf{Résumé.} Le domaine de définition d'une fonction réelle est :
+\[D_f=\{x\in\R\mid f(x)\in\R\}\]
+\end{encadregris}
+
+Dans la plupart des exemples que nous étudierons, il y aura deux cas qui mènent
+à des domaines de définition plus petits que $\R$ :
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item la variable se trouve dans un diviseur $\to$ il faut exclure les
+  divisions par zéro ;
+  \item la variable se trouve sous une racine carrée $\to$ il faut exclure les
+  valeurs qui rendent l'expression sous la racine négative (garder seulement
+  celles qui la rendent positive ou nulle).
+\end{enumerate}
+
+\subsubsection*{Cas 1 : $f(x)$ est un polynôme}
+\begin{encadreblanc}
+Le domaine de définition d'une fonction polynomiale est toujours $\R$, car un
+polynôme est évaluable pour toute valeur de $x$ : \quad $D_f=\R$.
+\end{encadreblanc}
+\textit{Exemple :} $f(x)=x^7+x^3+x^2+3$, alors $D_f=\R$.
+
+\subsubsection*{Cas 2 : $h(x)$ contient une division par une expression $B(x)$}
+\begin{encadreblanc}
+Il faut exclure les zéros de $B(x)$ du domaine : \quad
+$D_h=\R\setminus Z_B=\R\setminus B^{-1}(\{0\})$.
+\end{encadreblanc}
+\textit{Exemple :} $h(x)=\dfrac{3x-1}{x^2-9}$.
+\begin{enumerate}[label=\roman*),itemsep=0.5mm]
+  \item On calcule les zéros de $B(x)=x^2-9$ :
+  $B(x)=0\ssi x^2-9=0\ssi(x-3)(x+3)=0\ssi x=3$ ou $x=-3$, donc $Z_B=\{-3\,;3\}$.
+  \item $D_h=\R\setminus\{-3\,;3\}$.
+\end{enumerate}
+
+\subsubsection*{Cas 3 : $g(x)$ contient une racine carrée d'une expression $R(x)$}
+\begin{encadreblanc}
+Il faut garder seulement les valeurs de $x$ qui rendent $R(x)$ positif ou nul,
+c'est-à-dire qu'il faut résoudre l'inéquation $R(x)\geqslant0$.
+\end{encadreblanc}
+\textit{Exemple :} $g(x)=5\sqrt{2x-3}$.
+\begin{enumerate}[label=\roman*),itemsep=0.5mm]
+  \item On résout $2x-3\geqslant0\ssi2x\geqslant3\ssi x\geqslant\frac32$, donc
+  $S=\left[\frac32\,;+\infty\right[$.
+  \item $D_g=\left[\frac32\,;+\infty\right[$.
+\end{enumerate}
+
+\subsubsection*{Exemple}
+Calculer le domaine de définition de $f(x)=\dfrac{\sqrt{x+5}}{x-1}$.
+
+\remp{\begin{itemize}[itemsep=0mm]
+  \item Racine : $x+5\geqslant0\ssi x\geqslant-5$ ;
+  \item division : $x-1\neq0\ssi x\neq1$.
+\end{itemize}
+Donc $D_f=[-5\,;+\infty[\,\setminus\{1\}=[-5\,;1[\,\cup\,]1\,;+\infty[$.}\ifprof\else\vspace{3cm}\fi
+
+%------------------------------------------------------------------------------
+\exercice
+Déterminer le domaine de définition $D_f$, l'ensemble des zéros et l'ordonnée à
+l'origine des fonctions suivantes.
+\begin{center}
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{p{7cm}p{7cm}}
+\textbf{a)} $f(x)=3x+2$ & \textbf{b)} $f(x)=x^2-9$\\
+\textbf{c)} $f(x)=x^3-2x^2+x$ & \textbf{d)} $f(x)=\sqrt x$\\
+\textbf{e)} $f(x)=\sqrt{x+5}$ & \textbf{f)} $f(x)=\sqrt{7-2x}$\\
+\textbf{g)} $f(x)=\dfrac{5}{x+3}$ & \textbf{h)} $f(x)=\dfrac{5}{x^2+x-12}$\\
+\textbf{i)} $f(x)=\dfrac{x}{x^2-1}$ & \textbf{j)} $f(x)=\dfrac{x-2}{x^2-4}$\\
+\textbf{k)} $f(x)=\sqrt{x^2}$ & \textbf{l)} $f(x)=\left(\sqrt x\right)^2$\\
+\textbf{m)} $f(x)=\sqrt{(x-4)\cdot(5-x)}$ &
+\end{tabular}
+\end{center}
+
+\begin{rep}
+\begin{center}\renewcommand{\arraystretch}{1.45}\small
+\begin{tabular}{|c|l|l|l|}\hline
+ & $D_f$ & $Z_f$ & $f(0)$\\ \hline
+a) & $\R$ & $\left\{-\frac23\right\}$ & $2$\\ \hline
+b) & $\R$ & $\{-3\,;3\}$ & $-9$\\ \hline
+c) & $\R$ & $\{0\,;1\}$ \ (car $f(x)=x(x-1)^2$) & $0$\\ \hline
+d) & $\R_+=[0\,;+\infty[$ & $\{0\}$ & $0$\\ \hline
+e) & $[-5\,;+\infty[$ & $\{-5\}$ & $\sqrt5$\\ \hline
+f) & $\left]-\infty\,;\frac72\right]$ & $\left\{\frac72\right\}$ & $\sqrt7$\\ \hline
+g) & $\R\setminus\{-3\}$ & $\varnothing$ & $\frac53$\\ \hline
+h) & $\R\setminus\{-4\,;3\}$ & $\varnothing$ & $-\frac{5}{12}$\\ \hline
+i) & $\R\setminus\{-1\,;1\}$ & $\{0\}$ & $0$\\ \hline
+j) & $\R\setminus\{-2\,;2\}$ & $\varnothing$ \ ($2\notin D_f$) & $\frac12$\\ \hline
+k) & $\R$ & $\{0\}$ & $0$\\ \hline
+l) & $\R_+$ & $\{0\}$ & $0$\\ \hline
+m) & $[4\,;5]$ & $\{4\,;5\}$ & n'existe pas ($0\notin D_f$)\\ \hline
+\end{tabular}\end{center}
+\end{rep}
+\begin{cor}
+Pour le domaine : on exclut les zéros des dénominateurs et on résout « expression sous la racine
+$\geqslant0$ ». Les zéros s'obtiennent en résolvant $f(x)=0$ \emph{dans} $D_f$. Quelques détails :
+\begin{itemize}[itemsep=0.5mm]
+  \item c) $x^3-2x^2+x=x(x^2-2x+1)=x(x-1)^2=0\ssi x=0$ ou $x=1$.
+  \item f) $7-2x\geqslant0\ssi x\leqslant\frac72$ ; $f(0)=\sqrt7$.
+  \item h) $x^2+x-12=(x+4)(x-3)$ ; une fraction est nulle si son numérateur est nul : jamais ici.
+  \item j) $x^2-4=(x-2)(x+2)$ ; le numérateur s'annule en $2$, mais $2\notin D_f$, donc $Z_f=\varnothing$.
+  \item k) $\sqrt{x^2}=|x|$ est défini pour tout réel ; l) $\left(\sqrt x\right)^2=x$ seulement pour $x\geqslant0$.
+  \item m) $(x-4)(5-x)\geqslant0$ : tableau des signes, le produit est positif ou nul entre $4$ et $5$.
+\end{itemize}\begin{center}\renewcommand{\arraystretch}{1.45}\small
+\begin{tabular}{|c|l|l|l|}\hline
+ & $D_f$ & $Z_f$ & $f(0)$\\ \hline
+a) & $\R$ & $\left\{-\frac23\right\}$ & $2$\\ \hline
+b) & $\R$ & $\{-3\,;3\}$ & $-9$\\ \hline
+c) & $\R$ & $\{0\,;1\}$ \ (car $f(x)=x(x-1)^2$) & $0$\\ \hline
+d) & $\R_+=[0\,;+\infty[$ & $\{0\}$ & $0$\\ \hline
+e) & $[-5\,;+\infty[$ & $\{-5\}$ & $\sqrt5$\\ \hline
+f) & $\left]-\infty\,;\frac72\right]$ & $\left\{\frac72\right\}$ & $\sqrt7$\\ \hline
+g) & $\R\setminus\{-3\}$ & $\varnothing$ & $\frac53$\\ \hline
+h) & $\R\setminus\{-4\,;3\}$ & $\varnothing$ & $-\frac{5}{12}$\\ \hline
+i) & $\R\setminus\{-1\,;1\}$ & $\{0\}$ & $0$\\ \hline
+j) & $\R\setminus\{-2\,;2\}$ & $\varnothing$ \ ($2\notin D_f$) & $\frac12$\\ \hline
+k) & $\R$ & $\{0\}$ & $0$\\ \hline
+l) & $\R_+$ & $\{0\}$ & $0$\\ \hline
+m) & $[4\,;5]$ & $\{4\,;5\}$ & n'existe pas ($0\notin D_f$)\\ \hline
+\end{tabular}\end{center}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Soient $f$ et $g$ deux fonctions définies par les expressions $f(x)=-3x-3$ et
+$g(x)=-x^2+3x$.
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Déterminer le domaine de définition de ces fonctions.
+  \item Calculer les zéros et l'ordonnée à l'origine de ces fonctions.
+  \item Lequel de ces graphiques correspond à la fonction $f$ ? et à la fonction
+  $g$ ? Justifier votre réponse.
+  \item Lequel de ces graphiques ne décrit pas une fonction ? Justifier votre réponse.
+\end{enumerate}
+\begin{center}
+\textbf{1)}\ \tikzsetnextfilename{fct-024}\begin{tikzpicture}[x=0.1cm,y=0.1cm,baseline=(current bounding box.north),font=\tiny]
+  \draw[gray!25,very thin,step=5] (-15,-15) grid (15,15);
+  \draw[-{Stealth[length=1.5mm]}] (-16,0)--(17,0) node[below left]{$x$};
+  \draw[-{Stealth[length=1.5mm]}] (0,-16)--(0,17) node[below left]{$y$};
+  \foreach \i in {-15,-10,-5,5,10,15} {\node[below] at (\i,0) {$\i$}; \node[left] at (0,\i) {$\i$};}
+  \draw[courbe,thick,domain=0:16.5,samples=150,variable=\t] plot ({\t*cos(\t r)},{\t*sin(\t r)});
+\end{tikzpicture}\hspace{8mm}
+\textbf{2)}\ \tikzsetnextfilename{fct-025}\begin{tikzpicture}[x=0.42cm,y=0.42cm,baseline=(current bounding box.north)]
+  \grille{-2}{6}{-4}{4}
+  \begin{scope}\clip (-2,-4) rectangle (6,4);
+  \draw[courbe,thick,domain=-1.2:4.2,samples=50] plot (\x,{-\x*\x+3*\x});\end{scope}
+\end{tikzpicture}
+
+\vspace{4mm}
+\textbf{3)}\ \tikzsetnextfilename{fct-026}\begin{tikzpicture}[x=0.5cm,y=0.5cm,baseline=(current bounding box.north)]
+  \grille{-3}{3}{-3}{3}
+  \draw[courbe,thick] (-2,3)--(0,-3);
+\end{tikzpicture}\hspace{1.5cm}
+\textbf{4)}\ \tikzsetnextfilename{fct-027}\begin{tikzpicture}[x=0.5cm,y=0.5cm,baseline=(current bounding box.north)]
+  \grille{-3}{3}{-3}{3}
+  \draw[courbe,thick,domain=-3:3,samples=120] plot (\x,{2.5*sin(3*\x r)});
+\end{tikzpicture}
+\end{center}
+Vrai ou faux ? Justifier par des calculs.
+\begin{enumerate}[label=\alph*),start=5]
+  \item $A(10\,;-33)$ est un point du graphique de $f$.
+  \item $B(5\,;-20)$ est un point du graphique de $g$.
+\end{enumerate}
+
+\begin{rep}
+a) $D_f=\R$, $D_g=\R$\quad b) $Z_f=\{-1\}$, $f(0)=-3$ ; $Z_g=\{0\,;3\}$, $g(0)=0$\quad
+c) $f$ : graphique 3) ; $g$ : graphique 2)\quad d) le graphique 1)\quad e) Vrai\quad f) Faux
+\end{rep}
+\begin{cor}
+\textbf{a)} Ce sont des polynômes : $D_f=D_g=\R$.\\
+\textbf{b)} $-3x-3=0\ssi x=-1$ : $Z_f=\{-1\}$ ; $f(0)=-3$.
+$-x^2+3x=0\ssi x(3-x)=0\ssi x=0$ ou $x=3$ : $Z_g=\{0\,;3\}$ ; $g(0)=0$.\\
+\textbf{c)} $f$ correspond au graphique 3) : la droite passe par $(0\,;-3)$ et $(-1\,;0)$.
+$g$ correspond au graphique 2) : la courbe passe par $(0\,;0)$, $(3\,;0)$ et $(1\,;2)$ car $g(1)=2$.\\
+\textbf{d)} Le graphique 1) (spirale) : certains nombres $x$ ont plusieurs images.\\
+\textbf{e)} $f(10)=-30-3=-33$ : vrai, $A(10\,;-33)$ est sur le graphique de $f$.\\
+\textbf{f)} $g(5)=-25+15=-10\neq-20$ : faux, $B(5\,;-20)$ n'est pas sur le graphique de $g$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\par\noindent\begin{minipage}[t]{0.6\linewidth}
+On dispose d'un carré en aluminium de $20$\,cm de côté avec lequel on souhaite
+fabriquer une boîte ouverte en découpant à chaque coin un carré de côté $x$\,cm,
+puis en repliant le long des pointillés.
+
+On appelle $V$ la fonction qui définit le volume de la boîte en fonction de $x$.
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Donner l'expression algébrique de $V(x)$.
+  \item Quel est le domaine de définition de $V$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{fct-028}\begin{tikzpicture}[scale=0.17,font=\scriptsize]
+  \draw[thick] (4,0)--(16,0)--(16,4)--(20,4)--(20,16)--(16,16)--(16,20)--(4,20)--(4,16)--(0,16)--(0,4)--(4,4)--cycle;
+  \draw[dashed] (4,4)--(16,4)--(16,16)--(4,16)--cycle;
+  \draw[gray] (0,0) rectangle (4,4) (16,0) rectangle (20,4) (16,16) rectangle (20,20) (0,16) rectangle (4,20);
+  \draw[<->] (0,-1.5)--(20,-1.5) node[midway,below]{$20$\,cm};
+  \draw[<->] (-1,0)--(-1,4) node[midway,left]{$x$};
+  \draw[<->] (0,-0.5)--(4,-0.5) node[midway,below,font=\tiny]{$x$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $V(x)=x(20-2x)^2=4x^3-80x^2+400x$\quad b) $D_V=\,]0\,;10[$
+\end{rep}
+\begin{cor}
+\textbf{a)} Le fond de la boîte est un carré de côté $20-2x$ et la hauteur vaut $x$ :
+$V(x)=x(20-2x)^2=4x^3-80x^2+400x$.\\
+\textbf{b)} Il faut $x>0$ (on découpe vraiment) et $20-2x>0$, c'est-à-dire $x<10$ : $D_V=\,]0\,;10[$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+On dispose d'un fil de fer de $90$\,cm de long avec lequel on aimerait faire un
+rectangle. On désigne par $x$ la longueur, en cm, d'un des côtés du rectangle
+obtenu. On appelle $A$ la fonction qui donne l'aire délimitée par ce rectangle
+en fonction de $x$.
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Donner l'expression algébrique de $A(x)$.
+  \item Quel est le domaine de définition de $A$ ?
+\end{enumerate}
+
+\begin{rep}
+a) $A(x)=x(45-x)=45x-x^2$\quad b) $D_A=\,]0\,;45[$
+\end{rep}
+\begin{cor}
+\textbf{a)} Le demi-périmètre vaut $45$\,cm : si un côté mesure $x$, l'autre mesure $45-x$.
+Donc $A(x)=x(45-x)=45x-x^2$.\\
+\textbf{b)} Il faut $x>0$ et $45-x>0$ : $D_A=\,]0\,;45[$.
+\end{cor}
+%==============================================================================
+\par\vspace{0pt plus 12\baselineskip}\penalty-300\vspace{0pt plus -12\baselineskip}
+\section{Monotonie et bijectivité d'une fonction}\label{sec:fct-monotonie}
+%==============================================================================
+\begin{definitions}
+Une fonction $f$ est \textbf{croissante} sur un intervalle $I$ si, pour tous
+$x_1,x_2\in I$ tels que $x_1<x_2$, on a $f(x_1)\leqslant f(x_2)$.
+
+Une fonction $f$ est \textbf{décroissante} sur un intervalle $I$ si, pour tous
+$x_1,x_2\in I$ tels que $x_1<x_2$, on a $f(x_1)\geqslant f(x_2)$.
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=0.6cm,font=\scriptsize]
+  \axes{-0.3}{4.3}{-0.3}{3.6}
+  \draw[courbe,thick] plot[smooth] coordinates {(0.3,0.4) (1.3,0.7) (2.3,1.3) (3.3,2.6) (3.7,3.3)};
+  \draw[dashed] (2,0)|-(0,1.1) (3,0)|-(0,2.1);
+  \node[below] at (2,0) {$x_1$}; \node[below] at (3,0) {$x_2$};
+  \node[left] at (0,1.1) {$f(x_1)$}; \node[left] at (0,2.1) {$f(x_2)$};
+  \node[below=5mm,font=\small\bfseries] at (2,0) {Fonction croissante};
+\end{tikzpicture}\hspace{1.5cm}
+\begin{tikzpicture}[x=0.8cm,y=0.6cm,font=\scriptsize]
+  \axes{-0.3}{4.3}{-0.3}{3.6}
+  \draw[courbe,thick] plot[smooth] coordinates {(0.5,3.4) (1.2,2.4) (2,1.6) (3,1) (4,0.7)};
+  \draw[dashed] (1.5,0)|-(0,2.05) (2.6,0)|-(0,1.22);
+  \node[below] at (1.5,0) {$x_1$}; \node[below] at (2.6,0) {$x_2$};
+  \node[left] at (0,2.05) {$f(x_1)$}; \node[left] at (0,1.22) {$f(x_2)$};
+  \node[below=5mm,font=\small\bfseries] at (2,0) {Fonction décroissante};
+\end{tikzpicture}
+\end{center}
+On dit que la fonction est \textbf{strictement croissante}, respectivement
+\textbf{strictement décroissante}, si la relation sur les images est stricte :
+$f(x_1)<f(x_2)$, respectivement $f(x_1)>f(x_2)$.
+\end{definitions}
+
+%------------------------------------------------------------------------------
+\exercice
+Parmi les fonctions ci-dessous, dont on donne le graphique sur un intervalle :
+\begin{enumerate}[label=\arabic*),itemsep=0mm]
+  \item lesquelles sont croissantes sur l'intervalle considéré (celui du graphique) ?
+  \item lesquelles sont strictement croissantes sur l'intervalle considéré ?
+  \item lesquelles sont décroissantes sur l'intervalle considéré ?
+  \item lesquelles sont strictement décroissantes sur l'intervalle considéré ?
+\end{enumerate}
+\begin{center}
+\tikzsetnextfilename{fct-029}\begin{tikzpicture}[x=0.42cm,y=0.42cm]
+  \foreach \cx/\cy/\l in {0/0/a,9.5/0/b,19/0/c,28.5/0/d,0/-8/e,9.5/-8/f,19/-8/g,28.5/-8/h}{
+    \begin{scope}[shift={(\cx,\cy)}]
+      \draw[gray!30,very thin] (-3,-3) grid (4,3);
+      \draw[-{Stealth[length=1.4mm]}] (-3.2,0)--(4.4,0);
+      \draw[-{Stealth[length=1.4mm]}] (0,-3.2)--(0,3.4);
+      \node[font=\small\bfseries] at (-3.4,3.2) {\l)};
+      \node[below,font=\tiny] at (1,0) {$1$}; \node[left,font=\tiny] at (0,1) {$1$};
+    \end{scope}}
+  \begin{scope}[courbe,thick]
+    \draw (-3,2.2)--(4,-0.6);                                                   % a
+    \draw[shift={(9.5,0)}] (-3,2.6)--(-2,1.2)--(1,1.2)--(4,-1.6);               % b
+    \draw[shift={(19,0)},domain=-3:4,samples=40] plot (\x,{2.4*0.65^(\x+1.6)-1.2}); % c
+    \draw[shift={(28.5,0)}] (-3,-2.6)--(1,-1) plot[smooth] coordinates {(1,-1) (1.15,0.2) (1.8,1.4) (3,2.3) (4,2.7)}; % d
+    \draw[shift={(0,-8)}] (-3,2)--(4,2);                                        % e
+    \draw[shift={(9.5,-8)}] plot[smooth] coordinates {(-3,2.8) (-1.5,2.1) (0,1.2) (1,0.3) (2,-1.2)} -- (4,-2); % f
+    \draw[shift={(19,-8)}] (-3,-2.6)--(0,-1.8)--(1,-0.6)--(2,1.4)--(3,3);      % g
+    \draw[shift={(28.5,-8)}] (-3,1.6)--(-1.5,-0.6)--(2,-0.6)--(4,0.6);         % h
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{rep}
+1) croissantes : d), e), g)\quad 2) strictement croissantes : d), g)\quad
+3) décroissantes : a), b), c), e), f)\quad 4) strictement décroissantes : a), c), f)
+\end{rep}
+\begin{cor}
+\begin{itemize}[itemsep=0.5mm]
+  \item a), c), f) : les images diminuent toujours : strictement décroissantes (donc décroissantes).
+  \item b) : décroissante, mais pas strictement à cause du palier horizontal.
+  \item d), g) : les images augmentent toujours : strictement croissantes (donc croissantes).
+  \item e) : fonction constante : à la fois croissante et décroissante, mais pas strictement.
+  \item h) : elle décroît, puis est constante, puis croît : ni croissante, ni décroissante sur tout l'intervalle.
+\end{itemize}
+\end{cor}
+
+\begin{minipage}[c]{0.7\linewidth}
+\begin{definition}
+Une fonction $f:A\to B$ est dite \textbf{bijective}, ou est appelée une
+\textbf{bijection}, si et seulement si chaque élément de l'ensemble d'arrivée
+$B$ possède une \textbf{unique} préimage dans $A$.
+\end{definition}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.27\linewidth}
+\centering
+\tikzsetnextfilename{fct-030}\begin{tikzpicture}[font=\small]
+  \draw (0,0) ellipse (1.5 and 0.85); \node at (0,0.55) {fonctions};
+  \draw[fill=gray!25] (0,-0.2) ellipse (0.95 and 0.38); \node at (0,-0.2) {bijections};
+\end{tikzpicture}
+\end{minipage}
+
+%------------------------------------------------------------------------------
+\par\vspace{0pt plus 30\baselineskip}\penalty-300\vspace{0pt plus -30\baselineskip}
+\exercice
+Voici $12$ relations représentées sous forme graphique, avec comme données
+l'ensemble de départ $A$ et l'ensemble d'arrivée $B$.
+\begin{center}
+\tikzsetnextfilename{fct-031}\begin{tikzpicture}[x=0.36cm,y=0.36cm,font=\scriptsize]
+  \tikzset{ax/.style={-{Stealth[length=1.4mm]}},cb/.style={courbe,thick}}
+  \foreach \c in {0,1,2}{\foreach \r in {0,1,2,3}{
+    \draw[gray] (\c*14,-\r*11) rectangle (\c*14+14,-\r*11-11);
+    \draw[ax] (\c*14+0.8,-\r*11-5.5)--(\c*14+13.4,-\r*11-5.5) node[above left]{$x$};
+    \draw[ax] (\c*14+5,-\r*11-10.6)--(\c*14+5,-\r*11-0.6) node[below right]{$y$};}}
+  \foreach \c/\r/\n in {0/0/1,1/0/2,2/0/3,0/1/4,1/1/5,2/1/6,0/2/7,1/2/8,2/2/9,0/3/10,1/3/11,2/3/12}
+    \node[font=\small\bfseries] at (\c*14+1.2,-\r*11-1) {\n)};
+  % 1) R -> R : cubique
+  \begin{scope}[shift={(5,-5.5)}]
+    \node[font=\small] at (6,4.3) {$\R\to\R$};
+    \draw[cb] plot[smooth] coordinates {(-3.6,3.8) (-2.6,0.7) (-1.6,-1.1) (-0.4,-0.5) (1,0.9) (2.6,1.6) (4.2,0.5) (5.8,-1.7) (7.2,-3.8)};
+    \draw[densely dotted] (0,-1.1)--(-1.6,-1.1) (0,1.6)--(2.6,1.6);
+    \node[left] at (0,1.6) {$1$}; \node[right] at (0,-1.4) {$-1$};
+  \end{scope}
+  % 2) R -> R : constante 4
+  \begin{scope}[shift={(19,-5.5)}]
+    \node[font=\small] at (6,4.3) {$\R\to\R$};
+    \draw[cb] (-3.8,2.5)--(6.5,2.5); \fill[courbe] (0,2.5) circle (3pt); \node[above right] at (0,2.5) {$4$};
+  \end{scope}
+  % 3) R_- -> R_+ : valeur absolue
+  \begin{scope}[shift={(33,-5.5)}]
+    \node[font=\small] at (5.6,4.3) {$\R_-\to\R_+$};
+    \draw[cb] (-3.8,3.8)--(0,0)--(7,3.5);
+  \end{scope}
+  % 4) R -> [-1;1] : sinusoïde
+  \begin{scope}[shift={(5,-16.5)}]
+    \node[font=\small] at (5.2,4.3) {$\R\to[-1\,;1]$};
+    \draw[dashed] (-4,3)--(8.6,3) (-4,-3)--(8.6,-3);
+    \draw[cb,domain=-3.8:8.2,samples=120] plot (\x,{3*sin(110*\x)});
+    \node[above right] at (0,3) {$+1$}; \node[below right] at (0,-3) {$-1$};
+  \end{scope}
+  % 5) R_+ -> R : parabole couchée
+  \begin{scope}[shift={(19,-16.5)}]
+    \node[font=\small] at (6,4.3) {$\R_+\to\R$};
+    \draw[cb,domain=-3.5:3.5,samples=40] plot ({0.6*\x*\x},\x);
+  \end{scope}
+  % 6) R* -> R* : x -> 1/x
+  \begin{scope}[shift={(33,-16.5)}]
+    \node[font=\small] at (5.2,4.3) {$f:\R^*\to\R^*$}; \node[font=\small] at (5.6,2.9) {$x\mapsto 1/x$};
+    \draw[cb,domain=0.42:8,samples=40] plot (\x,{2/\x});
+    \draw[cb,domain=-4.5:-0.42,samples=40] plot (\x,{2/\x});
+  \end{scope}
+  % 7) [-1;1] -> R : cercle
+  \begin{scope}[shift={(5,-27.5)}]
+    \node[font=\small] at (5.6,4.3) {$[-1\,;1]\to\R$};
+    \draw[cb] (0,0) circle (4);
+    \node[below left] at (-4,0) {$-1$}; \node[below right] at (4,0) {$1$};
+    \node[above right] at (0,4) {$1$}; \node[below right] at (0,-4) {$-1$};
+  \end{scope}
+  % 8) R -> R : signe
+  \begin{scope}[shift={(19,-27.5)}]
+    \draw[cb] (0,2)--(6,2); \draw[cb] (-4,-2)--(0,-2);
+    \fill[courbe] (0,2) circle (3.5pt); \draw[courbe,fill=white] (0,-2) circle (3.5pt);
+    \node[left] at (0,2) {$1$}; \node[right] at (0,-2.4) {$-1$};
+    \node[font=\tiny,align=left] at (2.6,-4.2) {$f:\R\to\R$, $x\mapsto\begin{cases}1&\text{si }x\geqslant0\\-1&\text{si }x<0\end{cases}$};
+  \end{scope}
+  % 9) R+ -> R+ : morceaux
+  \begin{scope}[shift={(33,-27.5)}]
+    \draw[cb] (0,0)--(7,3.5); \draw[cb] (-4,-4)--(0,-2);
+    \fill[courbe] (0,0) circle (3.5pt); \draw[courbe,fill=white] (0,-2) circle (3.5pt);
+    \node[right] at (0,-2.4) {$-1$};
+    \node[font=\tiny,align=left] at (3.4,-4.2) {$f:\R_+\to\R_+$, $x\mapsto\begin{cases}x&\text{si }x\geqslant0\\x-1&\text{si }x<0\end{cases}$};
+  \end{scope}
+  % 10) R -> R : droite verticale
+  \begin{scope}[shift={(5,-38.5)}]
+    \node[font=\small] at (6,4.3) {$\R\to\R$};
+    \draw[cb] (2,-5)--(2,5); \fill[courbe] (2,0) circle (3pt); \node[below right] at (2,0) {$2$};
+  \end{scope}
+  % 11) R -> R : droite décroissante
+  \begin{scope}[shift={(19,-38.5)}]
+    \node[font=\small] at (6,4.3) {$\R\to\R$};
+    \draw[cb] (-4,4.5)--(8,-4.5);
+  \end{scope}
+  % 12) R -> R : parabole
+  \begin{scope}[shift={(33,-38.5)}]
+    \node[font=\small] at (6,4.3) {$\R\to\R$};
+    \draw[cb,domain=-3.4:3.4,samples=40] plot (\x,{3-0.75*\x*\x});
+    \fill[courbe] (0,3) circle (3pt); \node[above right] at (0,3) {$3$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+Remplir par \emph{Vrai} ou \emph{Faux} le tableau ci-dessous. Donner quelques justifications.
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|l|*{12}{M{0.5cm}|}}\hline
+ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\ \hline
+fonction de $A$ vers $B$ & & & & & & & & & & & & \\ \hline
+bijection de $A$ vers $B$ & & & & & & & & & & & & \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{rep}
+\begin{center}\renewcommand{\arraystretch}{1.3}\small
+\begin{tabular}{|l|*{12}{c|}}\hline
+ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\ \hline
+fonction & V & V & V & V & F & V & F & V & V & F & V & V\\ \hline
+bijection & F & F & V & F & F & V & F & F & V & F & V & F\\ \hline
+\end{tabular}\end{center}
+\end{rep}
+\begin{cor}
+\begin{center}\renewcommand{\arraystretch}{1.3}\small
+\begin{tabular}{|l|*{12}{c|}}\hline
+ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\ \hline
+fonction & V & V & V & V & F & V & F & V & V & F & V & V\\ \hline
+bijection & F & F & V & F & F & V & F & F & V & F & V & F\\ \hline
+\end{tabular}\end{center}
+\begin{itemize}[itemsep=0.5mm]
+  \item 5), 7) et 10) ne sont pas des fonctions : certains nombres ont deux images (et même une infinité pour 10).
+  \item 1) et 12) : certaines valeurs de $B$ ont plusieurs préimages (et d'autres aucune pour 12) : pas de bijection.
+  \item 2) : seule la valeur $4$ est atteinte (une infinité de fois) : pas de bijection.
+  \item 4) : chaque valeur de $[-1\,;1]$ a une infinité de préimages : pas de bijection.
+  \item 8) : seules les valeurs $-1$ et $1$ sont atteintes : pas de bijection.
+  \item 3), 6), 9), 11) : chaque élément de l'ensemble d'arrivée a exactement une préimage dans l'ensemble de
+  départ : ce sont des bijections (pour 3), on ne garde que la demi-droite $y=-x$, $x\leqslant0$ ; pour 9), seule la
+  partie $x\geqslant0$ compte, $f(x)=x$).
+\end{itemize}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\subsubsection*{Un peu d'histoire}
+La notion de fonction est très récente dans l'histoire des mathématiques. Le
+\emph{Discours de la méthode} de René Descartes (1596--1650), paru en 1637, est
+l'un des premiers ouvrages à développer l'idée des coordonnées d'un point du plan,
+et établit ainsi pour la première fois le lien entre géométrie et algèbre. La
+notion d'équation de courbe apparaît plus ou moins au même moment : Pierre de
+Fermat (1601--1665) interprète une équation à deux inconnues $x$ et $y$ comme
+l'expression algébrique d'une courbe du plan. Il exprime ainsi l'idée novatrice
+qu'une courbe est le « résultat » d'une équation. La notation $f(x)$ n'apparaît
+qu'au \textsc{xviii}\ieme{} siècle, introduite par Leonhard Euler (1707--1783) ;
+Joseph-Louis Lagrange (1736--1813) en généralise l'usage.
+
+\clearpage
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\section{Solutions aux exercices}
+%==============================================================================
+\input{reponses5}
+
+\ifprof
+\clearpage
+%==============================================================================
+\section{Corrigés détaillés}
+%==============================================================================
+\input{corriges5}
+\fi

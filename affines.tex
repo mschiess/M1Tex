@@ -1,0 +1,1208 @@
+%==============================================================================
+%  CHAPITRE 6 — FONCTIONS AFFINES
+%  Recopie du polycopié « 6._Fonctions_affines_1e.pdf » (M.S. adapté de P.S.)
+%  et de son corrigé enseignant (Ch2.2_Fonctions_affines_1e_corrigeEns.docx).
+%  Le polycopié numérotait ses exercices à partir de 143 (doublon avec le
+%  chapitre 5) : ils sont renumérotés 147 à 165 (143 -> 147, ..., 160 -> 164,
+%  162 -> 165 ; il n'y avait pas d'exercice 161).
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\Opensolutionfile{reponses}[reponses6]
+\Opensolutionfile{corriges}[corriges6]
+
+\chapter{Fonctions affines}
+\chaptermark{Fonctions affines}
+\setcounter{exo}{146}
+\providecommand{\remp}[1]{\ifprof #1\fi}
+\providecommand{\grille}[4]{%
+  \draw[gray!30,very thin] (#1,#3) grid (#2,#4);
+  \draw[-{Stealth[length=2mm]},thin] ({#1-0.3},0)--({#2+0.5},0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,{#3-0.3})--(0,{#4+0.5}) node[below left=-1pt,font=\scriptsize]{$y$};
+  \foreach \i in {#1,...,#2}{\ifnum\i=0\else\draw (\i,2pt)--(\i,-2pt) node[below,font=\tiny,inner sep=1pt]{$\i$};\fi}
+  \foreach \i in {#3,...,#4}{\ifnum\i=0\else\draw (2pt,\i)--(-2pt,\i) node[left,font=\tiny,inner sep=1pt]{$\i$};\fi}
+  \node[below left,font=\tiny,inner sep=1pt] at (0,0) {$0$};}
+\providecommand{\axes}[4]{%
+  \draw[-{Stealth[length=2mm]},thin] (#1,0)--(#2,0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,#3)--(0,#4) node[below left=-1pt,font=\scriptsize]{$y$};}
+% Variante pour les grands repères : graduations paires seulement
+\providecommand{\grilleb}[4]{%
+  \draw[gray!30,very thin] (#1,#3) grid (#2,#4);
+  \draw[-{Stealth[length=2mm]},thin] ({#1-0.3},0)--({#2+0.5},0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,{#3-0.3})--(0,{#4+0.5}) node[below left=-1pt,font=\scriptsize]{$y$};
+  \foreach \i in {#1,...,#2}{\ifodd\i\else\ifnum\i=0\else\draw (\i,2pt)--(\i,-2pt) node[below,font=\tiny,inner sep=1pt]{$\i$};\fi\fi}
+  \foreach \i in {#3,...,#4}{\ifodd\i\else\ifnum\i=0\else\draw (2pt,\i)--(-2pt,\i) node[left,font=\tiny,inner sep=1pt]{$\i$};\fi\fi}
+  \node[below left,font=\tiny,inner sep=1pt] at (0,0) {$0$};}
+\colorlet{courbe}{blue!70!black}
+\providecommand{\sys}[1]{\left\{\begin{array}{@{}r@{\;}l@{}}#1\end{array}\right.}
+\begin{definition}
+\begin{minipage}[c]{0.7\linewidth}
+Une \textbf{fonction affine} est une fonction du type
+\[\begin{array}{rcl}f:\R&\to&\R\\x&\mapsto&ax+b=f(x)\end{array}\]
+où $a$ et $b$ sont deux constantes réelles quelconques ($a,b\in\R$).
+
+Si $a\neq0$, il s'agit d'une \textbf{fonction polynomiale du premier degré} ;
+si $a=0$, il s'agit d'une \textbf{fonction polynomiale de degré 0}.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.27\linewidth}
+\centering
+\begin{tikzpicture}[font=\small\upshape]
+  \draw[rounded corners=8pt,thick] (0,0) rectangle (2.4,3.2);
+  \draw[rounded corners=6pt] (0.2,1.45) rectangle (2.2,3.0); \node at (1.2,2.7) {degré 1};
+  \draw (0.5,1.65) rectangle (1.9,2.25); \node at (1.2,1.95) {linéaire};
+  \draw[rounded corners=6pt] (0.2,0.2) rectangle (2.2,1.25); \node at (1.2,0.72) {degré 0};
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\begin{remarques}
+\begin{enumerate}[label=\arabic*.,itemsep=1mm]
+  \item Le domaine de définition d'une fonction affine est $\R$.
+  \item L'ordonnée à l'origine d'une fonction affine est $b$. En effet :
+  $f(0)=a\cdot0+b=b$.
+  \item Le zéro d'une fonction du premier degré existe, est unique et il vaut
+  $-\frac ba$. En effet : $f(x)=0\ssi ax+b=0\ssi x=-\frac ba$, donc
+  $f^{-1}(\{0\})=\left\{-\frac ba\right\}$.
+\end{enumerate}
+\end{remarques}
+
+\subsubsection*{Exemple}
+Si $a=\frac13$ et $b=-2$, on obtient la fonction du premier degré
+$f:x\mapsto\frac13x-2$, dont voici la courbe représentative :
+\begin{center}
+\tikzsetnextfilename{aff-001}\begin{tikzpicture}[x=0.8cm,y=0.6cm]
+  \grille{-1}{9}{-3}{2}
+  \draw[courbe,thick] (-1,-2.333)--(9,1);
+  \fill (0,-2) circle (2pt) node[below right,font=\small]{$(0\,;-2)$};
+  \fill (6,0) circle (2pt) node[above left,font=\small]{$(6\,;0)$};
+  \node[courbe] at (-0.7,-1.6) {$f$};
+\end{tikzpicture}
+\end{center}
+Le domaine de définition est $D_f=\R$ ; l'ordonnée à l'origine est effectivement
+$-2$ : $f(0)=\frac13\cdot0-2=-2$. De même, le zéro est le nombre $6$ :
+$f(x)=0\ssi\frac13x-2=0\ssi\frac13x=2\ssi x=6$.
+
+%==============================================================================
+\section{Représentation graphique d'une fonction de degré 1}\label{sec:aff-graph}
+%==============================================================================
+\begin{encadreblanc}
+Le graphique d'une fonction de degré 1 est \textbf{une droite oblique} (ni
+horizontale, ni verticale).
+\end{encadreblanc}
+En effet, prenons trois points $A$, $B$ et $C$ sur la courbe représentative de
+$f:x\mapsto ax+b$.
+\begin{center}
+\tikzsetnextfilename{aff-002}\begin{tikzpicture}[x=1cm,y=0.8cm,font=\small]
+  \axes{-0.3}{7.5}{-0.3}{4.6}
+  \draw[courbe,thick] (0.2,0.5)--(7,4.0) node[above]{$\Gamma_f$};
+  \foreach \x/\n in {2.5/A,4.5/B,6/C}{
+    \pgfmathsetmacro\y{0.5+(\x-0.2)*3.5/6.8}
+    \fill (\x,\y) circle (2pt);
+    \draw[dotted] (\x,0)--(\x,\y)--(0,\y);
+    \node[above left] at (\x,\y) {$\n$};}
+  \node[below] at (2.5,0) {$x_1$}; \node[below] at (4.5,0) {$x_2$}; \node[below] at (6,0) {$x_3$};
+  \node[left] at (0,1.68) {$f(x_1)$}; \node[left] at (0,2.71) {$f(x_2)$}; \node[left] at (0,3.49) {$f(x_3)$};
+\end{tikzpicture}
+\end{center}
+Les quotients
+\[\frac{f(x_2)-f(x_1)}{x_2-x_1}=\frac{(ax_2+b)-(ax_1+b)}{x_2-x_1}=\frac{a\cdot(x_2-x_1)}{x_2-x_1}=a\]
+et
+\[\frac{f(x_3)-f(x_1)}{x_3-x_1}=\frac{(ax_3+b)-(ax_1+b)}{x_3-x_1}=\frac{a\cdot(x_3-x_1)}{x_3-x_1}=a\]
+sont égaux ; par conséquent, d'après le théorème de Thalès, les points $A$, $B$
+et $C$ sont alignés.
+
+\begin{definition}
+\begin{minipage}[c]{0.55\linewidth}
+La \textbf{pente} d'une droite est le rapport
+\[a=\frac{\Delta y}{\Delta x}=\frac{f(x_2)-f(x_1)}{x_2-x_1}=\frac{y_2-y_1}{x_2-x_1}\]
+où $\Delta y$ est la différence de hauteur entre deux points situés sur la droite
+et $\Delta x$ leur écart horizontal.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+\centering
+\begin{tikzpicture}[x=0.9cm,y=0.8cm,font=\small\upshape]
+  \axes{-0.3}{5.2}{-0.3}{3.6}
+  \draw[courbe,thick] (0.3,0.6)--(4.8,3.1) node[above]{$\Gamma_f$};
+  \fill (1.2,1.1) circle (2pt) (4,2.656) circle (2pt);
+  \draw[dashed] (1.2,0)--(1.2,1.1)--(0,1.1) (4,0)--(4,2.656)--(0,2.656);
+  \draw[<->] (1.2,1.1)--(4,1.1) node[midway,below]{$\Delta x$};
+  \draw[<->] (4,1.1)--(4,2.656) node[midway,right]{$\Delta y$};
+  \node[below] at (1.2,0) {$x_1$}; \node[below] at (4,0) {$x_2$};
+  \node[left] at (0,1.1) {$f(x_1)$}; \node[left] at (0,2.656) {$f(x_2)$};
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\begin{remarques}
+\begin{enumerate}[label=\arabic*),itemsep=1mm]
+  \item pente $=a>0\ssi$ la fonction de degré 1 est \textbf{croissante} sur $\R$ ;\\
+  pente $=a<0\ssi$ la fonction de degré 1 est \textbf{décroissante} sur $\R$.
+
+  En effet :
+  \begin{center}
+  $a=\dfrac{\Delta y}{\Delta x}=\dfrac{f(x_2)-f(x_1)}{x_2-x_1}>0\ \ssi$\
+  \begin{tikzpicture}[x=0.75cm,y=0.6cm,font=\scriptsize,baseline=(current bounding box.center)]
+    \axes{-0.3}{5.4}{-0.3}{3.6}
+    \draw[courbe,thick] (0.3,0.5)--(5,3.3) node[right]{$f$};
+    \draw[dashed] (1.2,0)|-(0,1.04) (4,0)|-(0,2.71);
+    \draw[<->] (1.2,1.04)--(4,1.04) node[midway,below]{$x_2-x_1>0$};
+    \draw[<->] (4,1.04)--(4,2.71) node[midway,right]{$f(x_2)-f(x_1)>0$};
+    \node[below] at (1.2,0) {$x_1$}; \node[below] at (4,0) {$x_2$};
+  \end{tikzpicture}\\[2mm]
+  $a=\dfrac{\Delta y}{\Delta x}=\dfrac{f(x_2)-f(x_1)}{x_2-x_1}<0\ \ssi$\
+  \begin{tikzpicture}[x=0.75cm,y=0.6cm,font=\scriptsize,baseline=(current bounding box.center)]
+    \axes{-0.3}{5.4}{-0.3}{3.6}
+    \draw[courbe,thick] (0.3,3.3)--(5,0.5) node[right]{$f$};
+    \draw[dashed] (1.2,0)|-(0,2.76) (4,0)|-(0,1.09);
+    \draw[<->] (1.2,2.76)--(4,2.76) node[midway,above]{$x_2-x_1>0$};
+    \draw[<->] (4,2.76)--(4,1.09) node[midway,right]{$f(x_2)-f(x_1)<0$};
+    \node[below] at (1.2,0) {$x_1$}; \node[below] at (4,0) {$x_2$};
+  \end{tikzpicture}
+  \end{center}
+\end{enumerate}
+\end{remarques}
+
+Le tableau suivant résume les diverses situations pour les fonctions de degré 1 :
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|M{1.2cm}|M{3.2cm}|M{3.2cm}|M{3.2cm}|}\hline
+ & $b>0$ & $b=0$ & $b<0$\\ \hline
+$a>0$ &
+\tikz[x=0.35cm,y=0.35cm]{\draw[->] (-2.5,0)--(2.5,0); \draw[->] (0,-2.2)--(0,2.5); \draw[courbe,thick] (-2.3,-1.5)--(1.8,2.4);} &
+\tikz[x=0.35cm,y=0.35cm]{\draw[->] (-2.5,0)--(2.5,0); \draw[->] (0,-2.2)--(0,2.5); \draw[courbe,thick] (-2,-2)--(2.3,2.3);} &
+\tikz[x=0.35cm,y=0.35cm]{\draw[->] (-2.5,0)--(2.5,0); \draw[->] (0,-2.2)--(0,2.5); \draw[courbe,thick] (-1.8,-2.2)--(2.4,1.6);}\\ \hline
+$a<0$ &
+\tikz[x=0.35cm,y=0.35cm]{\draw[->] (-2.5,0)--(2.5,0); \draw[->] (0,-2.2)--(0,2.5); \draw[courbe,thick] (-1.8,2.4)--(2.3,-1.5);} &
+\tikz[x=0.35cm,y=0.35cm]{\draw[->] (-2.5,0)--(2.5,0); \draw[->] (0,-2.2)--(0,2.5); \draw[courbe,thick] (-2.2,2.2)--(2.1,-2.1);} &
+\tikz[x=0.35cm,y=0.35cm]{\draw[->] (-2.5,0)--(2.5,0); \draw[->] (0,-2.2)--(0,2.5); \draw[courbe,thick] (-2.4,1.6)--(1.8,-2.2);}\\ \hline
+\end{tabular}
+\end{center}
+
+\subsubsection*{Exemples}
+Pour chaque droite, déterminer la pente et l'ordonnée à l'origine, puis en
+déduire l'expression de la fonction correspondante.
+\begin{center}
+\tikzsetnextfilename{aff-003}\begin{tikzpicture}[x=0.55cm,y=0.55cm,baseline=(current bounding box.north)]
+  \grille{-3}{3}{-3}{3}
+  \draw[courbe,thick] (-1.333,-3)--(0.667,3);
+\end{tikzpicture}\quad
+\begin{minipage}[t]{3.3cm}\small\vspace{2mm}
+\remp{pente $a=\frac31=3$ ;\\ ordonnée à l'origine $b=1$ ;\\ $f(x)=3x+1$.}
+\end{minipage}\hspace{6mm}
+\tikzsetnextfilename{aff-004}\begin{tikzpicture}[x=0.55cm,y=0.55cm,baseline=(current bounding box.north)]
+  \grille{-3}{3}{-3}{3}
+  \draw[courbe,thick] (-3,-1.5)--(3,1.5);
+\end{tikzpicture}\quad
+\begin{minipage}[t]{3.3cm}\small\vspace{2mm}
+\remp{pente $a=\frac12$ ;\\ ordonnée à l'origine $b=0$ ;\\ $g(x)=\frac12x$.}
+\end{minipage}
+\end{center}
+
+\subsubsection*{Tracé d'une droite à partir de l'expression d'une fonction}
+On peut représenter graphiquement une fonction $f:x\mapsto ax+b$ de degré 1 sans
+aucun calcul d'image, en utilisant simplement les coefficients $a$ et $b$ de son
+expression.
+
+\subsubsection*{Exemple}
+Voici la construction de la droite d'équation $f:x\mapsto-\frac12x+3$ avec les paramètres :
+\begin{itemize}[itemsep=0.5mm]
+  \item la pente $a=-\frac12=\frac{-1}{2}=\frac{1}{-2}$, qui correspond à un
+  déplacement de $-1$ verticalement et $+2$ horizontalement (ou de $+1$
+  verticalement et $-2$ horizontalement) ;
+  \item l'ordonnée à l'origine $b=3$.
+\end{itemize}
+On part de l'ordonnée à l'origine, puis on place la droite avec la bonne pente.
+\begin{center}
+\tikzsetnextfilename{aff-005}\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\scriptsize]
+  \foreach \k/\t in {0/{1\textsuperscript{o} ordonnée à l'origine},1/{2\textsuperscript{o} déplacement vertical},2/{3\textsuperscript{o} déplacement horizontal},3/{4\textsuperscript{o} tracé de la droite}}{
+    \begin{scope}[shift={(\k*9.2,0)}]
+      \draw[gray!30,very thin] (-3,-1) grid (4,4);
+      \draw[-{Stealth[length=1.4mm]}] (-3.2,0)--(4.4,0);
+      \draw[-{Stealth[length=1.4mm]}] (0,-1.2)--(0,4.4);
+      \node[below,font=\tiny] at (2,0) {$2$}; \node[left,font=\tiny] at (0,3) {$3$};
+      \node[align=center,font=\scriptsize] at (0.5,-2.3) {\t};
+      \fill[red] (0,3) circle (3pt);
+    \end{scope}}
+  \draw[red,thick,->] (9.2,3)--(9.2,2);
+  \draw[red,thick,->] (18.4,3)--(18.4,2); \draw[red,thick,->] (18.4,2)--(20.4,2); \fill[red] (20.4,2) circle (3pt);
+  \draw[red,thick,->] (27.6,3)--(27.6,2)--(29.6,2); \fill[red] (29.6,2) circle (3pt);
+  \draw[courbe,thick] (24.6,4.5)--(31.6,1);
+\end{tikzpicture}
+\end{center}
+
+%------------------------------------------------------------------------------
+\subsection{Fonctions constantes ou polynomiales de degré 0}
+%------------------------------------------------------------------------------
+\begin{encadreblanc}
+\textbf{Rappel.} Une \textbf{fonction polynomiale de degré 0} est une fonction
+affine $f:x\mapsto ax+b$ avec $a=0$.
+\end{encadreblanc}
+
+\begin{remarque}
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item On dit que c'est une \textbf{fonction constante}, car l'image ne dépend
+  pas de la préimage.
+  \item Le graphique d'une fonction constante est une \textbf{droite horizontale}.
+  \item Une fonction constante ne possède pas de zéros, sauf si $b=0$ (il y en a
+  alors une infinité !).
+\end{enumerate}
+\end{remarque}
+
+\subsubsection*{Exemples}
+\begin{minipage}[c]{0.45\linewidth}
+La fonction $f$ définie par $f(x)=2$ est une fonction de degré 0 ($b=2$).
+
+\medskip
+La fonction $g$ définie par $g(x)=-3$ est une fonction de degré 0 ($b=-3$).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\linewidth}
+\centering
+\tikzsetnextfilename{aff-006}\begin{tikzpicture}[x=0.4cm,y=0.4cm]
+  \grille{-6}{6}{-4}{4}
+  \draw[courbe,thick] (-6,2)--(6,2) node[above left]{$f$};
+  \draw[red!70!black,thick] (-6,-3)--(6,-3) node[below left]{$g$};
+\end{tikzpicture}
+\end{minipage}
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Recopier et compléter le tableau suivant pour les $6$ fonctions polynomiales suivantes :
+  \begin{center}
+  \renewcommand{\arraystretch}{1.5}\small
+  \begin{tabular}{|M{2.7cm}|M{0.7cm}|M{1cm}|M{1.6cm}|M{2.1cm}|M{1.1cm}|M{2.5cm}|}\hline
+  Expression algébrique de la fonction & $D_f$ & Zéro & Ordonnée à l'origine & Degré de $f$ ; affine/linéaire & Pente de la droite & Variations (croissance ou décroissance)\\ \hline
+  $f(x)=-\frac14x+4$ &&&&&&\\ \hline
+  $g(x)=\frac25x+2$ &&&&&&\\ \hline
+  $h(x)=x-1$ &&&&&&\\ \hline
+  $i(x)=6$ &&&&&&\\ \hline
+  $j(x)=-\frac27x-3$ &&&&&&\\ \hline
+  $k(x)=-\frac25x$ &&&&&&\\ \hline
+  \end{tabular}
+  \end{center}
+  \item En vous aidant des informations obtenues précédemment, représenter
+  graphiquement ces fonctions sur l'intervalle $[-10\,;10]$ dans le même repère orthonormé.
+  \item Calculer : $f(-4)$, \ $g(20)$, \ $i(2)$, \ $f^{-1}(\{2\})$, \
+  $k^{-1}(\{-5\})$, \ $j^{-1}(\{-10\})$.
+\end{enumerate}
+
+\begin{rep}
+a)\begin{center}\renewcommand{\arraystretch}{1.45}\small
+\begin{tabular}{|c|c|c|c|c|c|l|}\hline
+Fonction & $D_f$ & Zéro & O.o. & Degré & Pente & Variations\\ \hline
+$f(x)=-\frac14x+4$ & $\R$ & $16$ & $4$ & 1, affine & $-\frac14$ & décroissante ($a<0$)\\ \hline
+$g(x)=\frac25x+2$ & $\R$ & $-5$ & $2$ & 1, affine & $\frac25$ & croissante ($a>0$)\\ \hline
+$h(x)=x-1$ & $\R$ & $1$ & $-1$ & 1, affine & $1$ & croissante ($a>0$)\\ \hline
+$i(x)=6$ & $\R$ & aucun & $6$ & 0, constante & $0$ & constante\\ \hline
+$j(x)=-\frac27x-3$ & $\R$ & $-\frac{21}{2}$ & $-3$ & 1, affine & $-\frac27$ & décroissante ($a<0$)\\ \hline
+$k(x)=-\frac25x$ & $\R$ & $0$ & $0$ & 1, linéaire & $-\frac25$ & décroissante ($a<0$)\\ \hline
+\end{tabular}\end{center}c) $f(-4)=5$ ; $g(20)=10$ ; $i(2)=6$ ; $f^{-1}(\{2\})=\{8\}$ ; $k^{-1}(\{-5\})=\left\{\frac{25}{2}\right\}$ ;
+$j^{-1}(\{-10\})=\left\{\frac{49}{2}\right\}$
+\end{rep}
+\begin{cor}
+\textbf{a)} Exemple de démarche pour $f(x)=-\frac14x+4$ : $D_f=\R$ (polynôme) ; zéro :
+$-\frac14x+4=0\ssi x=16$ ; ordonnée à l'origine $f(0)=4$ ; degré 1, affine car $b=4\neq0$ ;
+pente $-\frac14$ ; $f$ est décroissante sur $\R$ car $a<0$.\begin{center}\renewcommand{\arraystretch}{1.45}\small
+\begin{tabular}{|c|c|c|c|c|c|l|}\hline
+Fonction & $D_f$ & Zéro & O.o. & Degré & Pente & Variations\\ \hline
+$f(x)=-\frac14x+4$ & $\R$ & $16$ & $4$ & 1, affine & $-\frac14$ & décroissante ($a<0$)\\ \hline
+$g(x)=\frac25x+2$ & $\R$ & $-5$ & $2$ & 1, affine & $\frac25$ & croissante ($a>0$)\\ \hline
+$h(x)=x-1$ & $\R$ & $1$ & $-1$ & 1, affine & $1$ & croissante ($a>0$)\\ \hline
+$i(x)=6$ & $\R$ & aucun & $6$ & 0, constante & $0$ & constante\\ \hline
+$j(x)=-\frac27x-3$ & $\R$ & $-\frac{21}{2}$ & $-3$ & 1, affine & $-\frac27$ & décroissante ($a<0$)\\ \hline
+$k(x)=-\frac25x$ & $\R$ & $0$ & $0$ & 1, linéaire & $-\frac25$ & décroissante ($a<0$)\\ \hline
+\end{tabular}\end{center}\textbf{b)}\begin{center}
+\tikzsetnextfilename{aff-007}\begin{tikzpicture}[x=0.36cm,y=0.36cm]
+  \grilleb{-10}{10}{-10}{10}
+  \begin{scope}\clip (-10,-10) rectangle (10,10);
+  \draw[blue,thick] (-10,6.5)--(10,1.5); \draw[red,thick] (-10,-2)--(10,6);
+  \draw[green!50!black,thick] (-9,-10)--(10,9); \draw[orange,thick] (-10,6)--(10,6);
+  \draw[violet,thick] (-10,-0.143)--(10,-5.857); \draw[brown,thick] (-10,4)--(10,-4);
+  \end{scope}
+  \node[blue] at (-9.3,7.4) {$f$}; \node[red] at (9.3,6.9) {$g$}; \node[green!50!black] at (9.3,7.4) {$h$};
+  \node[orange] at (-9.3,5.2) {$i$}; \node[violet] at (9.3,-6.8) {$j$}; \node[brown] at (9.3,-3.0) {$k$};
+\end{tikzpicture}
+\end{center}\textbf{c)} $f(-4)=1+4=5$ ; $g(20)=8+2=10$ ; $i(2)=6$ ;
+$-\frac14x+4=2\ssi x=8$ ; $-\frac25x=-5\ssi x=\frac{25}{2}$ ; $-\frac27x-3=-10\ssi-\frac27x=-7\ssi x=\frac{49}{2}$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\par\vspace{0pt plus 20\baselineskip}\penalty-300\vspace{0pt plus -20\baselineskip}
+\exercice
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Déterminer graphiquement la pente, l'ordonnée à l'origine et donner
+  l'expression algébrique des droites suivantes.
+  \begin{center}
+  \tikzsetnextfilename{aff-008}\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+    \grilleb{-8}{8}{-6}{6}
+    \begin{scope}\clip (-8,-6) rectangle (8,6);
+    \draw[thick] (-8,1.4)--(8,4.6);   % f
+    \draw[thick] (-8,-3.8)--(8,5.8);  % g
+    \draw[thick] (-6,6)--(6,-6);      % h
+    \draw[thick] (-8,-2)--(8,-2);     % i
+    \draw[thick] (-2.5,-6)--(8,2.4);  % j
+    \draw[thick] (-5,6)--(8,-4.4);    % k
+    \end{scope}
+    \node[fill=white,inner sep=1pt] at (-7.6,2.1) {$f$};
+    \node[fill=white,inner sep=1pt] at (-7.6,-3) {$g$};
+    \node[fill=white,inner sep=1pt] at (4.6,-5.4) {$h$};
+    \node[fill=white,inner sep=1pt] at (-7.6,-1.5) {$i$};
+    \node[fill=white,inner sep=1pt] at (7.6,1.2) {$j$};
+    \node[fill=white,inner sep=1pt] at (7.6,-3.2) {$k$};
+  \end{tikzpicture}
+  \end{center}
+  \item Calculer : $k(5)$, \ $g(20)$, \ $i(-5)$, \ $f^{-1}(\{4\})$, \
+  $g^{-1}(\{16\})$, \ $j^{-1}(\{0\})$.
+\end{enumerate}
+
+\begin{rep}
+a)\begin{center}\renewcommand{\arraystretch}{1.4}\small
+\begin{tabular}{|c|c|c|l|}\hline
+Droite & Pente & O.o. & Expression\\ \hline
+$f$ & $\frac15$ & $3$ & $f(x)=\frac15x+3$\\ \hline
+$g$ & $\frac35$ & $1$ & $g(x)=\frac35x+1$\\ \hline
+$h$ & $-1$ & $0$ & $h(x)=-x$\\ \hline
+$i$ & $0$ & $-2$ & $i(x)=-2$\\ \hline
+$j$ & $\frac45$ & $-4$ & $j(x)=\frac45x-4$\\ \hline
+$k$ & $-\frac45$ & $2$ & $k(x)=-\frac45x+2$\\ \hline
+\end{tabular}\end{center}b) $k(5)=-2$ ; $g(20)=13$ ; $i(-5)=-2$ ; $f^{-1}(\{4\})=\{5\}$ ; $g^{-1}(\{16\})=\{25\}$ ; $j^{-1}(\{0\})=\{5\}$
+\end{rep}
+\begin{cor}
+\textbf{a)} On lit l'ordonnée à l'origine sur l'axe vertical, puis la pente $\frac{\Delta y}{\Delta x}$ entre deux
+points du quadrillage ; par exemple pour $f$ : de $(0\,;3)$ à $(5\,;4)$, $\Delta x=5$ et $\Delta y=1$, donc $a=\frac15$.\begin{center}\renewcommand{\arraystretch}{1.4}\small
+\begin{tabular}{|c|c|c|l|}\hline
+Droite & Pente & O.o. & Expression\\ \hline
+$f$ & $\frac15$ & $3$ & $f(x)=\frac15x+3$\\ \hline
+$g$ & $\frac35$ & $1$ & $g(x)=\frac35x+1$\\ \hline
+$h$ & $-1$ & $0$ & $h(x)=-x$\\ \hline
+$i$ & $0$ & $-2$ & $i(x)=-2$\\ \hline
+$j$ & $\frac45$ & $-4$ & $j(x)=\frac45x-4$\\ \hline
+$k$ & $-\frac45$ & $2$ & $k(x)=-\frac45x+2$\\ \hline
+\end{tabular}\end{center}\textbf{b)} $k(5)=-4+2=-2$ ; $g(20)=12+1=13$ ; $i(-5)=-2$ ; $\frac15x+3=4\ssi x=5$ ;
+$\frac35x+1=16\ssi x=25$ ; $\frac45x-4=0\ssi x=5$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+On considère la fonction affine définie par $f(x)=-\frac34x+\frac12$.
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Calculer la coordonnée manquante pour que les points suivants
+  appartiennent au graphique de $f$ :
+  \[E\left(\frac14\,;\ldots\right)\qquad F(15\,;\ldots)\qquad G(\ldots\,;-3)\qquad H(\ldots\,;20)\]
+  \item Déterminer, par un calcul, si les points ci-dessous appartiennent au
+  graphique de $f$ :
+  \[A\left(0\,;\frac14\right)\qquad B\left(-\frac73\,;\frac94\right)\qquad
+  C\left(\frac43\,;-\frac12\right)\qquad D\left(-\frac{25}{29}\,;1000\right)\]
+\end{enumerate}
+
+\begin{rep}
+a) $E\left(\frac14\,;\frac5{16}\right)$ ; $F\left(15\,;-\frac{43}{4}\right)$ ; $G\left(\frac{14}{3}\,;-3\right)$ ; $H(-26\,;20)$\quad
+b) $A$ : non ; $B$ : oui ; $C$ : oui ; $D$ : non
+\end{rep}
+\begin{cor}
+\textbf{a)} $f\left(\frac14\right)=-\frac{3}{16}+\frac{8}{16}=\frac{5}{16}$ ; $f(15)=-\frac{45}{4}+\frac24=-\frac{43}{4}$ ;
+$-\frac34x+\frac12=-3\ssi-\frac34x=-\frac72\ssi x=\frac{14}{3}$ ; $-\frac34x+\frac12=20\ssi-\frac34x=\frac{39}{2}\ssi x=-26$.\\
+\textbf{b)} Un point $(x_0\,;y_0)$ est sur le graphique si $f(x_0)=y_0$.
+$f(0)=\frac12\neq\frac14$ : $A$ n'y est pas. $f\left(-\frac73\right)=\frac74+\frac12=\frac94$ : $B$ y est.
+$f\left(\frac43\right)=-1+\frac12=-\frac12$ : $C$ y est.
+$f\left(-\frac{25}{29}\right)=\frac{75}{116}+\frac12\neq1000$ : $D$ n'y est pas.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Représenter dans un même repère :
+  \begin{itemize}[itemsep=0mm]
+    \item la droite $\Gamma_f$ qui passe par les points $A(0\,;-3)$ et $B(3\,;1)$ ;
+    \item la droite $\Gamma_g$ qui passe par le point $C(0\,;6)$ et dont la pente est $-\frac53$.
+  \end{itemize}
+  \item Donner la pente, l'ordonnée à l'origine et l'expression algébrique de
+  $\Gamma_f$ et de $\Gamma_g$.
+  \item Calculer l'aire du triangle $ABC$.
+\end{enumerate}
+
+\begin{rep}
+b) $\Gamma_f$ : pente $\frac43$, o.o. $-3$, $f(x)=\frac43x-3$ ; $\Gamma_g$ : pente $-\frac53$, o.o. $6$, $g(x)=-\frac53x+6$\quad
+c) $\mathcal A=13{,}5$\,u$^2$
+\end{rep}
+\begin{cor}
+\textbf{a)}\begin{center}
+\tikzsetnextfilename{aff-009}\begin{tikzpicture}[x=0.45cm,y=0.45cm]
+  \grille{-2}{6}{-4}{7}
+  \begin{scope}\clip (-2,-4) rectangle (6,7);
+  \draw[courbe,thick] (-0.75,-4)--(6,5); \draw[red!70!black,thick] (-0.6,7)--(6,-4);
+  \end{scope}
+  \fill[gray,opacity=0.25] (0,-3)--(3,1)--(0,6)--cycle;
+  \fill (0,-3) circle (2pt) node[left,font=\scriptsize]{$A$}; \fill (3,1) circle (2pt) node[right,font=\scriptsize]{$B$};
+  \fill (0,6) circle (2pt) node[left,font=\scriptsize]{$C$};
+  \node[courbe] at (5.4,3.6) {$\Gamma_f$}; \node[red!70!black] at (5.3,-2.6) {$\Gamma_g$};
+\end{tikzpicture}
+\end{center}\textbf{b)} $a_f=\frac{1-(-3)}{3-0}=\frac43$, o.o. $-3$ : $f(x)=\frac43x-3$.
+$\Gamma_g$ : pente $-\frac53$ et o.o. $6$ (car $C$ est sur l'axe vertical) : $g(x)=-\frac53x+6$.
+Remarque : $g(3)=-5+6=1$, donc $B$ est aussi sur $\Gamma_g$ : $B$ est l'intersection des deux droites.\\
+\textbf{c)} Le côté $[AC]$ est sur l'axe vertical : $AC=6-(-3)=9$ ; la hauteur issue de $B$ vaut $3$
+(abscisse de $B$). $\mathcal A=\frac{9\cdot3}{2}=13{,}5$\,u$^2$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\arabic*),itemsep=1mm]
+  \item Pour chaque valeur $m$, dessiner la droite de pente $m$ qui passe par le point $P$.
+  \begin{enumerate}[label=\alph*),itemsep=0mm]
+    \item Pour $P(3\,;1)$ et $m=\frac12$, $-1$, $-\frac15$.
+    \item Pour $P(-2\,;4)$ et $m=1$, $-2$, $\frac34$.
+  \end{enumerate}
+  \item Déterminer l'expression algébrique de chacune des fonctions affines
+  correspondant aux droites du point 1).
+\end{enumerate}
+
+\begin{rep}
+2) a) $y=\frac12x-\frac12$ ; $y=-x+4$ ; $y=-\frac15x+\frac85$\quad
+b) $y=x+6$ ; $y=-2x$ ; $y=\frac34x+\frac{11}{2}$
+\end{rep}
+\begin{cor}
+\textbf{1)} On part de $P$ et on applique la pente (par exemple $m=\frac12$ : $+2$ horizontalement, $+1$
+verticalement).
+\begin{center}
+\tikzsetnextfilename{aff-010}\begin{tikzpicture}[x=0.4cm,y=0.4cm]
+  \grille{-6}{6}{-3}{8}
+  \begin{scope}\clip (-6,-3) rectangle (6,8);
+  \draw[blue,thick] (-6,-3.5)--(6,2.5); \draw[blue,thick] (-4,8)--(6,-2); \draw[blue,thick] (-6,2.8)--(6,0.4);
+  \draw[red,thick] (-6,0)--(2,8); \draw[red,thick] (-4,8)--(2.5,-5); \draw[red,thick] (-6,1)--(4,8.5);
+  \end{scope}
+  \fill[blue] (3,1) circle (2.5pt) node[below right,font=\scriptsize]{$P$};
+  \fill[red] (-2,4) circle (2.5pt) node[left,font=\scriptsize]{$P$};
+\end{tikzpicture}
+\end{center}
+\textbf{2)} On écrit $y=mx+b$ et on calcule $b$ avec les coordonnées de $P$ :
+\begin{itemize}[itemsep=0mm]
+  \item a) $1=\frac12\cdot3+b\ssi b=-\frac12$ : $y=\frac12x-\frac12$ ; \ $1=-3+b\ssi b=4$ : $y=-x+4$ ;
+  \ $1=-\frac35+b\ssi b=\frac85$ : $y=-\frac15x+\frac85$.
+  \item b) $4=-2+b\ssi b=6$ : $y=x+6$ ; \ $4=4+b\ssi b=0$ : $y=-2x$ ; \ $4=-\frac32+b\ssi b=\frac{11}{2}$ :
+  $y=\frac34x+\frac{11}{2}$.
+\end{itemize}
+\end{cor}
+
+\begin{encadregris}
+\textbf{Technique : déterminer l'expression fonctionnelle d'une fonction de
+degré 1, $f:x\mapsto a\cdot x+b$, dont le graphe est la droite passant par les
+points $(x_1\,;y_1)$ et $(x_2\,;y_2)$.}
+
+\textit{Marche à suivre :}
+\begin{enumerate}[label=\arabic*.,itemsep=0.5mm]
+  \item Calculer la pente avec $a=\dfrac{y_2-y_1}{x_2-x_1}$.
+  \item Calculer l'ordonnée à l'origine $b$ en résolvant l'équation
+  $f(x_1)=y_1\ssi a\cdot x_1+b=y_1$ (ou $a\cdot x_2+b=y_2$), avec $a$ calculé au point 1.
+\end{enumerate}
+\textit{Exemple :} trouver l'expression fonctionnelle de la fonction de degré 1
+$f:x\mapsto a\cdot x+b$ dont le graphe passe par les points $(1\,;2)$ et $(8\,;6)$.
+
+\remp{\begin{enumerate}[label=\arabic*.,itemsep=0.5mm]
+  \item $a=\dfrac{6-2}{8-1}=\dfrac47$.
+  \item $f(1)=2\ssi\frac47\cdot1+b=2\ssi b=2-\frac47=\frac{10}{7}$.
+\end{enumerate}
+Donc $f(x)=\frac47x+\frac{10}{7}$. \textit{Contrôle :} $f(8)=\frac{32}{7}+\frac{10}{7}=6$.}\ifprof\else\vspace{3cm}\fi
+\end{encadregris}
+
+%------------------------------------------------------------------------------
+\exercice
+Déterminer l'expression algébrique de la fonction affine $f$ dont le graphe passe
+par les points $A$ et $B$, en résolvant un système de deux équations à deux inconnues.
+\begin{center}
+\renewcommand{\arraystretch}{2}
+\begin{tabular}{p{6.5cm}p{6.5cm}}
+\textbf{a)} $A(-4\,;2)$ et $B(7\,;2)$ & \textbf{b)} $A(0\,;0)$ et $B\left(\frac32\,;\frac23\right)$\\
+\textbf{c)} $A(10\,;1)$ et $B(-480\,;99)$ & \textbf{d)} $A(-2\,;-2)$ et $B(-20\,;-50)$\\
+\textbf{e)} $A\left(-\frac38\,;\frac54\right)$ et $B(3\,;-1)$ & \textbf{f)} $A\left(-2\,;\sqrt2\right)$ et $B(3\,;0)$
+\end{tabular}
+\end{center}
+
+\begin{rep}
+a) $f(x)=2$\quad b) $f(x)=\frac49x$\quad c) $f(x)=-\frac15x+3$\quad d) $f(x)=\frac83x+\frac{10}3$\quad
+e) $f(x)=-\frac23x+1$\quad f) $f(x)=-\frac{\sqrt2}{5}x+\frac{3\sqrt2}{5}$
+\end{rep}
+\begin{cor}
+On écrit $f(x)=ax+b$ ; les deux points donnent un système en $a$ et $b$.
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item $\sys{-4a+b&=2\\7a+b&=2}$ ; $L_2-L_1$ : $11a=0$, donc $a=0$ et $b=2$ : $f(x)=2$.
+  \item $\sys{b&=0\\\frac32a+b&=\frac23}$ : $b=0$ et $a=\frac23\cdot\frac23=\frac49$ : $f(x)=\frac49x$.
+  \item $\sys{10a+b&=1\\-480a+b&=99}$ ; $L_1-L_2$ : $490a=-98$, $a=-\frac15$, puis $b=1+2=3$ : $f(x)=-\frac15x+3$.
+  \item $\sys{-2a+b&=-2\\-20a+b&=-50}$ ; $L_1-L_2$ : $18a=48$, $a=\frac83$, puis $b=-2+\frac{16}{3}=\frac{10}{3}$.
+  \item $\sys{-\frac38a+b&=\frac54\\3a+b&=-1}$ ; $L_2-L_1$ : $\frac{27}{8}a=-\frac94$, $a=-\frac23$, puis $b=-1+2=1$.
+  \item $\sys{-2a+b&=\sqrt2\\3a+b&=0}$ ; $L_2-L_1$ : $5a=-\sqrt2$, $a=-\frac{\sqrt2}{5}$, puis $b=\frac{3\sqrt2}{5}$.
+\end{enumerate}
+\end{cor}
+
+\begin{encadregris}
+\textbf{Technique : déterminer le point d'intersection des droites définies par
+les fonctions $f:x\mapsto y=a_1x+b_1$ et $g:x\mapsto y=a_2x+b_2$.}
+
+\textit{Idée :} pour que le point $(x\,;y)$ soit un point d'intersection, il
+suffit que la coordonnée $x$ soit une solution de l'équation $f(x)=g(x)$. Pour
+calculer $y$, on calcule l'image de $x$ par $f$ (ou par $g$).
+
+\textit{Exemple :} trouver le point d'intersection des droites définies par les
+fonctions $f:x\mapsto y=\frac43x-2$ et $g:x\mapsto y=-6x+20$.
+
+\remp{$f(x)=g(x)\ssi\frac43x-2=-6x+20\ssi\frac{22}{3}x=22\ssi x=3$ ; puis
+$y=f(3)=4-2=2$. Le point d'intersection est $(3\,;2)$.
+\textit{Contrôle :} $g(3)=-18+20=2$.}\ifprof\else\vspace{3cm}\fi
+\end{encadregris}
+
+%------------------------------------------------------------------------------
+\exercice\quad\textit{(problèmes d'intersections de courbes)}
+
+Soient les trois fonctions : $f(x)=2x-3$, \ $g(x)=\frac13x+2$ \ et \ $h(x)=-3x+\frac12$.
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Représenter graphiquement ces trois fonctions dans le même repère orthonormé.
+  \item Trouver par le calcul les coordonnées des points d'intersection de ces
+  trois droites (on note $A=f\cap g$, $B=f\cap h$ et $C=g\cap h$).\\
+  \textit{Indication : résoudre une équation du premier degré.}
+  \begin{center}
+  \tikzsetnextfilename{aff-011}\begin{tikzpicture}[x=0.8cm,y=0.6cm,font=\small]
+    \axes{-0.3}{5}{-0.3}{3}
+    \draw[thick] (0.5,0.5)--(4.5,2.8) node[right]{$f$};
+    \draw[thick] (0.5,2.1)--(4.5,0.9) node[right]{$g$};
+    \fill (2.6,1.71) circle (2pt);
+    \draw[dashed] (2.6,1.71)--(2.6,0) node[below]{$x$};
+    \draw[->] (1.4,2.6) node[left]{$f(x)=g(x)$}--(2.5,1.85);
+  \end{tikzpicture}
+  \end{center}
+  \ifma\item[\textbf{c*)}] Le triangle $ABC$ est-il rectangle ? Justifier votre réponse par un calcul.\fi
+\end{enumerate}
+
+\begin{rep}
+b) $A=f\cap g=(3\,;3)$ ; $B=f\cap h=(0{,}7\,;-1{,}6)$ ; $C=g\cap h=(-0{,}45\,;1{,}85)$\quad
+\ifma c*) oui, rectangle en $C$ ($\frac13\cdot(-3)=-1$)\fi
+\end{rep}
+\begin{cor}
+\textbf{a)}\begin{center}
+\tikzsetnextfilename{aff-012}\begin{tikzpicture}[x=0.6cm,y=0.6cm]
+  \grille{-3}{5}{-3}{5}
+  \begin{scope}\clip (-3,-3) rectangle (5,5);
+  \draw[blue,thick] (0,-3)--(4,5); \draw[red,thick] (-3,1)--(5,3.667); \draw[green!50!black,thick] (-1.5,5)--(1.167,-3);
+  \end{scope}
+  \fill (3,3) circle (2pt) node[above left,font=\scriptsize]{$A$};
+  \fill (0.7,-1.6) circle (2pt) node[right,font=\scriptsize]{$B$};
+  \fill (-0.45,1.85) circle (2pt) node[left,font=\scriptsize]{$C$};
+  \node[blue] at (4.3,4.3) {$f$}; \node[red] at (4.6,2.9) {$g$}; \node[green!50!black] at (-1.6,4.4) {$h$};
+\end{tikzpicture}
+\end{center}\textbf{b)} $f(x)=g(x)\ssi2x-3=\frac13x+2\ssi\frac53x=5\ssi x=3$ ; $f(3)=3$ : $A(3\,;3)$.\\
+$f(x)=h(x)\ssi2x-3=-3x+\frac12\ssi5x=\frac72\ssi x=0{,}7$ ; $f(0{,}7)=-1{,}6$ : $B(0{,}7\,;-1{,}6)$.\\
+$g(x)=h(x)\ssi\frac13x+2=-3x+\frac12\ssi\frac{10}{3}x=-\frac32\ssi x=-0{,}45$ ; $g(-0{,}45)=1{,}85$ : $C(-0{,}45\,;1{,}85)$.\\
+\ifma\textbf{c*)} Les pentes de $g$ et $h$ vérifient $\frac13\cdot(-3)=-1$ : les droites $(AC)$ et $(BC)$ sont
+perpendiculaires. Le triangle $ABC$ est rectangle en $C$.\fi
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Calculer l'aire du triangle délimité par l'axe horizontal, l'axe vertical
+  et la droite définie par $f(x)=-4x+500$.
+  \item Calculer l'aire du triangle délimité par l'axe horizontal et les droites
+  définies par $f(x)=x+1000$ et $g(x)=-4x+500$.
+\end{enumerate}
+\textit{Indication : faire un croquis pour chaque situation.}
+
+\begin{rep}
+a) $31\,250$\,u$^2$\quad b) $506\,250$\,u$^2$
+\end{rep}
+\begin{cor}
+\textbf{a)} Ordonnée à l'origine : $500$ ; zéro : $-4x+500=0\ssi x=125$. Le triangle est rectangle en
+l'origine : $\mathcal A=\frac{125\cdot500}{2}=31\,250$\,u$^2$.\\
+\textbf{b)} Zéros : $x+1000=0\ssi x=-1000$ et $x=125$ ; base $125-(-1000)=1125$.
+Intersection : $x+1000=-4x+500\ssi5x=-500\ssi x=-100$ ; $f(-100)=900$ : hauteur $900$.
+$\mathcal A=\frac{1125\cdot900}{2}=506\,250$\,u$^2$.
+\end{cor}
+%==============================================================================
+\section{Fonctions linéaires et applications}\label{sec:aff-lin}
+%==============================================================================
+\begin{definition}
+Une \textbf{fonction linéaire} est une fonction affine $f:x\mapsto ax+b$ avec
+$a\neq0$ et $b=0$.
+\end{definition}
+
+\begin{remarque}
+Les fonctions linéaires décrivent toutes les situations de
+\textbf{proportionnalité} : la pente (positive) représente le coefficient de
+proportionnalité entre les deux grandeurs.
+\end{remarque}
+
+\subsubsection*{Exemples}
+\begin{center}
+\tikzsetnextfilename{aff-013}\begin{tikzpicture}[x=0.7cm,y=0.7cm,font=\scriptsize]
+  \grille{-5}{5}{-3}{3}
+  \begin{scope}\clip (-5,-3) rectangle (5,3);
+  \draw[thick,blue] (-5,2.5)--(5,-2.5);
+  \draw[thick,red,dashed] (-2.25,-3)--(2.25,3);
+  \draw[thick,green!50!black,densely dotted] (-3,-3)--(3,3);
+  \draw[thick,orange,dash dot] (-1.5,-3)--(1.5,3);
+  \draw[thick,violet,loosely dashed] (-5,-1)--(5,1);
+  \end{scope}
+  \matrix[draw,fill=white,anchor=north west,font=\scriptsize,row sep=0pt] at (5.8,3) {
+    \draw[thick,blue] (0,0)--(0.6,0); & \node{$x\mapsto-\frac x2$};\\
+    \draw[thick,red,dashed] (0,0)--(0.6,0); & \node{$x\mapsto\frac{4x}{3}$};\\
+    \draw[thick,green!50!black,densely dotted] (0,0)--(0.6,0); & \node{$x\mapsto x$};\\
+    \draw[thick,orange,dash dot] (0,0)--(0.6,0); & \node{$x\mapsto2x$};\\
+    \draw[thick,violet,loosely dashed] (0,0)--(0.6,0); & \node{$x\mapsto\frac x5$};\\
+  };
+\end{tikzpicture}
+\end{center}
+
+%------------------------------------------------------------------------------
+\exercice
+On sait que, pour obtenir $1$ euro, il faut $1{,}60$ franc suisse (CHF).
+\begin{enumerate}[label=\arabic*),itemsep=1mm]
+  \item Recopier et compléter le tableau ci-dessous ; $f$ est la fonction
+  $x\ [\text{euros}]\mapsto f(x)\ [\text{CHF}]$.
+  \begin{center}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{|l|*{6}{M{1cm}|}M{2.1cm}|}\hline
+  Euros & $0$ & $1$ & $2$ & & $8$ & & $x$\\ \hline
+  Francs suisses & & & & $8$ & & $24$ & $f(x)=\ldots$\\ \hline
+  \end{tabular}
+  \end{center}
+  \item Calculer $f(14)$, $f(2{,}5)$ et $f(6{,}2)$.
+  \item Représenter graphiquement le nombre de francs suisses en fonction du
+  nombre d'euros. \textit{Remarque : adapter l'échelle aux valeurs calculées.}
+  \item Le nombre de francs est-il \textbf{proportionnel} au nombre d'euros ? Justifier.\\
+  \textit{Rappel :} deux grandeurs $x$ et $y$ sont proportionnelles si $\frac yx=k$, $k\in\R$.
+  \item La fonction $f$ est-elle \textbf{linéaire} ou \textbf{affine} ? Justifier.
+  \item Quel est le lien entre \textbf{proportionnalité} et \textbf{linéarité} ?
+  \item Compléter la phrase : si $x$ double, alors $f(x)$\ldots
+\end{enumerate}
+
+\begin{rep}
+1) \renewcommand{\arraystretch}{1.2}\begin{tabular}{|l|*{7}{c|}}\hline Euros & $0$ & $1$ & $2$ & $5$ & $8$ & $15$ & $x$\\ \hline
+CHF & $0$ & $1{,}60$ & $3{,}20$ & $8$ & $12{,}80$ & $24$ & $f(x)=1{,}6x$\\ \hline\end{tabular}\quad
+2) $22{,}40$ ; $4$ ; $9{,}92$ CHF\quad 4) oui\quad 5) linéaire\quad 7) double aussi
+\end{rep}
+\begin{cor}
+\textbf{1)} \renewcommand{\arraystretch}{1.2}\begin{tabular}{|l|*{7}{c|}}\hline Euros & $0$ & $1$ & $2$ & $5$ & $8$ & $15$ & $x$\\ \hline
+CHF & $0$ & $1{,}60$ & $3{,}20$ & $8$ & $12{,}80$ & $24$ & $f(x)=1{,}6x$\\ \hline\end{tabular}
+
+\textbf{2)} $f(14)=22{,}40$\,CHF ; $f(2{,}5)=4$\,CHF ; $f(6{,}2)=9{,}92$\,CHF.\quad \textbf{3)}\begin{center}
+\tikzsetnextfilename{aff-014}\begin{tikzpicture}[x=0.5cm,y=0.2cm,font=\tiny]
+  \draw[gray!30,very thin,ystep=2] (0,0) grid (16,26);
+  \draw[-{Stealth[length=2mm]}] (0,0)--(16.6,0) node[below left,font=\scriptsize]{euros};
+  \draw[-{Stealth[length=2mm]}] (0,0)--(0,27.5) node[left,font=\scriptsize]{CHF};
+  \foreach \i in {2,4,...,16} \node[below] at (\i,0) {$\i$};
+  \foreach \j in {4,8,...,24} \node[left] at (0,\j) {$\j$};
+  \draw[courbe,thick] (0,0)--(16,25.6);
+\end{tikzpicture}
+\end{center}\textbf{4)} Oui : $\frac{f(x)}{x}=1{,}6$ pour tout $x\neq0$ (le rapport est constant).\\
+\textbf{5)} $f$ est linéaire : $f(x)=1{,}6x$ ($a=1{,}6\neq0$, $b=0$) ; sa droite passe par l'origine.\\
+\textbf{6)} Deux grandeurs sont proportionnelles si et seulement si l'une est une fonction linéaire de l'autre.\\
+\textbf{7)} Si $x$ double, alors $f(x)$ double : par exemple $f(1)=1{,}60$ et $f(2)=3{,}20$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\par\noindent\begin{minipage}[t]{0.52\linewidth}
+Voici la représentation graphique de la fonction $f$ : prix $p$ en francs d'une
+course de taxi en fonction du nombre de kilomètres $x$ parcourus (taxi très bon
+marché !).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{aff-015}\begin{tikzpicture}[x=0.4cm,y=0.4cm]
+  \grille{0}{16}{0}{10}
+  \draw[courbe,thick] (0,2)--(16,10) node[above left]{$f$};
+\end{tikzpicture}
+\end{minipage}
+\begin{enumerate}[label=\arabic*),itemsep=0.5mm]
+  \item D'après le graphique, déterminer le prix d'une course de $1$\,km, $2$\,km,
+  $3$\,km, $5$\,km, $10$\,km.
+  \item Le prix est-il \textbf{proportionnel} à la distance ?
+  \item Déterminer $f(0)$. Que représente cette valeur ?
+  \item Quelle est la distance qui correspond à un prix de $6{,}50$\,F ?
+  \item Quelle est la pente de la droite $f$ ?
+  \item Combien coûte $1$\,km de trajet supplémentaire ? Quel rapport y a-t-il avec
+  la pente de $f$ ?
+  \item Déterminer par un calcul le prix d'une course de $60$\,km, puis d'une
+  course de $95$\,km.
+  \item Compléter : pour $x$\,km, il faut payer $p$ francs, avec $p=f(x)=\ldots$
+\end{enumerate}
+
+\begin{rep}
+1) $2{,}50$ ; $3$ ; $3{,}50$ ; $4{,}50$ ; $7$\,F\quad 2) non\quad 3) $f(0)=2$\,F (prise en charge)\quad 4) $9$\,km\quad
+5) $\frac12$\quad 6) $0{,}50$\,F = pente\quad 7) $32$\,F ; $49{,}50$\,F\quad 8) $f(x)=\frac12x+2$
+\end{rep}
+\begin{cor}
+\begin{enumerate}[label=\arabic*),itemsep=0.5mm]
+  \item $f(1)=2{,}50$\,F ; $f(2)=3$\,F ; $f(3)=3{,}50$\,F ; $f(5)=4{,}50$\,F ; $f(10)=7$\,F.
+  \item Non : pour une distance double (de $4$ à $8$\,km), le prix passe de $4$ à $6$\,F, il ne double pas.
+  \item $f(0)=2$\,F : ce sont les frais de prise en charge du taxi.
+  \item On lit $f^{-1}(\{6{,}5\})=\{9\}$ : $9$\,km.
+  \item Pente : $\frac{\Delta p}{\Delta x}=\frac{7-2}{10-0}=\frac12$.
+  \item Un kilomètre supplémentaire coûte $0{,}50$\,F : c'est exactement la pente ($\frac12=\frac{0{,}5}{1}$).
+  \item $f(60)=30+2=32$\,F ; $f(95)=47{,}5+2=49{,}50$\,F.
+  \item $p=f(x)=\frac12x+2$.
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+On constate que la température au niveau de la mer est en moyenne de
+$15{,}6\,^\circ$C et qu'elle baisse d'environ $10\,^\circ$C lorsque l'on monte de $1500$\,m.
+\begin{enumerate}[label=\arabic*),itemsep=0.5mm]
+  \item Exprimer la température de l'air $T$ (en $^\circ$C) en fonction de
+  l'altitude $h$ (en m au-dessus du niveau de la mer) par une expression du type
+  $T=g(h)=ah+b$ pour $0\leqslant h\leqslant6000$.
+  \item Calculer la température de l'air à l'altitude de $4500$\,m.
+  \item Calculer l'altitude à laquelle il fait $-17{,}8\,^\circ$C.
+  \item La fonction $T=g(h)$ est-elle affine ou linéaire ? Justifier.
+  \item La température $T$ de l'air est-elle proportionnelle à l'altitude $h$ ?
+  \item Que signifie physiquement la pente de cette droite ?
+  \item De combien diminue la température $T$ pour une augmentation d'altitude de $1000$\,m ?
+  \item La fonction $g$ est-elle croissante ou décroissante sur $[0\,;6000]$ ? Justifier.
+  \item En vous aidant des informations obtenues précédemment, tracer le
+  graphique de $g$ pour $0\leqslant h\leqslant6000$.
+  \textit{Remarque : adapter l'échelle aux valeurs calculées.}
+\end{enumerate}
+
+\begin{rep}
+1) $T=g(h)=-\frac{1}{150}h+15{,}6$\quad 2) $-14{,}4\,^\circ$C\quad 3) $5010$\,m\quad 4) affine\quad 5) non\quad
+7) d'environ $6{,}67\,^\circ$C\quad 8) décroissante
+\end{rep}
+\begin{cor}
+\begin{enumerate}[label=\arabic*),itemsep=0.5mm]
+  \item $b=g(0)=15{,}6$ et $a=\frac{\Delta T}{\Delta h}=\frac{-10}{1500}=-\frac{1}{150}$ :
+  $T=g(h)=-\frac{1}{150}h+15{,}6$ pour $h\in[0\,;6000]$.
+  \item $g(4500)=-30+15{,}6=-14{,}4\,^\circ$C.
+  \item $-\frac{1}{150}h+15{,}6=-17{,}8\ssi-\frac{1}{150}h=-33{,}4\ssi h=5010$\,m.
+  \item Affine (non linéaire), car $b=15{,}6\neq0$.
+  \item Non : par exemple $g(1000)\approx8{,}93$ et $g(2000)\approx2{,}27$ ; doubler l'altitude ne double pas la température.
+  \item La pente $-\frac{1}{150}\,^\circ$C/m indique que la température baisse de $1\,^\circ$C tous les $150$\,m.
+  \item $\frac{1000}{150}\approx6{,}67\,^\circ$C de moins.
+  \item Décroissante sur $[0\,;6000]$, car la pente est négative.
+  \item Graphique :
+\end{enumerate}\begin{center}
+\tikzsetnextfilename{aff-016}\begin{tikzpicture}[x=0.0017cm,y=0.18cm,font=\tiny]
+  \draw[gray!30,very thin,xstep=500,ystep=5] (0,-25) grid (6000,20);
+  \draw[-{Stealth[length=2mm]}] (0,0)--(6300,0) node[below left,font=\scriptsize]{$h$ [m]};
+  \draw[-{Stealth[length=2mm]}] (0,-25)--(0,21) node[left,font=\scriptsize]{$T$ [$^\circ$C]};
+  \foreach \i in {1000,2000,...,6000} \node[below] at (\i,0) {$\i$};
+  \foreach \j in {-20,-10,10,20} \node[left] at (0,\j) {$\j$};
+  \draw[courbe,thick] (0,15.6)--(6000,-24.4);
+\end{tikzpicture}
+\end{center}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Le \emph{Sunshine Skyway}, qui enjambe de ses $529$\,m la baie de Tampa, en
+Floride, est un bel exemple de pont haubané. Le tablier est supporté par des
+câbles porteurs en éventail issus du sommet de deux pylônes.
+
+Déterminer :
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item l'expression algébrique de la fonction de degré 1 $f(x)=ax+b$ qui
+  représente respectivement le câble porteur supérieur et le câble porteur
+  inférieur (ce sont des droites) ;
+  \item la longueur de ces deux câbles porteurs.
+\end{enumerate}
+Les informations disponibles sont les suivantes :
+\begin{enumerate}[label=\arabic*),itemsep=0.5mm]
+  \item le câble porteur supérieur a un ancrage situé à $40$\,m au-dessus du
+  tablier et à $80$\,m du pylône ;
+  \item le câble porteur inférieur a un ancrage situé à $10$\,m au-dessus du
+  tablier et à $8$\,m du pylône.
+\end{enumerate}
+\begin{center}
+\tikzsetnextfilename{aff-017}\begin{tikzpicture}[x=0.11cm,y=0.11cm,font=\small]
+  \fill[gray!30] (-3,-12) rectangle (0,48);
+  \draw (-3,-12) rectangle (0,48);
+  \fill[gray!20] (0,-2) rectangle (100,0); \draw (0,-2) rectangle (100,0);
+  \draw[-{Stealth[length=2mm]}] (0,0)--(108,0) node[right]{$x$};
+  \draw[-{Stealth[length=2mm]}] (0,0)--(0,52) node[left]{$y$};
+  \draw[thick] (0,40)--(80,0); \draw[thick] (0,10)--(8,0);
+  \draw[gray,dashed] (0,34)--(68,0) (0,27)--(54,0) (0,20)--(40,0) (0,14)--(26,0);
+  \node[right] at (30,28) {câble porteur supérieur};
+  \node[left] at (-4,10) {câble porteur inférieur};
+  \node[left] at (-4,40) {pylône};
+  \node[below] at (60,-3) {tablier};
+  \node[below left] at (0,0) {$0$};
+\end{tikzpicture}
+\end{center}
+
+\begin{rep}
+a) câble inférieur : $f(x)=-\frac54x+10$, $x\in[0\,;8]$ ; câble supérieur : $g(x)=-\frac12x+40$, $x\in[0\,;80]$\quad
+b) $\approx12{,}8$\,m et $\approx89{,}4$\,m
+\end{rep}
+\begin{cor}
+On place l'origine au pied du pylône, l'axe $x$ le long du tablier.\\
+\textbf{a)} Câble inférieur : il passe par $(0\,;10)$ et $(8\,;0)$ : $a=\frac{0-10}{8-0}=-\frac54$, $b=10$ :
+$f(x)=-\frac54x+10$, $x\in[0\,;8]$.
+Câble supérieur : par $(0\,;40)$ et $(80\,;0)$ : $a=-\frac{40}{80}=-\frac12$, $b=40$ :
+$g(x)=-\frac12x+40$, $x\in[0\,;80]$.\\
+\textbf{b)} Théorème de Pythagore : $\sqrt{8^2+10^2}=\sqrt{164}\approx12{,}8$\,m et
+$\sqrt{80^2+40^2}=\sqrt{8000}\approx89{,}4$\,m.
+\end{cor}
+%==============================================================================
+\section{Équation d'une droite}\label{sec:aff-equation}
+%==============================================================================
+\subsubsection*{Rappel}
+Une fonction affine modélise comment une variable dépendante (souvent notée $y$)
+varie en fonction d'une variable indépendante (souvent notée $x$) : $y=ax+b$.
+
+\subsubsection*{Idée}
+Représenter par des droites les solutions des équations du premier degré à deux
+inconnues $x$ et $y$ du type $\alpha x+\beta y+\gamma=0$.
+
+\begin{remarques}
+\begin{itemize}[itemsep=1mm]
+  \item Si $\beta\neq0$, l'équation peut s'écrire $y=-\dfrac\alpha\beta x-\dfrac\gamma\beta$ ;
+  elle est donc représentée par une droite oblique (ou horizontale), comme une
+  fonction affine.
+  \item Si $\beta=0$ et $\alpha\neq0$, l'équation peut s'écrire $x=-\dfrac\gamma\alpha$ ;
+  elle est donc représentée par une \textbf{droite verticale}, qui n'est pas le
+  graphe d'une fonction. Par exemple :
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[x=0.6cm,y=0.5cm,font=\scriptsize]
+  \grille{-4}{4}{-3}{3}
+  \foreach \a/\t/\p in {-2.5/{x=-\frac52}/left,-1/{x=-1}/right,2/{x=2}/left,3/{x=3}/right}{
+    \draw[courbe,thick] (\a,-3)--(\a,3.3) node[above \p,inner sep=1pt]{$\t$};}
+\end{tikzpicture}
+\end{center}
+\end{remarques}
+
+%------------------------------------------------------------------------------
+\exercice
+Déterminer l'équation des droites $d_1$, $d_2$ et $d_3$, sachant que :
+$d_1$ et $d_2$ passent par le point $(10\,;10)$, $d_1$ et $d_3$ passent par le
+point $(-30\,;150)$, $d_2$ et $d_3$ passent par le point $(30\,;40)$.
+
+\begin{rep}
+$d_1:y=-\frac72x+45$ ;\quad $d_2:y=\frac32x-5$ ;\quad $d_3:y=-\frac{11}{6}x+95$
+\end{rep}
+\begin{cor}
+\begin{itemize}[itemsep=0.5mm]
+  \item $d_1$ passe par $(10\,;10)$ et $(-30\,;150)$ : $a=\frac{150-10}{-30-10}=-\frac72$ ; $10=-35+b\ssi b=45$ :
+  $d_1:y=-\frac72x+45$.
+  \item $d_2$ passe par $(10\,;10)$ et $(30\,;40)$ : $a=\frac{30}{20}=\frac32$ ; $10=15+b\ssi b=-5$ :
+  $d_2:y=\frac32x-5$.
+  \item $d_3$ passe par $(-30\,;150)$ et $(30\,;40)$ : $a=\frac{-110}{60}=-\frac{11}{6}$ ; $40=-55+b\ssi b=95$ :
+  $d_3:y=-\frac{11}{6}x+95$.
+\end{itemize}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\subsection{Droites parallèles, droites perpendiculaires}\label{sec:aff-parperp}
+%------------------------------------------------------------------------------
+\subsubsection*{Activité 1}
+\begin{enumerate}[label=\arabic*),itemsep=0.5mm]
+  \item Représenter dans un repère orthonormé la droite $d_1:y=\frac34x$.
+  \item Donner la pente de $d_1$.\quad\remp{\textit{$a_1=\frac34$.}}
+  \item Dessiner deux droites $d_2$ et $d_3$ parallèles à $d_1$ et donner leurs
+  expressions algébriques.\quad\remp{\textit{Par exemple $y=\frac34x+2$ et $y=\frac34x-3$.}}
+  \item Quelles sont leurs pentes ?\quad\remp{\textit{Toutes deux égales à $\frac34$.}}
+  \item Dessiner deux droites $d_4$ et $d_5$ perpendiculaires à $d_1$ et donner
+  leurs expressions algébriques.\quad\remp{\textit{Par exemple $y=-\frac43x$ et $y=-\frac43x+3$.}}
+  \item Quelles sont leurs pentes ?\quad\remp{\textit{Toutes deux égales à $-\frac43$.}}
+  \item Établir une règle de calcul permettant de calculer la pente d'une droite :
+  \begin{itemize}[itemsep=0mm]
+    \item parallèle à une droite donnée ;\quad\remp{\textit{même pente ;}}
+    \item perpendiculaire à une droite donnée.\quad\remp{\textit{pente « inverse et opposée » : $a_1\cdot a_2=-1$.}}
+  \end{itemize}
+\end{enumerate}
+\ifprof
+\begin{center}
+\tikzsetnextfilename{aff-018}\begin{tikzpicture}[x=0.45cm,y=0.45cm]
+  \grille{-6}{6}{-5}{5}
+  \begin{scope}\clip (-6,-5) rectangle (6,5);
+  \draw[courbe,thick] (-6,-4.5)--(6,4.5) node[pos=0.95,above left]{$d_1$};
+  \draw[courbe,thin] (-6,-2.5)--(6,6.5); \draw[courbe,thin] (-6,-7.5)--(6,1.5);
+  \draw[red!70!black,thick] (-3.75,5)--(3.75,-5); \draw[red!70!black,thin] (-1.5,5)--(6,-5);
+  \end{scope}
+  \node[courbe,font=\scriptsize] at (-4.6,1.6) {$d_2$}; \node[courbe,font=\scriptsize] at (4.6,-1.6) {$d_3$};
+  \node[red!70!black,font=\scriptsize] at (-3.2,4.4) {$d_4$}; \node[red!70!black,font=\scriptsize] at (5.3,-3.4) {$d_5$};
+\end{tikzpicture}
+\end{center}
+\fi
+\textit{Rappels :}
+\begin{itemize}[itemsep=0mm]
+  \item deux droites sont \emph{parallèles} si elles n'ont aucun point en commun
+  (ou si elles sont confondues) ;
+  \item deux droites sont \emph{confondues} si elles ont tous leurs points en commun ;
+  \item deux droites sont \emph{perpendiculaires} si elles se coupent à angle droit.
+\end{itemize}
+
+\begin{theo}{thm:aff-parallele}
+\textbf{(Droites parallèles)} Deux droites de pentes $a_1$ et $a_2$ sont
+parallèles si et seulement si $a_1=a_2$.
+
+\textbf{(Droites perpendiculaires)} Deux droites de pentes $a_1$ et $a_2$ sont
+perpendiculaires si et seulement si
+\[a_1\cdot a_2=-1\ \ssi\ a_1=-\frac{1}{a_2}.\]
+\end{theo}
+
+\subsubsection*{Exemples}
+\begin{enumerate}[label=\arabic*),itemsep=1mm]
+  \item Déterminer l'équation de la droite $d_1$ passant par $(2\,;5)$ et
+  parallèle à $d_2:y=3x+\frac43$.
+
+  \remp{Même pente : $a_1=3$ ; $d_1:y=3x+b$ avec $5=3\cdot2+b\ssi b=-1$.
+  Donc $d_1:y=3x-1$.}\ifprof\else\vspace{2.5cm}\fi
+  \item Déterminer l'équation de la droite $d_1$ passant par $(-1\,;3)$ et
+  perpendiculaire à $d_2:y=\frac32x+\frac72$.
+
+  \remp{$a_1=-\frac{1}{3/2}=-\frac23$ ; $d_1:y=-\frac23x+b$ avec
+  $3=\frac23+b\ssi b=\frac73$. Donc $d_1:y=-\frac23x+\frac73$.}\ifprof\else\vspace{2.5cm}\fi
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Déterminer par le calcul les expressions algébriques de ces $7$ droites.
+  \begin{enumerate}[label=\arabic*),itemsep=0mm]
+    \item Une droite $d_1$ passant par les points $(-2\,;1)$ et $(2\,;3)$.
+    \item Une droite $d_2$ parallèle à $d_1$ et passant par le point $(0\,;-3)$.
+    \item Une droite $d_3$ perpendiculaire à $d_2$, de même ordonnée à l'origine que $d_1$.
+    \item Une droite $d_4$ constante, de même ordonnée à l'origine que $d_2$.
+    \item Une droite $d_5$ linéaire, parallèle à $d_3$.
+    \item Une droite $d_6$ de même pente que $d_4$, passant par le point $(0\,;6)$.
+    \item Une droite $d_7$ perpendiculaire à $d_1$, dont le zéro vaut $-1$.
+  \end{enumerate}
+  \item En vous aidant des informations obtenues précédemment, représenter
+  graphiquement les $7$ droites sur l'intervalle $[-10\,;10]$ dans le même repère orthonormé.
+\end{enumerate}
+
+\begin{rep}
+a) $d_1:y=\frac12x+2$ ; $d_2:y=\frac12x-3$ ; $d_3:y=-2x+2$ ; $d_4:y=-3$ ; $d_5:y=-2x$ ; $d_6:y=6$ ; $d_7:y=-2x-2$
+\end{rep}
+\begin{cor}
+\textbf{a)}
+\begin{enumerate}[label=\arabic*),itemsep=0.5mm]
+  \item $a=\frac{3-1}{2-(-2)}=\frac12$ ; $3=1+b\ssi b=2$ : $d_1:y=\frac12x+2$.
+  \item Parallèle à $d_1$ (même pente), o.o. $-3$ : $d_2:y=\frac12x-3$.
+  \item Perpendiculaire à $d_2$ : pente $-\frac{1}{1/2}=-2$ ; o.o. de $d_1$ : $2$ : $d_3:y=-2x+2$.
+  \item Constante, o.o. de $d_2$ : $d_4:y=-3$.
+  \item Linéaire ($b=0$), parallèle à $d_3$ : $d_5:y=-2x$.
+  \item Pente de $d_4$ : $0$ ; par $(0\,;6)$ : $d_6:y=6$.
+  \item Pente $-2$ ; zéro $-1$ : $0=-2\cdot(-1)+b\ssi b=-2$ : $d_7:y=-2x-2$.
+\end{enumerate}
+\textbf{b)}\begin{center}
+\tikzsetnextfilename{aff-019}\begin{tikzpicture}[x=0.3cm,y=0.3cm]
+  \grilleb{-10}{10}{-10}{10}
+  \begin{scope}\clip (-10,-10) rectangle (10,10);
+  \draw[blue,thick] (-10,-3)--(10,7); \draw[red,thick] (-10,-8)--(10,2); \draw[green!50!black,thick] (-4,10)--(6,-10);
+  \draw[orange,thick] (-10,-3)--(10,-3); \draw[violet,thick] (-5,10)--(5,-10); \draw[brown,thick] (-10,6)--(10,6);
+  \draw[cyan!70!black,thick] (-6,10)--(4,-10);
+  \end{scope}
+  \foreach \n/\c/\x/\y in {1/blue/9/8.3,2/red/9/0.6,3/green!50!black/4.6/-8.6,4/orange/-9/-4,5/violet/3.6/-8.6,6/brown/-9/6.9,7/cyan!70!black/-6.8/8.6}
+    \node[\c,font=\scriptsize] at (\x,\y) {$d_\n$};
+\end{tikzpicture}
+\end{center}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Placer les points $A(-1\,;6)$ et $B(8\,;3)$ dans un repère orthonormé.
+  \item Dessiner le rectangle $ABCD$, sachant que le point $C$ est sur l'axe des abscisses.
+  \item Donner l'expression algébrique des droites $d_{AB}$, $d_{BC}$, $d_{CD}$ et $d_{DA}$.
+  \item Que constate-t-on au niveau des pentes de ces droites ?
+\end{enumerate}
+
+\begin{rep}
+b) $C(7\,;0)$ et $D(-2\,;3)$\quad c) $d_{AB}:y=-\frac13x+\frac{17}3$ ; $d_{BC}:y=3x-21$ ; $d_{CD}:y=-\frac13x+\frac73$ ;
+$d_{DA}:y=3x+9$\quad d) côtés opposés : pentes égales ; côtés consécutifs : produit des pentes $=-1$
+\end{rep}
+\begin{cor}
+\textbf{a) et b)}\begin{center}
+\tikzsetnextfilename{aff-020}\begin{tikzpicture}[x=0.45cm,y=0.45cm]
+  \grille{-3}{9}{-1}{7}
+  \draw[courbe,thick] (-1,6)--(8,3)--(7,0)--(-2,3)--cycle;
+  \foreach \p/\n/\pos in {{(-1,6)}/A/above,{(8,3)}/B/right,{(7,0)}/C/below right,{(-2,3)}/D/left} \fill \p circle (2pt) node[\pos,font=\scriptsize]{$\n$};
+\end{tikzpicture}
+\end{center}\textbf{c)} $a_{AB}=\frac{3-6}{8-(-1)}=-\frac13$ ; $6=\frac13+b\ssi b=\frac{17}{3}$ :
+$d_{AB}:y=-\frac13x+\frac{17}{3}$.\\
+$d_{BC}\perp d_{AB}$ : pente $3$, par $B$ : $3=24+b\ssi b=-21$ : $d_{BC}:y=3x-21$ ; $C$ est sur l'axe des
+abscisses : $3x-21=0\ssi x=7$, donc $C(7\,;0)$.\\
+$d_{CD}\parallel d_{AB}$ : pente $-\frac13$, par $C$ : $0=-\frac73+b\ssi b=\frac73$ : $d_{CD}:y=-\frac13x+\frac73$.\\
+$d_{DA}\parallel d_{BC}$ : pente $3$, par $A$ : $6=-3+b\ssi b=9$ : $d_{DA}:y=3x+9$.
+$D=d_{CD}\cap d_{DA}$ : $-\frac13x+\frac73=3x+9\ssi x=-2$ : $D(-2\,;3)$.\\
+\textbf{d)} Les côtés opposés ont la même pente (parallèles) et le produit des pentes de deux côtés
+consécutifs vaut $-\frac13\cdot3=-1$ (perpendiculaires).
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Les points $P(1\,;1)$, $Q(3\,;2)$ et $R(0\,;8)$ sont-ils les sommets d'un
+triangle rectangle ?
+
+\begin{rep}
+Oui : $a_{PQ}=\frac12$ et $a_{QR}=-2$, donc $(PQ)\perp(QR)$ ; triangle rectangle en $Q$.
+\end{rep}
+\begin{cor}
+$a_{PQ}=\frac{2-1}{3-1}=\frac12$ ; $a_{QR}=\frac{8-2}{0-3}=-2$ ; $a_{PR}=\frac{8-1}{0-1}=-7$.
+Comme $\frac12\cdot(-2)=-1$, les droites $(PQ)$ et $(QR)$ sont perpendiculaires : le triangle $PQR$ est
+rectangle en $Q$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Établir une équation de la médiatrice du segment $[AB]$, avec $A(-4\,;-3)$ et $B(6\,;1)$.
+
+\begin{rep}
+$d_m:y=-\frac52x+\frac32$
+\end{rep}
+\begin{cor}
+La médiatrice de $[AB]$ est la droite perpendiculaire à $(AB)$ passant par le milieu $M$ de $[AB]$.
+$M=\left(\frac{-4+6}{2}\,;\frac{-3+1}{2}\right)=(1\,;-1)$ ; $a_{AB}=\frac{1-(-3)}{6-(-4)}=\frac25$, donc la pente
+de la médiatrice vaut $-\frac52$. $-1=-\frac52+b\ssi b=\frac32$ : $d_m:y=-\frac52x+\frac32$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Dans un magasin, une cartouche d'encre pour imprimante coûte $15$ euros. Sur un
+site Internet, cette même cartouche coûte $10$ euros, avec des frais de livraison
+fixes de $40$ euros, quel que soit le nombre de cartouches achetées.
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Reproduire et compléter le tableau suivant :
+  \begin{center}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{|l|*{4}{M{1.2cm}|}}\hline
+  Nombre de cartouches achetées & $2$ & $5$ & $11$ & $14$\\ \hline
+  Prix à payer en magasin (en euros) & & & & \\ \hline
+  Prix à payer par Internet (en euros) & & & & \\ \hline
+  \end{tabular}
+  \end{center}
+  \item Le nombre de cartouches achetées est noté $x$.
+  \begin{enumerate}[label=\arabic*),itemsep=0mm]
+    \item On note $P_A$ le prix à payer pour l'achat de $x$ cartouches en magasin.
+    Exprimer $P_A$ en fonction de $x$.
+    \item On note $P_B$ le prix à payer, en comptant la livraison, pour l'achat de
+    $x$ cartouches par Internet. Exprimer $P_B$ en fonction de $x$.
+  \end{enumerate}
+  \item Représenter dans le même repère les deux fonctions définies au point b)
+  pour $x\in[0\,;15]$.
+  \item Si on achète $10$ cartouches d'encre, vaut-il mieux les acheter en
+  magasin ou sur Internet ? Justifier par des calculs.
+  \item \begin{enumerate}[label=\arabic*),itemsep=0mm]
+    \item Déterminer, à l'aide d'une inéquation, à partir de quel nombre de
+    cartouches le prix sur Internet devient inférieur ou égal au prix en magasin.
+    \item Justifier graphiquement le résultat précédent.
+  \end{enumerate}
+\end{enumerate}
+
+\begin{rep}
+a) magasin : $30$, $75$, $165$, $210$ ; Internet : $60$, $90$, $150$, $180$\quad
+b) $P_A(x)=15x$ ; $P_B(x)=10x+40$\quad d) Internet ($140<150$)\quad e) dès $8$ cartouches
+\end{rep}
+\begin{cor}
+\textbf{a)}
+\begin{center}\renewcommand{\arraystretch}{1.3}\begin{tabular}{|l|c|c|c|c|}\hline
+Nombre de cartouches & $2$ & $5$ & $11$ & $14$\\ \hline
+Magasin & $30$ & $75$ & $165$ & $210$\\ \hline
+Internet & $60$ & $90$ & $150$ & $180$\\ \hline\end{tabular}\end{center}
+\textbf{b)} $P_A(x)=15x$ ; $P_B(x)=10x+40$.\quad \textbf{c)}\begin{center}
+\tikzsetnextfilename{aff-021}\begin{tikzpicture}[x=0.5cm,y=0.022cm,font=\tiny]
+  \draw[gray!30,very thin,xstep=1,ystep=20] (0,0) grid (15,240);
+  \draw[-{Stealth[length=2mm]}] (0,0)--(15.6,0) node[below left,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]}] (0,0)--(0,250) node[left,font=\scriptsize]{prix};
+  \foreach \i in {2,4,...,14} \node[below] at (\i,0) {$\i$};
+  \foreach \j in {40,80,...,240} \node[left] at (0,\j) {$\j$};
+  \draw[blue,thick] (0,0)--(15,225) node[above left]{$P_A$};
+  \draw[red,thick] (0,40)--(15,190) node[below right]{$P_B$};
+  \fill (8,120) circle (2pt) node[above left]{$(8\,;120)$};
+  \draw[dashed] (8,0)--(8,120);
+\end{tikzpicture}
+\end{center}\textbf{d)} $P_A(10)=150$ et
+$P_B(10)=140$ : il vaut mieux acheter sur Internet.\\
+\textbf{e)} 1) $P_B(x)\leqslant P_A(x)\ssi10x+40\leqslant15x\ssi40\leqslant5x\ssi x\geqslant8$ : à partir de
+$8$ cartouches.
+2) Les deux droites se coupent au point $(8\,;120)$ ; pour $x\geqslant8$, la droite $P_B$ est sous la droite $P_A$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Un club multisports propose à ses utilisateurs de choisir entre trois formules :
+\begin{itemize}[itemsep=0mm]
+  \item formule A : $1\,500$\,F par séance ;
+  \item formule B : forfait de $28\,000$\,F par an, auquel s'ajoute une
+  participation de $800$\,F par séance ;
+  \item formule C : forfait de $98\,000$\,F par an, quel que soit le nombre de séances.
+\end{itemize}
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Tania décide de suivre une séance par mois pendant toute l'année ; Willy
+  suivra une séance par semaine pendant toute l'année ; Raitua suivra deux séances
+  par semaine pendant toute l'année.
+  \begin{enumerate}[label=\arabic*),itemsep=0mm]
+    \item Recopier et compléter le tableau suivant. On rappelle qu'une année
+    comporte $52$ semaines.
+    \begin{center}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|l|*{3}{M{1.5cm}|}}\hline
+     & Tania & Willy & Raitua\\ \hline
+    Nombre de séances pour l'année & & & \\ \hline
+    Prix à payer avec la formule A & & & \\ \hline
+    Prix à payer avec la formule B & & & \\ \hline
+    Prix à payer avec la formule C & & & \\ \hline
+    \end{tabular}
+    \end{center}
+    \item Quelle est la formule la plus avantageuse pour chacun ?
+  \end{enumerate}
+  \item On appelle $x$ le nombre de séances suivies par une personne. Soient
+  $P_A$, $P_B$ et $P_C$ les prix à payer pour $x$ séances avec les formules A, B
+  et C. Exprimer $P_A$, $P_B$ et $P_C$ en fonction de $x$.
+  \item Représenter dans le même repère les trois fonctions définies au point b)
+  pour $x\in[0\,;110]$.
+  \item Wanda a choisi la formule A et elle a payé $90\,000$\,F. À combien de
+  séances a-t-elle participé ? Justifier votre réponse par un calcul.
+  \item \begin{enumerate}[label=\arabic*),itemsep=0mm]
+    \item Déterminer, à l'aide d'une inéquation, à partir de quel nombre de
+    séances la formule B est plus avantageuse que la formule A.
+    \item Déterminer, à l'aide d'une inéquation, à partir de quel nombre de
+    séances la formule C est plus avantageuse que la formule B.
+  \end{enumerate}
+\end{enumerate}
+
+\begin{rep}
+a) 1) séances : $12$ ; $52$ ; $104$ — A : $18\,000$ ; $78\,000$ ; $156\,000$ — B : $37\,600$ ; $69\,600$ ; $111\,200$ —
+C : $98\,000$ (les trois)\quad 2) Tania : A ; Willy : B ; Raitua : C\quad
+b) $P_A(x)=1500x$ ; $P_B(x)=800x+28\,000$ ; $P_C(x)=98\,000$\quad d) $60$ séances\quad
+e) 1) dès $41$ séances ($x>40$)\quad 2) dès $88$ séances ($x>87{,}5$)
+\end{rep}
+\begin{cor}
+\textbf{a)} 1)
+\begin{center}\renewcommand{\arraystretch}{1.3}\begin{tabular}{|l|c|c|c|}\hline
+ & Tania & Willy & Raitua\\ \hline
+Nombre de séances & $12$ & $52$ & $104$\\ \hline
+Formule A & $18\,000$ & $78\,000$ & $156\,000$\\ \hline
+Formule B & $37\,600$ & $69\,600$ & $111\,200$\\ \hline
+Formule C & $98\,000$ & $98\,000$ & $98\,000$\\ \hline\end{tabular}\end{center}
+2) Tania : formule A ; Willy : formule B ; Raitua : formule C.\\
+\textbf{b)} $P_A(x)=1500x$ ; $P_B(x)=800x+28\,000$ ; $P_C(x)=98\,000$.\quad \textbf{c)}\begin{center}
+\tikzsetnextfilename{aff-022}\begin{tikzpicture}[x=0.12cm,y=0.000028cm,font=\tiny]
+  \draw[gray!30,very thin,xstep=10,ystep=20000] (0,0) grid (110,160000);
+  \draw[-{Stealth[length=2mm]}] (0,0)--(114,0) node[below left,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]}] (0,0)--(0,170000) node[left,font=\scriptsize]{prix [F]};
+  \foreach \i in {20,40,...,100} \node[below] at (\i,0) {$\i$};
+  \foreach \j/\t in {40000/40\,000,80000/80\,000,120000/120\,000,160000/160\,000} \node[left] at (0,\j) {$\t$};
+  \draw[blue,thick] (0,0)--(106.7,160000) node[left]{$P_A$};
+  \draw[red,thick] (0,28000)--(110,116000) node[above left]{$P_B$};
+  \draw[green!50!black,thick] (0,98000)--(110,98000) node[above left]{$P_C$};
+\end{tikzpicture}
+\end{center}\textbf{d)} $1500x=90\,000\ssi x=60$ : Wanda a suivi $60$ séances.\\
+\textbf{e)} 1) $P_B(x)<P_A(x)\ssi800x+28\,000<1500x\ssi28\,000<700x\ssi x>40$ : la formule B est plus avantageuse
+à partir de $41$ séances (à $40$ séances, les deux formules coûtent $60\,000$\,F).\\
+2) $P_C(x)<P_B(x)\ssi98\,000<800x+28\,000\ssi x>87{,}5$ : la formule C est plus avantageuse à partir de $88$ séances.
+\end{cor}
+
+\clearpage
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\section{Solutions aux exercices}
+%==============================================================================
+\input{reponses6}
+
+\ifprof
+\clearpage
+%==============================================================================
+\section{Corrigés détaillés}
+%==============================================================================
+\input{corriges6}
+\fi

@@ -24,6 +24,11 @@
 \IfFileExists{french.ldf}{\usepackage[french]{babel}}%
                          {\usepackage[main=french,provide=*]{babel}}
 \providecommand{\up}[1]{\textsuperscript{#1}}
+% Parties du cours : « Partie 1 », « Partie 2 », ... (au lieu de « Première partie »)
+\ifdefined\frenchsetup\frenchsetup{PartNameFull=false}\fi
+\renewcommand{\thepart}{\arabic{part}}
+\ifdefined\captionsfrench\addto\captionsfrench{\renewcommand{\partname}{Partie}}\fi
+\AtBeginDocument{\renewcommand{\partname}{Partie}}
 \usepackage{numprint}
 \usepackage{graphicx}
 \usepackage{cancel}
@@ -436,7 +441,21 @@
 \setcounter{chapter}{0}
 \tableofcontents
 
+%==============================================================================
+\part{Algèbre}
+%==============================================================================
 \include{calcullitteral}
+\include{equations}
+\include{inequations}
+\include{systemes}
+
+%==============================================================================
+% \part{Fonctions}      % à venir
+%==============================================================================
+
+%==============================================================================
+% \part{Géométrie}      % à venir
+%==============================================================================
 
 \begin{appendix}
 \end{appendix}
