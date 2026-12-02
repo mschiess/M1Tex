@@ -1,0 +1,1680 @@
+%==============================================================================
+%  CHAPITRE 7 — FONCTIONS DE DEGRÉ 2
+%  Recopie du polycopié « 7_Fonctions_quadratiques_1e.pdf » (M.S. adapté de P.S.)
+%  et de son corrigé enseignant. Le polycopié numérotait ses exercices 162 à 195
+%  (doublon avec le chapitre 6) : ils sont renumérotés 166 à 199 (+4).
+%  Exercices marqués * : version MA2 seulement (\ifma).
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\Opensolutionfile{reponses}[reponses7]
+\Opensolutionfile{corriges}[corriges7]
+
+\chapter{Fonctions de degré 2}
+\chaptermark{Fonctions de degré 2}
+\setcounter{exo}{165}
+\providecommand{\sautexo}{\stepcounter{exo}}
+\providecommand{\remp}[1]{\ifprof #1\fi}
+\providecommand{\grille}[4]{%
+  \draw[gray!30,very thin] (#1,#3) grid (#2,#4);
+  \draw[-{Stealth[length=2mm]},thin] ({#1-0.3},0)--({#2+0.5},0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,{#3-0.3})--(0,{#4+0.5}) node[below left=-1pt,font=\scriptsize]{$y$};
+  \foreach \i in {#1,...,#2}{\ifnum\i=0\else\draw (\i,2pt)--(\i,-2pt) node[below,font=\tiny,inner sep=1pt]{$\i$};\fi}
+  \foreach \i in {#3,...,#4}{\ifnum\i=0\else\draw (2pt,\i)--(-2pt,\i) node[left,font=\tiny,inner sep=1pt]{$\i$};\fi}
+  \node[below left,font=\tiny,inner sep=1pt] at (0,0) {$0$};}
+\providecommand{\axes}[4]{%
+  \draw[-{Stealth[length=2mm]},thin] (#1,0)--(#2,0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,#3)--(0,#4) node[below left=-1pt,font=\scriptsize]{$y$};}
+% Variante pour les grands repères : graduations paires seulement
+\providecommand{\grilleb}[4]{%
+  \draw[gray!30,very thin] (#1,#3) grid (#2,#4);
+  \draw[-{Stealth[length=2mm]},thin] ({#1-0.3},0)--({#2+0.5},0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,{#3-0.3})--(0,{#4+0.5}) node[below left=-1pt,font=\scriptsize]{$y$};
+  \foreach \i in {#1,...,#2}{\ifodd\i\else\ifnum\i=0\else\draw (\i,2pt)--(\i,-2pt) node[below,font=\tiny,inner sep=1pt]{$\i$};\fi\fi}
+  \foreach \i in {#3,...,#4}{\ifodd\i\else\ifnum\i=0\else\draw (2pt,\i)--(-2pt,\i) node[left,font=\tiny,inner sep=1pt]{$\i$};\fi\fi}
+  \node[below left,font=\tiny,inner sep=1pt] at (0,0) {$0$};}
+\colorlet{courbe}{blue!70!black}
+\providecommand{\sys}[1]{\left\{\begin{array}{@{}r@{\;}l@{}}#1\end{array}\right.}
+\begin{definition}
+Une \textbf{fonction polynomiale de degré 2} ou \textbf{fonction quadratique}
+est une fonction du type
+\[\begin{array}{rcl}f:\R&\to&\R\\x&\mapsto&ax^2+bx+c\end{array}\]
+où $a\neq0$, $b$ et $c$ sont trois constantes réelles ($a\in\R^*$ et $b,c\in\R$).
+Autrement dit, l'expression fonctionnelle est un polynôme de degré 2. Si
+l'expression de $f$ est donnée par $f(x)=ax^2+bx+c$, on dit qu'elle est donnée
+sous \textbf{forme développée}.
+\end{definition}
+
+\subsubsection*{Motivation}
+Les fonctions du second degré permettent de modéliser une grande variété de
+phénomènes. Par exemple, lorsqu'un corps se meut avec une accélération constante
+(MRUA), sa position est décrite par une fonction du second degré.
+
+Ainsi, si un caillou est lancé verticalement depuis le sol avec une vitesse
+initiale de $15$\,m/s (environ $54$\,km/h), sa hauteur (en mètres) au cours du
+temps $t$ (en secondes) est donnée par
+\[f(t)=-\frac g2t^2+15t\]
+où $g\approx9{,}81$\,m/s$^2$ est l'accélération terrestre. La fonction $f$ est
+une fonction quadratique (de degré 2) avec $a=-\frac g2\approx-4{,}905$, $b=15$
+et $c=0$.
+
+\subsubsection*{Activité 1}
+\begin{enumerate}[label=\arabic*),itemsep=0.5mm]
+  \item Représenter la fonction $f$ définie par $f(x)=x^2$.
+  \item Représenter les fonctions $g_1$ et $g_2$ définies par $g_1(x)=(x-1)^2$ et $g_2(x)=(x+2)^2$.
+  \item Représenter les fonctions $h_1$ et $h_2$ définies par $h_1(x)=x^2-2$ et $h_2(x)=(x-1)^2-2$.
+  \item Comment obtenir la représentation graphique d'une fonction définie par une
+  expression de la forme $x\mapsto(x-h)^2+k$ à partir de celle de $f$ ($h$ et
+  $k$ étant des constantes réelles quelconques) ?\\
+  \remp{\textit{On translate la parabole de $f$ de $h$ unités horizontalement
+  (vers la droite si $h>0$), puis de $k$ unités verticalement (vers le haut si $k>0$).}}
+\end{enumerate}
+\begin{center}
+\ifprof
+\tikzsetnextfilename{quad-001}\begin{tikzpicture}[x=0.55cm,y=0.4cm]
+  \grille{-5}{5}{-2}{9}
+  \begin{scope}\clip (-5,-2) rectangle (5,9);
+  \draw[courbe,thick,domain=-3.1:3.1] plot (\x,{\x*\x});
+  \draw[red,thick,domain=-2.1:4.1] plot (\x,{(\x-1)^2});
+  \draw[green!50!black,thick,domain=-5:1.1] plot (\x,{(\x+2)^2});
+  \end{scope}
+  \node[courbe] at (2.4,8.3) {$f$}; \node[red] at (4.4,8.3) {$g_1$}; \node[green!50!black] at (-4.6,8.3) {$g_2$};
+\end{tikzpicture}\hspace{5mm}
+\tikzsetnextfilename{quad-002}\begin{tikzpicture}[x=0.55cm,y=0.4cm]
+  \grille{-5}{5}{-2}{9}
+  \begin{scope}\clip (-5,-2) rectangle (5,9);
+  \draw[courbe,thick,domain=-3.1:3.1] plot (\x,{\x*\x});
+  \draw[red,thick,domain=-3.4:3.4] plot (\x,{\x*\x-2});
+  \draw[green!50!black,thick,domain=-2.4:4.4] plot (\x,{(\x-1)^2-2});
+  \end{scope}
+  \node[courbe] at (-2.4,8.3) {$f$}; \node[red] at (-3.6,8.3) {$h_1$}; \node[green!50!black] at (4.5,8.3) {$h_2$};
+\end{tikzpicture}
+\else
+\tikzsetnextfilename{quad-003}\begin{tikzpicture}[x=0.55cm,y=0.4cm]
+  \grille{-5}{5}{-2}{9}
+\end{tikzpicture}\hspace{5mm}
+\tikzsetnextfilename{quad-004}\begin{tikzpicture}[x=0.55cm,y=0.4cm]
+  \grille{-5}{5}{-2}{9}
+\end{tikzpicture}
+\fi
+\end{center}
+
+\begin{remarque}
+On peut produire une analyse similaire pour interpréter le graphe de la fonction
+$h_a:x\mapsto ax^2$ à partir de celui de la parabole définie par $f:x\mapsto x^2$ :
+les ordonnées sont multipliées par $a$.
+\end{remarque}
+\begin{center}
+\tikzsetnextfilename{quad-005}\begin{tikzpicture}[x=0.5cm,y=0.36cm,font=\scriptsize]
+  \grille{-5}{5}{-1}{8}
+  \begin{scope}\clip (-5,-1) rectangle (5,8);
+  \draw[courbe,thick,domain=-3:3] plot (\x,{\x*\x});
+  \draw[courbe,dashed,domain=-5:5] plot (\x,{\x*\x/3});
+  \draw[courbe,densely dotted,thick,domain=-1.7:1.7] plot (\x,{3*\x*\x});
+  \end{scope}
+  \node at (-4.2,7.3) {$a=\frac13$}; \node at (-2.2,7.3) {$a=1$}; \node at (0.9,7.3) {$a=3$};
+\end{tikzpicture}\hspace{8mm}
+\tikzsetnextfilename{quad-006}\begin{tikzpicture}[x=0.5cm,y=0.36cm,font=\scriptsize]
+  \grille{-5}{5}{-8}{1}
+  \begin{scope}\clip (-5,-8) rectangle (5,1);
+  \draw[red,thick,domain=-3:3] plot (\x,{-\x*\x});
+  \draw[red,dashed,domain=-5:5] plot (\x,{-\x*\x/3});
+  \draw[red,densely dotted,thick,domain=-1.7:1.7] plot (\x,{-3*\x*\x});
+  \end{scope}
+  \node at (-4.1,-6.3) {$a=-\frac13$}; \node at (-3.4,-7.5) {$a=-1$}; \node at (1.5,-7.5) {$a=-3$};
+\end{tikzpicture}
+\end{center}
+
+%==============================================================================
+\section{Axe de symétrie et sommet d'une parabole}\label{sec:quad-sommet}
+%==============================================================================
+\begin{definition}
+On dit qu'une fonction du second degré est écrite sous \textbf{forme canonique}
+lorsque son expression algébrique est écrite sous la forme
+\[f(x)=a(x-h)^2+k\qquad\text{où } a\in\R^* \text{ et } h,k\in\R.\]
+\end{definition}
+
+\begin{remarques}
+\begin{enumerate}[label=\arabic*.,itemsep=1mm]
+  \item Comme pour la forme développée $f(x)=ax^2+bx+c$, il faut connaître trois
+  nombres $a$, $h$ et $k$ pour déterminer complètement la fonction.
+  \item La courbe de la fonction $x\mapsto a(x-h)^2+k$ s'obtient à partir de la
+  courbe de la fonction $f:x\mapsto x^2$ en effectuant successivement et dans
+  l'ordre les trois transformations suivantes :
+  \begin{itemize}[itemsep=0mm]
+    \item une translation horizontale de $h$ unités ;
+    \item une dilatation verticale de facteur $a$ : la parabole s'allonge
+    (paraît plus « étroite ») si $|a|>1$, elle s'aplatit si $0<|a|<1$, et elle
+    est retournée (de haut en bas) si $a<0$\footnote{Les deux barres verticales
+    désignent la valeur absolue du nombre, c'est-à-dire le nombre sans son signe.
+    Exemple : $|-5|=|+5|=5$.} ;
+    \item une translation verticale de $k$ unités.
+  \end{itemize}
+\end{enumerate}
+\end{remarques}
+
+\subsubsection*{Exemple}
+\begin{minipage}[c]{0.58\linewidth}
+On considère les fonctions $f$ et $g$ définies par $f(x)=x^2$ et $g(x)=(x+3)^2+2$.
+On écrit d'abord $g$ sous forme canonique : $g(x)=\big(x-(-3)\big)^2+2$.
+On obtient la courbe représentative de $g$ à partir de celle de $f$ en
+effectuant les transformations suivantes :
+\begin{enumerate}[label=\arabic*.,itemsep=0mm]
+  \item une translation horizontale de $-3$ unités, c'est-à-dire un déplacement
+  de $3$ unités vers la gauche ;
+  \item une translation verticale de $2$ unités vers le haut.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.38\linewidth}
+\centering
+\tikzsetnextfilename{quad-007}\begin{tikzpicture}[x=0.5cm,y=0.42cm,font=\scriptsize]
+  \grille{-5}{3}{-1}{6}
+  \begin{scope}\clip (-5,-1) rectangle (3,6);
+  \draw[courbe,thick,domain=-2.5:2.5] plot (\x,{\x*\x});
+  \draw[red,thick,domain=-5.1:-0.9] plot (\x,{(\x+3)^2+2});
+  \end{scope}
+  \draw[->,thick] (0,0)--(-2.9,0) node[midway,below]{$-3$};
+  \draw[->,thick] (-3,0)--(-3,1.9) node[midway,left]{$+2$};
+  \fill (-3,2) circle (2pt);
+  \node[courbe] at (2.3,5.5) {$f$}; \node[red] at (-4.6,5.5) {$g$};
+\end{tikzpicture}
+\end{minipage}
+
+%------------------------------------------------------------------------------
+\exercice
+Tracer le graphique de chaque fonction en se basant sur le graphique d'une
+fonction de base.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ccc}
+\tikz[x=0.42cm,y=0.42cm]{\grille{-4}{4}{-4}{4}} &
+\tikz[x=0.42cm,y=0.42cm]{\grille{-4}{4}{-4}{4}} &
+\tikz[x=0.42cm,y=0.42cm]{\grille{-4}{4}{-4}{4}}\\
+$f(x)=x^2$ & $f_1(x)=(x-2)^2+1$ & $f_2(x)=(x+2)^2-3$\\[3mm]
+\tikz[x=0.42cm,y=0.42cm]{\grille{-4}{4}{-4}{4}} &
+\tikz[x=0.42cm,y=0.42cm]{\grille{-4}{4}{-4}{4}} &
+\tikz[x=0.42cm,y=0.42cm]{\grille{-4}{4}{-4}{4}}\\
+$g(x)=\frac12x^2$ & $g_1(x)=-\frac12x^2$ & $g_2(x)=-\frac12\left(x-\frac32\right)^2+3$
+\end{tabular}
+\end{center}
+
+\begin{rep}
+Graphiques (en pointillé : la parabole de base $y=x^2$) :\begin{center}\tikzsetnextfilename{quad-008}\begin{tikzpicture}[x=0.36cm,y=0.36cm,baseline=(current bounding box.north)]\grille{-4}{4}{-4}{4}\begin{scope}\clip (-4,-4) rectangle (4,4);\draw[gray,dashed,domain=-2.1:2.1] plot (\x,{\x*\x});\draw[courbe,thick,domain=-2.1:2.1,samples=40] plot (\x,{\x*\x});\end{scope}\node[font=\small] at (0,-5.2) {$f(x)=x^2$};\end{tikzpicture}\hspace{2mm}\tikzsetnextfilename{quad-009}\begin{tikzpicture}[x=0.36cm,y=0.36cm,baseline=(current bounding box.north)]\grille{-4}{4}{-4}{4}\begin{scope}\clip (-4,-4) rectangle (4,4);\draw[gray,dashed,domain=-2.1:2.1] plot (\x,{\x*\x});\draw[courbe,thick,domain=-0.1:4,samples=40] plot (\x,{(\x-2)^2+1});\end{scope}\node[font=\small] at (0,-5.2) {$f_1$};\end{tikzpicture}\hspace{2mm}\tikzsetnextfilename{quad-010}\begin{tikzpicture}[x=0.36cm,y=0.36cm,baseline=(current bounding box.north)]\grille{-4}{4}{-4}{4}\begin{scope}\clip (-4,-4) rectangle (4,4);\draw[gray,dashed,domain=-2.1:2.1] plot (\x,{\x*\x});\draw[courbe,thick,domain=-4:0.7,samples=40] plot (\x,{(\x+2)^2-3});\end{scope}\node[font=\small] at (0,-5.2) {$f_2$};\end{tikzpicture}\\[2mm]\tikzsetnextfilename{quad-011}\begin{tikzpicture}[x=0.36cm,y=0.36cm,baseline=(current bounding box.north)]\grille{-4}{4}{-4}{4}\begin{scope}\clip (-4,-4) rectangle (4,4);\draw[gray,dashed,domain=-2.1:2.1] plot (\x,{\x*\x});\draw[courbe,thick,domain=-2.9:2.9,samples=40] plot (\x,{0.5*\x*\x});\end{scope}\node[font=\small] at (0,-5.2) {$g$};\end{tikzpicture}\hspace{2mm}\tikzsetnextfilename{quad-012}\begin{tikzpicture}[x=0.36cm,y=0.36cm,baseline=(current bounding box.north)]\grille{-4}{4}{-4}{4}\begin{scope}\clip (-4,-4) rectangle (4,4);\draw[gray,dashed,domain=-2.1:2.1] plot (\x,{\x*\x});\draw[courbe,thick,domain=-2.9:2.9,samples=40] plot (\x,{-0.5*\x*\x});\end{scope}\node[font=\small] at (0,-5.2) {$g_1$};\end{tikzpicture}\hspace{2mm}\tikzsetnextfilename{quad-013}\begin{tikzpicture}[x=0.36cm,y=0.36cm,baseline=(current bounding box.north)]\grille{-4}{4}{-4}{4}\begin{scope}\clip (-4,-4) rectangle (4,4);\draw[gray,dashed,domain=-2.1:2.1] plot (\x,{\x*\x});\draw[courbe,thick,domain=-2.2:4,samples=40] plot (\x,{-0.5*(\x-1.5)^2+3});\end{scope}\node[font=\small] at (0,-5.2) {$g_2$};\end{tikzpicture}\end{center}
+\end{rep}
+\begin{cor}
+On part de la parabole de base $y=x^2$ (en pointillé) :
+\begin{itemize}[itemsep=0mm]
+  \item $f_1$ : translation de $2$ vers la droite et de $1$ vers le haut ;
+  \item $f_2$ : translation de $2$ vers la gauche et de $3$ vers le bas ;
+  \item $g$ : ordonnées multipliées par $\frac12$ (parabole « aplatie ») ; $g_1$ : idem, puis retournée ;
+  \item $g_2$ : comme $g_1$, puis translation de $\frac32$ vers la droite et de $3$ vers le haut.
+\end{itemize}\begin{center}\tikzsetnextfilename{quad-014}\begin{tikzpicture}[x=0.36cm,y=0.36cm,baseline=(current bounding box.north)]\grille{-4}{4}{-4}{4}\begin{scope}\clip (-4,-4) rectangle (4,4);\draw[gray,dashed,domain=-2.1:2.1] plot (\x,{\x*\x});\draw[courbe,thick,domain=-2.1:2.1,samples=40] plot (\x,{\x*\x});\end{scope}\node[font=\small] at (0,-5.2) {$f(x)=x^2$};\end{tikzpicture}\hspace{2mm}\tikzsetnextfilename{quad-015}\begin{tikzpicture}[x=0.36cm,y=0.36cm,baseline=(current bounding box.north)]\grille{-4}{4}{-4}{4}\begin{scope}\clip (-4,-4) rectangle (4,4);\draw[gray,dashed,domain=-2.1:2.1] plot (\x,{\x*\x});\draw[courbe,thick,domain=-0.1:4,samples=40] plot (\x,{(\x-2)^2+1});\end{scope}\node[font=\small] at (0,-5.2) {$f_1$};\end{tikzpicture}\hspace{2mm}\tikzsetnextfilename{quad-016}\begin{tikzpicture}[x=0.36cm,y=0.36cm,baseline=(current bounding box.north)]\grille{-4}{4}{-4}{4}\begin{scope}\clip (-4,-4) rectangle (4,4);\draw[gray,dashed,domain=-2.1:2.1] plot (\x,{\x*\x});\draw[courbe,thick,domain=-4:0.7,samples=40] plot (\x,{(\x+2)^2-3});\end{scope}\node[font=\small] at (0,-5.2) {$f_2$};\end{tikzpicture}\\[2mm]\tikzsetnextfilename{quad-017}\begin{tikzpicture}[x=0.36cm,y=0.36cm,baseline=(current bounding box.north)]\grille{-4}{4}{-4}{4}\begin{scope}\clip (-4,-4) rectangle (4,4);\draw[gray,dashed,domain=-2.1:2.1] plot (\x,{\x*\x});\draw[courbe,thick,domain=-2.9:2.9,samples=40] plot (\x,{0.5*\x*\x});\end{scope}\node[font=\small] at (0,-5.2) {$g$};\end{tikzpicture}\hspace{2mm}\tikzsetnextfilename{quad-018}\begin{tikzpicture}[x=0.36cm,y=0.36cm,baseline=(current bounding box.north)]\grille{-4}{4}{-4}{4}\begin{scope}\clip (-4,-4) rectangle (4,4);\draw[gray,dashed,domain=-2.1:2.1] plot (\x,{\x*\x});\draw[courbe,thick,domain=-2.9:2.9,samples=40] plot (\x,{-0.5*\x*\x});\end{scope}\node[font=\small] at (0,-5.2) {$g_1$};\end{tikzpicture}\hspace{2mm}\tikzsetnextfilename{quad-019}\begin{tikzpicture}[x=0.36cm,y=0.36cm,baseline=(current bounding box.north)]\grille{-4}{4}{-4}{4}\begin{scope}\clip (-4,-4) rectangle (4,4);\draw[gray,dashed,domain=-2.1:2.1] plot (\x,{\x*\x});\draw[courbe,thick,domain=-2.2:4,samples=40] plot (\x,{-0.5*(\x-1.5)^2+3});\end{scope}\node[font=\small] at (0,-5.2) {$g_2$};\end{tikzpicture}\end{center}
+\end{cor}
+
+\begin{propo}{prop:quad-axe}
+Si une fonction du deuxième degré est écrite sous forme canonique
+$f(x)=a(x-h)^2+k$, alors sa courbe représentative possède un axe de symétrie
+vertical d'équation $x=h$.
+\end{propo}
+
+\subsubsection*{Démonstration}
+Pour démontrer que la droite $x=h$ est un axe de symétrie, il suffit de montrer
+que, pour tout nombre $t$, les nombres $h+t$ et $h-t$ ont la même image,
+c'est-à-dire $f(h-t)=f(h+t)$.
+\begin{center}
+\tikzsetnextfilename{quad-020}\begin{tikzpicture}[x=0.8cm,y=0.5cm,font=\small]
+  \axes{-0.5}{7}{-0.5}{5.5}
+  \draw[courbe,thick,domain=0.9:5.1] plot (\x,{(\x-3)^2*1.1+0.6}) node[right]{$f$};
+  \draw[dashed] (3,-0.3)--(3,5.3);
+  \fill (1.5,3.075) circle (2pt) (4.5,3.075) circle (2pt);
+  \draw[dotted] (1.5,0)--(1.5,3.075)--(0,3.075) (4.5,0)--(4.5,3.075);
+  \draw[dotted] (1.5,3.075)--(4.5,3.075);
+  \node[below] at (1.5,0) {$h-t$}; \node[below] at (3,0) {$h$}; \node[below] at (4.5,0) {$h+t$};
+  \node[left] at (0,3.075) {$f(h-t)=f(h+t)$};
+\end{tikzpicture}
+\end{center}
+\begin{itemize}[itemsep=0.5mm]
+  \item $f(h+t)=a\big((h+t)-h\big)^2+k=a\,t^2+k$ ;
+  \item $f(h-t)=a\big((h-t)-h\big)^2+k=a\,(-t)^2+k=a\,t^2+k$.\hfill\textit{C.Q.F.D.}
+\end{itemize}
+
+\begin{definition}
+Le point de la parabole situé sur l'axe de symétrie est appelé le \textbf{sommet}
+de la parabole.
+\end{definition}
+
+\begin{encadreblanc}
+\textbf{Corollaire.} Si une fonction du deuxième degré est écrite sous forme
+canonique $f(x)=a(x-h)^2+k$, alors les coordonnées de son sommet sont $S(h\,;k)$.
+\end{encadreblanc}
+
+\subsubsection*{Remarque}
+Le signe du paramètre $a$ mène à deux situations :
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{7cm}|p{7cm}|}\hline
+Si \fbox{$a>0$}, la fonction de degré 2 est d'abord décroissante, puis croissante ;
+l'axe de symétrie sépare les deux parties. &
+Si \fbox{$a<0$}, la fonction de degré 2 est d'abord croissante, puis décroissante ;
+l'axe de symétrie sépare les deux parties.\\
+\centering\tikz[x=0.5cm,y=0.5cm]{\draw[courbe,thick,domain=-1.6:1.6] plot (\x,{\x*\x}); \draw[dashed] (0,-0.3)--(0,2.8); \fill (0,0) circle (2pt) node[below right]{$S$}; \node[courbe] at (1.9,2.4) {$f$};} &
+\centering\tikz[x=0.5cm,y=0.5cm]{\draw[courbe,thick,domain=-1.6:1.6] plot (\x,{-\x*\x}); \draw[dashed] (0,0.3)--(0,-2.8); \fill (0,0) circle (2pt) node[above right]{$S$}; \node[courbe] at (1.9,-2.4) {$f$};}\tabularnewline
+\begin{itemize}[itemsep=0mm,leftmargin=5mm]
+  \item On dit que la parabole est \textbf{convexe}.
+  \item Le sommet est un \textbf{minimum} de la fonction.
+\end{itemize} &
+\begin{itemize}[itemsep=0mm,leftmargin=5mm]
+  \item On dit que la parabole est \textbf{concave}.
+  \item Le sommet est un \textbf{maximum} de la fonction.
+\end{itemize}\\ \hline
+\end{tabular}
+\end{center}
+
+%------------------------------------------------------------------------------
+\exercice
+Pour chacune des $6$ fonctions définies à l'exercice précédent, donner les
+coordonnées de leur sommet, sa nature (minimum/maximum) ainsi que l'équation de
+l'axe de symétrie vertical.
+
+\begin{rep}
+$f$ : $S(0\,;0)$, minimum, axe $x=0$ ;\quad $f_1$ : $S(2\,;1)$, minimum, axe $x=2$ ;\quad
+$f_2$ : $S(-2\,;-3)$, minimum, axe $x=-2$ ;\quad $g$ : $S(0\,;0)$, minimum, axe $x=0$ ;\quad
+$g_1$ : $S(0\,;0)$, maximum, axe $x=0$ ;\quad $g_2$ : $S\left(\frac32\,;3\right)$, maximum, axe $x=\frac32$
+\end{rep}
+\begin{cor}
+On lit le sommet sur la forme canonique $a(x-h)^2+k$ : $S(h\,;k)$, axe $x=h$ ; c'est un minimum si $a>0$ et un
+maximum si $a<0$.
+\begin{itemize}[itemsep=0mm]
+  \item $f(x)=x^2$ : $S(0\,;0)$, minimum, axe $x=0$.
+  \item $f_1(x)=(x-2)^2+1$ : $S(2\,;1)$, minimum, axe $x=2$.
+  \item $f_2(x)=(x-(-2))^2-3$ : $S(-2\,;-3)$, minimum, axe $x=-2$.
+  \item $g(x)=\frac12x^2$ : $S(0\,;0)$, minimum, axe $x=0$.
+  \item $g_1(x)=-\frac12x^2$ : $S(0\,;0)$, maximum ($a<0$), axe $x=0$.
+  \item $g_2(x)=-\frac12\left(x-\frac32\right)^2+3$ : $S\left(\frac32\,;3\right)$, maximum ($a<0$), axe $x=\frac32$.
+\end{itemize}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Sur chacun des graphiques, la fonction $f:x\mapsto x^2$ est représentée en
+pointillé. Pour chaque graphique, donner l'expression de la fonction représentée
+en trait continu (sous forme canonique et développée), ainsi que l'équation de son
+axe de symétrie, les coordonnées de son sommet et sa nature (minimum ou maximum).
+\begin{center}
+\tikzsetnextfilename{quad-021}\begin{tikzpicture}[x=0.38cm,y=0.38cm]
+  \foreach \cx/\cy/\l in {0/0/a,10.5/0/b,21/0/c,0/-10.5/d,10.5/-10.5/e,21/-10.5/f}{
+    \begin{scope}[shift={(\cx,\cy)}]
+      \grille{-4}{4}{-4}{4}
+      \begin{scope}\clip (-4,-4) rectangle (4,4);
+      \draw[gray,dashed,thick,domain=-2.1:2.1] plot (\x,{\x*\x});\end{scope}
+      \node[font=\small\bfseries] at (0,-5.4) {\l)};
+    \end{scope}}
+  \begin{scope}[courbe,thick]
+    \clip (-4,-4) rectangle (25,4.2);
+    \draw[domain=-4:0.7] plot (\x,{(\x+2)^2-3});
+    \draw[shift={(10.5,0)},domain=-0.2:4] plot (\x,{-(\x-2)^2-1});
+    \draw[shift={(21,0)},domain=-4:4] plot (\x,{0.5*\x*\x-4});
+  \end{scope}
+  \begin{scope}[courbe,thick]
+    \clip (-4,-14.5) rectangle (25,-6.3);
+    \draw[shift={(0,-10.5)},domain=-1.6:1.6] plot (\x,{-2*\x*\x+3});
+    \draw[shift={(10.5,-10.5)},domain=-4:1.75] plot (\x,{-0.5*(\x+2)^2+3});
+    \draw[shift={(21,-10.5)},domain=0.5:4] plot (\x,{-(\x-3)^2+2});
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{rep}
+\begin{center}\renewcommand{\arraystretch}{1.35}\small
+\begin{tabular}{|c|l|l|c|c|}\hline
+ & Forme canonique & Forme développée & Sommet & Axe\\ \hline
+a) & $(x+2)^2-3$ & $x^2+4x+1$ & $S(-2\,;-3)$, min. & $x=-2$\\ \hline
+b) & $-(x-2)^2-1$ & $-x^2+4x-5$ & $S(2\,;-1)$, max. & $x=2$\\ \hline
+c) & $\frac12x^2-4$ & $\frac12x^2-4$ & $S(0\,;-4)$, min. & $x=0$\\ \hline
+d) & $-2x^2+3$ & $-2x^2+3$ & $S(0\,;3)$, max. & $x=0$\\ \hline
+e) & $-\frac12(x+2)^2+3$ & $-\frac12x^2-2x+1$ & $S(-2\,;3)$, max. & $x=-2$\\ \hline
+f) & $-(x-3)^2+2$ & $-x^2+6x-7$ & $S(3\,;2)$, max. & $x=3$\\ \hline
+\end{tabular}\end{center}
+\end{rep}
+\begin{cor}
+On lit le sommet $S(h\,;k)$, puis on détermine $a$ en comparant avec $x^2$ : à $1$ unité du sommet, la courbe
+monte (ou descend) de $|a|$ unités. Par exemple en c), de $(0\,;-4)$ à $(2\,;-2)$ on monte de $2=a\cdot2^2$, donc $a=\frac12$.\begin{center}\renewcommand{\arraystretch}{1.35}\small
+\begin{tabular}{|c|l|l|c|c|}\hline
+ & Forme canonique & Forme développée & Sommet & Axe\\ \hline
+a) & $(x+2)^2-3$ & $x^2+4x+1$ & $S(-2\,;-3)$, min. & $x=-2$\\ \hline
+b) & $-(x-2)^2-1$ & $-x^2+4x-5$ & $S(2\,;-1)$, max. & $x=2$\\ \hline
+c) & $\frac12x^2-4$ & $\frac12x^2-4$ & $S(0\,;-4)$, min. & $x=0$\\ \hline
+d) & $-2x^2+3$ & $-2x^2+3$ & $S(0\,;3)$, max. & $x=0$\\ \hline
+e) & $-\frac12(x+2)^2+3$ & $-\frac12x^2-2x+1$ & $S(-2\,;3)$, max. & $x=-2$\\ \hline
+f) & $-(x-3)^2+2$ & $-x^2+6x-7$ & $S(3\,;2)$, max. & $x=3$\\ \hline
+\end{tabular}\end{center}
+\end{cor}
+\par\vspace{0pt plus 12\baselineskip}\penalty-300\vspace{0pt plus -12\baselineskip}
+\noindent\textbf{Question :} c'est très bien, mais comment analyser une fonction de
+degré 2 écrite sous forme développée $f(x)=ax^2+bx+c$ ?
+
+\begin{theo}{thm:quad-canonique}
+Toute fonction quadratique $f:x\mapsto ax^2+bx+c$ (où $a\in\R^*$ et $b,c\in\R$)
+peut s'écrire sous forme canonique
+\[f(x)=a(x-h)^2+k\qquad\text{avec}\qquad h=-\frac{b}{2a}\quad\text{et}\quad
+k=f\left(-\frac b{2a}\right)=-\frac{b^2-4ac}{4a}=-\frac{\Delta}{4a}.\]
+\end{theo}
+
+\subsubsection*{Démonstration}
+Lorsque nous avons démontré la formule de Viète (théorème~\ref{thm:viete},
+chapitre~2), nous avons vu qu'il était possible de réécrire le polynôme
+$ax^2+bx+c$ comme suit :
+\[\begin{aligned}
+f(x)=ax^2+bx+c&=a\left[\left(x+\frac{b}{2a}\right)^2-\frac{b^2-4ac}{4a^2}\right]
+=a\left(x+\frac{b}{2a}\right)^2-\frac{b^2-4ac}{4a}\\
+&=a\left(x-\left(-\frac{b}{2a}\right)\right)^2+\left(-\frac{b^2-4ac}{4a}\right).
+\end{aligned}\]
+\hfill\textit{C.Q.F.D.}
+
+\subsubsection*{Remarque}
+Le paramètre $a$ est le même lorsque la fonction est écrite sous forme canonique
+et sous forme développée : toute l'analyse de la convexité/concavité et de
+l'existence d'un minimum/maximum en fonction du signe de $a$ reste valable.
+
+\begin{encadreblanc}
+\textbf{Corollaire.} Les coordonnées du sommet de la parabole décrite par la
+fonction $f:x\mapsto ax^2+bx+c$ sont
+\[S\left(-\frac b{2a}\,;f\left(-\frac b{2a}\right)\right)=S\left(-\frac b{2a}\,;-\frac{b^2-4ac}{4a}\right).\]
+De plus :
+\begin{itemize}[itemsep=0.5mm]
+  \item si $a<0$, alors $f$ admet un \textbf{maximum} en $x=-\frac b{2a}$, et
+  $f\left(-\frac b{2a}\right)=-\frac{\Delta}{4a}$ est la valeur maximale de $f$ ;
+  \item si $a>0$, alors $f$ admet un \textbf{minimum} en $x=-\frac b{2a}$, et
+  $f\left(-\frac b{2a}\right)=-\frac{\Delta}{4a}$ est la valeur minimale de $f$.
+\end{itemize}
+La parabole possède un axe de symétrie vertical d'équation $x=-\frac b{2a}$.
+\end{encadreblanc}
+
+\subsubsection*{Exemple}
+Déterminer les coordonnées du sommet $S$ de la parabole définie par la fonction
+$f:x\mapsto3x^2-2x-5$ et déterminer si $f$ possède un maximum ou un minimum.
+
+\remp{$h=-\frac{b}{2a}=-\frac{-2}{6}=\frac13$ ; $k=f\left(\frac13\right)=\frac13-\frac23-5=-\frac{16}{3}$.
+Donc $S\left(\frac13\,;-\frac{16}3\right)$ ; comme $a=3>0$, la parabole est convexe et $S$ est un \textbf{minimum}.}\ifprof\else\vspace{2.5cm}\fi
+
+%------------------------------------------------------------------------------
+\exercice
+Pour chacune des fonctions quadratiques $f:\R\to\R$ définies ci-dessous,
+déterminer les coordonnées de leur sommet $S$ et sa nature (minimum ou maximum).
+\[\textbf{a)}\ f(x)=x^2-4x+7\qquad\textbf{b)}\ f(x)=2x^2-9x+5\qquad
+\textbf{c)}\ f(x)=-3x^2+8x-6\qquad\textbf{d)}\ f(x)=-x^2+4x\]
+
+\begin{rep}
+a) $S(2\,;3)$, minimum\quad b) $S\left(\frac94\,;-\frac{41}8\right)$, minimum\quad
+c) $S\left(\frac43\,;-\frac23\right)$, maximum\quad d) $S(2\,;4)$, maximum
+\end{rep}
+\begin{cor}
+On utilise $S\left(-\frac b{2a}\,;f\left(-\frac b{2a}\right)\right)$ ; minimum si $a>0$, maximum si $a<0$.
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item $h=\frac42=2$ ; $f(2)=4-8+7=3$ : $S(2\,;3)$, minimum.
+  \item $h=\frac94$ ; $f\left(\frac94\right)=\frac{81}{8}-\frac{81}{4}+5=-\frac{41}{8}$ : $S\left(\frac94\,;-\frac{41}{8}\right)$, minimum.
+  \item $h=\frac{-8}{-6}=\frac43$ ; $f\left(\frac43\right)=-\frac{16}{3}+\frac{32}{3}-6=-\frac23$ : $S\left(\frac43\,;-\frac23\right)$, maximum.
+  \item $h=\frac{-4}{-2}=2$ ; $f(2)=-4+8=4$ : $S(2\,;4)$, maximum.
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Exprimer $f(x)$ sous la forme canonique $f(x)=a(x-h)^2+k$, en déduire les
+coordonnées du sommet des paraboles et déterminer si la fonction est convexe ou concave.
+\[\textbf{a)}\ f(x)=x^2-6x+11\qquad\textbf{b)}\ f(x)=-x^2-4x-8\qquad
+\textbf{c)}\ f(x)=2x^2-x+\frac{9}{16}\qquad\textbf{d)}\ f(x)=-\frac12x^2+\frac12x+7\]
+
+\begin{rep}
+a) $(x-3)^2+2$, $S(3\,;2)$, convexe\quad b) $-(x+2)^2-4$, $S(-2\,;-4)$, concave\quad
+c) $2\left(x-\frac14\right)^2+\frac7{16}$, $S\left(\frac14\,;\frac7{16}\right)$, convexe\quad
+d) $-\frac12\left(x-\frac12\right)^2+\frac{57}8$, $S\left(\frac12\,;\frac{57}8\right)$, concave
+\end{rep}
+\begin{cor}
+On complète le carré (ou on utilise $h=-\frac b{2a}$ et $k=f(h)$).
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item $x^2-6x+11=(x-3)^2-9+11=(x-3)^2+2$ ; $S(3\,;2)$ ; convexe ($a=1>0$).
+  \item $-x^2-4x-8=-(x^2+4x)-8=-\big((x+2)^2-4\big)-8=-(x+2)^2-4$ ; $S(-2\,;-4)$ ; concave.
+  \item $2x^2-x+\frac9{16}=2\left(x^2-\frac12x\right)+\frac9{16}=2\left(x-\frac14\right)^2-\frac18+\frac9{16}=
+  2\left(x-\frac14\right)^2+\frac7{16}$ ; $S\left(\frac14\,;\frac7{16}\right)$ ; convexe.
+  \item $-\frac12x^2+\frac12x+7=-\frac12(x^2-x)+7=-\frac12\left(x-\frac12\right)^2+\frac18+7=
+  -\frac12\left(x-\frac12\right)^2+\frac{57}{8}$ ; $S\left(\frac12\,;\frac{57}8\right)$ ; concave.
+\end{enumerate}
+\end{cor}
+
+%==============================================================================
+\section{Calcul des zéros et forme factorisée}\label{sec:quad-zeros}
+%==============================================================================
+\begin{encadreblanc}
+\textbf{Rappel}
+\begin{itemize}[itemsep=0mm]
+  \item Pour calculer les zéros d'une fonction $f$, il faut résoudre l'équation $f(x)=0$.
+  \item On peut toujours trouver les zéros d'une fonction de degré 2 en appliquant
+  la formule de Viète : $x_{1,2}=\dfrac{-b\pm\sqrt{\Delta}}{2a}$ si $\Delta=b^2-4ac\geqslant0$.
+\end{itemize}
+\end{encadreblanc}
+$\to$ C'est en fonction du discriminant $\Delta=b^2-4ac$ de l'équation $f(x)=0$
+que nous pouvons déterminer si une fonction de degré 2 possède des zéros.
+Graphiquement, les situations qui peuvent se présenter sont les suivantes :
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|M{1.8cm}|M{3.6cm}|M{3.6cm}|M{3.6cm}|}\hline
+ & $\Delta>0$ & $\Delta=0$ & $\Delta<0$\\ \hline
+$a>0$\par convexe &
+\tikz[x=0.4cm,y=0.3cm]{\draw[->] (-2.8,0)--(2.8,0); \draw[->] (-1,-2.4)--(-1,2.8); \draw[courbe,thick,domain=-2:2] plot (\x,{\x*\x-1.5}); \fill (0,-1.5) circle (2pt) node[below right]{$S$};} &
+\tikz[x=0.4cm,y=0.3cm]{\draw[->] (-2.8,0)--(2.8,0); \draw[->] (-1,-1)--(-1,4.2); \draw[courbe,thick,domain=-1.9:1.9] plot (\x,{\x*\x}); \fill (0,0) circle (2pt) node[below right]{$S$};} &
+\tikz[x=0.4cm,y=0.3cm]{\draw[->] (-2.8,0)--(2.8,0); \draw[->] (-1,-1)--(-1,5.2); \draw[courbe,thick,domain=-1.8:1.8] plot (\x,{\x*\x+1.2}); \fill (0,1.2) circle (2pt) node[below right]{$S$};}\\ \hline
+$a<0$\par concave &
+\tikz[x=0.4cm,y=0.3cm]{\draw[->] (-2.8,0)--(2.8,0); \draw[->] (-1,-2.8)--(-1,2.4); \draw[courbe,thick,domain=-2:2] plot (\x,{-\x*\x+1.5}); \fill (0,1.5) circle (2pt) node[above right]{$S$};} &
+\tikz[x=0.4cm,y=0.3cm]{\draw[->] (-2.8,0)--(2.8,0); \draw[->] (-1,-4.2)--(-1,1.2); \draw[courbe,thick,domain=-1.9:1.9] plot (\x,{-\x*\x}); \fill (0,0) circle (2pt) node[above right]{$S$};} &
+\tikz[x=0.4cm,y=0.3cm]{\draw[->] (-2.8,0)--(2.8,0); \draw[->] (-1,-5.2)--(-1,1); \draw[courbe,thick,domain=-1.8:1.8] plot (\x,{-\x*\x-1.2}); \fill (0,-1.2) circle (2pt) node[above right]{$S$};}\\ \hline
+\end{tabular}
+\end{center}
+
+%------------------------------------------------------------------------------
+\exercice\quad\textit{(exercice tiré du cours de J.-F. Musy)}
+
+Indiquer \emph{rapidement} de quel type (a, b, \ldots, g) sera le graphe de chacune
+des fonctions suivantes :
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{llll}
+\ldots : $y=x^2-x-2$ & \ldots : $y=-3x^2+x+1$ & \ldots : $y=1-x$ & \ldots : $y=x-3-2x^2$\\
+\ldots : $y=-1-x^2$ & \ldots : $y=x^2+3x+3$ & \ldots : $y=1-2x^2$ & \ldots : $y=4x-2$\\
+\ldots : $y=3x-2x^2$ & \ldots : $y=2x^2-4x+2$ & \ldots : $y=2x^2+3x-2$ & \ldots : $y=-3x^2-2x-1$\\
+\ldots : $y=1+2x+x^2$ & \ldots : $y=4x-2x^2$ & \ldots : $y=x^2+4x+1$ & \ldots : $y=-x^2$
+\end{tabular}
+
+\tikzsetnextfilename{quad-022}\begin{tikzpicture}[x=0.35cm,y=0.3cm,font=\small]
+  \foreach \k/\l in {0/a,1/b,2/c,3/d,4/e,5/f}{\node at (\k*6-2.4,3.2) {\l};}
+  % a : convexe, pas de zéro
+  \draw[thick,domain=-1.7:1.7] plot (\x,{\x*\x+0.2}); \draw (-2.4,-1.3)--(2.4,-1.3) node[right,font=\scriptsize]{$x$};
+  % b : convexe, un zéro
+  \begin{scope}[shift={(6,0)}]\draw[thick,domain=-1.7:1.7] plot (\x,{\x*\x}); \draw (-2.4,0)--(2.4,0) node[right,font=\scriptsize]{$x$}; \fill (0,0) circle (2.5pt);\end{scope}
+  % c : convexe, deux zéros
+  \begin{scope}[shift={(12,0)}]\draw[thick,domain=-1.7:1.7] plot (\x,{\x*\x-1.2}); \draw (-2.4,0)--(2.4,0) node[right,font=\scriptsize]{$x$}; \fill (-1.095,0) circle (2.5pt) (1.095,0) circle (2.5pt);\end{scope}
+  % d : concave, pas de zéro
+  \begin{scope}[shift={(18,0)}]\draw[thick,domain=-1.7:1.7] plot (\x,{-\x*\x+1.5}); \draw (-2.4,2.8)--(2.4,2.8) node[right,font=\scriptsize]{$x$};\end{scope}
+  % e : concave, un zéro
+  \begin{scope}[shift={(24,0)}]\draw[thick,domain=-1.7:1.7] plot (\x,{-\x*\x+2}); \draw (-2.4,2)--(2.4,2) node[right,font=\scriptsize]{$x$}; \fill (0,2) circle (2.5pt);\end{scope}
+  % f : concave, deux zéros
+  \begin{scope}[shift={(30,0)}]\draw[thick,domain=-1.7:1.7] plot (\x,{-\x*\x+2}); \draw (-2.4,0.8)--(2.4,0.8) node[right,font=\scriptsize]{$x$}; \fill (-1.095,0.8) circle (2.5pt) (1.095,0.8) circle (2.5pt);\end{scope}
+  \node[align=left,font=\small] at (36.5,1.5) {g : autre\\graphique};
+\end{tikzpicture}
+\end{center}
+
+\begin{rep}
+\begin{center}\renewcommand{\arraystretch}{1.3}\small
+\begin{tabular}{llll}
+\textbf{c} : $x^2-x-2$ & \textbf{f} : $-3x^2+x+1$ & \textbf{g} : $1-x$ & \textbf{d} : $x-3-2x^2$\\
+\textbf{d} : $-1-x^2$ & \textbf{a} : $x^2+3x+3$ & \textbf{f} : $1-2x^2$ & \textbf{g} : $4x-2$\\
+\textbf{f} : $3x-2x^2$ & \textbf{b} : $2x^2-4x+2$ & \textbf{c} : $2x^2+3x-2$ & \textbf{d} : $-3x^2-2x-1$\\
+\textbf{b} : $1+2x+x^2$ & \textbf{f} : $4x-2x^2$ & \textbf{c} : $x^2+4x+1$ & \textbf{e} : $-x^2$
+\end{tabular}\end{center}
+\end{rep}
+\begin{cor}
+Le signe de $a$ donne la forme (convexe : a, b, c ; concave : d, e, f) et le signe de $\Delta=b^2-4ac$ le
+nombre de zéros ($\Delta<0$ : a ou d ; $\Delta=0$ : b ou e ; $\Delta>0$ : c ou f). Les fonctions de degré 1
+sont du type g. Par exemple, $y=x-3-2x^2$ : $a=-2<0$ et $\Delta=1-24=-23<0$, type d.\begin{center}\renewcommand{\arraystretch}{1.3}\small
+\begin{tabular}{llll}
+\textbf{c} : $x^2-x-2$ & \textbf{f} : $-3x^2+x+1$ & \textbf{g} : $1-x$ & \textbf{d} : $x-3-2x^2$\\
+\textbf{d} : $-1-x^2$ & \textbf{a} : $x^2+3x+3$ & \textbf{f} : $1-2x^2$ & \textbf{g} : $4x-2$\\
+\textbf{f} : $3x-2x^2$ & \textbf{b} : $2x^2-4x+2$ & \textbf{c} : $2x^2+3x-2$ & \textbf{d} : $-3x^2-2x-1$\\
+\textbf{b} : $1+2x+x^2$ & \textbf{f} : $4x-2x^2$ & \textbf{c} : $x^2+4x+1$ & \textbf{e} : $-x^2$
+\end{tabular}\end{center}
+\end{cor}
+
+\begin{definition}
+Soit $f$ une fonction de degré 2 qui possède deux zéros $x_1$ et $x_2$ (pas
+nécessairement distincts) ; on dit que $f(x)$ est écrite sous \textbf{forme
+factorisée} si
+\[f(x)=a(x-x_1)(x-x_2).\]
+\end{definition}
+
+%==============================================================================
+\section{Étude et représentation graphique d'une fonction de degré 2}\label{sec:quad-etude}
+%==============================================================================
+\begin{minipage}[t]{0.6\linewidth}
+On parle d'\textbf{étude de fonction} lorsque l'on cherche à déterminer toutes les
+caractéristiques propres d'une fonction d'un certain type, souvent dans le but de
+la représenter graphiquement. Pour les fonctions de degré 2, cela revient à
+déterminer :
+\begin{enumerate}[label=\arabic*.,itemsep=0mm]
+  \item l'ordonnée à l'origine ;
+  \item l'ensemble des zéros ;
+  \item l'axe de symétrie ;
+  \item les coordonnées du sommet et sa nature (minimum si convexe, maximum si concave) ;
+  \item éventuellement un tableau de valeurs pour représenter la fonction.
+\end{enumerate}
+Selon la forme d'écriture de l'expression de la fonction (développée, canonique
+ou factorisée), notre tâche sera plus ou moins facile. Ceci est résumé dans le
+tableau ci-dessous.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{quad-023}\begin{tikzpicture}[x=0.6cm,y=0.5cm,font=\tiny]
+  \axes{-1.5}{5.6}{-1}{5.2}
+  \draw[cyan!70!blue,thick,domain=-0.8:4.8] plot (\x,{-0.5*(\x-2)^2+4});
+  \draw[orange,dashed] (2,-0.5)--(2,4.8) node[above]{axe de symétrie};
+  \fill (2,4) circle (2pt) node[above right]{$S(h\,;k)$};
+  \fill (0,2) circle (2pt) node[left]{$(0\,;c)$};
+  \fill (-0.828,0) circle (2pt) node[below]{$(x_1\,;0)$};
+  \fill (4.828,0) circle (2pt) node[below]{$(x_2\,;0)$};
+\end{tikzpicture}
+\end{minipage}
+\begin{center}
+\renewcommand{\arraystretch}{1.6}\small
+\begin{tabular}{|l|c|c|c|}\hline
+\textbf{Point d'intérêt} & \textbf{Forme développée} & \textbf{Forme canonique} & \textbf{Forme factorisée}\\
+ & $f(x)=ax^2+bx+c$ & $f(x)=a(x-h)^2+k$ & $f(x)=a(x-x_1)(x-x_2)$\\ \hline
+Ordonnée à l'origine & \textbf{immédiat :} $f(0)=c$ & calculer $f(0)$ & calculer $f(0)$\\ \hline
+Zéros & résoudre $f(x)=0$ & résoudre $f(x)=0$ & \textbf{immédiat :} $Z_f=\{x_1\,;x_2\}$\\ \hline
+Axe de symétrie & $x=-\frac b{2a}$ & \textbf{immédiat :} $x=h$ & $x=\frac{x_1+x_2}{2}$\\ \hline
+Sommet & $S\left(-\frac b{2a}\,;f\left(-\frac b{2a}\right)\right)$ & \textbf{immédiat :} $S(h\,;k)$ &
+$S\left(\frac{x_1+x_2}{2}\,;f\left(\frac{x_1+x_2}{2}\right)\right)$\\ \hline
+\end{tabular}
+\end{center}
+
+\subsubsection*{Exemples}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{4.6cm}|p{4.6cm}|p{4.6cm}|}\hline
+$f(x)=2x^2+4x-5$ & $g(x)=3(x+4)^2+2$ & $h(x)=-1{,}5(x-3)(x+1)$\\ \hline
+\small\remp{o.o. : $f(0)=-5$\newline
+zéros : $\Delta=16+40=56$, $x_{1,2}=\frac{-4\pm\sqrt{56}}{4}=-1\pm\frac{\sqrt{14}}{2}$\newline
+axe : $x=-\frac{4}{4}=-1$\newline
+sommet : $S(-1\,;-7)$, minimum ($a>0$)}\ifprof\else\vspace{4cm}\fi &
+\small\remp{o.o. : $g(0)=3\cdot16+2=50$\newline
+zéros : $3(x+4)^2+2=0$ impossible, $Z_g=\varnothing$\newline
+axe : $x=-4$\newline
+sommet : $S(-4\,;2)$, minimum ($a>0$)} &
+\small\remp{o.o. : $h(0)=-1{,}5\cdot(-3)\cdot1=4{,}5$\newline
+zéros : $Z_h=\{-1\,;3\}$\newline
+axe : $x=\frac{-1+3}{2}=1$\newline
+sommet : $S(1\,;h(1))=S(1\,;6)$, maximum ($a<0$)}\\ \hline
+\end{tabular}
+\end{center}
+\begin{center}
+\ifprof
+\tikzsetnextfilename{quad-024}\begin{tikzpicture}[x=0.5cm,y=0.22cm]
+  \grilleb{-8}{6}{-8}{14}
+  \begin{scope}\clip (-8,-8) rectangle (6,14);
+  \draw[courbe,thick,domain=-4.5:2.5] plot (\x,{2*\x*\x+4*\x-5});
+  \draw[red,thick,domain=-6.2:-1.8] plot (\x,{3*(\x+4)^2+2});
+  \draw[green!50!black,thick,domain=-2:4.5] plot (\x,{-1.5*(\x-3)*(\x+1)});
+  \end{scope}
+  \node[courbe] at (2.8,12.5) {$f$}; \node[red] at (-6.5,12.5) {$g$}; \node[green!50!black] at (4.6,-5) {$h$};
+\end{tikzpicture}
+\else
+\tikzsetnextfilename{quad-025}\begin{tikzpicture}[x=0.5cm,y=0.22cm]
+  \grilleb{-8}{6}{-8}{14}
+\end{tikzpicture}
+\fi
+\end{center}
+%------------------------------------------------------------------------------
+\exercice
+Considérons les fonctions de degré 2 définies par :
+\[f(x)=\frac12x^2-x-4\qquad g(x)=-(x+2)(x-4)\qquad h(x)=\frac34(x-1)^2-\frac{27}{4}\]
+Déterminer pour chacune de ces fonctions :
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item le(s) zéro(s) ;
+  \item l'ordonnée à l'origine ;
+  \item l'axe de symétrie de la parabole ;
+  \item les coordonnées du sommet $S$ de la parabole ;
+  \item le signe du coefficient $a$ et si la parabole est concave ou convexe ;
+  \item le graphique de la fonction, l'axe de symétrie et le sommet $S$ ; les trois
+  fonctions seront dessinées dans le même repère orthonormé.\\
+  \textit{Indications : on utilise les résultats obtenus aux points a) à e) pour
+  tracer les graphiques ; on prend une feuille A4 et on choisit l'échelle selon
+  les zéros et le sommet.}
+  \item Calculer $g(8)$ et $g^{-1}(\{-3\})$.
+\end{enumerate}
+
+\begin{rep}
+\begin{center}\renewcommand{\arraystretch}{1.4}\small
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Fonction & Zéros & O.o. & Axe & Sommet & Forme\\ \hline
+$f(x)=\frac12x^2-x-4$ & $\{-2\,;4\}$ & $-4$ & $x=1$ & $S\left(1\,;-\frac92\right)$ & convexe\\ \hline
+$g(x)=-x^2+2x+8$ & $\{-2\,;4\}$ & $8$ & $x=1$ & $S(1\,;9)$ & concave\\ \hline
+$h(x)=\frac34x^2-\frac32x-6$ & $\{-2\,;4\}$ & $-6$ & $x=1$ & $S\left(1\,;-\frac{27}4\right)$ & convexe\\ \hline
+\end{tabular}\end{center}g) $g(8)=-40$ ; $g^{-1}(\{-3\})=\left\{1-2\sqrt3\,;1+2\sqrt3\right\}$
+\end{rep}
+\begin{cor}
+\textbf{Pour $f$ :} $\Delta=1+8=9$, $x_{1,2}=\frac{1\pm3}{1}$ : $Z_f=\{-2\,;4\}$ ; $f(0)=-4$ ; axe
+$x=-\frac{b}{2a}=1$ ; $f(1)=-\frac92$ ; $a=\frac12>0$ : convexe.\\
+\textbf{Pour $g$ :} forme factorisée, donc $Z_g=\{-2\,;4\}$ ; $g(0)=-(2)(-4)=8$ ; axe $x=\frac{-2+4}{2}=1$ ;
+$g(1)=-(3)(-3)=9$ ; $a=-1<0$ : concave.\\
+\textbf{Pour $h$ :} forme canonique, donc axe $x=1$ et $S\left(1\,;-\frac{27}4\right)$ ; $a=\frac34>0$ : convexe ;
+$h(0)=\frac34-\frac{27}4=-6$ ; $\frac34(x-1)^2=\frac{27}4\ssi(x-1)^2=9\ssi x=-2$ ou $x=4$.\begin{center}\renewcommand{\arraystretch}{1.4}\small
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Fonction & Zéros & O.o. & Axe & Sommet & Forme\\ \hline
+$f(x)=\frac12x^2-x-4$ & $\{-2\,;4\}$ & $-4$ & $x=1$ & $S\left(1\,;-\frac92\right)$ & convexe\\ \hline
+$g(x)=-x^2+2x+8$ & $\{-2\,;4\}$ & $8$ & $x=1$ & $S(1\,;9)$ & concave\\ \hline
+$h(x)=\frac34x^2-\frac32x-6$ & $\{-2\,;4\}$ & $-6$ & $x=1$ & $S\left(1\,;-\frac{27}4\right)$ & convexe\\ \hline
+\end{tabular}\end{center}\textbf{f)}\begin{center}
+\tikzsetnextfilename{quad-026}\begin{tikzpicture}[x=0.45cm,y=0.24cm]
+  \grilleb{-4}{6}{-8}{10}
+  \begin{scope}\clip (-4,-8) rectangle (6,10);
+  \draw[courbe,thick,domain=-4:6] plot (\x,{\x*\x/2-\x-4});
+  \draw[red,thick,domain=-4:6] plot (\x,{-(\x+2)*(\x-4)});
+  \draw[green!50!black,thick,domain=-4:6] plot (\x,{0.75*(\x-1)^2-6.75});
+  \end{scope}
+  \draw[dashed] (1,-8)--(1,10);
+  \fill (1,-4.5) circle (2pt) (1,9) circle (2pt) (1,-6.75) circle (2pt);
+  \node[courbe] at (5.4,8) {$f$}; \node[red] at (4.6,-6) {$g$}; \node[green!50!black] at (-3.3,8) {$h$};
+\end{tikzpicture}
+\end{center}\textbf{g)} $g(8)=-(10)(4)=-40$. $g(x)=-3\ssi-x^2+2x+8=-3\ssi x^2-2x-11=0$ ;
+$\Delta=48$ ; $x=\frac{2\pm\sqrt{48}}2=1\pm2\sqrt3$ : $g^{-1}(\{-3\})=\left\{1-2\sqrt3\,;1+2\sqrt3\right\}$.\\
+\textit{Remarque : plusieurs paraboles peuvent avoir les mêmes zéros, mais des sommets différents.}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Considérons les fonctions de degré 2 définies par :
+\[f(x)=\frac14x^2+x+3\qquad g(x)=x^2-8x+12\qquad h(x)=-\frac12x^2-3x-\frac92\]
+Mêmes questions a) à f) qu'à l'exercice précédent.
+
+\begin{rep}
+\begin{center}\renewcommand{\arraystretch}{1.4}\small
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Fonction & Zéros & O.o. & Axe & Sommet & Forme\\ \hline
+$f(x)=\frac14x^2+x+3$ & $\varnothing$ & $3$ & $x=-2$ & $S(-2\,;2)$ & convexe\\ \hline
+$g(x)=x^2-8x+12$ & $\{2\,;6\}$ & $12$ & $x=4$ & $S(4\,;-4)$ & convexe\\ \hline
+$h(x)=-\frac12x^2-3x-\frac92$ & $\{-3\}$ & $-\frac92$ & $x=-3$ & $S(-3\,;0)$ & concave\\ \hline
+\end{tabular}\end{center}
+\end{rep}
+\begin{cor}
+\textbf{Pour $f$ :} $\Delta=1-3=-2<0$ : aucun zéro ; $f(0)=3$ ; axe $x=-\frac{1}{1/2}=-2$ ; $f(-2)=1-2+3=2$ ;
+convexe.\\
+\textbf{Pour $g$ :} $x^2-8x+12=(x-2)(x-6)$ : $Z_g=\{2\,;6\}$ ; $g(0)=12$ ; axe $x=4$ ; $g(4)=-4$ ; convexe.\\
+\textbf{Pour $h$ :} $h(x)=-\frac12(x^2+6x+9)=-\frac12(x+3)^2$ : un seul zéro $-3$ ; $h(0)=-\frac92$ ; axe $x=-3$ ;
+$S(-3\,;0)$ ; concave.\begin{center}\renewcommand{\arraystretch}{1.4}\small
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Fonction & Zéros & O.o. & Axe & Sommet & Forme\\ \hline
+$f(x)=\frac14x^2+x+3$ & $\varnothing$ & $3$ & $x=-2$ & $S(-2\,;2)$ & convexe\\ \hline
+$g(x)=x^2-8x+12$ & $\{2\,;6\}$ & $12$ & $x=4$ & $S(4\,;-4)$ & convexe\\ \hline
+$h(x)=-\frac12x^2-3x-\frac92$ & $\{-3\}$ & $-\frac92$ & $x=-3$ & $S(-3\,;0)$ & concave\\ \hline
+\end{tabular}\end{center}\textbf{f)}\begin{center}
+\tikzsetnextfilename{quad-027}\begin{tikzpicture}[x=0.4cm,y=0.3cm]
+  \grilleb{-8}{8}{-6}{12}
+  \begin{scope}\clip (-8,-6) rectangle (8,12);
+  \draw[courbe,thick,domain=-8:6] plot (\x,{\x*\x/4+\x+3});
+  \draw[red,thick,domain=0:8] plot (\x,{\x*\x-8*\x+12});
+  \draw[green!50!black,thick,domain=-8:2] plot (\x,{-0.5*(\x+3)^2});
+  \end{scope}
+  \fill (-2,2) circle (2pt) (4,-4) circle (2pt) (-3,0) circle (2pt);
+  \node[courbe] at (5,11) {$f$}; \node[red] at (7.4,9) {$g$}; \node[green!50!black] at (-7.2,-4.5) {$h$};
+\end{tikzpicture}
+\end{center}
+\end{cor}
+
+\begin{encadregris}
+\textbf{Technique 1 : retrouver l'expression d'une fonction quadratique à partir
+de son graphique.}
+
+\textit{Idée générale :} trouver des points d'intérêt qui donnent directement un ou
+plusieurs paramètres de l'une des différentes écritures.
+
+\textbf{Cas 1 -- point d'intérêt : l'ordonnée à l'origine.}
+\begin{enumerate}[label=\arabic*.,itemsep=0mm]
+  \item On choisit la forme développée $f(x)=ax^2+bx+c$, où $c$ est donné par
+  l'ordonnée à l'origine.
+  \item On lit deux autres points $(x_1\,;y_1)$ et $(x_2\,;y_2)$ de la courbe et on
+  résout le système $\sys{ax_1^2+bx_1+c&=y_1\\ax_2^2+bx_2+c&=y_2}$ pour trouver $a$ et $b$.
+\end{enumerate}
+\textbf{Cas 2 -- point d'intérêt : le sommet de la parabole $S(h\,;k)$.}
+\begin{enumerate}[label=\arabic*.,itemsep=0mm]
+  \item On choisit la forme canonique $f(x)=a(x-h)^2+k$, où $h$ et $k$ sont donnés
+  par les coordonnées du sommet.
+  \item On lit un autre point $(x_1\,;y_1)$ de la courbe et on résout l'équation
+  $a(x_1-h)^2+k=y_1$ pour trouver $a$.
+\end{enumerate}
+\textbf{Cas 3 -- point d'intérêt : les zéros de la parabole.}
+\begin{enumerate}[label=\arabic*.,itemsep=0mm]
+  \item On choisit la forme factorisée $f(x)=a(x-x_1)(x-x_2)$, où $x_1$ et $x_2$
+  sont les zéros (pas nécessairement distincts) de $f$.
+  \item On lit un autre point $(x_3\,;y_3)$ de la courbe et on résout l'équation
+  $a(x_3-x_1)(x_3-x_2)=y_3$ pour trouver $a$.
+\end{enumerate}
+\end{encadregris}
+
+%------------------------------------------------------------------------------
+\exercice
+Déterminer les expressions algébriques des $4$ fonctions de degré 2 représentées
+sur les graphiques ci-dessous.
+\begin{center}
+\tikzsetnextfilename{quad-028}\begin{tikzpicture}[x=0.38cm,y=0.38cm]
+  \foreach \cx/\cy/\l in {0/0/a,11/0/b,0/-11/c,11/-11/d}{
+    \begin{scope}[shift={(\cx,\cy)}]
+      \grille{-4}{4}{-4}{5}
+      \node[font=\small\bfseries] at (-4.6,-4.6) {\l)};
+    \end{scope}}
+  \begin{scope}[courbe,thick]
+    \begin{scope}\clip (-4,-4) rectangle (4,5); \draw[domain=-4:4] plot (\x,{\x*\x/3-3});\end{scope}
+    \foreach \p in {(-3,0),(3,0),(0,-3)} \fill \p circle (3pt);
+    \begin{scope}[shift={(11,0)}]\clip (-4,-4) rectangle (4,5); \draw[domain=-1.5:1.5] plot (\x,{3*\x*\x-1});
+      \foreach \p in {(0,-1),(1,2),(-1,2)} \fill \p circle (3pt);\end{scope}
+    \begin{scope}[shift={(0,-11)}]\clip (-4,-4) rectangle (4,5); \draw[domain=-3.5:3.5] plot (\x,{-\x*\x/2+2});
+      \foreach \p in {(-2,0),(2,0),(0,2)} \fill \p circle (3pt);\end{scope}
+    \begin{scope}[shift={(11,-11)}]\clip (-4,-4) rectangle (4,5); \draw[domain=-2.1:2.1] plot (\x,{\x*\x+1});
+      \foreach \p in {(0,1),(2,5),(-2,5)} \fill \p circle (3pt);\end{scope}
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{rep}
+a) $f(x)=\frac13x^2-3$\quad b) $f(x)=3x^2-1$\quad c) $f(x)=-\frac12x^2+2$\quad d) $f(x)=x^2+1$
+\end{rep}
+\begin{cor}
+Dans les quatre cas, le sommet est sur l'axe vertical : $f(x)=ax^2+k$ (cas 2 de la technique 1).
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item $S(0\,;-3)$ et $(3\,;0)$ : $9a-3=0\ssi a=\frac13$ : $f(x)=\frac13x^2-3$.
+  \item $S(0\,;-1)$ et $(1\,;2)$ : $a-1=2\ssi a=3$ : $f(x)=3x^2-1$.
+  \item $S(0\,;2)$ et $(2\,;0)$ : $4a+2=0\ssi a=-\frac12$ : $f(x)=-\frac12x^2+2$.
+  \item $S(0\,;1)$ et $(2\,;5)$ : $4a+1=5\ssi a=1$ : $f(x)=x^2+1$.
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\arabic*),itemsep=1mm]
+  \item Considérons les fonctions de degré 2 définies par :
+  \[f(x)=\frac12(x-2)(x-4)\qquad g(x)=-\frac14(x+4)(x-2)\]\[
+  h(x)=\frac59(x-3)(x-3)\qquad j(x)=-\frac12(x+4)(x+4)\]
+  Parmi les graphiques ci-dessous, trouver ceux qui correspondent à la
+  représentation graphique de $f$, $g$, $h$ et $j$ (donner à chaque fois deux
+  arguments justifiant la réponse).
+  \begin{center}
+  \tikzsetnextfilename{quad-029}\begin{tikzpicture}[x=0.36cm,y=0.3cm]
+    \begin{scope}
+      \grille{-9}{2}{-8}{2} \node[font=\small\bfseries] at (-9.5,-8.8) {a)};
+      \begin{scope}\clip (-9,-8) rectangle (2,2); \draw[courbe,thick,domain=-8.2:0.2] plot (\x,{-0.5*(\x+4)^2});\end{scope}
+      \fill[courbe] (-4,0) circle (3pt) (0,-8) circle (3pt);
+    \end{scope}
+    \begin{scope}[shift={(17,-4)}]
+      \grille{-2}{7}{-1}{6} \node[font=\small\bfseries] at (-2.5,-4.8) {b)};
+      \begin{scope}\clip (-2,-1) rectangle (7,6); \draw[courbe,thick,domain=-0.8:6.8] plot (\x,{0.5*(\x-2)*(\x-4)});\end{scope}
+      \fill[courbe] (2,0) circle (3pt) (4,0) circle (3pt) (0,4) circle (3pt);
+    \end{scope}
+  \end{tikzpicture}
+
+  \vspace{3mm}
+  \tikzsetnextfilename{quad-030}\begin{tikzpicture}[x=0.36cm,y=0.3cm]
+    \begin{scope}
+      \grille{-6}{4}{-4}{4} \node[font=\small\bfseries] at (-6.5,-4.8) {c)};
+      \begin{scope}\clip (-6,-4) rectangle (4,4); \draw[courbe,thick,domain=-6:4] plot (\x,{-0.25*(\x+4)*(\x-2)});\end{scope}
+      \fill[courbe] (-4,0) circle (3pt) (2,0) circle (3pt) (0,2) circle (3pt);
+    \end{scope}
+    \begin{scope}[shift={(15,-4)}]
+      \grille{-1}{6}{-1}{6} \node[font=\small\bfseries] at (-1.5,-0.8) {d)};
+      \begin{scope}\clip (-1,-1) rectangle (6,6); \draw[courbe,thick,domain=-0.2:6.2] plot (\x,{5/9*(\x-3)^2});\end{scope}
+      \fill[courbe] (3,0) circle (3pt) (0,5) circle (3pt);
+    \end{scope}
+  \end{tikzpicture}
+  \end{center}
+  \item Considérons les fonctions de degré 2 définies par :
+  \[f(x)=2(x+4)(x+5)\qquad g(x)=\frac14(x-2)(x-2)\]\[
+  h(x)=3\left(x-\frac32\right)(x+1)\qquad j(x)=-\frac17(x+4)(x-7)\]
+  Sans calculs inutiles, déterminer le(s) zéro(s) et l'ordonnée à l'origine de
+  chaque fonction.
+  \item Déterminer l'expression algébrique des fonctions représentées ci-dessous :
+  \begin{center}
+  \tikzsetnextfilename{quad-031}\begin{tikzpicture}[x=0.42cm,y=0.42cm]
+    \begin{scope}
+      \grille{-1}{6}{-2}{4} \node[font=\small\bfseries] at (-1.6,-2.6) {a)};
+      \begin{scope}\clip (-1,-2) rectangle (6,4); \draw[courbe,thick,domain=-1:6] plot (\x,{0.2*(\x-1)*(\x-5)});\end{scope}
+      \fill[courbe] (1,0) circle (3pt) (5,0) circle (3pt) (0,1) circle (3pt);
+    \end{scope}
+    \begin{scope}[shift={(13,0)}]
+      \grille{-5}{5}{-3}{2} \node[font=\small\bfseries] at (-5.6,-2.6) {b)};
+      \begin{scope}\clip (-5,-3) rectangle (5,2); \draw[courbe,thick,domain=-5:5] plot (\x,{-1/9*(\x-3)*(\x+3)});\end{scope}
+      \fill[courbe] (-3,0) circle (3pt) (3,0) circle (3pt) (0,1) circle (3pt);
+    \end{scope}
+  \end{tikzpicture}
+  \end{center}
+\end{enumerate}
+
+\begin{rep}
+1) a) $j$\quad b) $f$\quad c) $g$\quad d) $h$\\
+2) $f$ : $Z_f=\{-5\,;-4\}$, $f(0)=40$ ; $g$ : $Z_g=\{2\}$, $g(0)=1$ ; $h$ : $Z_h=\left\{-1\,;\frac32\right\}$,
+$h(0)=-\frac92$ ; $j$ : $Z_j=\{-4\,;7\}$, $j(0)=4$\\
+3) a) $f(x)=\frac15(x-1)(x-5)$\quad b) $g(x)=-\frac19(x-3)(x+3)$
+\end{rep}
+\begin{cor}
+\textbf{1)} On compare les zéros, l'ordonnée à l'origine et la concavité :
+\begin{itemize}[itemsep=0mm]
+  \item a) $j$ : un seul zéro $-4$, $j(0)=-\frac12\cdot16=-8$, concave ;
+  \item b) $f$ : zéros $2$ et $4$, $f(0)=\frac12\cdot8=4$, convexe ;
+  \item c) $g$ : zéros $-4$ et $2$, $g(0)=-\frac14\cdot(-8)=2$, concave ;
+  \item d) $h$ : un seul zéro $3$, $h(0)=\frac59\cdot9=5$, convexe.
+\end{itemize}
+\textbf{2)} Les zéros se lisent sur la forme factorisée ; on calcule ensuite l'image de $0$ :
+$f(0)=2\cdot4\cdot5=40$ ; $g(0)=\frac14\cdot4=1$ ; $h(0)=3\cdot\left(-\frac32\right)\cdot1=-\frac92$ ;
+$j(0)=-\frac17\cdot4\cdot(-7)=4$.\\
+\textbf{3)} a) Zéros $1$ et $5$ : $f(x)=a(x-1)(x-5)$ ; $f(0)=5a=1\ssi a=\frac15$.
+b) Zéros $-3$ et $3$ : $g(x)=a(x-3)(x+3)$ ; $g(0)=-9a=1\ssi a=-\frac19$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice\quad\textit{(introduction aux problèmes d'interpolation)}
+
+\begin{minipage}[t]{0.55\linewidth}
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Déterminer l'expression algébrique de la fonction $f$ de degré 2 dont la
+  courbe représentative passe par les points $A(-4\,;3)$, $B(-2\,;2)$ et $C(2\,;6)$.
+  \item Vérifier les résultats obtenus en a) en calculant $f(-4)$, $f(-2)$ et $f(2)$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{quad-032}\begin{tikzpicture}[x=0.36cm,y=0.36cm]
+  \grille{-8}{3}{-1}{8}
+  \begin{scope}\clip (-8,-1) rectangle (3,8); \draw[courbe,thick,domain=-8:3] plot (\x,{\x*\x/4+\x+3});\end{scope}
+  \fill (-4,3) circle (3pt) node[below left,font=\scriptsize]{$A$} (-2,2) circle (3pt) node[below,font=\scriptsize]{$B$} (2,6) circle (3pt) node[right,font=\scriptsize]{$C$};
+  \node[courbe] at (-6.6,6.4) {$f$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $f(x)=\frac14x^2+x+3$\quad b) $f(-4)=3$, $f(-2)=2$, $f(2)=6$
+\end{rep}
+\begin{cor}
+\textbf{a)} $f(x)=ax^2+bx+c$ :
+$\sys{16a-4b+c&=3\\4a-2b+c&=2\\4a+2b+c&=6}$ ; $L_3-L_2$ : $4b=4\ssi b=1$ ; $L_1-L_2$ : $12a-2b=1\ssi a=\frac14$ ;
+puis $c=2-1+2=3$. Donc $f(x)=\frac14x^2+x+3$.\\
+\textbf{b)} $f(-4)=4-4+3=3$ ; $f(-2)=1-2+3=2$ ; $f(2)=1+2+3=6$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Déterminer l'expression algébrique de la fonction $f$ de degré 2 dont la
+  courbe représentative passe par les points $A(-4\,;1)$, $B(-2\,;2)$ et
+  $C(2\,;-2)$, en résolvant un système de $3$ équations à $3$ inconnues.
+  \item Déterminer l'expression algébrique de la fonction $g$ de degré 1 dont le
+  graphe passe par les points $A(-4\,;1)$ et $C(2\,;-2)$.
+  \item Le graphe de $h$ (qui est une droite), d'expression algébrique $h(x)=2x+1$,
+  est-il perpendiculaire à la droite issue de $g$ ? Justifier par un calcul.
+\end{enumerate}
+
+\begin{rep}
+a) $f(x)=-\frac14x^2-x+1$\quad b) $g(x)=-\frac12x-1$\quad c) oui, perpendiculaires ($-\frac12\cdot2=-1$)
+\end{rep}
+\begin{cor}
+\textbf{a)} $\sys{16a-4b+c&=1\\4a-2b+c&=2\\4a+2b+c&=-2}$ ; $L_3-L_2$ : $4b=-4\ssi b=-1$ ;
+$L_1-L_2$ : $12a-2b=-1\ssi12a=-3\ssi a=-\frac14$ ; $c=2-4a+2b=2+1-2=1$. Donc $f(x)=-\frac14x^2-x+1$.\\
+\textbf{b)} Pente $\frac{-2-1}{2+4}=-\frac12$ ; $g(2)=-1+b=-2\ssi b=-1$ : $g(x)=-\frac12x-1$.\\
+\textbf{c)} $-\frac12\cdot2=-1$ : les droites sont perpendiculaires.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Déterminer l'expression algébrique de la fonction $f$ de degré 2 dont le
+  graphe passe par les points $S(2\,;1)$ et $A(4\,;5)$, sachant que $S$ est le sommet.
+  \item Vérifier les résultats obtenus en a) en calculant $f(2)$, $f(4)$ et $f(0)$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{quad-033}\begin{tikzpicture}[x=0.36cm,y=0.36cm]
+  \grille{-4}{8}{-2}{8}
+  \begin{scope}\clip (-4,-2) rectangle (8,8); \draw[courbe,thick,domain=-1:5] plot (\x,{(\x-2)^2+1});\end{scope}
+  \draw[thick,dashed] (2,-2)--(2,8.3) node[above,font=\scriptsize]{axe de symétrie};
+  \fill (2,1) circle (3pt) node[right,font=\scriptsize]{$S$} (4,5) circle (3pt) node[right,font=\scriptsize]{$A$};
+  \node[courbe] at (5.3,7.4) {$f$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $f(x)=(x-2)^2+1=x^2-4x+5$\quad b) $f(2)=1$, $f(4)=5$, $f(0)=5$
+\end{rep}
+\begin{cor}
+\textbf{a)} Sommet $S(2\,;1)$ : $f(x)=a(x-2)^2+1$ ; $f(4)=4a+1=5\ssi a=1$. Donc $f(x)=(x-2)^2+1=x^2-4x+5$.\\
+\textbf{b)} $f(2)=1$ ; $f(4)=4+1=5$ ; $f(0)=4+1=5$ (symétrique de $A$ par rapport à l'axe $x=2$).
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Déterminer l'expression algébrique de la fonction $f$ de degré 2 dont le
+  graphe passe par les points $S(2\,;5)$ et $A(0\,;1)$, sachant que $S$ est le sommet.
+  \item Déterminer l'expression algébrique de la fonction $g$ de degré 1 dont le
+  graphe passe par les points $S(2\,;5)$ et $A(0\,;1)$.
+  \item La droite issue de $h$, d'expression algébrique $h(x)=\frac12x+1$, est-elle
+  perpendiculaire à la droite issue de $g$ ? Justifier par un calcul.
+\end{enumerate}
+
+\begin{rep}
+a) $f(x)=-x^2+4x+1$\quad b) $g(x)=2x+1$\quad c) non ($2\cdot\frac12=1\neq-1$)
+\end{rep}
+\begin{cor}
+\textbf{a)} $f(x)=a(x-2)^2+5$ ; $f(0)=4a+5=1\ssi a=-1$ : $f(x)=-(x-2)^2+5=-x^2+4x+1$.\\
+\textbf{b)} Pente $\frac{5-1}{2-0}=2$, o.o. $1$ : $g(x)=2x+1$.\\
+\textbf{c)} $2\cdot\frac12=1\neq-1$ : les droites ne sont pas perpendiculaires.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\par\vspace{0pt plus 10\baselineskip}\penalty-300\vspace{0pt plus -10\baselineskip}
+\exercice
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Déterminer l'expression algébrique de la fonction $f$ de degré 2 dont le
+  graphe coupe l'axe des ordonnées en $-15$, ne touche l'axe des abscisses qu'une
+  seule fois, et dont l'axe de symétrie est la droite $x=1$. Justifier par des calculs.
+  \item Déterminer l'expression algébrique de la fonction $g$ de degré 2 dont le
+  graphe passe par le point $A(2\,;3)$, ne touche l'axe des abscisses qu'une seule
+  fois, et qui est symétrique par rapport à l'axe des ordonnées. Justifier par des calculs.
+  \item Déterminer l'expression algébrique de la fonction $h$ de degré 2 dont le
+  graphe coupe l'axe des abscisses en $1$ et en $5$, et dont l'ordonnée à
+  l'origine vaut $1000$. Justifier par des calculs.
+\end{enumerate}
+
+\begin{rep}
+a) $f(x)=-15x^2+30x-15$\quad b) $g(x)=\frac34x^2$\quad c) $h(x)=200x^2-1200x+1000$
+\end{rep}
+\begin{cor}
+\textbf{a)} Un seul point commun avec l'axe des abscisses : le sommet est sur cet axe, et l'axe de symétrie est
+$x=1$, donc $S(1\,;0)$ et $f(x)=a(x-1)^2$. $f(0)=a=-15$ : $f(x)=-15(x-1)^2=-15x^2+30x-15$.\\
+\textbf{b)} Symétrique par rapport à l'axe des ordonnées et un seul zéro : $S(0\,;0)$, $g(x)=ax^2$ ;
+$g(2)=4a=3\ssi a=\frac34$ : $g(x)=\frac34x^2$.\\
+\textbf{c)} $h(x)=a(x-1)(x-5)$ ; $h(0)=5a=1000\ssi a=200$ : $h(x)=200(x-1)(x-5)=200x^2-1200x+1000$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Combien y a-t-il de paraboles coupant l'axe horizontal en $1$ et en $5$ et ayant
+(justifier vos réponses) :
+\begin{multicols}{2}
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item comme axe de symétrie la droite $x=3$ ?
+  \item comme axe de symétrie la droite $x=2$ ?
+  \item comme sommet le point $S(3\,;3)$ ?
+  \item comme sommet le point $S(3\,;0)$ ?
+\end{enumerate}
+\end{multicols}
+
+\begin{rep}
+a) une infinité\quad b) aucune\quad c) une seule\quad d) aucune
+\end{rep}
+\begin{cor}
+Les paraboles qui coupent l'axe horizontal en $1$ et $5$ sont $f(x)=a(x-1)(x-5)$, $a\neq0$ ; leur axe est
+toujours $x=\frac{1+5}{2}=3$ et leur sommet $S(3\,;-4a)$.
+\textbf{a)} Une infinité (toutes). \textbf{b)} Aucune (l'axe vaut toujours $x=3$).
+\textbf{c)} $-4a=3\ssi a=-\frac34$ : une seule. \textbf{d)} $-4a=0$ impossible ($a\neq0$) : aucune.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Après 25 ans d'études et 9 ans de construction, le pont suspendu de Seto-Ohashi,
+reliant les villes japonaises de Kojima et Sakaide, a été ouvert au trafic en 1988.
+Déterminer :
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item l'expression algébrique de la fonction de degré 2 $f(x)=ax^2+bx+c$ qui
+  représente approximativement le câble porteur ;
+  \item la longueur de la suspente se trouvant à $20$\,m d'un pylône.
+\end{enumerate}
+Les informations disponibles sont les suivantes :
+\begin{enumerate}[label=\arabic*),itemsep=0mm]
+  \item le câble porteur, fixé entre les sommets des deux pylônes, a la forme d'une parabole ;
+  \item le « sommet » de la parabole est à $10$\,m au-dessus du tablier ;
+  \item la hauteur des pylônes par rapport au tablier est de $90$\,m et leur écart est de $400$\,m.
+\end{enumerate}
+\begin{center}
+\tikzsetnextfilename{quad-034}\begin{tikzpicture}[x=0.028cm,y=0.028cm,font=\small]
+  \fill[gray!25] (-30,-6) rectangle (430,0); \draw (-30,-6) rectangle (430,0);
+  \fill[gray!50] (-5,-40) rectangle (5,95); \fill[gray!50] (395,-40) rectangle (405,95);
+  \draw[thick,domain=0:400,samples=60] plot (\x,{((\x-200)/10)^2/5+10});
+  \foreach \s in {20,40,...,380} \draw[gray] (\s,0)--(\s,{((\s-200)/10)^2/5+10});
+  \draw[-{Stealth[length=2mm]}] (0,0)--(445,0) node[right]{$x$};
+  \draw[-{Stealth[length=2mm]}] (0,0)--(0,110) node[left]{$y$};
+  \node[below left] at (0,0) {$0$};
+  \node[above] at (200,60) {câble porteur}; \node[right] at (408,85) {pylône};
+  \node[below] at (300,-8) {tablier}; \node[below] at (120,-8) {suspentes};
+\end{tikzpicture}
+\end{center}
+
+\begin{rep}
+a) $f(x)=\frac1{500}x^2-\frac45x+90$ (origine au pied d'un pylône)\quad b) $74{,}8$\,m
+\end{rep}
+\begin{cor}
+On place l'origine au pied du pylône de gauche, sur le tablier. Le sommet est au milieu : $S(200\,;10)$ et le
+câble passe par $(0\,;90)$.\\
+\textbf{a)} $f(x)=a(x-200)^2+10$ ; $f(0)=40\,000a+10=90\ssi a=\frac{1}{500}$.
+Donc $f(x)=\frac{1}{500}(x-200)^2+10=\frac1{500}x^2-\frac45x+90$.\\
+\textbf{b)} $f(20)=\frac{180^2}{500}+10=64{,}8+10=74{,}8$ : la suspente mesure $74{,}8$\,m.
+\end{cor}
+
+\begin{encadregris}
+\textbf{Technique 2 : déterminer les points d'intersection des courbes
+représentatives de deux fonctions $f$ et $g$.}
+
+\textit{Idée :} résoudre l'équation $f(x)=g(x)$ pour trouver les abscisses des
+points d'intersection, puis obtenir les ordonnées en calculant l'image de ces
+abscisses par $f$ (ou par $g$).
+
+\textit{Exemple :} trouver les points d'intersection des courbes représentatives
+des fonctions $f:x\mapsto-0{,}25x^2+3x-5$ et $g:x\mapsto-0{,}4x+4$.
+
+\remp{$f(x)=g(x)\ssi-0{,}25x^2+3{,}4x-9=0\ssi x^2-13{,}6x+36=0$ ;
+$\Delta=184{,}96-144=40{,}96=6{,}4^2$ ; $x=\frac{13{,}6\pm6{,}4}{2}$, donc $x=10$ ou $x=3{,}6$.
+$g(10)=0$ et $g(3{,}6)=2{,}56$ : les points d'intersection sont $(10\,;0)$ et $(3{,}6\,;2{,}56)$.}\ifprof\else\vspace{3cm}\fi
+\end{encadregris}
+
+%------------------------------------------------------------------------------
+\exercice\quad\textit{(problèmes d'intersections de courbes)}
+
+Considérons les trois fonctions :
+\[f(x)=\frac14x^2-x-1\ ;\qquad g(x)=-\frac18x^2+\frac54x-1\ ;\qquad h(x)=2x-6\]
+\begin{center}
+\tikzsetnextfilename{quad-035}\begin{tikzpicture}[x=0.5cm,y=0.42cm]
+  \grille{-4}{8}{-6}{6}
+  \begin{scope}\clip (-4,-6) rectangle (8,6);
+  \draw[courbe,thick,domain=-4:8] plot (\x,{\x*\x/4-\x-1});
+  \draw[red!70!black,thick,domain=-4:8] plot (\x,{-\x*\x/8+1.25*\x-1});
+  \draw[green!50!black,thick] (0,-6)--(6,6);
+  \end{scope}
+  \node[courbe] at (-3.2,5.3) {$f$}; \node[red!70!black] at (-3.3,-5.3) {$g$}; \node[green!50!black] at (5.4,5.3) {$h$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Déterminer, à l'aide des graphiques ci-dessus, les points d'intersection entre
+  les graphes de ces fonctions.
+  \item Déterminer algébriquement les points d'intersection entre les graphes de ces
+  fonctions (réponses en valeur exacte).
+  \item Déterminer graphiquement l'ensemble des solutions des inéquations :
+  \quad i) $f(x)\geqslant2$\qquad ii) $f(x)\leqslant g(x)$.
+\end{enumerate}
+
+\begin{rep}
+a) $f\cap g$ : $(0\,;-1)$ et $(6\,;2)$ ; $f\cap h$ : $(2\,;-2)$ ; $g\cap h$ : $(4\,;2)$ (sur le graphique)\quad
+b) $f\cap g=\{(0\,;-1)\,;(6\,;2)\}$ ; $f\cap h=\{(2\,;-2)\,;(10\,;14)\}$ ; $g\cap h=\{(4\,;2)\,;(-10\,;-26)\}$\quad
+c) i) $S=\,]-\infty\,;-2]\cup[6\,;+\infty[$\quad ii) $S=[0\,;6]$
+\end{rep}
+\begin{cor}
+\textbf{a)} Sur le graphique : $f\cap g$ en $(0\,;-1)$ et $(6\,;2)$ ; $f\cap h$ en $(2\,;-2)$ ; $g\cap h$ en $(4\,;2)$.\\
+\textbf{b)} $f(x)=g(x)\ssi\frac38x^2-\frac94x=0\ssi\frac38x(x-6)=0$ : $x=0$ ou $x=6$ ; $(0\,;-1)$ et $(6\,;2)$.\\
+$f(x)=h(x)\ssi\frac14x^2-3x+5=0\ssi x^2-12x+20=0\ssi(x-2)(x-10)=0$ : $(2\,;-2)$ et $(10\,;14)$.\\
+$g(x)=h(x)\ssi-\frac18x^2-\frac34x+5=0\ssi x^2+6x-40=0\ssi(x-4)(x+10)=0$ : $(4\,;2)$ et $(-10\,;-26)$.\\
+Les points $(10\,;14)$ et $(-10\,;-26)$ sont en dehors du graphique.\\
+\textbf{c)} i) La courbe de $f$ est au-dessus de la droite $y=2$ pour $x\leqslant-2$ ou $x\geqslant6$
+(car $f(-2)=f(6)=2$) : $S=\,]-\infty\,;-2]\cup[6\,;+\infty[$.
+ii) La parabole $f$ est sous la parabole $g$ entre leurs intersections : $S=[0\,;6]$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Considérons les trois fonctions : $f(x)=x^2-8x+19$ ; $g(x)=-x^2+8x-13$ ; $h(x)=x-3$.
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Déterminer algébriquement les points d'intersection entre les courbes
+  représentatives de ces fonctions (réponses en valeur exacte).
+  \item Tracer le graphique des fonctions $f$, $g$ et $h$ dans le même repère
+  orthonormé et déterminer graphiquement les points d'intersection entre les
+  courbes représentatives de ces fonctions.
+  \item Déterminer algébriquement l'ensemble des $x$ tels que :
+  \quad i) $g(x)>-1$\qquad ii) $g(x)\leqslant h(x)$.
+\end{enumerate}
+
+\begin{rep}
+a) $f\cap g=\{(4\,;3)\}$ ; $f\cap h=\varnothing$ ; $g\cap h=\{(2\,;-1)\,;(5\,;2)\}$\quad
+c) i) $S=\,]2\,;6[$\quad ii) $S=\,]-\infty\,;2]\cup[5\,;+\infty[$
+\end{rep}
+\begin{cor}
+\textbf{a)} $f(x)=g(x)\ssi2x^2-16x+32=0\ssi2(x-4)^2=0$ : un seul point $(4\,;3)$ (les paraboles sont tangentes).\\
+$f(x)=h(x)\ssi x^2-9x+22=0$ ; $\Delta=81-88<0$ : aucun point.\\
+$g(x)=h(x)\ssi x^2-7x+10=0\ssi(x-2)(x-5)=0$ : $(2\,;-1)$ et $(5\,;2)$.\\
+\textbf{b)}\begin{center}
+\tikzsetnextfilename{quad-036}\begin{tikzpicture}[x=0.55cm,y=0.4cm]
+  \grille{-1}{9}{-3}{7}
+  \begin{scope}\clip (-1,-3) rectangle (9,7);
+  \draw[courbe,thick,domain=0:8] plot (\x,{\x*\x-8*\x+19});
+  \draw[red,thick,domain=0:8] plot (\x,{-\x*\x+8*\x-13});
+  \draw[green!50!black,thick] (-1,-4)--(9,6);
+  \end{scope}
+  \fill (4,3) circle (2pt) (2,-1) circle (2pt) (5,2) circle (2pt);
+  \node[courbe] at (1.3,6.3) {$f$}; \node[red] at (1.4,-2.3) {$g$}; \node[green!50!black] at (8.4,4.6) {$h$};
+\end{tikzpicture}
+\end{center}\textbf{c)} i) $-x^2+8x-13>-1\ssi x^2-8x+12<0\ssi(x-2)(x-6)<0$ : $S=\,]2\,;6[$.
+ii) $-x^2+8x-13\leqslant x-3\ssi x^2-7x+10\geqslant0\ssi(x-2)(x-5)\geqslant0$ : $S=\,]-\infty\,;2]\cup[5\,;+\infty[$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+On donne les fonctions suivantes :
+\[f(x)=-\frac{x^2}{4}+\frac x4+3\qquad g(x)=\frac3{10}x^2-\frac52x+\frac{26}{5}\qquad h(x)=7-x\]
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Tracer le graphique des fonctions $f$, $g$ et $h$ dans le même repère
+  orthonormé et estimer graphiquement les points d'intersection entre les courbes
+  représentatives de ces fonctions.
+  \item Calculer les points d'intersection de $f$ et $g$.
+  \item Calculer les points d'intersection de $f$ et $h$.
+  \item Calculer les points d'intersection de $g$ et $h$.
+\end{enumerate}
+
+\begin{rep}
+b) $f\cap g=\{(1\,;3)\,;(4\,;0)\}$\quad c) $f\cap h=\varnothing$\quad d) $g\cap h=\{(-1\,;8)\,;(6\,;1)\}$
+\end{rep}
+\begin{cor}
+\textbf{a)}\begin{center}
+\tikzsetnextfilename{quad-037}\begin{tikzpicture}[x=0.5cm,y=0.4cm]
+  \grille{-3}{8}{-2}{9}
+  \begin{scope}\clip (-3,-2) rectangle (8,9);
+  \draw[courbe,thick,domain=-3:8] plot (\x,{-\x*\x/4+\x/4+3});
+  \draw[red,thick,domain=-1.5:8] plot (\x,{0.3*\x*\x-2.5*\x+5.2});
+  \draw[green!50!black,thick] (-2,9)--(8,-1);
+  \end{scope}
+  \fill (1,3) circle (2pt) (4,0) circle (2pt) (-1,8) circle (2pt) (6,1) circle (2pt);
+  \node[courbe] at (-2.4,1.3) {$f$}; \node[red] at (-1.6,8.6) {$g$}; \node[green!50!black] at (7.4,0.4) {$h$};
+\end{tikzpicture}
+\end{center}\textbf{b)} $f(x)=g(x)$ ; en multipliant par $20$ : $-5x^2+5x+60=6x^2-50x+104\ssi11x^2-55x+44=0\ssi
+x^2-5x+4=0\ssi(x-1)(x-4)=0$ : $(1\,;3)$ et $(4\,;0)$.\\
+\textbf{c)} $-\frac{x^2}4+\frac x4+3=7-x\ssi x^2-5x+16=0$ ; $\Delta=25-64<0$ : aucun point d'intersection.\\
+\textbf{d)} $\frac3{10}x^2-\frac52x+\frac{26}5=7-x\ssi3x^2-15x-18=0\ssi x^2-5x-6=0\ssi(x-6)(x+1)=0$ :
+$(-1\,;8)$ et $(6\,;1)$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.55\linewidth}
+Ci-contre, deux fonctions de degré 1, $g$ et $h$, et une fonction de degré 2, $f$,
+sont représentées sur un graphique. On sait que $f(x)=-2x^2+3x+2$.
+
+Calculer les coordonnées des cinq points marqués en gras sur le graphique.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{quad-038}\begin{tikzpicture}[x=1.1cm,y=0.6cm,font=\small]
+  \axes{-1.3}{3}{-2.6}{4.4}
+  \begin{scope}\clip (-1.3,-2.6) rectangle (3,4.2);
+  \draw[thick,domain=-0.95:2.45] plot (\x,{-2*\x*\x+3*\x+2});
+  \draw[thick] (-1.3,3.3)--(3,-1);
+  \draw[thick] (-1.1,-1.5)--(1.36,4.65);
+  \end{scope}
+  \foreach \p in {(-0.5,0),(2,0),(0,2),(0.75,3.125),(0.2143,1.7857)} \fill \p circle (2.2pt);
+  \node at (-1.1,3.6) {$g$}; \node at (1.55,3.9) {$h$}; \node at (-0.85,-2.2) {$f$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+Zéros de $f$ : $\left(-\frac12\,;0\right)$ et $(2\,;0)$ ; o.o. : $(0\,;2)$ ; sommet $S\left(\frac34\,;\frac{25}8\right)$ ;
+$g(x)=-x+2$, $h(x)=\frac52x+\frac54$ et $g\cap h=\left(\frac3{14}\,;\frac{25}{14}\right)$
+\end{rep}
+\begin{cor}
+\textbf{Zéros de $f$ :} $-2x^2+3x+2=0$ ; $\Delta=9+16=25$ ; $x=\frac{-3\pm5}{-4}$ : $x=-\frac12$ ou $x=2$.\\
+\textbf{Ordonnée à l'origine :} $f(0)=2$, point $(0\,;2)$.\\
+\textbf{Sommet :} $x=-\frac{3}{-4}=\frac34$ ; $f\left(\frac34\right)=-\frac98+\frac94+2=\frac{25}{8}$ : $S\left(\frac34\,;\frac{25}8\right)$.\\
+\textbf{Droites :} $g$ passe par $(0\,;2)$ et $(2\,;0)$ : $g(x)=-x+2$ ; $h$ passe par $\left(-\frac12\,;0\right)$ et $S$ :
+pente $\frac{25/8}{5/4}=\frac52$, $h(x)=\frac52x+\frac54$.\\
+\textbf{Intersection :} $-x+2=\frac52x+\frac54\ssi\frac72x=\frac34\ssi x=\frac3{14}$ ; $g\left(\frac3{14}\right)=\frac{25}{14}$.
+\end{cor}
+%------------------------------------------------------------------------------
+\exercice
+Considérons les fonctions $f$ et $g$ définies par $f(x)=x^2-2x-3$ et $g(x)=-\frac12x+4$.
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Déterminer de manière algébrique :
+  \begin{enumerate}[label=\arabic*),itemsep=0mm]
+    \item le(s) zéro(s) et l'ordonnée à l'origine de $f$ et de $g$ ;
+    \item l'image de $25$ par $f$ ;
+    \item $f^{-1}(\{-5\})$ ;
+    \item l'axe de symétrie de la parabole $f$ ;
+    \item les coordonnées du sommet $S$ de la parabole $f$ ;
+    \item la représentation graphique des deux fonctions $f$ et $g$ dans un même
+    repère, pour $x\in[-8\,;8]$ (feuille A4 ; choisir l'échelle selon les zéros,
+    les ordonnées à l'origine et le sommet) ;
+    \item la ou les intersection(s) entre les graphes de $f$ et $g$ ;
+    \item l'ensemble des $x$ tels que $f(x)\geqslant g(x)$.
+  \end{enumerate}
+  \item Pour quelle(s) valeur(s) de $c\in\R$ le graphe de la fonction
+  $h(x)=x^2-2x+c$ coupe-t-il l'axe des abscisses une seule fois ?
+\end{enumerate}
+
+\begin{rep}
+a) 1) $Z_f=\{-1\,;3\}$, $f(0)=-3$ ; $Z_g=\{8\}$, $g(0)=4$\quad 2) $f(25)=572$\quad 3) $f^{-1}(\{-5\})=\varnothing$\quad
+4) $x=1$\quad 5) $S(1\,;-4)$\quad 7) $(-2\,;5)$ et $(3{,}5\,;2{,}25)$\quad 8) $S=\,]-\infty\,;-2]\cup[3{,}5\,;+\infty[$\quad
+b) $c=1$
+\end{rep}
+\begin{cor}
+\textbf{a)} 1) $x^2-2x-3=(x-3)(x+1)$ : $Z_f=\{-1\,;3\}$, $f(0)=-3$ ; $-\frac12x+4=0\ssi x=8$, $g(0)=4$.\\
+2) $f(25)=625-50-3=572$.\quad 3) $x^2-2x-3=-5\ssi x^2-2x+2=0$, $\Delta=-4<0$ : $f^{-1}(\{-5\})=\varnothing$.\\
+4) $x=-\frac{-2}{2}=1$.\quad 5) $f(1)=-4$ : $S(1\,;-4)$.\quad 6)\begin{center}
+\tikzsetnextfilename{quad-039}\begin{tikzpicture}[x=0.38cm,y=0.15cm]
+  \grilleb{-8}{8}{-8}{22}
+  \begin{scope}\clip (-8,-8) rectangle (8,22);
+  \draw[courbe,thick,domain=-4:6] plot (\x,{\x*\x-2*\x-3});
+  \draw[red,thick] (-8,8)--(8,0);
+  \end{scope}
+  \fill (-2,5) circle (2.5pt) (3.5,2.25) circle (2.5pt) (1,-4) circle (2.5pt);
+  \node[courbe] at (5.2,20) {$f$}; \node[red] at (-7.2,10) {$g$};
+\end{tikzpicture}
+\end{center}7) $x^2-2x-3=-\frac12x+4\ssi2x^2-3x-14=0$ ; $\Delta=9+112=121$ ; $x=\frac{3\pm11}{4}$ : $x=-2$ ou $x=\frac72$ ;
+points $(-2\,;5)$ et $(3{,}5\,;2{,}25)$.\\
+8) $f(x)\geqslant g(x)\ssi2x^2-3x-14\geqslant0$ : à l'extérieur des racines, $S=\,]-\infty\,;-2]\cup[3{,}5\,;+\infty[$.\\
+\textbf{b)} Un seul point commun avec l'axe des abscisses $\ssi\Delta=4-4c=0\ssi c=1$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\ifma
+\exercice[*]
+Considérons les fonctions $f$ et $g$ définies par
+$f(x)=x^2-4x+4$ et $g(x)=2x+\lambda$, avec $\lambda\in\R$.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Pour quelles valeurs de $\lambda$ les graphes de $g$ et $f$ n'ont-ils qu'un seul point commun ?
+  \item Pour quelles valeurs de $\lambda$ les graphes de $g$ et $f$ ont-ils deux points communs ?
+  \item Pour quelles valeurs de $\lambda$ les graphes de $g$ et $f$ n'ont-ils aucun point commun ?
+\end{enumerate}
+
+\begin{rep}
+a) $\lambda=-5$\quad b) $\lambda>-5$\quad c) $\lambda<-5$
+\end{rep}
+\begin{cor}
+$f(x)=g(x)\ssi x^2-4x+4=2x+\lambda\ssi x^2-6x+4-\lambda=0$ ; $\Delta=36-4(4-\lambda)=20+4\lambda$.
+\textbf{a)} Un seul point : $\Delta=0\ssi\lambda=-5$. \textbf{b)} Deux points : $\Delta>0\ssi\lambda>-5$.
+\textbf{c)} Aucun point : $\Delta<0\ssi\lambda<-5$.
+\end{cor}
+
+\exercice[*]
+Considérons les fonctions $f$ et $g$ définies par
+$f(x)=x^2-4x+4$ et $g(x)=\lambda\cdot x-2$, avec $\lambda\in\R$.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Pour quelles valeurs de $\lambda$ les graphes de $g$ et $f$ n'ont-ils qu'un seul point commun ?
+  \item Pour quelles valeurs de $\lambda$ les graphes de $g$ et $f$ ont-ils deux points communs ?
+  \item Pour quelles valeurs de $\lambda$ les graphes de $g$ et $f$ n'ont-ils aucun point commun ?
+\end{enumerate}
+
+\begin{rep}
+a) $\lambda=-4\pm2\sqrt6$ ($\approx0{,}90$ ou $\approx-8{,}90$)\quad
+b) $\lambda<-4-2\sqrt6$ ou $\lambda>-4+2\sqrt6$\quad c) $-4-2\sqrt6<\lambda<-4+2\sqrt6$
+\end{rep}
+\begin{cor}
+$x^2-4x+4=\lambda x-2\ssi x^2-(4+\lambda)x+6=0$ ; $\Delta=(4+\lambda)^2-24$.
+$\Delta=0\ssi4+\lambda=\pm\sqrt{24}\ssi\lambda=-4\pm2\sqrt6$.
+\textbf{a)} $\lambda=-4+2\sqrt6\approx0{,}90$ ou $\lambda=-4-2\sqrt6\approx-8{,}90$.
+\textbf{b)} $\Delta>0\ssi\lambda\in\,]-\infty\,;-4-2\sqrt6[\,\cup\,]-4+2\sqrt6\,;+\infty[$.
+\textbf{c)} $\Delta<0\ssi\lambda\in\,]-4-2\sqrt6\,;-4+2\sqrt6[$.
+\end{cor}
+\else
+\addtocounter{exo}{2}
+\fi
+
+%==============================================================================
+\section{Introduction aux problèmes d'optimisation}\label{sec:quad-optim}
+%==============================================================================
+\subsubsection*{Activité 2 : résoudre un problème d'optimisation}
+\begin{minipage}[t]{0.65\linewidth}
+La mairie de Versoix veut délimiter une zone de baignade rectangulaire au bord
+du lac. Pour cela, on dispose d'une corde d'une longueur de $42$\,mètres, sur
+laquelle sont disposées de petites bouées. Le côté le long de la plage n'a pas
+besoin de corde. Quelles dimensions faut-il donner à la zone de baignade pour
+que son aire soit maximale ?
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{quad-040}\begin{tikzpicture}[font=\small]
+  \fill[cyan!15] (-0.3,0) rectangle (3.8,2.2);
+  \fill[yellow!30] (-0.3,-0.6) rectangle (3.8,0);
+  \draw[thick,dotted] (0.5,0)--(0.5,1.4)--(3,1.4)--(3,0);
+  \foreach \p in {(0.5,0.7),(0.5,1.4),(1.75,1.4),(3,1.4),(3,0.7)} \fill[red] \p circle (2pt);
+  \node[left] at (0.5,0.7) {$x$}; \node[above] at (1.75,1.4) {$y$};
+  \node at (1.75,-0.3) {plage}; \node at (1.75,1.9) {lac};
+\end{tikzpicture}
+\end{minipage}
+
+\ifprof
+\textit{Variables :} $x$ = largeur (m, côtés perpendiculaires à la plage) ; $y$ =
+longueur (m, côté parallèle à la plage). Contrainte : $2x+y=42$, donc $y=42-2x$.
+Aire : $A(x)=x(42-2x)=-2x^2+42x$, avec $x\in\,]0\,;21[$. Comme $a=-2<0$, $A$ admet
+un maximum en $x=-\frac{42}{2\cdot(-2)}=10{,}5$ : $A(10{,}5)=220{,}5$.
+La zone doit mesurer $10{,}5$\,m sur $21$\,m ; son aire est alors de $220{,}5$\,m$^2$.
+\else
+\vspace{5cm}
+\fi
+
+\begin{encadregris}
+\textbf{Synthèse de la démarche utilisée.} La résolution d'un exercice
+d'optimisation doit comporter les points suivants :
+\begin{enumerate}[label=\arabic*),itemsep=0mm]
+  \item illustration du problème (si problème géométrique) ;
+  \item déclaration des variables (avec les unités) ;
+  \item expression de la quantité à maximiser/minimiser comme une fonction des variables ;
+  \item s'il y a plusieurs variables, recherche d'équations qui permettent
+  d'exprimer une variable en fonction des autres, afin d'obtenir une fonction
+  d'une seule variable ;
+  \item recherche de la valeur maximale ou minimale à l'aide de la « formule du
+  sommet de la parabole » ;
+  \item réponse aux questions posées (phrase en français).
+\end{enumerate}
+\end{encadregris}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.62\linewidth}
+Un fermier dispose de $160$\,mètres de clôture pour entourer un champ de forme
+rectangulaire. Une grange de $13$\,m de long forme une partie de la clôture le long
+d'un des côtés.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Quelles seront les dimensions du plus grand champ que l'on pourra entourer ?
+  \item Donner son aire maximale.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.35\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{quad-041}\begin{tikzpicture}[scale=0.6,font=\small]
+  \draw[thick,dashed] (0,0) rectangle (5,3);
+  \fill[brown!50] (1,3) rectangle (3,3.6); \draw (1,3) rectangle (3,3.6);
+  \node at (2,3.9) {grange (13\,m)};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) un carré de $43{,}25$\,m de côté\quad b) $\mathcal A_{\max}=1870{,}5625$\,m$^2$
+\end{rep}
+\begin{cor}
+Soit $x$ la longueur du côté qui contient la grange et $y$ l'autre côté (en m), avec $x\geqslant13$.
+Clôture : $(x-13)+x+2y=160\ssi x+y=86{,}5$, donc $y=86{,}5-x$.
+Aire : $\mathcal A(x)=x(86{,}5-x)=-x^2+86{,}5x$, maximale en $x=\frac{86{,}5}{2}=43{,}25$ ; alors $y=43{,}25$.\\
+\textbf{a)} Le champ est un carré de $43{,}25$\,m de côté.\quad \textbf{b)} $\mathcal A_{\max}=43{,}25^2=1870{,}5625$\,m$^2$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.62\linewidth}
+On dispose de $288$\,m de clôture grillagée pour construire $6$ enclos
+rectangulaires de même aire pour un zoo, selon le plan ci-contre.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Quelles dimensions donner à ces $6$ enclos de manière à maximiser leur
+  surface au sol ?
+  \item Donner l'aire maximale des $6$ enclos.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.35\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{quad-042}\begin{tikzpicture}[scale=0.55]
+  \draw[thick] (0,0) grid (3,2);
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) dimensions totales $48$\,m sur $36$\,m (chaque enclos : $16$\,m sur $18$\,m)\quad b) $1728$\,m$^2$
+\end{rep}
+\begin{cor}
+Soit $L$ la longueur totale (côté des $3$ enclos) et $H$ la largeur totale (côté des $2$ enclos). Le plan
+comporte $3$ segments de longueur $L$ et $4$ segments de longueur $H$ : $3L+4H=288$, donc $H=72-\frac34L$.
+Aire totale : $\mathcal A(L)=L\left(72-\frac34L\right)=-\frac34L^2+72L$, maximale en $L=\frac{72}{3/2}=48$, d'où $H=36$.\\
+\textbf{a)} $48$\,m sur $36$\,m au total, soit des enclos de $16$\,m sur $18$\,m.\quad
+\textbf{b)} $\mathcal A_{\max}=48\cdot36=1728$\,m$^2$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{minipage}[t]{0.6\linewidth}
+On veut construire une gouttière avec une longue feuille de métal de $12$\,cm de
+large, en pliant les deux longs côtés et en les relevant perpendiculairement à
+la feuille. La longueur de la feuille est de $10$\,m.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Quelle hauteur doit-on donner aux côtés relevés pour que la gouttière ait
+  une contenance (volume) maximale ?
+  \item Quelle est la contenance (volume) maximale, en litres ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{quad-043}\begin{tikzpicture}[scale=0.32,font=\small]
+  \draw[thick,fill=cyan!10] (0,3)--(0,0)--(6,0)--(6,3);
+  \draw[<->] (-0.6,0)--(-0.6,3) node[midway,left]{$x$};
+  \draw[<->] (0,-0.7)--(6,-0.7) node[midway,below]{$12-2x$};
+  \draw[thick] (0,3)--(3,5) (6,3)--(9,5) (6,0)--(9,2)--(9,5);
+  \draw[dashed] (0,0)--(3,2)--(9,2) (3,2)--(3,5);
+  \node[right] at (8,1) {$1000$\,cm};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $3$\,cm\quad b) $18\,000$\,cm$^3=18$\,litres
+\end{rep}
+\begin{cor}
+Si l'on relève les côtés de $x$\,cm, la section est un rectangle de $x$ sur $12-2x$, avec $x\in\,]0\,;6[$.
+$V(x)=1000\,x(12-2x)=-2000x^2+12\,000x$, maximal en $x=\frac{12\,000}{4000}=3$.\\
+\textbf{a)} $3$\,cm.\quad \textbf{b)} $V(3)=1000\cdot3\cdot6=18\,000$\,cm$^3=18$\,dm$^3=18$\,litres.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Dans un rectangle $ABCD$ dans lequel $AB=8$ et $AD=4$, on construit un
+quadrilatère $MNPQ$ tel que $AM=BN=CP=DQ=x$.
+\begin{center}
+\tikzsetnextfilename{quad-044}\begin{tikzpicture}[scale=0.7,font=\small]
+  \draw (0,0) rectangle (8,4);
+  \fill[gray!30] (1.5,4)--(8,2.5)--(6.5,0)--(0,1.5)--cycle;
+  \draw (1.5,4)--(8,2.5)--(6.5,0)--(0,1.5)--cycle;
+  \node[above left] at (0,4) {$A$}; \node[above right] at (8,4) {$B$};
+  \node[below right] at (8,0) {$C$}; \node[below left] at (0,0) {$D$};
+  \node[above] at (1.5,4) {$M$}; \node[right] at (8,2.5) {$N$};
+  \node[below] at (6.5,0) {$P$}; \node[left] at (0,1.5) {$Q$};
+  \node[above] at (0.75,4) {$x$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Quel est l'ensemble des valeurs possibles pour $x$ ?
+  \item Quel nom prend le quadrilatère $MNPQ$ ?
+  \item Déterminer l'aire $\mathcal A$ de $MNPQ$ en fonction de $x$, c'est-à-dire $\mathcal A=f(x)$.
+  \item Pour quelle valeur de $x$ l'aire $\mathcal A$ est-elle minimale ? Quelle est cette valeur minimale ?
+  \item Pour quelle valeur de $x$ l'aire $\mathcal A$ est-elle maximale ? Quelle est cette valeur maximale ?
+\end{enumerate}
+
+\begin{rep}
+a) $x\in[0\,;4]$\quad b) un parallélogramme\quad c) $\mathcal A=f(x)=2x^2-12x+32$\quad
+d) minimum en $x=3$ : $14$\quad e) maximum en $x=0$ : $32$
+\end{rep}
+\begin{cor}
+\textbf{a)} $x\leqslant AD=4$ : $x\in[0\,;4]$.\\
+\textbf{b)} Les triangles $AMQ$ et $CPN$ sont isométriques, de même que $BNM$ et $DQP$ : les côtés opposés de
+$MNPQ$ sont égaux, c'est un parallélogramme.\\
+\textbf{c)} On retire au rectangle les quatre triangles rectangles :
+$\mathcal A=32-2\cdot\frac{x(4-x)}{2}-2\cdot\frac{x(8-x)}{2}=32-x(4-x)-x(8-x)=2x^2-12x+32$.\\
+\textbf{d)} $a=2>0$ : minimum en $x=\frac{12}{4}=3$, $f(3)=18-36+32=14$.\\
+\textbf{e)} Sur $[0\,;4]$, la parabole est maximale à une extrémité : $f(0)=32$ et $f(4)=16$ ; maximum $32$ en $x=0$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Une société de vente de livres par correspondance a actuellement $10\,000$ abonnés
+qui paient $50$ francs par mois. Une étude a démontré que toute variation de
+$1$ franc du prix de l'abonnement mensuel ferait varier le nombre d'abonnés d'une
+centaine. Attention : une augmentation du prix fait diminuer le nombre d'abonnés
+et une diminution du prix le fait augmenter.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Comment faut-il modifier le prix de l'abonnement mensuel pour obtenir le
+  maximum de revenu ?
+  \item Quel est le revenu maximum ?
+\end{enumerate}
+\textit{Indication : déterminer le revenu $R$ en fonction de la variation $n$ (en
+francs) du prix de l'abonnement, c'est-à-dire $R=f(n)$.}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|p{6cm}|}\hline
+$n$ & $R$\\ \hline
+$0$ & $10\,000\cdot50=500\,000$\\ \hline
+$1$ & \\ \hline
+$2$ & \\ \hline
+\ldots & \ldots\\ \hline
+$k$ & \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{rep}
+$R=f(n)=(50+n)(10\,000-100n)=-100n^2+5000n+500\,000$\quad a) augmenter le prix de $25$\,F (soit $75$\,F)\quad
+b) $562\,500$\,F
+\end{rep}
+\begin{cor}
+Avec une augmentation de $n$ francs : prix $50+n$, abonnés $10\,000-100n$.
+\begin{center}\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|l|}\hline
+$n$ & $R$\\ \hline $0$ & $10\,000\cdot50=500\,000$\\ \hline $1$ & $9900\cdot51=504\,900$\\ \hline
+$2$ & $9800\cdot52=509\,600$\\ \hline $k$ & $(10\,000-100k)(50+k)$\\ \hline\end{tabular}\end{center}
+$R=f(n)=-100n^2+5000n+500\,000$ ; $a<0$ : maximum en $n=\frac{5000}{200}=25$.\\
+\textbf{a)} Il faut augmenter le prix de $25$\,F (abonnement à $75$\,F, $7500$ abonnés).\quad
+\textbf{b)} $f(25)=75\cdot7500=562\,500$\,F.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\par\vspace{0pt plus 18\baselineskip}\penalty-300\vspace{0pt plus -18\baselineskip}
+\exercice
+On considère la figure ci-dessous, qui vérifie les conditions suivantes :
+\begin{itemize}[itemsep=0mm]
+  \item le triangle $ABC$ est rectangle en $A$, avec $AB=3$\,m et $AC=2$\,m ;
+  \item $BD+CE=10$\,m ;
+  \item on note $x$ et $y$ les longueurs respectives des segments $[BD]$ et $[CE]$.
+\end{itemize}
+\begin{center}
+\tikzsetnextfilename{quad-045}\begin{tikzpicture}[scale=0.42,font=\small]
+  \fill[pattern=north west lines] (0,3)--(0,7.5)--(7.5,0)--(2,0)--cycle;
+  \draw (0,0)--(0,7.5)--(7.5,0)--cycle; \draw (0,3)--(2,0);
+  \draw (0,0) rectangle (0.4,0.4);
+  \node[left] at (0,0) {$A$}; \node[left] at (0,3) {$B$}; \node[left] at (0,7.5) {$D$};
+  \node[below] at (2,0) {$C$}; \node[below] at (7.5,0) {$E$};
+  \node[left] at (0,1.5) {$3$\,m}; \node[left] at (0,5.25) {$x$};
+  \node[below] at (1,0) {$2$\,m}; \node[below] at (4.75,0) {$y$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Déterminer les valeurs de $x$ et de $y$ pour que l'aire de la partie
+  hachurée soit maximale.
+  \item Que vaut l'aire maximale de la partie hachurée ?
+\end{enumerate}
+
+\begin{rep}
+a) $x=4{,}5$\,m et $y=5{,}5$\,m\quad b) $\frac{201}{8}=25{,}125$\,m$^2$
+\end{rep}
+\begin{cor}
+L'aire hachurée est l'aire du triangle $ADE$ moins celle du triangle $ABC$ :
+$\mathcal A=\frac{(3+x)(2+y)}{2}-3$ avec $y=10-x$ :
+$\mathcal A=f(x)=\frac{(3+x)(12-x)}{2}-3=-\frac12x^2+\frac92x+15$.\\
+\textbf{a)} Maximum en $x=\frac{9/2}{1}=4{,}5$\,m, d'où $y=5{,}5$\,m.\quad
+\textbf{b)} $f(4{,}5)=-\frac{81}{8}+\frac{81}{4}+15=\frac{201}{8}=25{,}125$\,m$^2$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Le propriétaire d'un verger de pommiers estime que si chaque hectare est planté
+de $48$ arbres, chaque arbre produira $600$ pommes par année. Chaque fois qu'il y
+a un arbre de plus par hectare, la production de chaque arbre diminue de $6$ pommes.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Combien faut-il planter d'arbres par hectare pour obtenir la plus grande récolte ?
+  \item Quel est le nombre maximum de pommes récoltées par hectare et par an ?
+\end{enumerate}
+
+\begin{rep}
+a) $74$ arbres par hectare\quad b) $32\,856$ pommes
+\end{rep}
+\begin{cor}
+Avec $x$ arbres supplémentaires par hectare : $P(x)=(48+x)(600-6x)=-6x^2+312x+28\,800$.
+Maximum en $x=\frac{312}{12}=26$.\\
+\textbf{a)} $48+26=74$ arbres par hectare.\quad \textbf{b)} $P(26)=74\cdot444=32\,856$ pommes par hectare et par an.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Le risque de développer des problèmes de santé peut être évalué par la fonction
+\[R(i)=0{,}002i^2-0{,}08i+0{,}85\]
+où $i$ représente l'indice de masse corporelle (IMC). Cet indice s'exprime au
+moyen de la relation $i=\dfrac{\text{masse en kg}}{(\text{taille en mètres})^2}$.
+Fredo mesure $1{,}75$\,m et pèse $80$\,kg.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Quel est son indice de masse corporelle ?
+  \item Quelle serait sa masse idéale (celle qui minimise le risque) ?
+\end{enumerate}
+
+\begin{rep}
+a) $i\approx26{,}1$\quad b) environ $61{,}25$\,kg
+\end{rep}
+\begin{cor}
+\textbf{a)} $i=\frac{80}{1{,}75^2}\approx26{,}1$.\\
+\textbf{b)} $R$ est minimal en $i=\frac{0{,}08}{2\cdot0{,}002}=20$ (sommet de la parabole convexe).
+Masse idéale : $20\cdot1{,}75^2=61{,}25$\,kg.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\ifma
+\exercice[*]
+\begin{minipage}[t]{0.55\linewidth}
+On considère le triangle $ABC$ rectangle en $A$ tel que $AB=9$\,cm et $AC=4$\,cm.
+On considère un point $D$ du segment $[AB]$ et on note $x$ la longueur du segment
+$[BD]$. On construit à partir du point $D$ un rectangle $DEFA$ tel que le point
+$E$ appartienne au segment $[BC]$ et le point $F$ au segment $[AC]$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{quad-046}\begin{tikzpicture}[scale=0.55,font=\small]
+  \fill[pattern=north west lines] (4,0) rectangle (9,1.778);
+  \draw (0,0)--(9,0)--(9,4)--cycle; \draw (4,0)--(4,1.778)--(9,1.778);
+  \node[left] at (0,0) {$B$}; \node[below] at (4,0) {$D$}; \node[below right] at (9,0) {$A$};
+  \node[right] at (9,4) {$C$}; \node[above left] at (4,1.778) {$E$}; \node[right] at (9,1.778) {$F$};
+  \node[below] at (2,0) {$x$}; \draw[<->] (0,-0.9)--(9,-0.9) node[midway,below]{$9$\,cm};
+  \node[right] at (9.2,1.2) {}; \draw[<->] (9.9,0)--(9.9,4) node[midway,right]{$4$\,cm};
+\end{tikzpicture}
+\end{minipage}
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Calculer l'aire $\mathcal A(x)$ de la surface hachurée en fonction de $x$.
+  \item Quelles sont les valeurs possibles de $x$ ?
+  \item Pour quelle valeur de $x$ l'aire $\mathcal A$ de la surface hachurée est-elle minimale ? Justifier par des calculs.
+  \item Quelle est alors cette aire minimale ?
+  \item Pour quelle valeur de $x$ l'aire $\mathcal A$ de la surface hachurée est-elle maximale ? Justifier par des calculs.
+  \item Quelle est alors cette aire maximale ?
+\end{enumerate}
+
+\begin{rep}
+a) $\mathcal A(x)=\frac49x(9-x)=-\frac49x^2+4x$\quad b) $x\in[0\,;9]$\quad c) et d) $x=0$ ou $x=9$ : $0$\,cm$^2$\quad
+e) et f) $x=4{,}5$ : $9$\,cm$^2$
+\end{rep}
+\begin{cor}
+\textbf{a)} Théorème de Thalès dans le triangle $BAC$ : $\frac{DE}{x}=\frac{4}{9}$, donc $DE=\frac49x$ ; et $DA=9-x$.
+$\mathcal A(x)=\frac49x(9-x)=-\frac49x^2+4x$.\\
+\textbf{b)} $x\in[0\,;9]$.\\
+\textbf{c) et d)} $\mathcal A(x)\geqslant0$ et $\mathcal A(0)=\mathcal A(9)=0$ : aire minimale $0$\,cm$^2$ en $x=0$ ou $x=9$.\\
+\textbf{e) et f)} $a=-\frac49<0$ : maximum en $x=-\frac{4}{2\cdot(-4/9)}=4{,}5$\,cm ; $\mathcal A(4{,}5)=9$\,cm$^2$.
+\end{cor}
+\else\sautexo\fi
+
+%------------------------------------------------------------------------------
+\exercice
+Considérons les fonctions $f$ et $g$ définies par $f(x)=x^2-2x-3$ et $g(x)=-\frac12x+4$.
+\begin{center}
+\tikzsetnextfilename{quad-047}\begin{tikzpicture}[x=0.38cm,y=0.3cm]
+  \grille{-8}{8}{-8}{8}
+  \begin{scope}\clip (-8,-8) rectangle (8,8);
+  \draw[courbe,thick,domain=-3:5] plot (\x,{\x*\x-2*\x-3});
+  \draw[red!70!black,thick] (-8,8)--(8,0);
+  \end{scope}
+  \foreach \t in {-1,0,1,2} \draw[dashed,->] (\t,{\t*\t-2*\t-3})--(\t,{-\t/2+4});
+  \fill (-2,5) circle (3pt) (3.5,2.25) circle (3pt);
+  \node[courbe] at (5.2,7.2) {$f$}; \node[red!70!black] at (-7.2,6.6) {$g$};
+  \node[below right] at (1,-4) {$S$};
+\end{tikzpicture}
+\end{center}
+Déterminer de manière algébrique la \emph{distance verticale} maximale $d$ entre la
+parabole $f$ et la droite $g$ pour $x\in[-2\,;3{,}5]$.\\
+\textit{Indication : considérer la fonction $g-f$.}
+
+\begin{rep}
+La distance verticale est maximale pour $x=0{,}75$ : $d_{\max}=7{,}5625$
+\end{rep}
+\begin{cor}
+Sur $[-2\,;3{,}5]$, la droite est au-dessus de la parabole ; la distance verticale vaut
+$d(x)=g(x)-f(x)=-\frac12x+4-x^2+2x+3=-x^2+\frac32x+7$.
+Maximum en $x=\frac{3/2}{2}=0{,}75\in[-2\,;3{,}5]$ ; $d(0{,}75)=-0{,}5625+1{,}125+7=7{,}5625$.
+\end{cor}
+
+\clearpage
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\section{Solutions aux exercices}
+%==============================================================================
+\input{reponses7}
+
+\ifprof
+\clearpage
+%==============================================================================
+\section{Corrigés détaillés}
+%==============================================================================
+\input{corriges7}
+\fi

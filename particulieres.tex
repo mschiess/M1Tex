@@ -1,0 +1,780 @@
+%==============================================================================
+%  CHAPITRE 8 — AUTRES FONCTIONS PARTICULIÈRES
+%  Recopie du polycopié « 8._Fonctions_particulieres_1e.pdf » (M.S. adapté de P.S.)
+%  et de son corrigé enseignant. Le polycopié numérotait ses exercices 196 à 208 :
+%  ils sont renumérotés 200 à 212 (+4). Exercices marqués * : version MA2
+%  seulement (\ifma).
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\Opensolutionfile{reponses}[reponses8]
+\Opensolutionfile{corriges}[corriges8]
+
+\chapter{Autres fonctions particulières}
+\chaptermark{Fonctions particulières}
+\setcounter{exo}{199}
+\providecommand{\sautexo}{\stepcounter{exo}}
+\providecommand{\remp}[1]{\ifprof #1\fi}
+\providecommand{\grille}[4]{%
+  \draw[gray!30,very thin] (#1,#3) grid (#2,#4);
+  \draw[-{Stealth[length=2mm]},thin] ({#1-0.3},0)--({#2+0.5},0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,{#3-0.3})--(0,{#4+0.5}) node[below left=-1pt,font=\scriptsize]{$y$};
+  \foreach \i in {#1,...,#2}{\ifnum\i=0\else\draw (\i,2pt)--(\i,-2pt) node[below,font=\tiny,inner sep=1pt]{$\i$};\fi}
+  \foreach \i in {#3,...,#4}{\ifnum\i=0\else\draw (2pt,\i)--(-2pt,\i) node[left,font=\tiny,inner sep=1pt]{$\i$};\fi}
+  \node[below left,font=\tiny,inner sep=1pt] at (0,0) {$0$};}
+\providecommand{\axes}[4]{%
+  \draw[-{Stealth[length=2mm]},thin] (#1,0)--(#2,0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,#3)--(0,#4) node[below left=-1pt,font=\scriptsize]{$y$};}
+% Variante pour les grands repères : graduations paires seulement
+\providecommand{\grilleb}[4]{%
+  \draw[gray!30,very thin] (#1,#3) grid (#2,#4);
+  \draw[-{Stealth[length=2mm]},thin] ({#1-0.3},0)--({#2+0.5},0) node[below left=-1pt,font=\scriptsize]{$x$};
+  \draw[-{Stealth[length=2mm]},thin] (0,{#3-0.3})--(0,{#4+0.5}) node[below left=-1pt,font=\scriptsize]{$y$};
+  \foreach \i in {#1,...,#2}{\ifodd\i\else\ifnum\i=0\else\draw (\i,2pt)--(\i,-2pt) node[below,font=\tiny,inner sep=1pt]{$\i$};\fi\fi}
+  \foreach \i in {#3,...,#4}{\ifodd\i\else\ifnum\i=0\else\draw (2pt,\i)--(-2pt,\i) node[left,font=\tiny,inner sep=1pt]{$\i$};\fi\fi}
+  \node[below left,font=\tiny,inner sep=1pt] at (0,0) {$0$};}
+\colorlet{courbe}{blue!70!black}
+\providecommand{\sys}[1]{\left\{\begin{array}{@{}r@{\;}l@{}}#1\end{array}\right.}
+%==============================================================================
+\section{Fonction inverse}\label{sec:part-inverse}
+%==============================================================================
+\subsubsection*{Activité 1}
+Considérons la fonction $f(x)=\dfrac1x$, appelée \textbf{fonction inverse}.
+\begin{enumerate}[label=\arabic*),itemsep=1mm]
+  \item Quel est le domaine de définition de $f$ ?\quad\remp{\textit{$D_f=\R^*=\R\setminus\{0\}$.}}
+  \item Utiliser votre calculatrice (touche « table ») pour faire un tableau de
+  valeurs et représenter graphiquement $f$ dans le repère ci-dessous.\\
+  \textit{Indication : utiliser un pas de $0{,}1$ pour $x$ entre $-1$ et $1$, et un
+  pas de $1$ pour les autres valeurs.}
+  \begin{center}
+  \ifprof
+  \tikzsetnextfilename{part-001}\begin{tikzpicture}[x=0.6cm,y=0.42cm]
+    \grille{-6}{6}{-7}{7}
+    \draw[courbe,thick,domain=0.143:6,samples=60] plot (\x,{1/\x});
+    \draw[courbe,thick,domain=-6:-0.143,samples=60] plot (\x,{1/\x});
+  \end{tikzpicture}
+  \else
+  \tikzsetnextfilename{part-002}\begin{tikzpicture}[x=0.6cm,y=0.42cm]
+    \grille{-6}{6}{-7}{7}
+  \end{tikzpicture}
+  \fi
+  \end{center}
+  \item Compléter le tableau de valeurs de $f$ au voisinage de $0$.
+  \begin{center}
+  \renewcommand{\arraystretch}{1.4}\small
+  \begin{tabular}{|c|*{9}{M{1cm}|}}\hline
+  $x$ & $-0{,}1$ & $-0{,}01$ & $-0{,}001$ & \ldots & $0$ & \ldots & $0{,}001$ & $0{,}01$ & $0{,}1$\\ \hline
+  $f(x)$ & \remp{$-10$} & \remp{$-100$} & \remp{$-1000$} & & $\notin\R$ & & \remp{$1000$} & \remp{$100$} & \remp{$10$}\\ \hline
+  \end{tabular}
+  \end{center}
+  Lorsque $x$ se rapproche de \remp{$0$}\ifprof\else\ldots\ldots\fi{} par la gauche,
+  $f(x)$ devient infiniment petit (négatif et de plus en plus grand en valeur absolue).\\
+  Lorsque $x$ se rapproche de \remp{$0$}\ifprof\else\ldots\ldots\fi{} par la droite,
+  $f(x)$ devient infiniment grand.\\
+  On note : si $x\to\remp{0^-}\ifprof\else\ldots\ldots\fi$ alors
+  $\frac1x\to\remp{-\infty}\ifprof\else\ldots\ldots\fi$ et si $x\to\remp{0^+}\ifprof\else\ldots\ldots\fi$
+  alors $\frac1x\to\remp{+\infty}\ifprof\else\ldots\ldots\fi$.
+
+  Donc la courbe représentative de la fonction s'approche de la droite verticale
+  passant par $0$, sans pour autant la toucher. On dit que la fonction inverse
+  possède une \textbf{asymptote verticale} d'équation $x=0$ : les points
+  $(x\,;y)$ de la courbe deviennent aussi proches que souhaité de la droite
+  verticale $x=0$ lorsque leur abscisse $x$ devient proche de $0$.
+  \item Compléter le tableau de valeurs de $f$ pour des valeurs de $x$ très grandes positivement.
+  \begin{center}
+  \renewcommand{\arraystretch}{1.4}\small
+  \begin{tabular}{|c|*{6}{M{1.2cm}|}}\hline
+  $x$ & $1$ & $10$ & $100$ & $1000$ & \ldots & $+\infty$\\ \hline
+  $f(x)$ & \remp{$1$} & \remp{$0{,}1$} & \remp{$0{,}01$} & \remp{$0{,}001$} & & \remp{$0$}\\ \hline
+  \end{tabular}
+  \end{center}
+  Lorsque $x$ devient infiniment grand, $f(x)$ se rapproche aussi près qu'on veut
+  de \remp{$0$}\ifprof\else\ldots\ldots\fi.
+
+  Comment se comporte la fonction $f$ pour des valeurs de $x$ très grandes négativement ?
+  \begin{center}
+  \renewcommand{\arraystretch}{1.4}\small
+  \begin{tabular}{|c|*{6}{M{1.2cm}|}}\hline
+  $x$ & $-1$ & $-10$ & $-100$ & $-1000$ & \ldots & $-\infty$\\ \hline
+  $f(x)$ & \remp{$-1$} & \remp{$-0{,}1$} & \remp{$-0{,}01$} & \remp{$-0{,}001$} & & \remp{$0$}\\ \hline
+  \end{tabular}
+  \end{center}
+  Lorsque $x$ devient infiniment petit, $f(x)$ se rapproche aussi près qu'on veut
+  de \remp{$0$}\ifprof\else\ldots\ldots\fi.\\
+  On note : si $x\to\remp{+\infty}\ifprof\else\ldots\ldots\fi$ alors
+  $\frac1x\to\remp{0}\ifprof\else\ldots\ldots\fi$ et si $x\to\remp{-\infty}\ifprof\else\ldots\ldots\fi$
+  alors $\frac1x\to\remp{0}\ifprof\else\ldots\ldots\fi$.
+
+  Autrement dit, la courbe représentative de la fonction inverse se rapproche de la
+  droite horizontale $y=0$, sans la toucher ni la traverser. On dit que la fonction
+  inverse possède une \textbf{asymptote horizontale} d'équation $y=0$.
+\end{enumerate}
+
+\begin{definition}
+La \textbf{fonction inverse} est la fonction définie par
+$\begin{array}{rcl}f:\R^*&\to&\R^*\\x&\mapsto&\frac1x=f(x)\end{array}$.
+\end{definition}
+
+\subsubsection*{Représentation graphique}
+\begin{center}
+\tikzsetnextfilename{part-003}\begin{tikzpicture}[x=0.5cm,y=0.42cm]
+  \grille{-6}{6}{-6}{6}
+  \draw[courbe,thick,domain=0.167:6,samples=60] plot (\x,{1/\x}) node[above left]{$f$};
+  \draw[courbe,thick,domain=-6:-0.167,samples=60] plot (\x,{1/\x});
+  \draw[dashed,red] (-6,0.05)--(6,0.05);
+\end{tikzpicture}
+\end{center}
+
+\begin{remarques}
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item $\frac1x=x^{-1}$ ; cette expression n'est pas un monôme, donc pas un polynôme.
+  \item Le graphique de la fonction inverse est appelé une \textbf{hyperbole}.
+  \item La fonction inverse est décroissante sur $]-\infty\,;0[$ et décroissante
+  sur $]0\,;+\infty[$ (mais pas sur $\R^*$ tout entier : $-1<1$ et $f(-1)<f(1)$).
+  \item La fonction inverse $f:\R^*\to\R^*$ est bijective.
+\end{enumerate}
+\end{remarques}
+
+\subsubsection*{Activité 2}
+Considérons la fonction définie par $g(x)=\dfrac{2x+1}{x-1}$.
+\begin{enumerate}[label=\arabic*),itemsep=1mm]
+  \item Comment se comporte la fonction $g$ pour des valeurs de $x$ proches de $1$ ?
+  \begin{center}
+  \renewcommand{\arraystretch}{1.4}\small
+  \begin{tabular}{|c|*{9}{M{1cm}|}}\hline
+  $x$ & $0{,}9$ & $0{,}99$ & $0{,}999$ & \ldots & $1$ & \ldots & $1{,}001$ & $1{,}01$ & $1{,}1$\\ \hline
+  $g(x)$ & \remp{$-28$} & \remp{$-298$} & \remp{$-2998$} & & $\notin\R$ & & \remp{$3002$} & \remp{$302$} & \remp{$32$}\\ \hline
+  \end{tabular}
+  \end{center}
+  Lorsque $x$ se rapproche de \remp{$1$}\ifprof\else\ldots\ldots\fi{} par la gauche,
+  $g(x)$ devient infiniment petit.\\
+  Lorsque $x$ se rapproche de \remp{$1$}\ifprof\else\ldots\ldots\fi{} par la droite,
+  $g(x)$ devient infiniment grand.\\
+  On note : si $x\to\remp{1^-}\ifprof\else\ldots\ldots\fi$ alors
+  $g(x)\to\remp{-\infty}\ifprof\else\ldots\ldots\fi$ et si $x\to\remp{1^+}\ifprof\else\ldots\ldots\fi$
+  alors $g(x)\to\remp{+\infty}\ifprof\else\ldots\ldots\fi$.\\
+  La fonction $g$ possède donc une asymptote verticale d'équation $x=\remp{1}\ifprof\else\ldots\ldots\fi$.
+  \item Le domaine de définition est $D_g=\remp{\R\setminus\{1\}}\ifprof\else\ldots\ldots\ldots\fi$.
+  \item L'ordonnée à l'origine de $g$ est $g(0)=\remp{\frac{1}{-1}=-1}\ifprof\else\ldots\ldots\ldots\fi$.
+  \item Comment se comporte la fonction $g$ pour des valeurs de $x$ très grandes positivement ?
+  \begin{center}
+  \renewcommand{\arraystretch}{1.4}\small
+  \begin{tabular}{|c|*{5}{M{1.4cm}|}}\hline
+  $x$ & $10$ & $100$ & $1000$ & \ldots & $+\infty$\\ \hline
+  $g(x)$ & \remp{$\approx2{,}333$} & \remp{$\approx2{,}030$} & \remp{$\approx2{,}003$} & & \remp{$2$}\\ \hline
+  \end{tabular}
+  \end{center}
+  Lorsque $x$ devient infiniment grand, $g(x)$ se rapproche aussi près qu'on veut
+  de \remp{$2$}\ifprof\else\ldots\ldots\fi. Autrement dit : si $x\to\remp{+\infty}\ifprof\else\ldots\ldots\fi$
+  alors $g(x)\to\remp{2}\ifprof\else\ldots\ldots\fi$.
+
+  Comment se comporte la fonction $g$ pour des valeurs de $x$ très grandes négativement ?
+  \begin{center}
+  \renewcommand{\arraystretch}{1.4}\small
+  \begin{tabular}{|c|*{5}{M{1.4cm}|}}\hline
+  $x$ & $-10$ & $-100$ & $-1000$ & \ldots & $-\infty$\\ \hline
+  $g(x)$ & \remp{$\approx1{,}727$} & \remp{$\approx1{,}970$} & \remp{$\approx1{,}997$} & & \remp{$2$}\\ \hline
+  \end{tabular}
+  \end{center}
+  Lorsque $x$ devient infiniment petit, $g(x)$ se rapproche aussi près qu'on veut
+  de \remp{$2$}\ifprof\else\ldots\ldots\fi. On note : si $x\to\remp{-\infty}\ifprof\else\ldots\ldots\fi$
+  alors $g(x)\to\remp{2}\ifprof\else\ldots\ldots\fi$.
+
+  La fonction $g$ possède donc une asymptote horizontale d'équation $y=2$.
+  \item $g(x)=0\ssi\remp{2x+1=0\ssi x=-\frac12}\ifprof\else\ldots\ldots\ldots\ldots\ldots\ldots\fi$.
+  Le zéro de $g$ est \remp{$-\frac12$}\ifprof\else\ldots\ldots\fi.
+  \item Représentons le graphique de $g$ sur l'intervalle $[-10\,;10]$.
+  \begin{center}
+  \ifprof
+  \tikzsetnextfilename{part-004}\begin{tikzpicture}[x=0.36cm,y=0.3cm]
+    \grilleb{-10}{10}{-10}{10}
+    \begin{scope}\clip (-10,-10) rectangle (10,10);
+    \draw[courbe,thick,domain=-10:0.73,samples=60] plot (\x,{(2*\x+1)/(\x-1)});
+    \draw[courbe,thick,domain=1.38:10,samples=60] plot (\x,{(2*\x+1)/(\x-1)});
+    \end{scope}
+    \draw[dashed,red] (1,-10)--(1,10) (-10,2)--(10,2);
+  \end{tikzpicture}
+  \else
+  \tikzsetnextfilename{part-005}\begin{tikzpicture}[x=0.36cm,y=0.3cm]
+    \grilleb{-10}{10}{-10}{10}
+  \end{tikzpicture}
+  \fi
+  \end{center}
+\end{enumerate}
+
+\begin{encadregris}
+\textbf{En résumé.} Si la fonction $f$ est définie par l'expression algébrique
+$f(x)=\dfrac{ax+b}{cx+d}$ avec $c\neq0$ et $ad-bc\neq0$, alors :
+\begin{enumerate}[label=\arabic*),itemsep=0.5mm]
+  \item pour calculer le domaine de définition de $f$, il faut résoudre l'équation
+  $cx+d=0\ssi x=-\frac dc$ (« dénominateur $=0$ ») : $D_f=\R\setminus\left\{-\frac dc\right\}$ ;
+  \item pour calculer le zéro de $f$, il faut résoudre l'équation $ax+b=0$
+  (« numérateur $=0$ ») ;
+  \item la fonction possède une asymptote verticale d'équation $x=-\frac dc$ ;
+  \item pour trouver l'asymptote horizontale, il faut calculer la valeur
+  approximative de $f(x)$ lorsque $x$ devient infiniment grand ou infiniment petit ;
+  on trouve la droite $y=\frac ac$.
+\end{enumerate}
+\end{encadregris}
+
+%------------------------------------------------------------------------------
+\exercice
+Considérons les deux fonctions $f(x)=\dfrac{1}{2x+4}$ et $g(x)=\dfrac{4x-15}{x-4}$.
+Pour chaque fonction, déterminer :
+\begin{enumerate}[label=\arabic*),itemsep=0mm]
+  \item le domaine de définition ;
+  \item le zéro ;
+  \item l'ordonnée à l'origine ;
+  \item les asymptotes verticale et horizontale ;
+  \item le graphique de la fonction avec ses asymptotes (une demi-page A4 quadrillée
+  et un repère orthonormé).
+\end{enumerate}
+
+\begin{rep}
+\begin{center}\renewcommand{\arraystretch}{1.5}\small
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+Fonction & $D$ & Zéro & O.o. & A.V. & A.H.\\ \hline
+$f(x)=\frac{1}{2x+4}$ & $\R\setminus\{-2\}$ & aucun & $\frac14$ & $x=-2$ & $y=0$\\ \hline
+$g(x)=\frac{4x-15}{x-4}$ & $\R\setminus\{4\}$ & $\frac{15}{4}$ & $\frac{15}{4}$ & $x=4$ & $y=4$\\ \hline
+\end{tabular}\end{center}
+\end{rep}
+\begin{cor}
+\textbf{Pour $f$ :} $2x+4=0\ssi x=-2$ : $D_f=\R\setminus\{-2\}$ ; le numérateur $1$ ne s'annule jamais :
+aucun zéro ; $f(0)=\frac14$ ; asymptote verticale $x=-2$ ; pour $x$ très grand (positif ou négatif), $f(x)$ est
+proche de $0$ : asymptote horizontale $y=0$.\\
+\textbf{Pour $g$ :} $D_g=\R\setminus\{4\}$ ; $4x-15=0\ssi x=\frac{15}4$ ; $g(0)=\frac{-15}{-4}=\frac{15}4$ ;
+asymptote verticale $x=4$ ; pour $x$ très grand, $g(x)\approx\frac{4x}{x}=4$ (par exemple $g(1000)\approx4{,}001$) :
+asymptote horizontale $y=4$.\begin{center}\renewcommand{\arraystretch}{1.5}\small
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+Fonction & $D$ & Zéro & O.o. & A.V. & A.H.\\ \hline
+$f(x)=\frac{1}{2x+4}$ & $\R\setminus\{-2\}$ & aucun & $\frac14$ & $x=-2$ & $y=0$\\ \hline
+$g(x)=\frac{4x-15}{x-4}$ & $\R\setminus\{4\}$ & $\frac{15}{4}$ & $\frac{15}{4}$ & $x=4$ & $y=4$\\ \hline
+\end{tabular}\end{center}\begin{center}
+\tikzsetnextfilename{part-006}\begin{tikzpicture}[x=0.4cm,y=0.4cm]
+  \grille{-8}{4}{-5}{5}
+  \begin{scope}\clip (-8,-5) rectangle (4,5);
+  \draw[courbe,thick,domain=-1.95:4,samples=60] plot (\x,{1/(2*\x+4)});
+  \draw[courbe,thick,domain=-8:-2.05,samples=60] plot (\x,{1/(2*\x+4)});
+  \end{scope}
+  \draw[dashed,red] (-2,-5)--(-2,5); \node[courbe] at (3,1) {$f$};
+\end{tikzpicture}\hspace{5mm}
+\tikzsetnextfilename{part-007}\begin{tikzpicture}[x=0.4cm,y=0.3cm]
+  \grille{-3}{11}{-3}{11}
+  \begin{scope}\clip (-3,-3) rectangle (11,11);
+  \draw[courbe,thick,domain=-3:3.86,samples=60] plot (\x,{(4*\x-15)/(\x-4)});
+  \draw[courbe,thick,domain=4.15:11,samples=60] plot (\x,{(4*\x-15)/(\x-4)});
+  \end{scope}
+  \draw[dashed,red] (4,-3)--(4,11) (-3,4)--(11,4); \node[courbe] at (10,6) {$g$};
+\end{tikzpicture}
+\end{center}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Déterminer le domaine de définition, les zéros et l'ordonnée à l'origine des
+fonctions suivantes :
+\begin{center}
+\renewcommand{\arraystretch}{2.2}
+\begin{tabular}{lll}
+$f(x)=\dfrac{2x+2}{x^2+7}$ & $g(x)=\dfrac{-2x-4}{x^2+5x+6}$ & $h(x)=\dfrac{15x}{x^2-9}$\\
+$j(x)=\dfrac{x(x^2-4)}{x^2+9}$ & $k(x)=\dfrac{x^2+9}{x(x^2-4)}$ & $l(x)=\dfrac{x^2+2x+1}{x^3-8}$
+\end{tabular}
+\end{center}
+
+\begin{rep}
+\begin{center}\renewcommand{\arraystretch}{1.5}\small
+\begin{tabular}{|c|c|c|c|}\hline
+Fonction & Domaine & Zéros & O.o.\\ \hline
+$f$ & $\R$ & $\{-1\}$ & $\frac27$\\ \hline
+$g$ & $\R\setminus\{-3\,;-2\}$ & $\varnothing$ & $-\frac23$\\ \hline
+$h$ & $\R\setminus\{-3\,;3\}$ & $\{0\}$ & $0$\\ \hline
+$j$ & $\R$ & $\{-2\,;0\,;2\}$ & $0$\\ \hline
+$k$ & $\R\setminus\{-2\,;0\,;2\}$ & $\varnothing$ & n'existe pas ($0\notin D_k$)\\ \hline
+$l$ & $\R\setminus\{2\}$ & $\{-1\}$ & $-\frac18$\\ \hline
+\end{tabular}\end{center}
+\end{rep}
+\begin{cor}
+On exclut les zéros du dénominateur ; les zéros sont les zéros du numérateur \emph{qui appartiennent au
+domaine}.
+\begin{itemize}[itemsep=0.5mm]
+  \item $f$ : $x^2+7>0$ pour tout $x$ ; $2x+2=0\ssi x=-1$ ; $f(0)=\frac27$.
+  \item $g$ : $x^2+5x+6=(x+2)(x+3)$ ; le numérateur $-2(x+2)$ s'annule en $-2$, qui est exclu du domaine :
+  aucun zéro ; $g(0)=-\frac46=-\frac23$.
+  \item $h$ : $x^2-9=(x-3)(x+3)$ ; zéro $0$ ; $h(0)=0$.
+  \item $j$ : $x^2+9>0$ ; $x(x-2)(x+2)=0$ : zéros $-2$, $0$, $2$ ; $j(0)=0$.
+  \item $k$ : $x(x-2)(x+2)\neq0$ ; $x^2+9$ ne s'annule jamais : aucun zéro ; $0\notin D_k$.
+  \item $l$ : $x^3-8=0\ssi x=2$ (seule racine réelle) ; $(x+1)^2=0\ssi x=-1$ ; $l(0)=\frac{1}{-8}$.
+\end{itemize}\begin{center}\renewcommand{\arraystretch}{1.5}\small
+\begin{tabular}{|c|c|c|c|}\hline
+Fonction & Domaine & Zéros & O.o.\\ \hline
+$f$ & $\R$ & $\{-1\}$ & $\frac27$\\ \hline
+$g$ & $\R\setminus\{-3\,;-2\}$ & $\varnothing$ & $-\frac23$\\ \hline
+$h$ & $\R\setminus\{-3\,;3\}$ & $\{0\}$ & $0$\\ \hline
+$j$ & $\R$ & $\{-2\,;0\,;2\}$ & $0$\\ \hline
+$k$ & $\R\setminus\{-2\,;0\,;2\}$ & $\varnothing$ & n'existe pas ($0\notin D_k$)\\ \hline
+$l$ & $\R\setminus\{2\}$ & $\{-1\}$ & $-\frac18$\\ \hline
+\end{tabular}\end{center}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Considérons les $5$ fonctions suivantes :
+\[f(x)=\frac3x\qquad g(x)=3x\qquad h(x)=\frac1x+3\qquad j(x)=\frac{4}{7x}\qquad k(x)=\frac{1}{x-3}\]
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Parmi les fonctions ci-dessus, déterminer celles pour lesquelles le produit
+  de la préimage par l'image donne comme résultat une constante réelle.\\
+  \textit{Rappel :} deux grandeurs $x$ et $y$ sont \textbf{inversement
+  proportionnelles} si $x\cdot y=k$, $k\in\R$.
+  \item Compléter la phrase : si $x$ et $f(x)$ sont deux grandeurs inversement
+  proportionnelles, alors quand $x$ double, $f(x)$\ldots
+\end{enumerate}
+
+\begin{rep}
+a) $f$ ($x\cdot f(x)=3$) et $j$ ($x\cdot j(x)=\frac47$)\quad b) \ldots est divisé par $2$
+\end{rep}
+\begin{cor}
+\textbf{a)} $x\cdot f(x)=3$ et $x\cdot j(x)=\frac47$ sont constants ; en revanche $x\cdot g(x)=3x^2$,
+$x\cdot h(x)=1+3x$ et $x\cdot k(x)=\frac{x}{x-3}$ ne le sont pas. Seules $f$ et $j$ conviennent.\\
+\textbf{b)} Si $x$ double, $f(x)$ est divisé par $2$ : par exemple $f(1)=3$ et $f(2)=\frac32$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\ifma
+\exercice[*]
+La loi de Mariotte (abbé et physicien français, 1620--1684) s'exprime ainsi :
+pour une masse donnée de gaz et à température constante, \textbf{le produit $P\cdot V$
+de la pression de ce gaz par son volume est constant}. Les gaz suivent
+approximativement cette loi : elle n'est exacte que pour les gaz parfaits,
+c'est-à-dire dont les interactions moléculaires sont nulles.
+
+Une étude expérimentale, au moyen d'un gaz enfermé dans un cylindre dont le
+volume est variable grâce à un piston, a permis, par le biais d'un manomètre,
+d'établir la pression en fonction du volume :
+\begin{center}
+\renewcommand{\arraystretch}{1.3}\small
+\begin{tabular}{|c|*{9}{c|}}\hline
+$V$ & $17{,}5$ & $18{,}5$ & $20$ & $21{,}5$ & $23{,}5$ & $26$ & $27$ & $28{,}5$ & $31{,}5$\\ \hline
+$P$ & $112{,}8$ & $103{,}1$ & $102{,}6$ & $89{,}9$ & $84{,}1$ & $78{,}9$ & $73{,}2$ & $67$ & $66{,}2$\\ \hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Si la loi de Mariotte s'applique, quelle est la nature de la fonction qui,
+  au volume, associe la pression ?
+  \item Représenter le nuage des points $(V\,;P)$ en prenant l'origine en $(15\,;60)$.
+  \item Calculer la moyenne des produits $P\cdot V$ expérimentaux. Donner
+  l'équation de la courbe $V\mapsto P(V)$. Représenter cette courbe dans le même
+  repère que le nuage. Conclusion ?
+\end{enumerate}
+
+\begin{rep}
+a) $P=\frac{k}{V}$ : fonction « inverse » (hyperbole)\quad c) moyenne $\overline{PV}\approx1985$ ;
+$P(V)\approx\frac{1985}{V}$
+\end{rep}
+\begin{cor}
+\textbf{a)} $P\cdot V=k\ssi P=\frac kV=k\cdot\frac1V$ : la pression est une constante multipliée par l'inverse du
+volume ; le graphique est une hyperbole (fonction inverse « étirée »).\\
+\textbf{b) et c)} Produits $P\cdot V$ : $1974$ ; $1907{,}35$ ; $2052$ ; $1932{,}85$ ; $1976{,}35$ ; $2051{,}4$ ; $1976{,}4$ ;
+$1909{,}5$ ; $2085{,}3$. Moyenne : $\overline{PV}\approx1985$, d'où $P(V)\approx\frac{1985}{V}$.\begin{center}
+\tikzsetnextfilename{part-008}\begin{tikzpicture}[x=0.45cm,y=0.07cm,font=\tiny]
+  \draw[gray!30,very thin,xstep=1,ystep=5] (15,60) grid (33,120);
+  \draw[-{Stealth[length=2mm]}] (15,60)--(33.8,60) node[below left,font=\scriptsize]{$V$};
+  \draw[-{Stealth[length=2mm]}] (15,60)--(15,123) node[left,font=\scriptsize]{$P$};
+  \foreach \v in {15,20,25,30} \node[below] at (\v,60) {$\v$};
+  \foreach \p in {60,80,100,120} \node[left] at (15,\p) {$\p$};
+  \foreach \v/\p in {17.5/112.8,18.5/103.1,20/102.6,21.5/89.9,23.5/84.1,26/78.9,27/73.2,28.5/67,31.5/66.2}
+    \fill[red] (\v,\p) circle (3pt);
+  \draw[courbe,thick,domain=16.6:33,samples=60] plot (\x,{1985/\x});
+\end{tikzpicture}
+\end{center}Conclusion : la courbe passe très près des points expérimentaux ; la loi de Mariotte est bien vérifiée
+(aux erreurs de mesure près).
+\end{cor}
+\else\sautexo\fi
+%==============================================================================
+\section{Fonction valeur absolue}\label{sec:part-abs}
+%==============================================================================
+\begin{definition}
+La \textbf{fonction valeur absolue} est la fonction définie par
+\[\begin{array}{rcl}f:\R&\to&\R\\x&\mapsto&f(x)=|x|=\begin{cases}x&\text{si }x\geqslant0\\-x&\text{si }x<0\end{cases}\end{array}\]
+\end{definition}
+
+%------------------------------------------------------------------------------
+\exercice
+Considérons la fonction valeur absolue $f(x)=|x|$.
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Que valent $|7|$, $|-7|$, $|0|$ et $|17-29|$ ?
+  \item Que représente géométriquement (sur la droite des nombres) le calcul $|a-b|$, avec $a,b\in\R$ ?
+  \item Tracer le graphique de la fonction valeur absolue sur l'intervalle $[-5\,;5]$
+  dans un repère orthonormé (une page A4 quadrillée et un tableau de valeurs).
+  \item Soient les fonctions $f(x)=|x|$ et $g(x)=\sqrt{x^2}$. A-t-on $f(x)=g(x)$ pour tout $x\in\R$ ?
+  \item Soit la fonction $h(x)=|x-3|$.
+  \begin{enumerate}[label=\roman*),itemsep=0.5mm]
+    \item Compléter l'écriture suivante :
+    $h(x)=|x-3|=\begin{cases}\ldots\ldots&\text{si }\ldots\ldots\\\ldots\ldots&\text{si }\ldots\ldots\end{cases}$
+    \item Déterminer le domaine de définition, le(s) zéro(s) et l'ordonnée à l'origine de $h$.
+    \item Tracer le graphique de la fonction $h$ sur l'intervalle $[-10\,;10]$ dans
+    un repère orthonormé (une demi-page A4 quadrillée et un tableau de valeurs).
+  \end{enumerate}
+  \item Mêmes questions qu'au point e) pour la fonction $k(x)=|x+4|$.
+\end{enumerate}
+
+\begin{rep}
+a) $7$ ; $7$ ; $0$ ; $12$\quad b) la distance entre $a$ et $b$\quad d) oui\quad
+e) $h(x)=x-3$ si $x\geqslant3$, $h(x)=-x+3$ si $x<3$ ; $D_h=\R$, zéro $3$, $h(0)=3$\quad
+f) $k(x)=x+4$ si $x\geqslant-4$, $k(x)=-x-4$ si $x<-4$ ; $D_k=\R$, zéro $-4$, $k(0)=4$
+\end{rep}
+\begin{cor}
+\textbf{a)} $|7|=7$ ; $|-7|=7$ ; $|0|=0$ ; $|17-29|=|-12|=12$.\\
+\textbf{b)} $|a-b|$ est la distance entre les nombres $a$ et $b$ sur la droite des nombres.\\
+\textbf{c)} Le graphique de $|x|$ est formé de deux demi-droites issues de l'origine (« V »), de pentes $-1$ et $1$ ;
+voir le graphique ci-dessous (courbe $f$).\\
+\textbf{d)} Oui : $\sqrt{x^2}=|x|$ pour tout $x\in\R$ (par exemple $\sqrt{(-3)^2}=\sqrt9=3=|-3|$).\\
+\textbf{e)} i) $h(x)=\begin{cases}x-3&\text{si }x\geqslant3\\-x+3&\text{si }x<3\end{cases}$ ;
+ii) $D_h=\R$ ; $|x-3|=0\ssi x=3$ ; $h(0)=|-3|=3$ ; iii) « V » de sommet $(3\,;0)$.\\
+\textbf{f)} i) $k(x)=\begin{cases}x+4&\text{si }x\geqslant-4\\-x-4&\text{si }x<-4\end{cases}$ ;
+ii) $D_k=\R$ ; zéro $-4$ ; $k(0)=4$ ; iii) « V » de sommet $(-4\,;0)$.\begin{center}
+\tikzsetnextfilename{part-009}\begin{tikzpicture}[x=0.32cm,y=0.32cm]
+  \grilleb{-10}{10}{-2}{12}
+  \begin{scope}\clip (-10,-2) rectangle (10,12);
+  \draw[courbe,thick] (-10,10)--(0,0)--(10,10);
+  \draw[red,thick] (-10,13)--(3,0)--(10,7);
+  \draw[green!50!black,thick] (-10,6)--(-4,0)--(10,14);
+  \end{scope}
+  \node[courbe] at (-8.6,11.4) {$f$}; \node[red] at (9.3,8.4) {$h$}; \node[green!50!black] at (-9.2,4.8) {$k$};
+\end{tikzpicture}
+\end{center}
+\end{cor}
+%==============================================================================
+\section{Fonction racine carrée}\label{sec:part-racine}
+%==============================================================================
+\begin{definition}
+Si $a$ est un nombre réel positif ou nul ($a\in\R_+$), on définit la
+\textbf{racine carrée de $a$}, notée $\sqrt a$, comme le nombre réel
+\textbf{positif ou nul} dont le carré est égal à $a$ ; autrement dit :
+\[\sqrt a=b\ssi a=b^2\qquad(a \text{ et } b \text{ des nombres réels positifs ou nuls}).\]
+\end{definition}
+
+\subsubsection*{Exemples}
+\begin{tabular}{ll}
+$\sqrt4=2\ssi4=2^2$ & \textit{La racine carrée de $4$ vaut $2$.}\\
+$\sqrt9=3\ssi9=3^2$ & \textit{La racine carrée de $9$ vaut $3$.}\\
+$\sqrt{-3}=b\ssi\underbrace{-3}_{<0}=\underbrace{b^2}_{\geqslant0}$ & \textit{La racine carrée de $-3$ n'est pas définie dans les réels.}
+\end{tabular}
+
+\begin{definition}
+La \textbf{fonction racine carrée} est la fonction définie par
+$\begin{array}{rcl}f:\R_+&\to&\R\\x&\mapsto&\sqrt x=f(x)\end{array}$.
+\end{definition}
+
+\subsubsection*{Représentation graphique}
+\begin{center}
+\tikzsetnextfilename{part-010}\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+  \grille{-2}{10}{-3}{4}
+  \draw[courbe,thick,domain=0:10,samples=80] plot (\x,{sqrt(\x)}) node[below left]{$f$};
+\end{tikzpicture}
+\end{center}
+
+\begin{remarques}
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item $\sqrt x=x^{\frac12}$ ; cette expression n'est pas un monôme, donc pas un polynôme.
+  \item Si on admettait que $\sqrt4=2$ (car $4=2^2$) \emph{et} que $\sqrt4=-2$ (car
+  $4=(-2)^2$), alors $f(x)=\sqrt x$ ne serait plus une fonction.
+  \item Considérons l'équation $x^2=4\ssi x^2-4=0\ssi(x-2)(x+2)=0\ssi x=\pm2$ :
+  $S=\{-2\,;2\}$. L'équation $x^2=4$ a deux solutions, mais $\sqrt4=2$ seulement.
+\end{enumerate}
+\end{remarques}
+
+%------------------------------------------------------------------------------
+\exercice
+On considère la fonction racine carrée $f(x)=\sqrt x$.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Calculer les images suivantes : $f(-2)$ ; $f(0)$ ; $f(4)$.
+  \item Pourquoi ne peut-on pas calculer la racine carrée d'un nombre négatif ?
+  \item Donner le domaine de définition de la fonction $f$.
+  \item Calculer l'ordonnée à l'origine et le zéro de $f$.
+  \item Le même phénomène se produit-il avec la fonction $g(x)=\sqrt[3]x$ ?
+  \item Donner le domaine de définition de la fonction $g$.
+\end{enumerate}
+
+\begin{rep}
+a) $f(-2)$ n'existe pas ; $f(0)=0$ ; $f(4)=2$\quad c) $D_f=\R_+$\quad d) $f(0)=0$, zéro $0$\quad
+e) non\quad f) $D_g=\R$
+\end{rep}
+\begin{cor}
+\textbf{a)} $f(-2)=\sqrt{-2}$ n'existe pas ; $f(0)=0$ ; $f(4)=2$.\\
+\textbf{b)} Si $x<0$, $\sqrt x=y\ssi x=y^2$ est impossible, car un carré est positif ou nul.\\
+\textbf{c)} $D_f=\R_+=[0\,;+\infty[$.\quad \textbf{d)} $f(0)=0$ ; $\sqrt x=0\ssi x=0$ : zéro $0$.\\
+\textbf{e)} Non : $\sqrt[3]x=y\ssi x=y^3$, et un cube peut être négatif (par exemple $\sqrt[3]{-8}=-2$).\\
+\textbf{f)} $D_g=\R$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Soient les fonctions $f(x)=\sqrt x$, \ $g(x)=\sqrt{-x}$, \ $h(x)=-\sqrt x$ \ et \ $i(x)=-\sqrt{-x}$.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Tracer les quatre graphiques de ces fonctions dans le même repère
+  (tableaux de valeurs exigés).
+  \item Donner le domaine de définition, le(s) zéro(s) ainsi que l'ordonnée à
+  l'origine de ces fonctions.
+\end{enumerate}
+
+\begin{rep}
+a)\begin{center}
+\tikzsetnextfilename{part-011}\begin{tikzpicture}[x=0.45cm,y=0.45cm]
+  \grille{-9}{9}{-4}{4}
+  \draw[courbe,thick,domain=0:9,samples=60] plot (\x,{sqrt(\x)});
+  \draw[red,thick,domain=-9:0,samples=60] plot (\x,{sqrt(-\x)});
+  \draw[green!50!black,thick,domain=0:9,samples=60] plot (\x,{-sqrt(\x)});
+  \draw[orange,thick,domain=-9:0,samples=60] plot (\x,{-sqrt(-\x)});
+  \node[courbe] at (8.3,3.5) {$f$}; \node[red] at (-8.3,3.5) {$g$};
+  \node[green!50!black] at (8.3,-3.5) {$h$}; \node[orange] at (-8.3,-3.5) {$i$};
+\end{tikzpicture}
+\end{center}b)\begin{center}\renewcommand{\arraystretch}{1.3}\small
+\begin{tabular}{|c|c|c|c|}\hline
+Fonction & Domaine & Zéro & O.o.\\ \hline
+$f(x)=\sqrt x$ & $\R_+$ & $0$ & $0$\\ \hline
+$g(x)=\sqrt{-x}$ & $\R_-$ & $0$ & $0$\\ \hline
+$h(x)=-\sqrt x$ & $\R_+$ & $0$ & $0$\\ \hline
+$i(x)=-\sqrt{-x}$ & $\R_-$ & $0$ & $0$\\ \hline
+\end{tabular}\end{center}
+\end{rep}
+\begin{cor}
+\textbf{a)} $g$ est le symétrique de $f$ par rapport à l'axe des ordonnées, $h$ par rapport à l'axe des
+abscisses et $i$ par rapport à l'origine.\begin{center}
+\tikzsetnextfilename{part-012}\begin{tikzpicture}[x=0.45cm,y=0.45cm]
+  \grille{-9}{9}{-4}{4}
+  \draw[courbe,thick,domain=0:9,samples=60] plot (\x,{sqrt(\x)});
+  \draw[red,thick,domain=-9:0,samples=60] plot (\x,{sqrt(-\x)});
+  \draw[green!50!black,thick,domain=0:9,samples=60] plot (\x,{-sqrt(\x)});
+  \draw[orange,thick,domain=-9:0,samples=60] plot (\x,{-sqrt(-\x)});
+  \node[courbe] at (8.3,3.5) {$f$}; \node[red] at (-8.3,3.5) {$g$};
+  \node[green!50!black] at (8.3,-3.5) {$h$}; \node[orange] at (-8.3,-3.5) {$i$};
+\end{tikzpicture}
+\end{center}\textbf{b)}\begin{center}\renewcommand{\arraystretch}{1.3}\small
+\begin{tabular}{|c|c|c|c|}\hline
+Fonction & Domaine & Zéro & O.o.\\ \hline
+$f(x)=\sqrt x$ & $\R_+$ & $0$ & $0$\\ \hline
+$g(x)=\sqrt{-x}$ & $\R_-$ & $0$ & $0$\\ \hline
+$h(x)=-\sqrt x$ & $\R_+$ & $0$ & $0$\\ \hline
+$i(x)=-\sqrt{-x}$ & $\R_-$ & $0$ & $0$\\ \hline
+\end{tabular}\end{center}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Soit la fonction $f(x)=\sqrt{3x-3}$.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Calculer les images $f(0)$ et $f(4)$.
+  \item Déterminer son domaine de définition. \textit{Indication : résoudre l'inéquation $3x-3\geqslant0$.}
+  \item Calculer le(s) zéro(s) ainsi que l'ordonnée à l'origine.
+  \item Tracer le graphique de $f$.
+\end{enumerate}
+
+\begin{rep}
+a) $f(0)$ n'existe pas ; $f(4)=3$\quad b) $D_f=[1\,;+\infty[$\quad c) zéro $1$ ; pas d'ordonnée à l'origine
+\end{rep}
+\begin{cor}
+\textbf{a)} $f(0)=\sqrt{-3}$ n'existe pas ; $f(4)=\sqrt9=3$.\\
+\textbf{b)} $3x-3\geqslant0\ssi x\geqslant1$ : $D_f=[1\,;+\infty[$.\\
+\textbf{c)} $\sqrt{3x-3}=0\ssi x=1$ : $f^{-1}(\{0\})=\{1\}$ ; $0\notin D_f$ : pas d'ordonnée à l'origine.\\
+\textbf{d)}
+\begin{center}\tikzsetnextfilename{part-013}\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+  \grille{-1}{9}{-1}{5}
+  \draw[courbe,thick,domain=1:9,samples=60] plot (\x,{sqrt(3*\x-3)});
+\end{tikzpicture}\end{center}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Soit la fonction $f(x)=\sqrt{x^2+4}$.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Calculer les images $f(-4)$ et $f(4)$.
+  \item Déterminer son domaine de définition. \textit{Indication : résoudre l'inéquation $x^2+4\geqslant0$.}
+  \item Calculer le(s) zéro(s) ainsi que l'ordonnée à l'origine.
+  \item Tracer le graphique de $f$.
+\end{enumerate}
+
+\begin{rep}
+a) $f(-4)=f(4)=\sqrt{20}=2\sqrt5$\quad b) $D_f=\R$\quad c) aucun zéro ; $f(0)=2$
+\end{rep}
+\begin{cor}
+\textbf{a)} $f(-4)=f(4)=\sqrt{16+4}=\sqrt{20}=2\sqrt5\approx4{,}47$.\\
+\textbf{b)} $x^2+4\geqslant4>0$ pour tout $x$ : $D_f=\R$.\\
+\textbf{c)} $x^2+4=0$ n'a pas de solution : aucun zéro ; $f(0)=\sqrt4=2$.\\
+\textbf{d)}
+\begin{center}\tikzsetnextfilename{part-014}\begin{tikzpicture}[x=0.45cm,y=0.45cm]
+  \grille{-6}{6}{-1}{7}
+  \draw[courbe,thick,domain=-6:6,samples=80] plot (\x,{sqrt(\x*\x+4)});
+\end{tikzpicture}\end{center}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Soit la fonction $f(x)=\sqrt{9-x^2}$.
+\begin{enumerate}[label=\alph*),itemsep=0mm]
+  \item Calculer les images $f(-4)$ ; $f(-3)$ ; $f(0)$ ; $f(3)$ ; $f(4)$.
+  \item Déterminer son domaine de définition. \textit{Indication : résoudre l'inéquation $9-x^2\geqslant0$.}
+  \item Calculer le(s) zéro(s) ainsi que l'ordonnée à l'origine.
+  \item Tracer le graphique de $f$. Quelle est la forme géométrique obtenue ?
+\end{enumerate}
+
+\begin{rep}
+a) $f(\pm4)$ n'existent pas ; $f(-3)=f(3)=0$ ; $f(0)=3$\quad b) $D_f=[-3\,;3]$\quad c) zéros $\{-3\,;3\}$ ; $f(0)=3$\quad
+d) un demi-cercle de centre $(0\,;0)$ et de rayon $3$
+\end{rep}
+\begin{cor}
+\textbf{a)} $f(\pm4)=\sqrt{-7}$ n'existent pas ; $f(\pm3)=0$ ; $f(0)=3$.\\
+\textbf{b)} $9-x^2\geqslant0\ssi(3-x)(3+x)\geqslant0$ ; tableau des signes : $-3\leqslant x\leqslant3$, donc $D_f=[-3\,;3]$.\\
+\textbf{c)} Zéros $\{-3\,;3\}$ ; $f(0)=3$.\\
+\textbf{d)} $y=\sqrt{9-x^2}\ssi x^2+y^2=9$ avec $y\geqslant0$ : c'est le demi-cercle supérieur de centre $(0\,;0)$
+et de rayon $3$.
+\begin{center}\tikzsetnextfilename{part-015}\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+  \grille{-4}{4}{-1}{4}
+  \draw[courbe,thick] (3,0) arc (0:180:3);
+\end{tikzpicture}\end{center}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\alph*),itemsep=1mm]
+  \item Déterminer le domaine de définition, les zéros et l'ordonnée à l'origine
+  des fonctions suivantes :
+  \begin{center}
+  \renewcommand{\arraystretch}{2.2}
+  \begin{tabular}{lll}
+  $f(x)=\sqrt{x-3}$ & $g(x)=\sqrt{x+7}$ & $h(x)=\dfrac{1}{\sqrt{3x+1}}$\\
+  $j(x)=\dfrac{x}{\sqrt{25-x^2}}$ & $k(x)=\dfrac{2x^3-1}{\sqrt{49-x^2}}$ &
+  \end{tabular}
+  \end{center}
+  \item Compléter les phrases suivantes :
+  \begin{encadregris}
+  Si la fonction $f$ est définie par l'expression algébrique $f(x)=\sqrt{g(x)}$,
+  avec $g$ une fonction, alors :
+  \begin{enumerate}[label=\arabic*),itemsep=1mm]
+    \item pour déterminer le domaine de définition de $f$, il faut résoudre
+    l'inéquation \remp{$g(x)\geqslant0$}\ifprof\else\ldots\ldots\ldots\ldots\fi{} ;
+    \item pour calculer le(s) zéro(s) de $f$, il faut résoudre l'équation
+    \remp{$g(x)=0$}\ifprof\else\ldots\ldots\ldots\ldots\fi.
+  \end{enumerate}
+  \end{encadregris}
+\end{enumerate}
+
+\begin{rep}
+a)\begin{center}\renewcommand{\arraystretch}{1.5}\small
+\begin{tabular}{|c|c|c|c|}\hline
+Fonction & Domaine & Zéros & O.o.\\ \hline
+$f(x)=\sqrt{x-3}$ & $[3\,;+\infty[$ & $\{3\}$ & n'existe pas\\ \hline
+$g(x)=\sqrt{x+7}$ & $[-7\,;+\infty[$ & $\{-7\}$ & $\sqrt7$\\ \hline
+$h(x)=\frac{1}{\sqrt{3x+1}}$ & $\left]-\frac13\,;+\infty\right[$ & $\varnothing$ & $1$\\ \hline
+$j(x)=\frac{x}{\sqrt{25-x^2}}$ & $]-5\,;5[$ & $\{0\}$ & $0$\\ \hline
+$k(x)=\frac{2x^3-1}{\sqrt{49-x^2}}$ & $]-7\,;7[$ & $\left\{\sqrt[3]{\frac12}\right\}$ & $-\frac17$\\ \hline
+\end{tabular}\end{center}b) 1) $g(x)\geqslant0$\quad 2) $g(x)=0$
+\end{rep}
+\begin{cor}
+\textbf{a)} Quand la racine est au dénominateur, l'expression sous la racine doit être \emph{strictement} positive.\begin{center}\renewcommand{\arraystretch}{1.5}\small
+\begin{tabular}{|c|c|c|c|}\hline
+Fonction & Domaine & Zéros & O.o.\\ \hline
+$f(x)=\sqrt{x-3}$ & $[3\,;+\infty[$ & $\{3\}$ & n'existe pas\\ \hline
+$g(x)=\sqrt{x+7}$ & $[-7\,;+\infty[$ & $\{-7\}$ & $\sqrt7$\\ \hline
+$h(x)=\frac{1}{\sqrt{3x+1}}$ & $\left]-\frac13\,;+\infty\right[$ & $\varnothing$ & $1$\\ \hline
+$j(x)=\frac{x}{\sqrt{25-x^2}}$ & $]-5\,;5[$ & $\{0\}$ & $0$\\ \hline
+$k(x)=\frac{2x^3-1}{\sqrt{49-x^2}}$ & $]-7\,;7[$ & $\left\{\sqrt[3]{\frac12}\right\}$ & $-\frac17$\\ \hline
+\end{tabular}\end{center}Pour $k$ : $2x^3-1=0\ssi x^3=\frac12\ssi x=\sqrt[3]{\frac12}\approx0{,}79\in\,]-7\,;7[$.\\
+\textbf{b)} 1) Il faut résoudre l'inéquation $g(x)\geqslant0$. 2) Il faut résoudre l'équation $g(x)=0$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\ifma
+\exercice[*]
+\begin{minipage}[t]{0.62\linewidth}
+\textit{Rappel :} un cercle est l'ensemble des points situés à une même distance
+d'un point donné. Considérons un cercle de rayon $r$ centré en $(0\,;0)$.
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Trouver la relation entre les coordonnées $x$ et $y$ d'un point $P$ du
+  cercle et le rayon $r$ du cercle.
+  \item Déterminer l'expression algébrique des fonctions $f_+$ et $f_-$ décrivant
+  respectivement le demi-cercle supérieur et le demi-cercle inférieur.
+  \item Quel est le domaine de définition de $f_+$ et de $f_-$ ?
+  \item Tracer le graphique de $f_+$ et de $f_-$ dans un même repère avec $r=5$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.35\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{part-016}\begin{tikzpicture}[scale=0.55,font=\small]
+  \draw[->] (-2.8,0)--(2.9,0) node[right]{$x$}; \draw[->] (0,-2.8)--(0,2.9) node[above]{$y$};
+  \draw[thick] (0,0) circle (2.2);
+  \fill (1.4,1.697) circle (2pt) node[above right]{$P(x\,;y)$};
+  \draw[dashed] (0,0)--(1.4,1.697) node[midway,above left]{$r$};
+  \draw[dotted] (1.4,0)--(1.4,1.697)--(0,1.697);
+  \node[below] at (1.4,0) {$x$}; \node[left] at (0,1.697) {$y$};
+  \node at (-2.3,2.0) {$f_+$}; \node at (-2.3,-2.0) {$f_-$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $x^2+y^2=r^2$\quad b) $f_+(x)=\sqrt{r^2-x^2}$ ; $f_-(x)=-\sqrt{r^2-x^2}$\quad c) $[-r\,;r]$ (pour $r=5$ : $[-5\,;5]$)
+\end{rep}
+\begin{cor}
+\textbf{a)} Théorème de Pythagore : $x^2+y^2=r^2$.\\
+\textbf{b)} $y^2=r^2-x^2$ ; si $y\geqslant0$ : $f_+(x)=\sqrt{r^2-x^2}$ ; si $y\leqslant0$ : $f_-(x)=-\sqrt{r^2-x^2}$.\\
+\textbf{c)} $r^2-x^2\geqslant0\ssi-r\leqslant x\leqslant r$ : $D_{f_+}=D_{f_-}=[-r\,;r]$ ; pour $r=5$ : $[-5\,;5]$.\\
+\textbf{d)}
+\begin{center}\tikzsetnextfilename{part-017}\begin{tikzpicture}[x=0.4cm,y=0.4cm]
+  \grille{-6}{6}{-6}{6}
+  \draw[courbe,thick] (5,0) arc (0:180:5); \draw[red,thick] (5,0) arc (0:-180:5);
+  \node[courbe] at (4.4,4.4) {$f_+$}; \node[red] at (4.4,-4.4) {$f_-$};
+\end{tikzpicture}\end{center}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice[*]
+\begin{minipage}[t]{0.6\linewidth}
+Le triangle $ABC$ est inscrit dans un demi-cercle de diamètre $AB=15$.
+\begin{enumerate}[label=\alph*),itemsep=0.5mm]
+  \item Si $x$ est la longueur du côté $AC$, exprimer la longueur du côté $BC$ en
+  fonction de $x$.
+  \item Exprimer l'aire $\mathcal A$ du triangle $ABC$ en fonction de $x$, et donner
+  le domaine de définition de cette fonction.
+  \item Pour quelle valeur de $x$ l'aire $\mathcal A$ du triangle $ABC$ est-elle maximale ?
+  \item Quelle est alors son aire maximale ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{part-018}\begin{tikzpicture}[scale=0.3,font=\small]
+  \draw (7.5,0) arc (0:180:7.5);
+  \draw[thick,cyan!70!blue] (-7.5,0)--(-2.5,7.07)--(7.5,0)--cycle;
+  \node[left] at (-7.5,0) {$A$}; \node[right] at (7.5,0) {$B$}; \node[above] at (-2.5,7.07) {$C$};
+  \node[left] at (-5,3.6) {$x$}; \node[right] at (2.6,3.8) {$y$}; \node[below] at (0,0) {$15$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+a) $BC=\sqrt{225-x^2}$\quad b) $\mathcal A(x)=\frac12x\sqrt{225-x^2}$, $x\in\,]0\,;15[$\quad
+c) $x=\frac{15}{\sqrt2}=\frac{15\sqrt2}{2}\approx10{,}61$\quad d) $\mathcal A_{\max}=\frac{225}{4}=56{,}25$
+\end{rep}
+\begin{cor}
+\textbf{a)} Un triangle inscrit dans un demi-cercle (côté $AB$ = diamètre) est rectangle en $C$ (théorème de Thalès).
+Pythagore : $BC=\sqrt{15^2-x^2}=\sqrt{225-x^2}$.\\
+\textbf{b)} $\mathcal A(x)=\frac{AC\cdot BC}{2}=\frac12x\sqrt{225-x^2}$, avec $x\in\,]0\,;15[$.\\
+\textbf{c)} $\mathcal A$ est maximale quand $\mathcal A^2=\frac14x^2(225-x^2)$ l'est. En posant $u=x^2$ :
+$\frac14(-u^2+225u)$, parabole concave en $u$, maximale en $u=\frac{225}{2}$, donc
+$x=\sqrt{\frac{225}2}=\frac{15\sqrt2}{2}\approx10{,}61$ (le triangle est alors isocèle : $AC=BC$).\\
+\textbf{d)} $\mathcal A_{\max}=\frac12\cdot\frac{225}{2}=\frac{225}{4}=56{,}25$.
+\end{cor}
+\else\addtocounter{exo}{2}\fi
+
+\clearpage
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\section{Solutions aux exercices}
+%==============================================================================
+\input{reponses8}
+
+\ifprof
+\clearpage
+%==============================================================================
+\section{Corrigés détaillés}
+%==============================================================================
+\input{corriges8}
+\fi
