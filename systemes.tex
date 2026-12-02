@@ -1,0 +1,1178 @@
+%==============================================================================
+%  CHAPITRE 4 — SYSTÈMES D'ÉQUATIONS LINÉAIRES
+%  Recopie du polycopié « 4._Systemes_equations_lineaires_1e.pdf » (M.S. fork
+%  de S.P.) et de son corrigé enseignant. Exercices numérotés comme dans le
+%  polycopié (99 à 123). Exercices marqués * : version MA2 seulement (\ifma).
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\Opensolutionfile{reponses}[reponses4]
+\Opensolutionfile{corriges}[corriges4]
+
+\chapter{Systèmes d'équations linéaires}
+\chaptermark{Systèmes}
+\setcounter{exo}{98}
+\providecommand{\remp}[1]{\ifprof #1\fi}
+\providecommand{\sautexo}{\stepcounter{exo}}
+% Système : \sys{équations séparées par \\} (alignement sur les &)
+\providecommand{\sys}[1]{\left\{\begin{array}{@{}r@{\;}l@{}}#1\end{array}\right.}
+% Système avec opérations sur les lignes : \sysop{équations}{opérations}
+\providecommand{\sysop}[2]{\left\{\begin{array}{@{}r@{\;}l@{}}#1\end{array}\right.\quad
+  \begin{array}{@{}l@{}}#2\end{array}}
+
+%==============================================================================
+\section{Introduction}\label{sec:sys-intro}
+%==============================================================================
+
+\begin{definition}
+On appelle \textbf{système d'équations} un ensemble d'équations qui doivent
+être résolues simultanément. Les équations composant le système peuvent
+comporter plusieurs inconnues.
+\end{definition}
+
+\subsubsection*{Exemples}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=2mm]
+  \item $\sys{x^2+y+z^3&=3\\3xyz&=10}$ est un système de $2$ équations à $3$ inconnues.
+  \item $\sys{2x-y&=4\\x+2y&=2}$ et $\sys{x+y&=5\\x\cdot y&=1}$ sont des systèmes
+  de $2$ équations à $2$ inconnues.
+  \item $\sys{2x-y&=4\\x+2y&=-2\\x+y&=7}$ est un système de $3$ équations à $2$ inconnues.
+\end{enumerate}
+
+\textbf{Remarque :} on signale un système d'équations par une accolade placée à
+gauche des équations.
+
+\begin{definition}
+Une \textbf{solution} d'un système d'équations est un élément qui vérifie
+simultanément toutes les équations de ce système. Pour un système à $2$
+inconnues, une solution est un \textbf{couple}, noté $(x\,;y)$ ; pour un
+système à $3$ inconnues, une solution est un \textbf{triplet}, noté
+$(x\,;y\,;z)$, etc.
+\end{definition}
+
+\subsubsection*{Exemples}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=2mm]
+  \item Une solution du système ($2\times2$) $\sys{2x-y&=4\\x+2y&=2}$ est le
+  couple $(2\,;0)$ car $\sys{2\cdot2-0&=4\\2+2\cdot0&=2}$.
+  On peut montrer que ce système admet une seule solution. Dans ce cas, on
+  note l'ensemble des solutions : $S=\{(2\,;0)\}$.
+  \item Une solution du système ($3\times3$) $\sys{x+3y+z&=3\\2x+2y+z&=8\\x+2y-z&=0}$
+  est le triplet $(4\,;-1\,;2)$ car\\[1mm]
+  \hspace*{2cm}$\sys{4+3\cdot(-1)+2&=3\\2\cdot4+2\cdot(-1)+2&=8\\4+2\cdot(-1)-2&=0}$.\\[1mm]
+  On peut montrer que ce système admet une seule solution. Dans ce cas, on
+  note l'ensemble des solutions : $S=\{(4\,;-1\,;2)\}$.
+\end{enumerate}
+
+\begin{definition}
+On appelle \textbf{équation linéaire} toute équation qui peut s'écrire sous la
+forme :
+\[ a_1x_1+a_2x_2+\ldots+a_nx_n=b \]
+où $x_1,x_2,\ldots,x_n$ sont les $n$ inconnues et
+$a_1,a_2,\ldots,a_n,b\in\R$ sont les $n+1$ constantes.
+\end{definition}
+
+\subsubsection*{Exemples}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.5mm]
+  \item $3x-4y+6z=25$ est une équation linéaire.
+  \item $\dfrac3x+y+xyz=\dfrac{3}{y^2}$ n'est pas une équation linéaire.
+  \item $\sys{2x-y&=4\\x+2y&=2}$ est un système linéaire de $2$ équations à $2$ inconnues.
+  \item $\sys{x+y&=5\\x\cdot y&=1}$ n'est pas un système linéaire. C'est un
+  système \textbf{non linéaire}.
+\end{enumerate}
+
+\begin{remarques}
+  \item Il n'y a ni produit ni quotient d'inconnues dans une équation linéaire.
+  \item Dans ce cours, nous ne traiterons que des systèmes d'équations linéaires.
+\end{remarques}
+
+\subsection{Le cas des systèmes triangulés}
+
+\begin{definition}
+Un système d'équations linéaires est dit \textbf{triangulé} si chacune de ses
+équations possède une inconnue de moins que la précédente.
+\end{definition}
+
+\textbf{Remarque :} il est facile de déterminer l'ensemble des solutions d'un
+système triangulé. En effet, si la dernière équation d'un système ne contient
+qu'une seule inconnue, on trouve facilement la solution de ce système. De cette
+dernière équation, on tire la valeur de l'inconnue qui y figure ; puis, en
+remplaçant cette valeur dans les autres équations du système, on obtient un
+nouveau système triangulé, dont la dernière équation ne contient qu'une seule
+inconnue. Il suffit de répéter ce procédé autant de fois qu'il y a d'inconnues.
+
+\subsubsection*{Exemples}
+\textbf{a)} $\sys{5x+6y&=8\\2y&=4}$
+\remp{$\ssi\sys{5x+12&=8\\y&=2}\ssi\sys{x&=-\frac45\\y&=2}$ ; $S=\left\{\left(-\frac45\,;2\right)\right\}$}
+
+\smallskip
+\textbf{b)} $\sys{3x+5y-7z&=56\\-x+8y&=3\\5x&=15}$
+\remp{$\ssi\sys{9+5y-7z&=56\\-3+8y&=3\\x&=3}\ssi\sys{z&=-\frac{173}{28}\\y&=\frac34\\x&=3}$ ;
+$S=\left\{\left(3\,;\frac34\,;-\frac{173}{28}\right)\right\}$}
+\ifprof\else\vspace{2cm}\fi
+
+%------------------------------------------------------------------------------
+\exercice
+Résoudre les systèmes triangulés suivants :
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lll}
+\textbf{a)} $\sys{2x+3y&=8\\5x&=5}$ & \textbf{b)} $\sys{15x+17y&=-93\\5x&=20}$ & \textbf{c)} $\sys{8x+11y&=21\\5x&=-35}$\\[5mm]
+\textbf{d)} $\sys{x+6y&=2\\3y&=-1}$ & \textbf{e)} $\sys{8x+15y&=2\\12x&=-3}$ & \textbf{f)} $\sys{3x+2y&=-12\\2x&=-8}$\\[5mm]
+\textbf{g)} $\sys{5x+3y&=9\\4y&=-8}$ & \textbf{h)} $\sys{3y&=-12\\-3x+2y&=-2}$ & \textbf{i)} $\sys{2x-3y&=0\\4x&=12}$\\[5mm]
+\textbf{j)} $\sys{2x-3y+5z&=11\\x-y&=-1\\3x&=3}$ & \textbf{k)} $\sys{15x+12y-3z&=36\\2x+4y&=4\\5x&=10}$ & \textbf{l)} $\sys{4x+y-5z&=19\\-6x+3y&=3\\2x&=1}$\\[7mm]
+\textbf{m)} $\sys{2x+3y-z&=-4\\3y+z&=0\\2y&=-2}$ & \textbf{n)} $\sys{-x+y-2z&=-3\\2x+3z&=9\\4z&=4}$ & \textbf{o)} $\sys{2x+3y-4z+t&=-15\\-3x+y+2z&=2\\x+2y&=-1\\3x&=3}$
+\end{tabular}
+\end{center}
+
+\begin{rep}
+a) $S=\{(1\,;2)\}$\quad b) $S=\{(4\,;-9)\}$\quad c) $S=\{(-7\,;7)\}$\quad
+d) $S=\left\{\left(4\,;-\frac13\right)\right\}$\quad e) $S=\left\{\left(-\frac14\,;\frac{4}{15}\right)\right\}$\quad
+f) $S=\{(-4\,;0)\}$\quad g) $S=\{(3\,;-2)\}$\quad h) $S=\{(-2\,;-4)\}$\quad i) $S=\{(3\,;2)\}$\quad
+j) $S=\{(1\,;2\,;3)\}$\quad k) $S=\{(2\,;0\,;-2)\}$\quad l) $S=\left\{\left(\frac12\,;2\,;-3\right)\right\}$\quad
+m) $S=\{(1\,;-1\,;3)\}$\quad n) $S=\{(3\,;2\,;1)\}$\quad o) $S=\{(1\,;-1\,;3\,;-2)\}$
+\quad (dans l'ordre $(x\,;y\,;z\,;t)$)
+\end{rep}
+\begin{cor}
+On résout la dernière équation, puis on substitue en remontant.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item $x=1$ ; $2+3y=8\ssi y=2$ ; $S=\{(1\,;2)\}$
+  \item $x=4$ ; $60+17y=-93\ssi y=-9$ ; $S=\{(4\,;-9)\}$
+  \item $x=-7$ ; $-56+11y=21\ssi y=7$ ; $S=\{(-7\,;7)\}$
+  \item $y=-\frac13$ ; $x-2=2\ssi x=4$ ; $S=\left\{\left(4\,;-\frac13\right)\right\}$
+  \item $x=-\frac14$ ; $-2+15y=2\ssi y=\frac{4}{15}$ ; $S=\left\{\left(-\frac14\,;\frac{4}{15}\right)\right\}$
+  \item $x=-4$ ; $-12+2y=-12\ssi y=0$ ; $S=\{(-4\,;0)\}$
+  \item $y=-2$ ; $5x-6=9\ssi x=3$ ; $S=\{(3\,;-2)\}$
+  \item $y=-4$ ; $-3x-8=-2\ssi-3x=6\ssi x=-2$ ; $S=\{(-2\,;-4)\}$
+  \textit{(remarque : le polycopié indiquait $(-3\,;-4)$, ce qui est faux)}
+  \item $x=3$ ; $6-3y=0\ssi y=2$ ; $S=\{(3\,;2)\}$
+  \item $x=1$ ; $1-y=-1\ssi y=2$ ; $2-6+5z=11\ssi z=3$ ; $S=\{(1\,;2\,;3)\}$
+  \item $x=2$ ; $4+4y=4\ssi y=0$ ; $30-3z=36\ssi z=-2$ ; $S=\{(2\,;0\,;-2)\}$
+  \item $x=\frac12$ ; $-3+3y=3\ssi y=2$ ; $2+2-5z=19\ssi z=-3$ ; $S=\left\{\left(\frac12\,;2\,;-3\right)\right\}$
+  \item $y=-1$ ; $-3+z=0\ssi z=3$ ; $2x-3-3=-4\ssi x=1$ ; $S=\{(1\,;-1\,;3)\}$
+  \item $z=1$ ; $2x+3=9\ssi x=3$ ; $-3+y-2=-3\ssi y=2$ ; $S=\{(3\,;2\,;1)\}$
+  \item $x=1$ ; $1+2y=-1\ssi y=-1$ ; $-3-1+2z=2\ssi z=3$ ; $2-3-12+t=-15\ssi t=-2$ ;
+  $S=\{(1\,;-1\,;3\,;-2)\}$
+\end{enumerate}
+\end{cor}
+
+\begin{encadreblanc}
+\textbf{Question :} comment obtenir un système triangulé ?
+\end{encadreblanc}
+
+%==============================================================================
+\section{Principes d'équivalence pour les systèmes}\label{sec:sys-equiv}
+%==============================================================================
+
+\begin{definition}
+Deux systèmes d'équations sont dits \textbf{équivalents} s'ils ont les mêmes
+solutions, c'est-à-dire le même ensemble des solutions.
+\end{definition}
+
+\subsubsection*{Exemples}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=2mm]
+  \item Les systèmes $\sys{2x-y&=4\\x+2y&=2}$ et $\sys{4x-2y&=8\\x+2y&=2}$ sont
+  équivalents, car on peut montrer que ces deux systèmes admettent le même
+  ensemble des solutions : $S=\{(2\,;0)\}$.
+  \item Les systèmes $\sys{2x-y&=4\\x+2y&=2}$ et $\sys{x+y&=5\\x\cdot y&=1}$ ne
+  sont pas équivalents car ils ne possèdent pas le même ensemble des
+  solutions : $\sys{2\cdot2-0&=4\\2+2\cdot0&=2}$ et $\sys{2+0&=2\neq5\\2\cdot0&=0\neq1}$.
+\end{enumerate}
+
+\textbf{Notation :} deux systèmes d'équations équivalents sont liés par le
+symbole $\ssi$. Par rapport aux exemples précédents :
+\[ \sys{2x-y&=4\\x+2y&=2}\ssi\sys{4x-2y&=8\\x+2y&=2}\qquad\text{et}\qquad
+   \sys{2x-y&=4\\x+2y&=2}\not\ssi\sys{x+y&=5\\x\cdot y&=1} \]
+
+\begin{encadregris}
+\textbf{Principe 1)} En multipliant les deux membres d'une équation d'un
+système par un même nombre non nul, on obtient un système équivalent.
+\[ \sys{A&=B\\C&=D}\ssi\sys{\alpha\cdot A&=\alpha\cdot B\\C&=D}\qquad\text{avec }\alpha\neq0 \]
+\end{encadregris}
+
+\subsubsection*{Exemple}
+Les systèmes $\sys{-2x+y&=-4\\x+2y&=2}$ et $\sys{4x-2y&=8\\x+2y&=2}$ sont des
+systèmes équivalents, car les deux dernières équations sont identiques et la
+première équation du deuxième système a été obtenue en multipliant la première
+équation du premier système par $(-2)$.
+
+\textit{Notation :}
+$\sysop{-2x+y&=-4\\x+2y&=2}{L_1\\L_2}\ssi\sysop{4x-2y&=8\\x+2y&=2}{L_1\leftarrow(-2)\cdot L_1\\L_2\leftarrow L_2}$
+
+\begin{encadregris}
+\textbf{Principe 2)} En additionnant à une équation d'un système une autre
+équation du même système, on obtient un système équivalent.
+\[ \sys{A&=B\\C&=D}\ssi\sys{A+C&=B+D\\C&=D} \]
+\end{encadregris}
+
+\subsubsection*{Exemple}
+Les systèmes $\sys{4x-2y&=8\\x+2y&=2}$ et $\sys{4x-2y&=8\\5x&=10}$ sont des
+systèmes équivalents, car les deux premières équations sont identiques et la
+seconde équation du deuxième système a été obtenue en additionnant la
+première équation à la deuxième.
+
+\textit{Notation :}
+$\sysop{4x-2y&=8\\x+2y&=2}{L_1\\L_2}\ssi\sysop{4x-2y&=8\\5x&=10}{L_1\leftarrow L_1\\L_2\leftarrow L_1+L_2}$
+
+\begin{remarque}
+Lorsqu'on applique ces deux principes simultanément, on dit que l'on fait une
+\textbf{combinaison linéaire} des premiers membres et des deuxièmes membres des
+équations concernées. Par exemple :
+\[ \sysop{-2x+y&=-4\\x+2y&=2}{L_1\\L_2}\ssi\sysop{-2x+y&=-4\\5x&=10}{L_1\leftarrow L_1\\L_2\leftarrow(-2)\cdot L_1+L_2} \]
+\end{remarque}
+
+\begin{encadregris}
+\textbf{Conclusion :} c'est uniquement à l'aide de ces deux principes que l'on
+résout les systèmes d'équations linéaires.
+\end{encadregris}
+
+%==============================================================================
+\section{Méthodes de résolution des systèmes}\label{sec:sys-methodes}
+%==============================================================================
+
+\subsection{Résolution par « triangulation » d'un système $2\times2$}\label{sec:triang2}
+
+\providecommand{\comm}[1]{\parbox[t]{6.3cm}{\small\itshape #1}}
+\begin{center}
+{\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{7.3cm}|p{6.5cm}|}
+\hline
+$\sys{2x&=y+4\\2y&=2-x}$ & \comm{Donnée : un système linéaire de $2$ équations à $2$ inconnues.}\\ \hline
+$\sysop{2x-y&=4\\x+2y&=2}{L_1\\L_2}$ & \comm{On réécrit le système. Chaque équation du
+système doit être écrite sous la forme $ax+by=c$. On numérote les équations.}\\ \hline
+$\ssi\sysop{2x-y&=4\\5x&=10}{L_1\leftarrow L_1\\L_2\leftarrow2\cdot L_1+L_2}$ &
+\comm{On décide de conserver la première équation et d'éliminer l'inconnue $y$
+dans la deuxième équation. Nous avons \textbf{triangulé} le système.}\\ \hline
+$\ssi\sys{2x-y&=4\\x&=2}$ & \comm{On peut trouver facilement la solution d'un
+système triangulé : la deuxième équation est une équation à une inconnue en $x$.}\\ \hline
+$\ssi\sys{y&=0\\x&=2}$ & \comm{On substitue dans la première équation la valeur
+de $x$ et on trouve $y$.}\\ \hline
+$\sys{2\cdot2-0&=4\ \text{ ok !}\\2+2\cdot0&=2\ \text{ ok !}}$ & \comm{Vérification.}\\ \hline
+$S=\{(2\,;0)\}$ & \comm{Le système admet une solution, qui est un couple de nombres.}\\ \hline
+\end{tabular}}
+\end{center}
+
+\subsubsection*{Exemple 2 : système $2\times2$ avec une infinité de solutions}
+$\sysop{2x+4y&=6\\x+2y&=3}{L_1\\L_2}$
+\remp{$\ssi\sysop{2x+4y&=6\\0&=0}{L_1\leftarrow L_1\\L_2\leftarrow L_1-2L_2}$ : la
+deuxième équation est vérifiée pour tout couple. On pose $y=\lambda$ (paramètre) ;
+alors $x=3-2\lambda$ et $S=\{(3-2\lambda\,;\lambda)\mid\lambda\in\R\}$ : une
+infinité de solutions (les deux équations décrivent la même droite).}
+\ifprof\else\vspace{3cm}\fi
+
+\subsubsection*{Exemple 3 : système $2\times2$ n'admettant pas de solution}
+$\sysop{2x+4y&=6\\x+2y&=4}{L_1\\L_2}$
+\remp{$\ssi\sysop{2x+4y&=6\\0&=-2}{L_1\leftarrow L_1\\L_2\leftarrow L_1-2L_2}$ : la
+deuxième équation est impossible ; $S=\varnothing$ (les deux équations décrivent
+deux droites parallèles distinctes).}
+\ifprof\else\vspace{3cm}\fi
+
+%------------------------------------------------------------------------------
+\ifma
+\subsection{Résolution par la méthode de Cramer d'un système $2\times2$ *}\label{sec:cramer}
+
+La méthode de Cramer consiste à résoudre le cas général d'un système de $2$
+équations linéaires à $2$ inconnues, puis à adopter une notation compacte en
+utilisant les déterminants afin de discuter de l'ensemble des solutions du
+système.
+
+\subsubsection*{Méthode}
+\begin{itemize}[itemsep=2mm]
+  \item Tout système de $2$ équations linéaires à $2$ inconnues peut s'écrire
+  sous la forme
+  \[ \sys{a_1x+b_1y&=c_1\\a_2x+b_2y&=c_2}\qquad\parbox{6.5cm}{les inconnues sont $x,y\in\R$ et les
+     constantes $a_1,b_1,c_1,a_2,b_2,c_2\in\R$.} \]
+  \item Isolons les inconnues $x$ et $y$ en utilisant les principes d'équivalence :
+  \begin{align*}
+  &\sysop{a_1x+b_1y&=c_1\\a_2x+b_2y&=c_2}{L_1\\L_2}
+  &&\sysop{a_1x+b_1y&=c_1\\a_2x+b_2y&=c_2}{L_1\\L_2}\\
+  \ssi{}&\sysop{-a_1a_2x-a_2b_1y&=-a_2c_1\\a_1a_2x+a_1b_2y&=a_1c_2}{L_1\leftarrow-a_2\cdot L_1\\L_2\leftarrow a_1\cdot L_2}
+  &\ssi{}&\sysop{a_1b_2x+b_1b_2y&=b_2c_1\\-a_2b_1x-b_1b_2y&=-b_1c_2}{L_1\leftarrow b_2\cdot L_1\\L_2\leftarrow-b_1\cdot L_2}\\
+  \Rightarrow{}&(a_1b_2-a_2b_1)\,y=a_1c_2-a_2c_1\quad(L_1+L_2)
+  &\Rightarrow{}&(a_1b_2-a_2b_1)\,x=b_2c_1-b_1c_2\quad(L_1+L_2)\\
+  \ssi{}&y=\frac{a_1c_2-a_2c_1}{a_1b_2-a_2b_1}\quad\text{(si $a_1b_2-a_2b_1\neq0$)}
+  &\ssi{}&x=\frac{b_2c_1-b_1c_2}{a_1b_2-a_2b_1}
+  \end{align*}
+  Autrement dit, on a exprimé les inconnues $x$ et $y$ en fonction des
+  constantes $a_1,b_1,c_1,a_2,b_2,c_2$.
+\end{itemize}
+
+\begin{definition}
+Soient $4$ nombres rangés dans un tableau carré de $2$ lignes et $2$ colonnes.
+Le \textbf{déterminant d'ordre $2$} est le nombre :
+\[ D=\begin{vmatrix}a_1&b_1\\a_2&b_2\end{vmatrix}=a_1\cdot b_2-a_2\cdot b_1 \]
+\textit{Exemple :} $\begin{vmatrix}7&-4\\5&3\end{vmatrix}=7\cdot3-5\cdot(-4)=41$.
+\end{definition}
+
+\begin{itemize}[itemsep=2mm]
+  \item On utilise la notation « déterminant » pour exprimer les solutions du
+  système ci-dessus :
+  \[ D=\begin{vmatrix}a_1&b_1\\a_2&b_2\end{vmatrix}=a_1b_2-a_2b_1\qquad
+     D_x=\begin{vmatrix}c_1&b_1\\c_2&b_2\end{vmatrix}=c_1b_2-c_2b_1\qquad
+     D_y=\begin{vmatrix}a_1&c_1\\a_2&c_2\end{vmatrix}=a_1c_2-a_2c_1 \]
+  Les équations peuvent alors s'écrire : $D\cdot x=D_x$ et $D\cdot y=D_y$.
+  \item Discutons de l'ensemble des solutions du système :
+
+  \textbf{Cas 1 : si $\bm{D\neq0}$}, le système admet une unique solution,
+  le couple $(x\,;y)$ tel que
+  \[ x=\frac{D_x}{D}=\frac{\begin{vmatrix}c_1&b_1\\c_2&b_2\end{vmatrix}}{\begin{vmatrix}a_1&b_1\\a_2&b_2\end{vmatrix}}
+     \qquad\text{et}\qquad
+     y=\frac{D_y}{D}=\frac{\begin{vmatrix}a_1&c_1\\a_2&c_2\end{vmatrix}}{\begin{vmatrix}a_1&b_1\\a_2&b_2\end{vmatrix}} \]
+
+  \textbf{Cas 2 : si $\bm{D=0}$}, les équations deviennent $0\cdot x=D_x$ et
+  $0\cdot y=D_y$ :
+  \begin{enumerate}[label=\arabic*)]
+    \item si $D_x\neq0$ ou $D_y\neq0$ : le système n'admet aucune solution
+    (système \textbf{impossible}) ;
+    \item si $D_x=0$ et $D_y=0$ : le système admet une infinité de solutions
+    (système \textbf{indéterminé}).
+  \end{enumerate}
+\end{itemize}
+
+\subsubsection*{Exemple}
+$\sys{2x-y&=4\\x+2y&=2}$ ; les inconnues sont $x,y\in\R$.
+
+Calcul des déterminants :
+$D=\begin{vmatrix}2&-1\\1&2\end{vmatrix}=5\neq0$,\quad
+$D_x=\begin{vmatrix}4&-1\\2&2\end{vmatrix}=10$,\quad
+$D_y=\begin{vmatrix}2&4\\1&2\end{vmatrix}=0$.
+
+Donc $x=\dfrac{D_x}{D}=\dfrac{10}{5}=2$ et $y=\dfrac{D_y}{D}=\dfrac05=0$ ;
+$S=\{(2\,;0)\}$.
+
+\begin{encadreblanc}
+\textbf{Note historique.} Gabriel Cramer (1704--1752), mathématicien genevois,
+était professeur de mathématiques et de philosophie à Genève, ami de Jean
+Bernoulli. Ses travaux portent principalement sur les courbes algébriques et
+sur la résolution des systèmes d'équations linéaires.
+\end{encadreblanc}
+\fi
+
+%------------------------------------------------------------------------------
+\exercice
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=2mm]
+  \item Résoudre les systèmes d'équations linéaires $2\times2$ suivants en
+  utilisant la méthode de la « triangulation » (réponses en valeurs exactes).
+
+  \textit{Lors de la résolution des systèmes d'équations doivent figurer
+  toutes les étapes de calcul et le contrôle des solutions.}
+  \begin{center}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{lll}
+  \textbf{1)} $\sys{7x+12y&=3\\-5x+8y&=31}$ & \textbf{2)} $\sys{x&=16-y\\-11y&=-13x+16}$ & \textbf{3)} $\sys{11a-9b&=-98\\-6a-b&=18}$\\[5mm]
+  \textbf{4)} $\sys{10x+7y&=-105\\20x+14y&=-47}$ & \textbf{5)} $\sys{0&=-2-y+4x\\2y&=-4+8x}$ & \textbf{6)} $\sys{-5x+2y&=35\\-4x+3y&=21}$\\[5mm]
+  \textbf{7)} $\sys{11x+8y&=-59\\5x-3y&=13}$ & \textbf{8)} $\sys{15a&=27-14b\\-14b&=-45-3a}$ & \textbf{9)} $\sys{7u-v&=-18\\u+3v&=-12}$\\[5mm]
+  \textbf{10)} $\sys{9x-11y&=0\\-3x+\frac{11}{3}y&=0}$ & \textbf{11)} $\sys{\sqrt2x+\sqrt3y-1&=0\\\sqrt6y&=2-2x}$ & \textbf{12)} $\sys{2m-3n&=-7\\-6m+9n&=21}$\\[5mm]
+  \textbf{13)} $\sys{x&=-\frac85y\\3x&=4y}$ & \textbf{14)} $\sys{2t+s-5&=0\\t-2s+5&=0}$ & \textbf{15)} $\sys{2(x+y-6)&=-3(2x-y)\\3(2x+y)&=2(x-y+5)}$
+  \end{tabular}
+  \end{center}
+  \ifma
+  \item[\textbf{b)*}] Résoudre les systèmes d'équations linéaires $2\times2$
+  du point \textit{a)} en utilisant la méthode de Cramer (réponses en valeurs exactes).
+  \fi
+\end{enumerate}
+
+\begin{rep}
+a) 1) $S=\{(-3\,;2)\}$\quad 2) $S=\{(8\,;8)\}$\quad 3) $S=\{(-4\,;6)\}$ ($a=-4$, $b=6$)\quad
+4) $S=\varnothing$\quad 5) $S=\{(\lambda\,;4\lambda-2)\mid\lambda\in\R\}$\quad 6) $S=\{(-9\,;-5)\}$\quad
+7) $S=\{(-1\,;-6)\}$\quad 8) $S=\{(-1\,;3)\}$ ($a=-1$, $b=3$)\quad 9) $S=\{(-3\,;-3)\}$\quad
+10) $S=\left\{\left(\lambda\,;\frac{9}{11}\lambda\right)\mid\lambda\in\R\right\}$\quad 11) $S=\varnothing$\quad
+12) $S=\left\{\left(\lambda\,;\frac{7+2\lambda}{3}\right)\mid\lambda\in\R\right\}$\quad 13) $S=\{(0\,;0)\}$\quad
+14) $s=3$ et $t=1$\quad 15) $S=\left\{\left(\frac{35}{22}\,;\frac{8}{11}\right)\right\}$.
+\ifma b) mêmes ensembles de solutions.\fi
+\end{rep}
+\begin{cor}
+\textbf{a)}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=2mm]
+  \item $\sysop{7x+12y&=3\\-5x+8y&=31}{L_1\\L_2}\ssi\sysop{7x+12y&=3\\29x&=-87}{L_1\leftarrow L_1\\L_2\leftarrow2L_1-3L_2}
+  \ssi\sys{7x+12y&=3\\x&=-3}\ssi\sys{y&=2\\x&=-3}$\\
+  Contrôle : $7\cdot(-3)+12\cdot2=3$ ok ! et $-5\cdot(-3)+8\cdot2=31$ ok ! \hfill $S=\{(-3\,;2)\}$
+  \item $\sys{x+y&=16\\13x-11y&=16}\ssi\sysop{x+y&=16\\24x&=192}{L_1\leftarrow L_1\\L_2\leftarrow11L_1+L_2}\ssi\sys{x&=8\\y&=8}$\hfill$S=\{(8\,;8)\}$
+  \item $\sysop{11a-9b&=-98\\-6a-b&=18}{L_1\\L_2}\ssi\sysop{11a-9b&=-98\\-65a&=260}{L_1\leftarrow L_1\\L_2\leftarrow-L_1+9L_2}\ssi\sys{a&=-4\\b&=6}$\hfill$S=\{(-4\,;6)\}$
+  \item $\sysop{10x+7y&=-105\\20x+14y&=-47}{L_1\\L_2}\ssi\sysop{10x+7y&=-105\\0&=163}{L_1\leftarrow L_1\\L_2\leftarrow-2L_1+L_2}$ :
+  la deuxième équation est impossible. Le système n'admet \textbf{aucune} solution.\hfill$S=\varnothing$
+  \item $\sysop{4x-y&=2\\-8x+2y&=-4}{L_1\\L_2}\ssi\sysop{4x-y&=2\\0&=0}{L_1\leftarrow L_1\\L_2\leftarrow2L_1+L_2}$ ;
+  on pose $x=\lambda\in\R$ (paramètre), alors $y=4\lambda-2$.
+  Contrôle : $4\lambda-(4\lambda-2)=2$ ok ! et $-8\lambda+2(4\lambda-2)=-4$ ok !
+  Le système admet une \textbf{infinité} de solutions.\hfill$S=\{(\lambda\,;4\lambda-2)\mid\lambda\in\R\}$
+  \item $\sysop{-5x+2y&=35\\-4x+3y&=21}{L_1\\L_2}\ssi\sysop{-5x+2y&=35\\7x&=-63}{L_1\leftarrow L_1\\L_2\leftarrow3L_1-2L_2}\ssi\sys{x&=-9\\y&=-5}$\hfill$S=\{(-9\,;-5)\}$
+  \item $\sysop{11x+8y&=-59\\5x-3y&=13}{L_1\\L_2}\ssi\sysop{11x+8y&=-59\\73x&=-73}{L_1\leftarrow L_1\\L_2\leftarrow3L_1+8L_2}\ssi\sys{x&=-1\\y&=-6}$\hfill$S=\{(-1\,;-6)\}$
+  \item $\sys{15a+14b&=27\\3a-14b&=-45}\ssi\sysop{15a+14b&=27\\18a&=-18}{L_1\leftarrow L_1\\L_2\leftarrow L_1+L_2}\ssi\sys{a&=-1\\b&=3}$\hfill$S=\{(-1\,;3)\}$
+  \item $\sysop{7u-v&=-18\\u+3v&=-12}{L_1\\L_2}\ssi\sysop{7u-v&=-18\\22u&=-66}{L_1\leftarrow L_1\\L_2\leftarrow3L_1+L_2}\ssi\sys{u&=-3\\v&=-3}$\hfill$S=\{(-3\,;-3)\}$
+  \item $\sysop{9x-11y&=0\\-3x+\frac{11}{3}y&=0}{L_1\\L_2}\ssi\sysop{9x-11y&=0\\0&=0}{L_1\leftarrow L_1\\L_2\leftarrow L_1+3L_2}$ ;
+  avec $x=\lambda$ : \hfill$S=\left\{\left(\lambda\,;\frac{9}{11}\lambda\right)\mid\lambda\in\R\right\}$
+  \item $\sys{\sqrt2x+\sqrt3y&=1\\2x+\sqrt6y&=2}\ssi\sysop{2x+\sqrt6y&=\sqrt2\\2x+\sqrt6y&=2}{L_1\leftarrow\sqrt2L_1\\L_2\leftarrow L_2}
+  \ssi\sysop{2x+\sqrt6y&=\sqrt2\\0&=2-\sqrt2}{L_1\leftarrow L_1\\L_2\leftarrow L_2-L_1}$ : impossible.\hfill$S=\varnothing$
+  \item $\sysop{2m-3n&=-7\\-6m+9n&=21}{L_1\\L_2}\ssi\sysop{2m-3n&=-7\\0&=0}{L_1\leftarrow L_1\\L_2\leftarrow3L_1+L_2}$ ;
+  avec $m=\lambda$ : \hfill$S=\left\{\left(\lambda\,;\frac{7+2\lambda}{3}\right)\mid\lambda\in\R\right\}$
+  \item $\sys{5x+8y&=0\\3x-4y&=0}\ssi\sysop{5x+8y&=0\\11x&=0}{L_1\leftarrow L_1\\L_2\leftarrow L_1+2L_2}\ssi\sys{x&=0\\y&=0}$\hfill$S=\{(0\,;0)\}$
+  \item $\sysop{2t+s&=5\\t-2s&=-5}{L_1\\L_2}\ssi\sysop{2t+s&=5\\5t&=5}{L_1\leftarrow L_1\\L_2\leftarrow2L_1+L_2}\ssi\sys{t&=1\\s&=3}$\hfill$s=3$ et $t=1$
+  \item $\sys{8x-y&=12\\4x+5y&=10}\ssi\sysop{8x-y&=12\\44x&=70}{L_1\leftarrow L_1\\L_2\leftarrow5L_1+L_2}\ssi\sys{x&=\frac{35}{22}\\y&=\frac{8}{11}}$\hfill$S=\left\{\left(\frac{35}{22}\,;\frac{8}{11}\right)\right\}$
+\end{enumerate}
+\ifma
+\textbf{b)*} Méthode de Cramer (on donne $D$, $D_x$ et $D_y$) :
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1mm]
+  \item $D=\begin{vmatrix}7&12\\-5&8\end{vmatrix}=116\neq0$ ; $D_x=\begin{vmatrix}3&12\\31&8\end{vmatrix}=-348$ ;
+  $D_y=\begin{vmatrix}7&3\\-5&31\end{vmatrix}=232$ ; $x=\frac{-348}{116}=-3$, $y=\frac{232}{116}=2$.
+  \item $D=-24$, $D_x=-192$, $D_y=-192$ ; $(8\,;8)$.
+  \item $D=-65$, $D_a=260$, $D_b=-390$ ; $(-4\,;6)$.
+  \item $D=\begin{vmatrix}10&7\\20&14\end{vmatrix}=0$ ; $D_x=\begin{vmatrix}-105&7\\-47&14\end{vmatrix}=-1141\neq0$ :
+  $0\cdot x=-1141$ est impossible, $S=\varnothing$.
+  \item $D=\begin{vmatrix}4&-1\\-8&2\end{vmatrix}=0$, $D_x=\begin{vmatrix}2&-1\\-4&2\end{vmatrix}=0$,
+  $D_y=\begin{vmatrix}4&2\\-8&-4\end{vmatrix}=0$ : infinité de solutions.
+  \item $D=-7$, $D_x=63$, $D_y=35$ ; $(-9\,;-5)$.
+  \item $D=-73$, $D_x=73$, $D_y=438$ ; $(-1\,;-6)$.
+  \item $D=-252$, $D_a=252$, $D_b=-756$ ; $(-1\,;3)$.
+  \item $D=22$, $D_u=-66$, $D_v=-66$ ; $(-3\,;-3)$.
+  \item $D=0$, $D_x=0$, $D_y=0$ : infinité de solutions.
+  \item $D=\begin{vmatrix}\sqrt2&\sqrt3\\2&\sqrt6\end{vmatrix}=\sqrt{12}-2\sqrt3=0$ et
+  $D_x=\begin{vmatrix}1&\sqrt3\\2&\sqrt6\end{vmatrix}=\sqrt6-2\sqrt3\neq0$ : $S=\varnothing$.
+  \item $D=0$, $D_m=0$, $D_n=0$ : infinité de solutions.
+  \item $D=-44$, $D_x=0$, $D_y=0$ ; $(0\,;0)$.
+  \item (inconnues $t$ et $s$) $D=-5$, $D_t=-5$, $D_s=-15$ ; $t=1$, $s=3$.
+  \item $D=44$, $D_x=70$, $D_y=32$ ; $\left(\frac{35}{22}\,;\frac{8}{11}\right)$.
+\end{enumerate}
+\fi
+\end{cor}
+
+\subsubsection*{Systèmes d'équations linéaires $2\times2$ : applications}
+Les maths sans problèmes, c'est comme le vélo sans roue : ça n'a pas de sens.
+Alors voilà une jolie gerbe de problèmes ! Attention, ça démarre pépère puis ça
+se corse\ldots
+
+\begin{encadregris}
+\textbf{Marche à suivre pour résoudre des problèmes}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=0.5mm]
+  \item Lire le problème plusieurs fois et clarifier ce qui est donné (connu) et
+  ce qui est à chercher (inconnu).
+  \item Choisir des lettres qui représentent les quantités inconnues et écrire
+  ce qu'elles représentent.
+  \item Faire éventuellement un dessin avec des légendes.
+  \item Formuler des équations qui décrivent précisément ce qui est énoncé avec des mots.
+  \item Résoudre le système d'équations formulé à l'étape 4) ; indiquer la
+  méthode utilisée (triangulation, Cramer, etc.).
+  \item Contrôler la ou les solutions obtenues à l'étape 5) en se reportant à
+  l'énoncé de départ du problème.
+  \item Formuler une phrase en français contenant la solution du problème.
+\end{enumerate}
+\end{encadregris}
+
+%------------------------------------------------------------------------------
+\exercice
+Un champ rectangulaire a un périmètre de $632$ mètres. Calculer ses dimensions
+sachant que la longueur mesure $24$ mètres de plus que sa largeur.
+
+\begin{rep}
+Largeur du champ : $146$\,m ; longueur du champ : $170$\,m.
+\end{rep}
+\begin{cor}
+Inconnues : $L=$ longueur et $l=$ largeur du champ (en m).
+$\sys{L&=l+24\\2L+2l&=632}\ssi\sys{L-l&=24\\L+l&=316}\ssi\sys{2L&=340\\L+l&=316}\ssi\sys{L&=170\\l&=146}$.
+Contrôle : $170=146+24$ ok ! et $2\cdot170+2\cdot146=632$ ok !
+Réponse : la longueur du champ est de $170$\,m et sa largeur de $146$\,m.
+\end{cor}
+
+\exercice
+Un champ rectangulaire a un périmètre de $1350$ mètres. Calculer ses
+dimensions sachant que la longueur du champ vaut $4$ fois sa largeur.
+
+\begin{rep}
+Largeur du champ : $135$\,m ; longueur du champ : $540$\,m.
+\end{rep}
+\begin{cor}
+Inconnues : $L=$ longueur et $l=$ largeur du champ (en m).
+$\sys{L&=4l\\2L+2l&=1350}\ssi\sys{L-4l&=0\\L+l&=675}\ssi\sys{5l&=675\\L&=4l}\ssi\sys{l&=135\\L&=540}$.
+Contrôle : $540=4\cdot135$ ok ! et $2\cdot540+2\cdot135=1350$ ok !
+Réponse : la longueur du champ est de $540$\,m et sa largeur de $135$\,m.
+\end{cor}
+
+\exercice
+La recette d'un cinéma s'élève à $13\,450$\,F ; les places sont à $30$\,F et à
+$40$\,F. Sachant qu'il y a eu $400$ places vendues, déterminer le nombre de
+places de chaque espèce.
+
+\begin{rep}
+$255$ places à $30$\,F et $145$ places à $40$\,F.
+\end{rep}
+\begin{cor}
+Inconnues : $x=$ nombre de places à $30$\,F et $y=$ nombre de places à $40$\,F.
+$\sys{x+y&=400\\30x+40y&=13\,450}\ssi\sysop{x+y&=400\\10y&=1450}{L_1\leftarrow L_1\\L_2\leftarrow L_2-30L_1}\ssi\sys{x&=255\\y&=145}$.
+Réponse : $255$ places à $30$\,F et $145$ places à $40$\,F ont été vendues.
+\end{cor}
+
+\exercice
+Un entrepreneur doit déplacer $460$ tonnes de terre : il dispose de $2$
+camions, l'un pouvant transporter $5$ tonnes et l'autre $3$ tonnes ; il désire
+effectuer $100$ transports. Combien de fois doit-il utiliser chaque camion ?
+
+\begin{rep}
+$80$ transports avec le camion de $5$\,t et $20$ avec celui de $3$\,t.
+\end{rep}
+\begin{cor}
+Inconnues : $x=$ nombre de transports du camion de $5$\,t, $y=$ nombre de transports du camion de $3$\,t.
+$\sys{x+y&=100\\5x+3y&=460}\ssi\sysop{x+y&=100\\2x&=160}{L_1\leftarrow L_1\\L_2\leftarrow L_2-3L_1}\ssi\sys{x&=80\\y&=20}$.
+Réponse : il utilise $80$ fois le camion de $5$ tonnes et $20$ fois celui de $3$ tonnes.
+\end{cor}
+
+\exercice
+Un diététicien hospitalier veut préparer un plat de $10$ unités de viande et de
+légume qui donnera $7$\,g de protéines. Si une unité de légume fournit
+$0{,}5$\,g de protéines et une unité de viande $1$\,g de protéines, combien de
+chaque produit doit-il utiliser ?
+
+\begin{rep}
+$4$ unités de viande et $6$ unités de légume.
+\end{rep}
+\begin{cor}
+Inconnues : $v=$ unités de viande, $l=$ unités de légume.
+$\sys{v+l&=10\\v+0{,}5l&=7}\ssi\sysop{v+l&=10\\0{,}5l&=3}{L_1\leftarrow L_1\\L_2\leftarrow L_1-L_2}\ssi\sys{l&=6\\v&=4}$.
+Réponse : le plat doit contenir $4$ unités de viande et $6$ unités de légume.
+\end{cor}
+
+\exercice
+La largeur d'une piscine rectangulaire est égale aux $\frac34$ de sa longueur.
+Cette piscine est entourée d'une allée large de $3$\,m. L'aire de l'allée est
+de $246$\,m$^2$. Calculer les dimensions de la piscine.
+
+\begin{rep}
+Longueur $20$\,m, largeur $15$\,m.
+\end{rep}
+\begin{cor}
+Inconnues : $L=$ longueur et $l=$ largeur de la piscine (en m).
+L'aire de l'allée est l'aire du grand rectangle moins celle de la piscine :
+$(L+6)(l+6)-Ll=246\ssi6L+6l+36=246\ssi L+l=35$. Donc
+$\sys{l&=\frac34L\\L+l&=35}\ssi\sys{\frac74L&=35\\l&=\frac34L}\ssi\sys{L&=20\\l&=15}$.
+Réponse : la piscine mesure $20$\,m de long et $15$\,m de large.
+\end{cor}
+
+\exercice\quad\textit{(avec calculatrice)}
+
+\begin{minipage}[t]{0.5\linewidth}
+Un crayon de $8$\,cm de long et $1$\,cm de diamètre doit être fabriqué à
+partir de $5$\,cm$^3$ de cire colorée. Le crayon doit avoir la forme d'un
+cylindre surmonté d'une petite pointe conique (voir la figure).
+
+Trouver la longueur $x$ du cylindre et la hauteur $y$ du cône.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{systemes-001}\begin{tikzpicture}[scale=0.8,font=\small,>=Stealth]
+  \shade[top color=violet!40,bottom color=violet!80] (0,0) rectangle (5.5,1);
+  \fill[violet!60] (5.5,0) -- (7.5,0.5) -- (5.5,1) -- cycle;
+  \draw (0,0) rectangle (5.5,1) (5.5,0) -- (7.5,0.5) -- (5.5,1);
+  \draw (0,0.5) ellipse (0.15 and 0.5);
+  \draw[very thick] (0.6,0.05) -- (0.6,0.95) (0.8,0.05) -- (0.8,0.95)
+                    (4.7,0.05) -- (4.7,0.95) (4.9,0.05) -- (4.9,0.95);
+  \draw[<->] (0,1.4) -- node[above] {$x$} (5.5,1.4);
+  \draw[<->] (5.5,1.4) -- node[above] {$y$} (7.5,1.4);
+  \draw[<->] (0,-0.5) -- node[below] {$8$\,cm} (7.5,-0.5);
+  \draw[densely dashed] (7.5,-0.6) -- (7.5,1.5) (5.5,1) -- (5.5,1.5);
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+Longueur du cylindre $x\cong5{,}55$\,cm ; hauteur du cône $y\cong2{,}45$\,cm.
+\end{rep}
+\begin{cor}
+Inconnues : $x=$ longueur du cylindre, $y=$ hauteur du cône (en cm). Le rayon vaut $0{,}5$\,cm.
+\[ \sys{x+y&=8\\\pi(0{,}5)^2x+\frac13\pi(0{,}5)^2y&=5}\ssi\sys{x+y&=8\\x+\frac13y&=\frac{20}{\pi}}
+   \ssi\sys{\frac23y&=8-\frac{20}{\pi}\\x&=8-y}\ssi\sys{y&=12-\frac{30}{\pi}\cong2{,}45\\x&=\frac{30}{\pi}-4\cong5{,}55} \]
+Réponse : le cylindre mesure environ $5{,}55$\,cm et le cône environ $2{,}45$\,cm.
+\end{cor}
+
+\exercice
+Un fermier prépare un mélange d'avoine et de blé pour le bétail. $30$\,grammes
+d'avoine apportent $4$\,grammes de protéines et $18$\,grammes d'hydrates de
+carbone, et $30$\,grammes de blé fournissent $3$\,grammes de protéines et
+$24$\,grammes d'hydrates de carbone. Quelle quantité (en grammes) de chaque
+céréale faudrait-il employer pour satisfaire des besoins nutritionnels de
+$200$\,grammes de protéines et $1320$\,grammes d'hydrates de carbone pour
+chaque ration ?
+
+\begin{rep}
+$600$\,g d'avoine et $1200$\,g de blé.
+\end{rep}
+\begin{cor}
+Inconnues : $a=$ nombre de portions de $30$\,g d'avoine, $b=$ nombre de portions de $30$\,g de blé.
+$\sys{4a+3b&=200\\18a+24b&=1320}\ssi\sysop{4a+3b&=200\\14a&=280}{L_1\leftarrow L_1\\L_2\leftarrow8L_1-L_2}\ssi\sys{a&=20\\b&=40}$.
+Contrôle : $4\cdot20+3\cdot40=200$ ok ! et $18\cdot20+24\cdot40=1320$ ok !
+Réponse : il faut $20\cdot30=600$\,g d'avoine et $40\cdot30=1200$\,g de blé.
+\end{cor}
+
+\subsection{Résolution par « triangulation » d'un système $3\times3$}\label{sec:triang3}
+
+\subsubsection*{Exemple}
+\begin{center}
+{\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{8cm}|p{6.2cm}|}
+\hline
+$\sys{3-z&=x+3y\\z&=8-2x-2y\\2y&=z-x}$ & \comm{Donnée : un système linéaire de $3$ équations à $3$ inconnues.}\\ \hline
+$\sysop{x+3y+z&=3\\2x+2y+z&=8\\x+2y-z&=0}{L_1\\L_2\\L_3}$ & \comm{On réécrit le système :
+chaque équation doit être écrite sous la forme $ax+by+cz=d$. On numérote les équations.}\\ \hline
+$\ssi\sysop{x+3y+z&=3\\x-y&=5\\2x+5y&=3}{L_1\leftarrow L_1\\L_2\leftarrow(-1)\cdot L_1+L_2\\L_3\leftarrow L_1+L_3}$ &
+\comm{On conserve la première équation et on élimine l'inconnue $z$ dans les deux autres équations.}\\ \hline
+$\ssi\sysop{x+3y+z&=3\\x-y&=5\\7x&=28}{L_1\leftarrow L_1\\L_2\leftarrow L_2\\L_3\leftarrow5\cdot L_2+L_3}$ &
+\comm{On conserve la première et la deuxième équation et on élimine l'inconnue
+$y$ dans la dernière. Nous avons \textbf{triangulé} le système.}\\ \hline
+$\ssi\sys{x+3y+z&=3\\x-y&=5\\x&=4}$ & \comm{La dernière équation est une équation à une inconnue en $x$.}\\ \hline
+$\ssi\sys{x+3y+z&=3\\y&=-1\\x&=4}$ & \comm{On substitue dans l'avant-dernière équation la valeur de $x$ et on trouve $y$.}\\ \hline
+$\ssi\sys{z&=2\\y&=-1\\x&=4}$ & \comm{On substitue dans la première équation les valeurs de $x$ et de $y$ et on trouve $z$.}\\ \hline
+$\sys{4+3\cdot(-1)+2&=3\ \text{ ok !}\\2\cdot4+2\cdot(-1)+2&=8\ \text{ ok !}\\4+2\cdot(-1)-2&=0\ \text{ ok !}}$ & \comm{Vérification.}\\ \hline
+$S=\{(4\,;-1\,;2)\}$ & \comm{Le système admet une solution, qui est un triplet de nombres.}\\ \hline
+\end{tabular}}
+\end{center}
+
+\begin{encadregris}
+\textbf{Idée générale :}
+\begin{itemize}[itemsep=0.5mm]
+  \item on utilise la première équation pour « éliminer » une inconnue dans les
+  autres équations (principes d'équivalence) ;
+  \item les $2$ dernières équations forment un système $2\times2$ ;
+  \item on procède de la même manière pour ce « sous-système » $2\times2$ ;
+  \item on effectue une substitution chaque fois qu'on obtient la valeur d'une inconnue.
+\end{itemize}
+\end{encadregris}
+
+\subsubsection*{Autre exemple}
+$\sysop{4x-3y+z&=9\\3x+2y-5z&=-9\\2x+8y+3z&=0}{L_1\\L_2\\L_3}$
+\ifprof
+\[ \ssi\sysop{4x-3y+z&=9\\23x-13y&=36\\-10x+17y&=-27}{L_1\leftarrow L_1\\L_2\leftarrow5\cdot L_1+L_2\\L_3\leftarrow-3\cdot L_1+L_3}
+   \ssi\sysop{4x-3y+z&=9\\23x-13y&=36\\261x&=261}{L_1\leftarrow L_1\\L_2\leftarrow L_2\\L_3\leftarrow17\cdot L_2+13\cdot L_3} \]
+\[ \ssi\sys{4x-3y+z&=9\\23x-13y&=36\\x&=1}\ssi\sys{4x-3y+z&=9\\y&=-1\\x&=1}\ssi\sys{z&=2\\y&=-1\\x&=1}
+   \qquad S=\{(1\,;-1\,;2)\} \]
+\else
+\vspace{5cm}
+\fi
+
+\ifma
+\begin{remarques}
+  \item \textbf{Résolution par la méthode de Cramer d'un système $3\times3$ *.}
+  Il est possible d'utiliser la méthode de Cramer pour résoudre un système
+  d'équations linéaires $3\times3$. Pour cela, il faut définir des
+  « déterminants $3\times3$ ». La présentation de cette méthode sort du cadre
+  de ce cours.
+  \item \textbf{Résolution d'un système $n\times n$ *.} Il est possible
+  d'utiliser la méthode par triangulation ainsi que celle de Cramer pour
+  résoudre un système d'équations linéaires $n\times n$ ($n$ équations
+  linéaires à $n$ inconnues). La présentation de ces méthodes sort du cadre de
+  ce cours.
+\end{remarques}
+\fi
+
+%------------------------------------------------------------------------------
+\exercice
+Résoudre les systèmes d'équations linéaires $3\times3$ suivants en utilisant
+la méthode de la « triangulation » (réponses en valeurs exactes).
+
+\textit{Lors de la résolution des systèmes d'équations doivent figurer toutes
+les étapes de calcul et le contrôle des solutions.}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lll}
+\textbf{1)} $\sys{x+y-2z&=3\\3x+2y-z&=12\\8x-3y-6z&=-18}$ & \textbf{2)} $\sys{x-y+11&=0\\2y+z+6&=-3x\\-7+x&=-y-z}$ & \textbf{3)} $\sys{x&=3-y-z\\4x&=5y-1\\-5+3x&=-2y}$\\[8mm]
+\textbf{4)} $\sys{a+3b+2c&=-13\\2a-6b+3c&=32\\3a-4b-c&=12}$ & \ifma\textbf{5*)} $\sys{x+y-z&=1\\x-y-z&=-1\\2x+2y-2z&=2}$\fi & \ifma\textbf{6*)} $\sys{2x+2y+2z&=4\\x+y+z&=-1\\x+y+z&=1}$\fi\\[8mm]
+\textbf{7)} $\sys{2x-3y+2z&=6\\x+8y+3z&=-31\\3x-2y+z&=-5}$ & \textbf{8)} $\sys{2x+y&=2\\-4y+z&=0\\4x+z&=6}$ & \textbf{9)} $\sys{x+y+z&=14\\x-y+z&=6\\x-y-z&=4}$\\[8mm]
+\textbf{10)} $\sys{r&=9-s+6t\\r+4t&=5+s\\2r-3s&=-4-t}$ & \ifma\textbf{11*)} $\sys{x+2y+3z&=2\\2x+4y+z&=-1\\3x+6y+5z&=2}$\fi & \ifma\textbf{12*)} $\sys{6m-2n+p&=1\\m-4n+2p&=0\\4m+6n-3p&=0}$\fi\\[8mm]
+\ifma\textbf{13*)} $\sys{x+y+z&=1\\x+y+z&=1\\x+y+z&=1}$\fi & \ifma\textbf{14*)} $\sys{2x+3y-4z&=1\\3x-y+2z&=-2\\5x-9y+14z&=3}$\fi & \textbf{15)} $\sys{2x-3y+5z&=4\\3x+2y+2z&=3\\4x+y-4z&=-6}$
+\end{tabular}
+\end{center}
+
+\begin{rep}
+1) $S=\left\{\left(1\,;\frac{16}{3}\,;\frac53\right)\right\}$\quad 2) $S=\{(-8\,;3\,;12)\}$\quad 3) $S=\{(1\,;1\,;1)\}$\quad
+4) $S=\{(-2\,;-5\,;2)\}$\quad \ifma 5*) $S=\{(\lambda\,;1\,;\lambda)\mid\lambda\in\R\}$\quad 6*) $S=\varnothing$\quad\fi
+7) $S=\{(-5\,;-4\,;2)\}$\quad 8) $S=\left\{\left(\frac12\,;1\,;4\right)\right\}$\quad 9) $S=\{(9\,;4\,;1)\}$\quad
+10) $S=\{(8\,;7\,;1)\}$ ($r=8$, $s=7$, $t=1$)\quad \ifma 11*) $S=\{(-1-2\beta\,;\beta\,;1)\mid\beta\in\R\}$\quad 12*) $S=\varnothing$\quad
+13*) $S=\{(\lambda\,;\mu\,;1-\lambda-\mu)\mid\lambda,\mu\in\R\}$\quad 14*) $S=\varnothing$\quad\fi
+15) $S=\left\{\left(-\frac13\,;\frac23\,;\frac43\right)\right\}$
+\end{rep}
+\begin{cor}
+Dans chaque cas, on élimine d\textquoteright abord une inconnue à l\textquoteright aide de $L_1$, puis une seconde
+dans le sous-système $2\times2$. \textit{Contrôle : on substitue les valeurs trouvées dans le système initial.}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=3mm]
+  \item \par\noindent $\sysop{x+y-2z&=3\\3x+2y-z&=12\\8x-3y-6z&=-18}{L_1\\L_2\\L_3}$ $\ssi\sysop{x+y-2z&=3\\5x+3y&=21\\5x-6y&=-27}{L_1\leftarrow L_1\\L_2\leftarrow 2\cdot L_2-L_1\\L_3\leftarrow L_3-3\cdot L_1}$\\[1mm]$\ssi\sysop{x+y-2z&=3\\5x+3y&=21\\15x&=15}{L_1\leftarrow L_1\\L_2\leftarrow L_2\\L_3\leftarrow L_3+2\cdot L_2}$ $\ssi\sys{x&=1\\y&=\frac{16}{3}\\z&=\frac{5}{3}}$
+
+  $S=\left\{\left(1\,;\frac{16}{3}\,;\frac{5}{3}\right)\right\}$
+
+  \item Forme standard (on place en $L_1$ l\textquoteright équation contenant $z$) :
+\par\noindent $\sysop{x+y+z&=7\\x-y&=-11\\3x+2y+z&=-6}{L_1\\L_2\\L_3}$ $\ssi\sysop{x+y+z&=7\\x-y&=-11\\2x+y&=-13}{L_1\leftarrow L_1\\L_2\leftarrow L_2\\L_3\leftarrow L_3-L_1}$\\[1mm]$\ssi\sysop{x+y+z&=7\\x-y&=-11\\3x&=-24}{L_1\leftarrow L_1\\L_2\leftarrow L_2\\L_3\leftarrow L_3+L_2}$ $\ssi\sys{x&=-8\\y&=3\\z&=12}$
+
+  $S=\left\{\left(-8\,;3\,;12\right)\right\}$
+
+  \item Forme standard :
+\par\noindent $\sysop{x+y+z&=3\\4x-5y&=-1\\3x+2y&=5}{L_1\\L_2\\L_3}$ $\ssi\sysop{x+y+z&=3\\4x-5y&=-1\\23x&=23}{L_1\leftarrow L_1\\L_2\leftarrow L_2\\L_3\leftarrow 5\cdot L_3+2\cdot L_2}$\\[1mm]$\ssi\sys{x&=1\\y&=1\\z&=1}$
+
+  $S=\left\{\left(1\,;1\,;1\right)\right\}$
+
+  \item \par\noindent $\sysop{a+3b+2c&=-13\\2a-6b+3c&=32\\3a-4b-c&=12}{L_1\\L_2\\L_3}$ $\ssi\sysop{a+3b+2c&=-13\\a-21b&=103\\7a-5b&=11}{L_1\leftarrow L_1\\L_2\leftarrow 2\cdot L_2-3\cdot L_1\\L_3\leftarrow 2\cdot L_3+L_1}$\\[1mm]$\ssi\sysop{a+3b+2c&=-13\\a-21b&=103\\142a&=-284}{L_1\leftarrow L_1\\L_2\leftarrow L_2\\L_3\leftarrow 21\cdot L_3-5\cdot L_2}$ $\ssi\sys{a&=-2\\b&=-5\\c&=2}$
+
+  $S=\left\{\left(-2\,;-5\,;2\right)\right\}$
+
+  \item \ifma\par\noindent $\sysop{x+y-z&=1\\x-y-z&=-1\\2x+2y-2z&=2}{L_1\\L_2\\L_3}
+  \ssi\sysop{x+y-z&=1\\2y&=2\\0&=0}{L_1\leftarrow L_1\\L_2\leftarrow L_1-L_2\\L_3\leftarrow L_3-2\cdot L_1}$\\[1mm]
+  La dernière équation est toujours vraie : il ne reste que $2$ équations pour $3$
+  inconnues (système indéterminé). On obtient $y=1$, puis $x-z=0$.
+  En posant $z=\lambda$ ($\lambda\in\R$) : $x=\lambda$.
+
+  $S=\{(\lambda\,;1\,;\lambda)\mid\lambda\in\R\}$\fi
+
+  \item \ifma\par\noindent $\sysop{2x+2y+2z&=4\\x+y+z&=-1\\x+y+z&=1}{L_1\\L_2\\L_3}
+  \ssi\sysop{x+y+z&=2\\x+y+z&=-1\\0&=2}{L_1\leftarrow \frac12L_1\\L_2\leftarrow L_2\\L_3\leftarrow L_3-L_2}$\\[1mm]
+  La dernière équation est impossible (système impossible) : $S=\varnothing$.
+  \textit{On le voit aussi directement : $x+y+z$ ne peut pas valoir à la fois $2$, $-1$ et $1$.}\fi
+
+  \item \par\noindent $\sysop{2x-3y+2z&=6\\x+8y+3z&=-31\\3x-2y+z&=-5}{L_1\\L_2\\L_3}$ $\ssi\sysop{2x-3y+2z&=6\\-4x+25y&=-80\\4x-y&=-16}{L_1\leftarrow L_1\\L_2\leftarrow 2\cdot L_2-3\cdot L_1\\L_3\leftarrow 2\cdot L_3-L_1}$\\[1mm]$\ssi\sysop{2x-3y+2z&=6\\-4x+25y&=-80\\96x&=-480}{L_1\leftarrow L_1\\L_2\leftarrow L_2\\L_3\leftarrow 25\cdot L_3+L_2}$ $\ssi\sys{x&=-5\\y&=-4\\z&=2}$
+
+  $S=\left\{\left(-5\,;-4\,;2\right)\right\}$
+
+  \item On réordonne les équations :
+\par\noindent $\sysop{-4y+z&=0\\2x+y&=2\\4x+z&=6}{L_1\\L_2\\L_3}$ $\ssi\sysop{-4y+z&=0\\2x+y&=2\\4x+4y&=6}{L_1\leftarrow L_1\\L_2\leftarrow L_2\\L_3\leftarrow L_3-L_1}$\\[1mm]$\ssi\sysop{-4y+z&=0\\2x+y&=2\\-4x&=-2}{L_1\leftarrow L_1\\L_2\leftarrow L_2\\L_3\leftarrow L_3-4\cdot L_2}$ $\ssi\sys{x&=\frac{1}{2}\\y&=1\\z&=4}$
+
+  $S=\left\{\left(\frac{1}{2}\,;1\,;4\right)\right\}$
+
+  \item \par\noindent $\sysop{x+y+z&=14\\x-y+z&=6\\x-y-z&=4}{L_1\\L_2\\L_3}$ $\ssi\sysop{x+y+z&=14\\-2y&=-8\\2x&=18}{L_1\leftarrow L_1\\L_2\leftarrow L_2-L_1\\L_3\leftarrow L_3+L_1}$\\[1mm]$\ssi\sys{x&=9\\y&=4\\z&=1}$
+
+  $S=\left\{\left(9\,;4\,;1\right)\right\}$
+
+  \item Forme standard :
+\par\noindent $\sysop{r+s-6t&=9\\r-s+4t&=5\\2r-3s+t&=-4}{L_1\\L_2\\L_3}$ $\ssi\sysop{r+s-6t&=9\\5r-s&=33\\13r-17s&=-15}{L_1\leftarrow L_1\\L_2\leftarrow 3\cdot L_2+2\cdot L_1\\L_3\leftarrow 6\cdot L_3+L_1}$\\[1mm]$\ssi\sysop{r+s-6t&=9\\5r-s&=33\\-72r&=-576}{L_1\leftarrow L_1\\L_2\leftarrow L_2\\L_3\leftarrow L_3-17\cdot L_2}$ $\ssi\sys{r&=8\\s&=7\\t&=1}$
+
+  $S=\left\{\left(8\,;7\,;1\right)\right\}$
+
+  \item \ifma\par\noindent $\sysop{x+2y+3z&=2\\2x+4y+z&=-1\\3x+6y+5z&=2}{L_1\\L_2\\L_3}
+  \ssi\sysop{x+2y+3z&=2\\5z&=5\\4z&=4}{L_1\leftarrow L_1\\L_2\leftarrow 2\cdot L_1-L_2\\L_3\leftarrow 3\cdot L_1-L_3}
+$\\[1mm]
+  $\ssi\sys{x+2y&=-1\\z&=1}$\\[1mm]
+  Les équations $L_2$ et $L_3$ donnent toutes deux $z=1$ : il reste $x+2y=-1$
+  (système indéterminé). En posant $y=\beta$ ($\beta\in\R$) : $x=-1-2\beta$.
+
+  $S=\{(-1-2\beta\,;\beta\,;1)\mid\beta\in\R\}$\fi
+
+  \item \ifma\par\noindent $\sysop{6m-2n+p&=1\\m-4n+2p&=0\\4m+6n-3p&=0}{L_1\\L_2\\L_3}
+  \ssi\sysop{6m-2n+p&=1\\11m&=2\\22m&=3}{L_1\leftarrow L_1\\L_2\leftarrow 2\cdot L_1-L_2\\L_3\leftarrow 3\cdot L_1+L_3}
+$\\[1mm]
+  $\ssi\sysop{6m-2n+p&=1\\11m&=2\\0&=-1}{L_1\leftarrow L_1\\L_2\leftarrow L_2\\L_3\leftarrow L_3-2\cdot L_2}$\\[1mm]
+  La dernière équation est impossible : $S=\varnothing$.\fi
+
+  \item \ifma Les trois équations sont identiques : le système se réduit à la seule
+  équation $x+y+z=1$ (système indéterminé). En posant $x=\lambda$ et $y=\mu$
+  ($\lambda,\mu\in\R$) : $z=1-\lambda-\mu$.
+
+  $S=\{(\lambda\,;\mu\,;1-\lambda-\mu)\mid\lambda,\mu\in\R\}$\fi
+
+  \item \ifma\par\noindent $\sysop{2x+3y-4z&=1\\3x-y+2z&=-2\\5x-9y+14z&=3}{L_1\\L_2\\L_3}
+  \ssi\sysop{2x+3y-4z&=1\\8x+y&=-3\\24x+3y&=13}{L_1\leftarrow L_1\\L_2\leftarrow L_1+2\cdot L_2\\L_3\leftarrow 7\cdot L_1+2\cdot L_3}
+$\\[1mm]
+  $\ssi\sysop{2x+3y-4z&=1\\8x+y&=-3\\0&=22}{L_1\leftarrow L_1\\L_2\leftarrow L_2\\L_3\leftarrow L_3-3\cdot L_2}$\\[1mm]
+  La dernière équation est impossible : $S=\varnothing$.\fi
+
+  \item \par\noindent $\sysop{2x-3y+5z&=4\\3x+2y+2z&=3\\4x+y-4z&=-6}{L_1\\L_2\\L_3}$ $\ssi\sysop{2x-3y+5z&=4\\11x+16y&=7\\28x-7y&=-14}{L_1\leftarrow L_1\\L_2\leftarrow 5\cdot L_2-2\cdot L_1\\L_3\leftarrow 5\cdot L_3+4\cdot L_1}$\\[1mm]$\ssi\sysop{2x-3y+5z&=4\\11x+16y&=7\\525x&=-175}{L_1\leftarrow L_1\\L_2\leftarrow L_2\\L_3\leftarrow 16\cdot L_3+7\cdot L_2}$ $\ssi\sys{x&=-\frac{1}{3}\\y&=\frac{2}{3}\\z&=\frac{4}{3}}$
+
+  $S=\left\{\left(-\frac{1}{3}\,;\frac{2}{3}\,;\frac{4}{3}\right)\right\}$
+
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\ifma
+\exercice[*]
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.5mm]
+  \item Résoudre le système d'équations linéaires suivant en fonction du
+  paramètre réel $m$ :
+  \[ \sys{mx+\frac m2y&=1\\\frac m3x+y&=\frac m2} \]
+  \item Pour quelle(s) valeur(s) de $m$ ce système d'équations linéaires
+  admet-il : i) une solution ? ii) aucune solution (système impossible) ?
+  iii) une infinité de solutions (système indéterminé) ?
+\end{enumerate}
+
+\begin{rep}
+a) Si $m\neq0$ et $m\neq6$ : $S=\left\{\left(\frac{-3m^2+12}{2m(6-m)}\,;\frac{3m-2}{6-m}\right)\right\}$ ;
+si $m=0$ ou $m=6$ : $S=\varnothing$.\quad
+b) i) une solution si $m\neq0$ et $m\neq6$ ; ii) aucune solution si $m=0$ ou $m=6$ ; iii) jamais.
+\end{rep}
+\begin{cor}
+\textbf{a)} Paramètre : $m$ ; inconnues : $x$ et $y$.
+\[\sysop{mx+\frac m2y&=1\\\frac m3x+y&=\frac m2}{L_1\\L_2}
+\ssi\sysop{mx+\frac m2y&=1\\\left(m-\frac{m^2}{6}\right)x&=1-\frac{m^2}{4}}{L_1\leftarrow L_1\\L_2\leftarrow L_1-\frac m2\cdot L_2}\]
+Or $m-\frac{m^2}{6}=\frac{m(6-m)}{6}$ et $1-\frac{m^2}{4}=\frac{4-m^2}{4}$.
+\begin{itemize}[itemsep=1mm]
+  \item Si $m\neq0$ et $m\neq6$ : $x=\frac{4-m^2}{4}\cdot\frac{6}{m(6-m)}=\frac{-3m^2+12}{2m(6-m)}$,
+  puis, en substituant dans $L_1$ (divisée par $m$) : $y=\frac2m\left(\frac1m-x\right)=\frac{3m-2}{6-m}$.
+  \[S=\left\{\left(\frac{-3m^2+12}{2m(6-m)}\,;\frac{3m-2}{6-m}\right)\right\}\]
+  \item Si $m=0$ : $L_1$ devient $0=1$, impossible : $S=\varnothing$.
+  \item Si $m=6$ : le système devient $\sys{6x+3y&=1\\2x+y&=3}$ ; or $3\cdot L_2$ donne
+  $6x+3y=9\neq1$ : impossible, $S=\varnothing$.
+\end{itemize}
+\textbf{b)} i) Une seule solution si $m\neq0$ et $m\neq6$ ;
+ii) aucune solution si $m=0$ ou $m=6$ ; iii) jamais une infinité de solutions.
+\end{cor}
+
+\exercice[*]
+Résoudre les systèmes d'équations \textbf{non linéaires} $2\times2$ suivants :
+\[ \textbf{a)}\ \sys{x+y&=5\\x\cdot y&=1}\qquad\qquad\textbf{b)}\ \sys{x+y&=m\\x\cdot y&=n}
+   \qquad\qquad\textbf{c)}\ \sys{u+v&=-\frac ba\\[1mm]u\cdot v&=\frac ca} \]
+\textit{Indication : utiliser la méthode par « substitution ».}
+
+\begin{rep}
+a) $S=\{(x_1\,;x_2),(x_2\,;x_1)\}$ avec $x_{1,2}=\frac{5\pm\sqrt{21}}2$.\quad
+b) Si $m^2-4n\geq0$ : $S=\{(x_1\,;x_2),(x_2\,;x_1)\}$ avec $x_{1,2}=\frac{m\pm\sqrt{m^2-4n}}2$ ; si $m^2-4n<0$ : $S=\varnothing$.\quad
+c) Si $b^2-4ac\geq0$ : $S=\{(u_1\,;u_2),(u_2\,;u_1)\}$ avec $u_{1,2}=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$ ; sinon $S=\varnothing$.
+\end{rep}
+\begin{cor}
+\textbf{a)} $\sys{x+y&=5\\x\cdot y&=1}\ssi\sys{y&=5-x\\x(5-x)&=1}$, d\textquoteright où $x^2-5x+1=0$.
+$\Delta=(-5)^2-4\cdot1\cdot1=21>0$, donc $x_{1,2}=\frac{5\pm\sqrt{21}}{2}$ et $y_{1,2}=5-x_{1,2}=\frac{5\mp\sqrt{21}}{2}$.
+\[S=\left\{\left(\frac{5+\sqrt{21}}2\,;\frac{5-\sqrt{21}}2\right),\left(\frac{5-\sqrt{21}}2\,;\frac{5+\sqrt{21}}2\right)\right\}\]
+\textit{(Remarque : le corrigé d\textquoteright origine calculait $\Delta=16$ et donnait $\left(\frac92\,;\frac12\right)$ ; or $\frac92\cdot\frac12\neq1$.)}
+
+\textbf{b)} $y=m-x$ et $x(m-x)=n\ssi x^2-mx+n=0$ ; $\Delta=m^2-4n$.
+\begin{itemize}[itemsep=0.5mm]
+  \item Si $m^2-4n\geq0$ : $x_{1,2}=\frac{m\pm\sqrt{m^2-4n}}{2}$ et $y_{1,2}=m-x_{1,2}=\frac{m\mp\sqrt{m^2-4n}}{2}$ ;
+  \[S=\left\{\left(\frac{m+\sqrt{m^2-4n}}2\,;\frac{m-\sqrt{m^2-4n}}2\right),\left(\frac{m-\sqrt{m^2-4n}}2\,;\frac{m+\sqrt{m^2-4n}}2\right)\right\}\]
+  \item Si $m^2-4n<0$ : $S=\varnothing$.
+\end{itemize}
+\textbf{c)} $v=-\frac ba-u$ et $u\left(-\frac ba-u\right)=\frac ca\ssi au^2+bu+c=0$ ; $\Delta=b^2-4ac$.
+\begin{itemize}[itemsep=0.5mm]
+  \item Si $\Delta\geq0$ : $u_{1,2}=\frac{-b\pm\sqrt{\Delta}}{2a}$ et $v_{1,2}=-\frac ba-u_{1,2}=\frac{-b\mp\sqrt{\Delta}}{2a}$ ;
+  \[S=\left\{\left(\frac{-b+\sqrt\Delta}{2a}\,;\frac{-b-\sqrt\Delta}{2a}\right),\left(\frac{-b-\sqrt\Delta}{2a}\,;\frac{-b+\sqrt\Delta}{2a}\right)\right\}\]
+  \item Si $\Delta<0$ : $S=\varnothing$.
+\end{itemize}
+\textit{On retrouve le théorème de Viète : $u$ et $v$ sont les solutions de $au^2+bu+c=0$.}
+\end{cor}
+
+\exercice[*]
+Le système $\sys{x+2y&=4\\x+2y&=5}$ n'a évidemment aucune solution.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item Justifier le caractère évident de cette affirmation, sans aucun calcul.
+  \item Remplacer la seconde équation par $x+1{,}9y=5$ et résoudre le système
+  ainsi obtenu ; puis faire de même en remplaçant cette fois la seconde
+  équation par $x+2{,}01y=5$. On observe qu'un petit changement du coefficient
+  donne un grand changement pour $x$ et $y$.
+  \item Résoudre le système $\sys{x+2y&=4\\x+by&=5}$ et expliquer pourquoi une
+  faible variation de $b$ (pour $b$ proche de $2$) provoque une grande variation
+  de la solution.
+  \item Quelle sera la solution du système si $b$ devient infiniment grand ?
+\end{enumerate}
+
+\begin{rep}
+a) $x+2y$ ne peut pas valoir à la fois $4$ et $5$.\quad
+b) $S=\{(24\,;-10)\}$ ; $S=\{(-196\,;100)\}$\quad
+c) si $b\neq2$ : $S=\left\{\left(4-\frac{2}{b-2}\,;\frac{1}{b-2}\right)\right\}$\quad d) $S\to\{(4\,;0)\}$
+\end{rep}
+\begin{cor}
+\textbf{a)} Les deux premiers membres sont identiques ($x+2y$) alors que les seconds
+membres sont différents : un même nombre ne peut pas valoir à la fois $4$ et $5$.
+
+\textbf{b)} $\sysop{x+2y&=4\\x+1{,}9y&=5}{L_1\\L_2}\ssi\sysop{x+2y&=4\\0{,}1y&=-1}{L_1\leftarrow L_1\\L_2\leftarrow L_1-L_2}$,
+donc $y=-10$ et $x=4+20=24$ : $S=\{(24\,;-10)\}$.\\[1mm]
+$\sysop{x+2y&=4\\x+2{,}01y&=5}{L_1\\L_2}\ssi\sysop{x+2y&=4\\0{,}01y&=1}{L_1\leftarrow L_1\\L_2\leftarrow L_2-L_1}$,
+donc $y=100$ et $x=4-200=-196$ : $S=\{(-196\,;100)\}$.
+
+\textbf{c)} $\sysop{x+2y&=4\\x+by&=5}{L_1\\L_2}\ssi\sysop{x+2y&=4\\(b-2)y&=1}{L_1\leftarrow L_1\\L_2\leftarrow L_2-L_1}$.
+Si $b\neq2$ : $y=\frac{1}{b-2}$ et $x=4-\frac{2}{b-2}$ ;
+$S=\left\{\left(4-\frac{2}{b-2}\,;\frac{1}{b-2}\right)\right\}$.
+Lorsque $b$ est proche de $2$, le dénominateur $b-2$ est proche de $0$ : une petite
+variation de $b$ modifie énormément $\frac1{b-2}$, donc $x$ et $y$.
+\textit{(Géométriquement : les deux droites sont presque parallèles, leur point
+d\textquoteright intersection est très sensible à la pente.)}
+
+\textbf{d)} Si $b$ devient infiniment grand, $\frac{1}{b-2}\to0$ : $y\to0$ et $x\to4$.
+La solution tend vers $(4\,;0)$.
+\end{cor}
+
+\exercice[*]
+\begin{minipage}[t]{0.62\linewidth}
+Un réservoir d'eau de $1200$ litres est rempli par un seul tuyau d'amenée.
+Deux tuyaux de vidange identiques peuvent être utilisés pour fournir de l'eau
+aux champs environnants (voir la figure). Il faut $5$ heures pour remplir le
+réservoir vide lorsque les deux tuyaux de vidange sont ouverts. Quand un des
+tuyaux de vidange est fermé, il faut $3$ heures pour remplir le réservoir.
+
+Déterminer les débits $D_1$ et $D_2$ (en litres par heure) dans les tuyaux
+d'amenée et de vidange.
+
+\textit{Rappel :} $\text{Débit}=\dfrac{\text{variation de volume}}{\text{variation de temps}}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.35\linewidth}
+\vspace{0pt}\centering
+\tikzsetnextfilename{systemes-002}\begin{tikzpicture}[scale=0.6,font=\small,>=Stealth]
+  \fill[green!40] (-2.2,-0.6) -- (2.6,-0.6) -- (3.2,0.6) -- (-1.6,0.6) -- cycle;
+  \shade[left color=gray!60,right color=gray!20] (-1,0) rectangle (1,2.6);
+  \fill[gray!30] (0,0) ellipse (1 and 0.3);
+  \draw (-1,0) -- (-1,2.6) (1,0) -- (1,2.6) (0,0) ellipse (1 and 0.3);
+  \fill[cyan!40] (0,2.6) ellipse (1 and 0.3); \draw (0,2.6) ellipse (1 and 0.3);
+  \draw[thick,gray] (-2.4,3.4) -- (-0.4,3.4) -- (-0.4,2.8);
+  \draw[->,thick,red] (-2.4,3.6) -- (-1.4,3.6) node[above left] {$D_1$};
+  \draw[->,thick,magenta] (1,0.5) -- (2.4,0.5) node[right] {$D_2$};
+  \draw[->,thick,magenta] (0.3,-0.25) -- (0.9,-1.3) node[below] {$D_2$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{rep}
+$D_1=560$\,l/h (amenée) et $D_2=160$\,l/h (chaque tuyau de vidange).
+\end{rep}
+\begin{cor}
+Inconnues : $D_1$ = débit du tuyau d\textquoteright amenée, $D_2$ = débit d\textquoteright un tuyau de vidange (en l/h).
+
+Pendant le remplissage, le volume amené moins le volume vidé vaut $1200$\,l :
+\[\sysop{5D_1-2\cdot5D_2&=1200\\3D_1-3D_2&=1200}{L_1\\L_2}
+\ssi\sysop{D_1-2D_2&=240\\D_1-D_2&=400}{L_1\leftarrow\frac15L_1\\L_2\leftarrow\frac13L_2}
+\]
+\[\ssi\sysop{D_1-2D_2&=240\\D_2&=160}{L_1\leftarrow L_1\\L_2\leftarrow L_2-L_1}
+\ssi\sys{D_1&=560\\D_2&=160}\]
+Contrôle : $5\cdot560-10\cdot160=1200$ et $3\cdot560-3\cdot160=1200$.
+
+Réponse : $560$\,l/h pour le tuyau d\textquoteright amenée et $160$\,l/h pour chaque tuyau de vidange.
+\end{cor}
+
+\exercice[*]
+Combien pèsent le gros Dédé, le petit Francis et le chien Boudin, si les trois
+pesées ci-dessous donnent les résultats indiqués ?
+\begin{center}
+\tikzsetnextfilename{systemes-003}\begin{tikzpicture}[font=\small]
+  \foreach \x/\t/\m in {0/{Dédé et Boudin}/140,4.5/{Dédé et Francis}/145,9/{Francis et Boudin}/35}{
+    \fill[gray!25] (\x,0) rectangle (\x+2.6,0.35);
+    \draw (\x,0) rectangle (\x+2.6,0.35);
+    \node[draw,fill=white,font=\scriptsize] at (\x+1.3,0.175) {$\m$\,kg};
+    \node[above] at (\x+1.3,0.45) {\t};
+  }
+\end{tikzpicture}
+\end{center}
+
+\begin{rep}
+Dédé : $125$\,kg ; Francis : $20$\,kg ; Boudin : $15$\,kg.
+\end{rep}
+\begin{cor}
+Inconnues : $x$, $y$, $z$ = masses (en kg) de Dédé, Francis et Boudin.
+\[\sysop{x+z&=140\\x+y&=145\\y+z&=35}{L_1\\L_2\\L_3}
+\ssi\sysop{x+z&=140\\y-z&=5\\y+z&=35}{L_1\leftarrow L_1\\L_2\leftarrow L_2-L_1\\L_3\leftarrow L_3}
+\]
+\[\ssi\sysop{x+z&=140\\y-z&=5\\2z&=30}{L_1\leftarrow L_1\\L_2\leftarrow L_2\\L_3\leftarrow L_3-L_2}
+\ssi\sys{x&=125\\y&=20\\z&=15}\]
+Réponse : Dédé pèse $125$\,kg, Francis $20$\,kg et le chien Boudin $15$\,kg.
+\end{cor}
+
+\exercice[*]
+Avec son vélomoteur, un adolescent atteint les vitesses suivantes : $30$\,km/h
+en terrain plat, $20$\,km/h en montée et $40$\,km/h en descente. Pour aller
+d'une ville $A$ à une ville $B$, distantes de $90$\,km, il met $3$\,h. Pour
+revenir de $B$ vers $A$, il lui faut $3$\,h\,$30$\,min. Calculer les longueurs
+des montées, des descentes et des terrains plats entre $A$ et $B$.
+
+\begin{rep}
+Montées : $20$\,km ; terrain plat : $30$\,km ; descentes : $40$\,km (dans le sens $A\to B$).
+\end{rep}
+\begin{cor}
+Inconnues (dans le sens $A\to B$) : $x$ = longueur des montées, $y$ = terrain plat,
+$z$ = descentes (en km). Rappel : $\text{temps}=\frac{\text{distance}}{\text{vitesse}}$.
+Au retour, les montées deviennent des descentes et inversement.
+\[\sys{x+y+z&=90\\\frac x{20}+\frac y{30}+\frac z{40}&=3\\\frac x{40}+\frac y{30}+\frac z{20}&=3{,}5}
+\ssi\sysop{x+y+z&=90\\6x+4y+3z&=360\\3x+4y+6z&=420}{L_1\\L_2\leftarrow120\cdot L_2\\L_3\leftarrow120\cdot L_3}\]
+\[\ssi\sysop{x+y+z&=90\\3x+y&=90\\-3x-2y&=-120}{L_1\leftarrow L_1\\L_2\leftarrow L_2-3\cdot L_1\\L_3\leftarrow L_3-6\cdot L_1}
+\ssi\sysop{x+y+z&=90\\3x+y&=90\\3x&=60}{L_1\leftarrow L_1\\L_2\leftarrow L_2\\L_3\leftarrow 2\cdot L_2+L_3}
+\]
+\[\ssi\sys{x&=20\\y&=30\\z&=40}\]
+Contrôle : $1+1+1=3$\,h et $\frac12+1+2=3{,}5$\,h.
+
+Réponse : $20$\,km de montées, $30$\,km de plat et $40$\,km de descentes (de $A$ vers $B$).
+\end{cor}
+
+\exercice[*]
+Une société a trois machines $A$, $B$ et $C$ qui sont capables chacune de
+produire un certain article. Toutefois, à cause du manque d'opérateurs
+qualifiés, seules deux machines peuvent être utilisées simultanément. Le
+tableau suivant indique la production pendant une période de trois jours, en
+utilisant diverses combinaisons des machines.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|}
+\hline
+ & Machines utilisées & Heures utilisées & Articles produits\\ \hline
+1\ier{} jour & $A$ et $B$ & $6$ & $4500$\\ \hline
+2\ieme{} jour & $A$ et $C$ & $8$ & $3600$\\ \hline
+3\ieme{} jour & $B$ et $C$ & $7$ & $4900$\\ \hline
+\end{tabular}
+\end{center}
+Combien de temps faudrait-il à chaque machine, si elle était utilisée seule,
+pour produire $1000$ articles ?
+
+\begin{rep}
+$A$ : $4$\,h ; $B$ : $2$\,h ; $C$ : $5$\,h.
+\end{rep}
+\begin{cor}
+Inconnues intermédiaires : $a$, $b$, $c$ = nombre d\textquoteright articles produits en une heure par $A$, $B$, $C$.
+\[\sys{6(a+b)&=4500\\8(a+c)&=3600\\7(b+c)&=4900}
+\ssi\sysop{a+b&=750\\a+c&=450\\b+c&=700}{L_1\\L_2\\L_3}
+\ssi\sysop{a+b&=750\\-b+c&=-300\\b+c&=700}{L_1\leftarrow L_1\\L_2\leftarrow L_2-L_1\\L_3\leftarrow L_3}
+\]
+\[\ssi\sysop{a+b&=750\\-b+c&=-300\\2c&=400}{L_1\leftarrow L_1\\L_2\leftarrow L_2\\L_3\leftarrow L_3+L_2}\]
+d\textquoteright où $c=200$, $b=500$ et $a=250$ articles par heure.
+
+Temps pour $1000$ articles : $t_A=\frac{1000}{250}=4$\,h, $t_B=\frac{1000}{500}=2$\,h, $t_C=\frac{1000}{200}=5$\,h.
+\end{cor}
+
+\exercice[*]\quad\textit{(avec calculatrice)}
+
+Trois solutions contiennent un certain acide. La première contient $10\,\%$
+d'acide, la deuxième $30\,\%$ et la troisième $50\,\%$. Un chimiste aimerait
+utiliser les trois solutions pour obtenir $50$ litres d'un mélange contenant
+$32\,\%$ d'acide. S'il veut utiliser deux fois plus de solution à $50\,\%$ que
+de solution à $30\,\%$, combien de litres de chaque solution devrait-il utiliser ?
+
+\begin{rep}
+$17$\,l à $10\,\%$, $11$\,l à $30\,\%$ et $22$\,l à $50\,\%$.
+\end{rep}
+\begin{cor}
+Inconnues : $n_1$, $n_2$, $n_3$ = litres de solution à $10\,\%$, $30\,\%$ et $50\,\%$.
+\[\sys{n_1+n_2+n_3&=50\\n_3&=2n_2\\0{,}1n_1+0{,}3n_2+0{,}5n_3&=0{,}32\cdot50}
+\ssi\sysop{n_1+n_2+n_3&=50\\-2n_2+n_3&=0\\n_1+3n_2+5n_3&=160}{L_1\\L_2\\L_3\leftarrow10\cdot L_3}\]
+\[\ssi\sysop{n_1+n_2+n_3&=50\\-2n_2+n_3&=0\\2n_2+4n_3&=110}{L_1\leftarrow L_1\\L_2\leftarrow L_2\\L_3\leftarrow L_3-L_1}
+\ssi\sysop{n_1+n_2+n_3&=50\\-2n_2+n_3&=0\\5n_3&=110}{L_1\leftarrow L_1\\L_2\leftarrow L_2\\L_3\leftarrow L_3+L_2}
+\]
+\[\ssi\sys{n_1&=17\\n_2&=11\\n_3&=22}\]
+Contrôle : $1{,}7+3{,}3+11=16=0{,}32\cdot50$.
+
+Réponse : $17$\,l de solution à $10\,\%$, $11$\,l à $30\,\%$ et $22$\,l à $50\,\%$.
+\end{cor}
+
+\exercice[*]\quad\textit{(avec calculatrice)}
+
+Une balle est tirée horizontalement sur une cible, et on entend le bruit de
+l'impact $1{,}5$ seconde plus tard. Si la vitesse de la balle est de
+$990$\,m/s et la vitesse du son de $330$\,m/s, quel est l'éloignement de la cible ?
+
+\begin{rep}
+La cible est à $371{,}25$\,m.
+\end{rep}
+\begin{cor}
+Inconnues : $x$ = distance de la cible (m), $t_1$ = durée du trajet de la balle,
+$t_2$ = durée du trajet du son (s).
+\[\sys{x&=990\,t_1\\x&=330\,t_2\\t_1+t_2&=1{,}5}\]
+On substitue $t_1=\frac{x}{990}$ et $t_2=\frac{x}{330}$ dans la troisième équation :
+\[\frac{x}{990}+\frac{x}{330}=1{,}5\ssi\frac{x+3x}{990}=1{,}5\ssi x=\frac{990\cdot1{,}5}{4}=371{,}25\]
+Réponse : la cible est à $371{,}25$\,m.
+\end{cor}
+
+\exercice[*]
+Dans un test médical destiné à mesurer la tolérance aux hydrates de carbone,
+un adulte boit $7$ centilitres d'une solution à $30\,\%$ de glucose. Lorsque le
+test est administré à un enfant, la concentration de glucose doit être ramenée
+à $20\,\%$. Combien de solution à $30\,\%$ et combien d'eau devra-t-on utiliser
+pour préparer $7$ centilitres de solution à $20\,\%$ ?
+
+\begin{rep}
+$\frac{14}{3}\approx4{,}67$\,cl de solution à $30\,\%$ et $\frac73\approx2{,}33$\,cl d\textquoteright eau.
+\end{rep}
+\begin{cor}
+Inconnues : $x$ = volume de solution à $30\,\%$, $y$ = volume d\textquoteright eau (en cl).
+\[\sys{x+y&=7\\0{,}3x&=0{,}2\cdot7}
+\ssi\sys{x+y&=7\\x&=\frac{14}{3}}\ssi\sys{x&=\frac{14}3\\y&=\frac73}\]
+Réponse : $\frac{14}{3}$\,cl de solution à $30\,\%$ et $\frac73$\,cl d\textquoteright eau.
+\end{cor}
+
+\exercice[*]
+En combien de temps l'aiguille des minutes fait-elle $110$ tours de plus que
+l'aiguille des heures ?
+
+\begin{rep}
+En $120$\,heures (soit $5$ jours).
+\end{rep}
+\begin{cor}
+En $t$ heures, l\textquoteright aiguille des minutes fait $t$ tours et celle des heures $\frac{t}{12}$ tour.
+Avec $x$ et $y$ ces nombres de tours :
+\[\sys{x&=t\\y&=\frac t{12}\\x-y&=110}\ \Rightarrow\ t-\frac{t}{12}=110\ssi\frac{11t}{12}=110\ssi t=120\]
+Réponse : en $120$\,heures, c\textquoteright est-à-dire $5$ jours.
+\end{cor}
+
+\exercice[*]
+La théophylline, médicament contre l'asthme, est préparée à partir d'un élixir
+contenant une concentration de $5$\,mg/ml d'un produit et d'un sirop parfumé à
+la cerise pour masquer le goût du produit. Combien de chaque ingrédient
+doit-on utiliser pour préparer $100$ millilitres de solution avec une
+concentration de $2$\,mg/ml ?
+
+\begin{rep}
+$40$\,ml d\textquoteright élixir et $60$\,ml de sirop.
+\end{rep}
+\begin{cor}
+Inconnues : $x$ = volume d\textquoteright élixir, $y$ = volume de sirop (en ml).
+La quantité de produit est $5x$\,mg ; on en veut $2\cdot100=200$\,mg.
+\[\sys{x+y&=100\\5x&=200}\ssi\sys{x&=40\\y&=60}\]
+Réponse : $40$\,ml d\textquoteright élixir et $60$\,ml de sirop.
+\end{cor}
+
+\exercice[*]
+À quel moment, entre $2$ heures et $3$ heures, les aiguilles des minutes et des
+heures coïncident-elles ?
+
+\begin{rep}
+À $2$\,h\,$10\frac{10}{11}$\,min, soit environ $2$\,h\,$10$\,min\,$55$\,s.
+\end{rep}
+\begin{cor}
+On mesure les angles en degrés depuis « midi » et le temps $t$ en minutes après $2$\,h.
+L\textquoteright aiguille des minutes tourne de $6^\circ$ par minute, celle des heures de $0{,}5^\circ$
+par minute et part de $60^\circ$ (position de $2$\,h).
+\[\sys{\alpha&=6t\\\alpha&=60+0{,}5t}\ \Rightarrow\ 6t=60+0{,}5t\ssi5{,}5t=60\ssi t=\frac{120}{11}=10\tfrac{10}{11}\text{ min}\]
+Or $\frac{10}{11}$\,min $\approx54{,}5$\,s.
+
+Réponse : les aiguilles coïncident à $2$\,h\,$10\frac{10}{11}$\,min, soit environ $2$\,h\,$10$\,min\,$55$\,s.
+\end{cor}
+
+\exercice[*]\quad\textit{(avec calculatrice)}
+
+Un train part de $A$ vers $B$ à $12$\,h, à la vitesse de $66$\,km/h ; un autre
+train part de $B$ vers $A$ à $12$\,h\,$10$\,min, à la vitesse de $72$\,km/h.
+Déterminer la distance $AB$, sachant que les trains se croisent à mi-chemin
+entre $A$ et $B$.
+
+\begin{rep}
+$AB=264$\,km.
+\end{rep}
+\begin{cor}
+Inconnues : $d$ = distance $AB$ (km), $t$ = durée (h) du trajet du premier train jusqu\textquoteright au croisement.
+Le second train part $10$\,min $=\frac16$\,h plus tard. Chaque train a parcouru $\frac d2$ :
+\[\sys{66t&=\frac d2\\72\left(t-\frac16\right)&=\frac d2}
+\ \Rightarrow\ 66t=72t-12\ssi t=2\ \Rightarrow\ d=2\cdot66\cdot2=264\]
+Contrôle : le second train roule $\frac{11}{6}$\,h et parcourt $72\cdot\frac{11}6=132$\,km $=\frac{264}2$.
+
+Réponse : la distance $AB$ est de $264$\,km (croisement à $14$\,h).
+\end{cor}
+\else
+\addtocounter{exo}{14}
+\fi
+
+%==============================================================================
+\section{Ce qu'il faut absolument savoir faire}
+%==============================================================================
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|m{9.4cm}|M{2.5cm}|M{2.9cm}|}
+\hline
+\textbf{Être capable de\ldots} & \textbf{Théorie} & \textbf{Exercices}\\ \hline
+1. résoudre un système d'équations triangulé & \ref{sec:sys-intro} & 99\\ \hline
+2. résoudre un système d'équations $2\times2$ ou $3\times3$ en appliquant les
+deux principes d'équivalence afin de trianguler le système &
+\ref{sec:sys-equiv}, \ref{sec:triang2} et \ref{sec:triang3} & 100\,a), 109\\ \hline
+\ifma
+3. résoudre un système d'équations linéaires $2\times2$ par la méthode de
+Cramer * & \ref{sec:cramer} & 100\,b)\\ \hline
+\fi
+4. résoudre des problèmes simples faisant intervenir un système d'équations
+linéaires $2\times2$ ou $3\times3$ & \ref{sec:sys-methodes} & 101 à 108\ifma, 112 à 123\fi\\ \hline
+\ifma
+5. résoudre des systèmes d'équations non linéaires simples * & & 111\\ \hline
+\fi
+\end{tabular}
+\end{center}
+
+\clearpage
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\section{Solutions aux exercices}
+%==============================================================================
+\input{reponses4}
+
+\ifprof
+\clearpage
+%==============================================================================
+\section{Corrigés détaillés}
+%==============================================================================
+\input{corriges4}
+\fi

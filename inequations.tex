@@ -1,0 +1,1334 @@
+%==============================================================================
+%  CHAPITRE 3 — LES INÉQUATIONS
+%  Recopie du polycopié « 3._Inequations_1e.pdf » (M.S. fork de S.P.) et de son
+%  corrigé enseignant. Exercices numérotés comme dans le polycopié (85 à 98).
+%  Exercices marqués * : uniquement dans la version MA2 (\ifma).
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\Opensolutionfile{reponses}[reponses3]
+\Opensolutionfile{corriges}[corriges3]
+
+\chapter{Les inéquations}
+\chaptermark{Inéquations}
+\setcounter{exo}{84}
+\providecommand{\remp}[1]{\ifprof #1\fi}
+\providecommand{\sautexo}{\stepcounter{exo}}
+
+%==============================================================================
+\section{Intervalles}\label{sec:intervalles}
+%==============================================================================
+
+\subsubsection*{Rappel sur les relations d'ordre}
+L'ensemble des nombres réels, noté $\R$, est ordonné. Si $a$ et $b$ sont deux
+nombres réels, on a les relations suivantes :
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|l|l|}
+\hline
+\rowcolor{black!8}Symbole & Définition & Se lit\\ \hline
+$a<b$ & $\ssi(b-a)$ est positif & $a$ est plus petit que $b$\\ \hline
+$b>a$ & $\ssi a<b$ & $b$ est plus grand que $a$\\ \hline
+$a\leqslant b$ & $\ssi a<b$ ou $a=b$ & $a$ est plus petit ou égal à $b$\\ \hline
+$b\geqslant a$ & $\ssi a\leqslant b$ & $b$ est plus grand ou égal à $a$\\ \hline
+\end{tabular}
+\end{center}
+
+\begin{definition}
+On appelle \textbf{intervalle} l'ensemble de tous les nombres réels compris
+entre deux quantités appelées \textbf{bornes} (de l'intervalle). Les bornes ne
+sont pas forcément comprises dans l'intervalle, et peuvent être infinies.
+\end{definition}
+
+\subsubsection*{Intervalles possibles et notations}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{llll}
+\hline
+\textbf{Intervalle} & \textbf{Notation} & \textbf{Condition} & \textbf{Commentaire}\\ \hline
+fermé & $[a\,;b]$ & $a\leqslant x\leqslant b$ & $a$ et $b$ sont compris dans l'intervalle\\
+ouvert & $]a\,;b[$ & $a<x<b$ & $a$ et $b$ ne sont pas compris dans l'intervalle\\
+ & $]-\infty\,;+\infty[$ & & l'ensemble $\R$\\
+semi-ouvert à gauche & $]a\,;b]$ & $a<x\leqslant b$ & seul $b$ est compris dans l'intervalle\\
+ & $]-\infty\,;b]$ & $x\leqslant b$ & l'infini n'est jamais compris dans l'intervalle\\
+semi-ouvert à droite & $[a\,;b[$ & $a\leqslant x<b$ & seul $a$ est compris dans l'intervalle\\
+ & $[a\,;+\infty[$ & $a\leqslant x$ & l'infini n'est jamais compris dans l'intervalle\\ \hline
+\end{tabular}
+\end{center}
+
+\begin{remarque}
+$+\infty$ et $-\infty$ ne sont pas des nombres ; ils ne font donc jamais partie
+d'un intervalle, qui est un ensemble de nombres. Par conséquent, un intervalle
+sera toujours ouvert « vers l'infini ».
+\end{remarque}
+
+\subsubsection*{Exemples}
+Voici des exemples illustrant les différents cas de figure qu'on peut rencontrer :
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|l|}
+\hline
+\rowcolor{black!8}\textbf{Inégalités} & \textbf{Intervalle} & \textbf{Représentation} & \textbf{Signification}\\ \hline
+$\begin{array}{c}-2\leqslant x\leqslant5\end{array}$ & $x\in[-2\,;5]$ & \tikzsetnextfilename{ineq-001}\begin{tikzpicture}[x=0.32cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-4.5,0) -- (7.8,0);
+\foreach \k in {-4,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[red,line width=1.6pt] (-2,0.0) -- (5,0.0);
+\draw[red,line width=1pt] (-1.7,0.35) -- (-2,0.35) -- (-2,-0.35) -- (-1.7,-0.35);
+\draw[red,line width=1pt] (4.7,0.35) -- (5,0.35) -- (5,-0.35) -- (4.7,-0.35);
+\node[below] at (-2,-0.1) {$-2$};\node[below] at (5,-0.1) {$5$};
+\end{tikzpicture} & $x$ est compris entre $-2$ inclus et $5$ inclus\\ \hline
+$\begin{array}{c}-2<x<5\end{array}$ & $x\in\,]-2\,;5[$ & \tikzsetnextfilename{ineq-002}\begin{tikzpicture}[x=0.32cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-4.5,0) -- (7.8,0);
+\foreach \k in {-4,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[red,line width=1.6pt] (-2,0.0) -- (5,0.0);
+\draw[red,line width=1pt] (-2.3,0.35) -- (-2,0.35) -- (-2,-0.35) -- (-2.3,-0.35);
+\draw[red,line width=1pt] (5.3,0.35) -- (5,0.35) -- (5,-0.35) -- (5.3,-0.35);
+\node[below] at (-2,-0.1) {$-2$};\node[below] at (5,-0.1) {$5$};
+\end{tikzpicture} & $x$ est compris entre $-2$ exclu et $5$ exclu\\ \hline
+$\begin{array}{c}-2\leqslant x<5\end{array}$ & $x\in[-2\,;5[$ & \tikzsetnextfilename{ineq-003}\begin{tikzpicture}[x=0.32cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-4.5,0) -- (7.8,0);
+\foreach \k in {-4,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[red,line width=1.6pt] (-2,0.0) -- (5,0.0);
+\draw[red,line width=1pt] (-1.7,0.35) -- (-2,0.35) -- (-2,-0.35) -- (-1.7,-0.35);
+\draw[red,line width=1pt] (5.3,0.35) -- (5,0.35) -- (5,-0.35) -- (5.3,-0.35);
+\node[below] at (-2,-0.1) {$-2$};\node[below] at (5,-0.1) {$5$};
+\end{tikzpicture} & $x$ est compris entre $-2$ inclus et $5$ exclu\\ \hline
+$\begin{array}{c}-2<x\leqslant5\end{array}$ & $x\in\,]-2\,;5]$ & \tikzsetnextfilename{ineq-004}\begin{tikzpicture}[x=0.32cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-4.5,0) -- (7.8,0);
+\foreach \k in {-4,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[red,line width=1.6pt] (-2,0.0) -- (5,0.0);
+\draw[red,line width=1pt] (-2.3,0.35) -- (-2,0.35) -- (-2,-0.35) -- (-2.3,-0.35);
+\draw[red,line width=1pt] (4.7,0.35) -- (5,0.35) -- (5,-0.35) -- (4.7,-0.35);
+\node[below] at (-2,-0.1) {$-2$};\node[below] at (5,-0.1) {$5$};
+\end{tikzpicture} & $x$ est compris entre $-2$ exclu et $5$ inclus\\ \hline
+$\begin{array}{c}x\leqslant5\\5\geqslant x\end{array}$ & $x\in\,]-\infty\,;5]$ & \tikzsetnextfilename{ineq-005}\begin{tikzpicture}[x=0.32cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-4.5,0) -- (7.8,0);
+\foreach \k in {-4,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[red,line width=1.6pt] (-4.5,0.0) -- (5,0.0);
+\draw[red,line width=1pt] (4.7,0.35) -- (5,0.35) -- (5,-0.35) -- (4.7,-0.35);
+\node[below] at (5,-0.1) {$5$};
+\end{tikzpicture} & $x$ est inférieur ou égal à $5$\\ \hline
+$\begin{array}{c}x<5\\5>x\end{array}$ & $x\in\,]-\infty\,;5[$ & \tikzsetnextfilename{ineq-006}\begin{tikzpicture}[x=0.32cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-4.5,0) -- (7.8,0);
+\foreach \k in {-4,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[red,line width=1.6pt] (-4.5,0.0) -- (5,0.0);
+\draw[red,line width=1pt] (5.3,0.35) -- (5,0.35) -- (5,-0.35) -- (5.3,-0.35);
+\node[below] at (5,-0.1) {$5$};
+\end{tikzpicture} & $x$ est strictement inférieur à $5$\\ \hline
+$\begin{array}{c}-2\leqslant x\\x\geqslant-2\end{array}$ & $x\in[-2\,;+\infty[$ & \tikzsetnextfilename{ineq-007}\begin{tikzpicture}[x=0.32cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-4.5,0) -- (7.8,0);
+\foreach \k in {-4,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[red,line width=1.6pt] (-2,0.0) -- (7.6,0.0);
+\draw[red,line width=1pt] (-1.7,0.35) -- (-2,0.35) -- (-2,-0.35) -- (-1.7,-0.35);
+\node[below] at (-2,-0.1) {$-2$};
+\end{tikzpicture} & $x$ est supérieur ou égal à $-2$\\ \hline
+$\begin{array}{c}-2<x\\x>-2\end{array}$ & $x\in\,]-2\,;+\infty[$ & \tikzsetnextfilename{ineq-008}\begin{tikzpicture}[x=0.32cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-4.5,0) -- (7.8,0);
+\foreach \k in {-4,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[red,line width=1.6pt] (-2,0.0) -- (7.6,0.0);
+\draw[red,line width=1pt] (-2.3,0.35) -- (-2,0.35) -- (-2,-0.35) -- (-2.3,-0.35);
+\node[below] at (-2,-0.1) {$-2$};
+\end{tikzpicture} & $x$ est strictement supérieur à $-2$\\ \hline
+\end{tabular}}
+\end{center}
+
+%------------------------------------------------------------------------------
+\exercice
+Compléter le tableau suivant.
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|M{2.1cm}|M{2.6cm}|M{4.3cm}|M{5cm}|}
+\hline
+$-2\leq x<3$ & $x\in[-2\,;3[$ & \tikzsetnextfilename{ineq-009}\begin{tikzpicture}[x=0.32cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-4.5,0) -- (7.8,0);
+\foreach \k in {-4,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (-2,0.0) -- (3,0.0);
+\draw[black,line width=1pt] (-1.7,0.35) -- (-2,0.35) -- (-2,-0.35) -- (-1.7,-0.35);
+\draw[black,line width=1pt] (3.3,0.35) -- (3,0.35) -- (3,-0.35) -- (3.3,-0.35);
+\node[below] at (-2,-0.1) {$-2$};\node[below] at (3,-0.1) {$3$};
+\end{tikzpicture} & Intervalle \(\left\{\begin{tabular}{@{}l@{}}fermé en $-2$\\ouvert en $3$\end{tabular}\right.\)\\[2mm] \hline
+$x<0$ & \remp{$x\in\,]-\infty\,;0[$} & \remp{\tikzsetnextfilename{ineq-010}\begin{tikzpicture}[x=0.32cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-4.5,0) -- (7.8,0);
+\foreach \k in {-4,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (-4.5,0.0) -- (0,0.0);
+\draw[black,line width=1pt] (0.3,0.35) -- (0,0.35) -- (0,-0.35) -- (0.3,-0.35);
+\node[below] at (0,-0.1) {$0$};
+\end{tikzpicture}} & Intervalle \(\left\{\begin{tabular}{@{}l@{}}ouvert vers $-\infty$\\ouvert en $0$\end{tabular}\right.\)\\[2mm] \hline
+\remp{$x>4$} & $x\in\,]4\,;+\infty[$ & \remp{\tikzsetnextfilename{ineq-011}\begin{tikzpicture}[x=0.32cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-4.5,0) -- (7.8,0);
+\foreach \k in {-4,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (4,0.0) -- (7.6,0.0);
+\draw[black,line width=1pt] (3.7,0.35) -- (4,0.35) -- (4,-0.35) -- (3.7,-0.35);
+\node[below] at (4,-0.1) {$4$};
+\end{tikzpicture}} & Intervalle \(\left\{\begin{tabular}{@{}l@{}}\remp{ouvert}\ifprof\else\ldots\ldots\fi\ en $4$\\ouvert vers $+\infty$\end{tabular}\right.\)\\[2mm] \hline
+$-1\leq x\leq5$ & \remp{$x\in[-1\,;5]$} & \remp{\tikzsetnextfilename{ineq-012}\begin{tikzpicture}[x=0.32cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-4.5,0) -- (7.8,0);
+\foreach \k in {-4,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (-1,0.0) -- (5,0.0);
+\draw[black,line width=1pt] (-0.7,0.35) -- (-1,0.35) -- (-1,-0.35) -- (-0.7,-0.35);
+\draw[black,line width=1pt] (4.7,0.35) -- (5,0.35) -- (5,-0.35) -- (4.7,-0.35);
+\node[below] at (-1,-0.1) {$-1$};\node[below] at (5,-0.1) {$5$};
+\end{tikzpicture}} & \remp{Intervalle \(\left\{\begin{tabular}{@{}l@{}}fermé en $-1$\\fermé en $5$\end{tabular}\right.\)}\\[2mm] \hline
+\remp{$0\leq x<8$} & $x\in[0\,;8[$ & \remp{\tikzsetnextfilename{ineq-013}\begin{tikzpicture}[x=0.32cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-4.5,0) -- (7.8,0);
+\foreach \k in {-4,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (0,0.0) -- (6,0.0);
+\draw[black,line width=1pt] (0.3,0.35) -- (0,0.35) -- (0,-0.35) -- (0.3,-0.35);
+\draw[black,line width=1pt] (6.3,0.35) -- (6,0.35) -- (6,-0.35) -- (6.3,-0.35);
+\node[below] at (0,-0.1) {$0$};\node[below] at (6,-0.1) {$8$};
+\end{tikzpicture}} & Intervalle \(\left\{\begin{tabular}{@{}l@{}}fermé en \remp{$0$}\ifprof\else\ldots\fi\\ouvert en \remp{$8$}\ifprof\else\ldots\fi\end{tabular}\right.\)\\[2mm] \hline
+$x>21$ & \remp{$x\in\,]21\,;+\infty[$} & \remp{\tikzsetnextfilename{ineq-014}\begin{tikzpicture}[x=0.32cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-4.5,0) -- (7.8,0);
+\foreach \k in {-4,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (1,0.0) -- (7.6,0.0);
+\draw[black,line width=1pt] (0.7,0.35) -- (1,0.35) -- (1,-0.35) -- (0.7,-0.35);
+\node[below] at (1,-0.1) {$21$};
+\end{tikzpicture}} & \remp{Intervalle \(\left\{\begin{tabular}{@{}l@{}}ouvert en $21$\\ouvert vers $+\infty$\end{tabular}\right.\)}\\[2mm] \hline
+\remp{$-4<x<-1$} & \remp{$x\in\,]-4\,;-1[$} & \tikzsetnextfilename{ineq-015}\begin{tikzpicture}[x=0.32cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-4.5,0) -- (7.8,0);
+\foreach \k in {-4,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (-4,0.0) -- (-1,0.0);
+\draw[black,line width=1pt] (-4.3,0.35) -- (-4,0.35) -- (-4,-0.35) -- (-4.3,-0.35);
+\draw[black,line width=1pt] (-0.7,0.35) -- (-1,0.35) -- (-1,-0.35) -- (-0.7,-0.35);
+\node[below] at (-4,-0.1) {$-4$};\node[below] at (-1,-0.1) {$-1$};
+\end{tikzpicture} & \remp{Intervalle \(\left\{\begin{tabular}{@{}l@{}}ouvert en $-4$\\ouvert en $-1$\end{tabular}\right.\)}\\[2mm] \hline
+\remp{$x\leq-2$} & \remp{$x\in\,]-\infty\,;-2]$} & \remp{\tikzsetnextfilename{ineq-016}\begin{tikzpicture}[x=0.32cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-4.5,0) -- (7.8,0);
+\foreach \k in {-4,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (-4.5,0.0) -- (-2,0.0);
+\draw[black,line width=1pt] (-2.3,0.35) -- (-2,0.35) -- (-2,-0.35) -- (-2.3,-0.35);
+\node[below] at (-2,-0.1) {$-2$};
+\end{tikzpicture}} & Intervalle \(\left\{\begin{tabular}{@{}l@{}}ouvert vers $-\infty$\\fermé en $-2$\end{tabular}\right.\)\\[2mm] \hline
+\end{tabular}}
+\end{center}
+
+\begin{rep}
+\begin{center}{\small\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|l|}\hline
+$-2\leq x<3$ & $x\in[-2\,;3[$ & \tikzsetnextfilename{ineq-017}\begin{tikzpicture}[x=0.28cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-5.5,0) -- (7.8,0);
+\foreach \k in {-5,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (-2,0.0) -- (3,0.0);
+\draw[black,line width=1pt] (-1.7,0.35) -- (-2,0.35) -- (-2,-0.35) -- (-1.7,-0.35);
+\draw[black,line width=1pt] (3.3,0.35) -- (3,0.35) -- (3,-0.35) -- (3.3,-0.35);
+\node[below] at (-2,-0.1) {$-2$};\node[below] at (3,-0.1) {$3$};
+\end{tikzpicture} & intervalle \(\left\{\begin{tabular}{@{}l@{}}fermé en $-2$\\ouvert en $3$\end{tabular}\right.\)\\ \hline
+$x<0$ & $x\in]-\infty\,;0[$ & \tikzsetnextfilename{ineq-018}\begin{tikzpicture}[x=0.28cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-5.5,0) -- (7.8,0);
+\foreach \k in {-5,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (-5.5,0.0) -- (0,0.0);
+\draw[black,line width=1pt] (0.3,0.35) -- (0,0.35) -- (0,-0.35) -- (0.3,-0.35);
+\node[below] at (0,-0.1) {$0$};
+\end{tikzpicture} & intervalle \(\left\{\begin{tabular}{@{}l@{}}ouvert vers $-\infty$\\ouvert en $0$\end{tabular}\right.\)\\ \hline
+$x>4$ & $x\in]4\,;+\infty[$ & \tikzsetnextfilename{ineq-019}\begin{tikzpicture}[x=0.28cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-5.5,0) -- (7.8,0);
+\foreach \k in {-5,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (4,0.0) -- (7.6,0.0);
+\draw[black,line width=1pt] (3.7,0.35) -- (4,0.35) -- (4,-0.35) -- (3.7,-0.35);
+\node[below] at (4,-0.1) {$4$};
+\end{tikzpicture} & intervalle \(\left\{\begin{tabular}{@{}l@{}}ouvert en $4$\\ouvert vers $+\infty$\end{tabular}\right.\)\\ \hline
+$-1\leq x\leq5$ & $x\in[-1\,;5]$ & \tikzsetnextfilename{ineq-020}\begin{tikzpicture}[x=0.28cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-5.5,0) -- (7.8,0);
+\foreach \k in {-5,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (-1,0.0) -- (5,0.0);
+\draw[black,line width=1pt] (-0.7,0.35) -- (-1,0.35) -- (-1,-0.35) -- (-0.7,-0.35);
+\draw[black,line width=1pt] (4.7,0.35) -- (5,0.35) -- (5,-0.35) -- (4.7,-0.35);
+\node[below] at (-1,-0.1) {$-1$};\node[below] at (5,-0.1) {$5$};
+\end{tikzpicture} & intervalle \(\left\{\begin{tabular}{@{}l@{}}fermé en $-1$\\fermé en $5$\end{tabular}\right.\)\\ \hline
+$0\leq x<8$ & $x\in[0\,;8[$ & \tikzsetnextfilename{ineq-021}\begin{tikzpicture}[x=0.28cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-5.5,0) -- (7.8,0);
+\foreach \k in {-5,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (0,0.0) -- (6,0.0);
+\draw[black,line width=1pt] (0.3,0.35) -- (0,0.35) -- (0,-0.35) -- (0.3,-0.35);
+\draw[black,line width=1pt] (6.3,0.35) -- (6,0.35) -- (6,-0.35) -- (6.3,-0.35);
+\node[below] at (0,-0.1) {$0$};\node[below] at (6,-0.1) {$8$};
+\end{tikzpicture} & intervalle \(\left\{\begin{tabular}{@{}l@{}}fermé en $0$\\ouvert en $8$\end{tabular}\right.\)\\ \hline
+$x>21$ & $x\in]21\,;+\infty[$ & \tikzsetnextfilename{ineq-022}\begin{tikzpicture}[x=0.28cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-5.5,0) -- (7.8,0);
+\foreach \k in {-5,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (1,0.0) -- (7.6,0.0);
+\draw[black,line width=1pt] (0.7,0.35) -- (1,0.35) -- (1,-0.35) -- (0.7,-0.35);
+\node[below] at (1,-0.1) {$21$};
+\end{tikzpicture} & intervalle \(\left\{\begin{tabular}{@{}l@{}}ouvert en $21$\\ouvert vers $+\infty$\end{tabular}\right.\)\\ \hline
+$-4<x<-1$ & $x\in]-4\,;-1[$ & \tikzsetnextfilename{ineq-023}\begin{tikzpicture}[x=0.28cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-5.5,0) -- (7.8,0);
+\foreach \k in {-5,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (-4,0.0) -- (-1,0.0);
+\draw[black,line width=1pt] (-4.3,0.35) -- (-4,0.35) -- (-4,-0.35) -- (-4.3,-0.35);
+\draw[black,line width=1pt] (-0.7,0.35) -- (-1,0.35) -- (-1,-0.35) -- (-0.7,-0.35);
+\node[below] at (-4,-0.1) {$-4$};\node[below] at (-1,-0.1) {$-1$};
+\end{tikzpicture} & intervalle \(\left\{\begin{tabular}{@{}l@{}}ouvert en $-4$\\ouvert en $-1$\end{tabular}\right.\)\\ \hline
+$x\leq-2$ & $x\in]-\infty\,;-2]$ & \tikzsetnextfilename{ineq-024}\begin{tikzpicture}[x=0.28cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-5.5,0) -- (7.8,0);
+\foreach \k in {-5,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (-5.5,0.0) -- (-2,0.0);
+\draw[black,line width=1pt] (-2.3,0.35) -- (-2,0.35) -- (-2,-0.35) -- (-2.3,-0.35);
+\node[below] at (-2,-0.1) {$-2$};
+\end{tikzpicture} & intervalle \(\left\{\begin{tabular}{@{}l@{}}ouvert vers $-\infty$\\fermé en $-2$\end{tabular}\right.\)\\ \hline
+\end{tabular}}\end{center}
+\end{rep}
+\begin{cor}
+\begin{center}{\small\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|l|}\hline
+$-2\leq x<3$ & $x\in[-2\,;3[$ & \tikzsetnextfilename{ineq-025}\begin{tikzpicture}[x=0.28cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-5.5,0) -- (7.8,0);
+\foreach \k in {-5,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (-2,0.0) -- (3,0.0);
+\draw[black,line width=1pt] (-1.7,0.35) -- (-2,0.35) -- (-2,-0.35) -- (-1.7,-0.35);
+\draw[black,line width=1pt] (3.3,0.35) -- (3,0.35) -- (3,-0.35) -- (3.3,-0.35);
+\node[below] at (-2,-0.1) {$-2$};\node[below] at (3,-0.1) {$3$};
+\end{tikzpicture} & intervalle \(\left\{\begin{tabular}{@{}l@{}}fermé en $-2$\\ouvert en $3$\end{tabular}\right.\)\\ \hline
+$x<0$ & $x\in]-\infty\,;0[$ & \tikzsetnextfilename{ineq-026}\begin{tikzpicture}[x=0.28cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-5.5,0) -- (7.8,0);
+\foreach \k in {-5,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (-5.5,0.0) -- (0,0.0);
+\draw[black,line width=1pt] (0.3,0.35) -- (0,0.35) -- (0,-0.35) -- (0.3,-0.35);
+\node[below] at (0,-0.1) {$0$};
+\end{tikzpicture} & intervalle \(\left\{\begin{tabular}{@{}l@{}}ouvert vers $-\infty$\\ouvert en $0$\end{tabular}\right.\)\\ \hline
+$x>4$ & $x\in]4\,;+\infty[$ & \tikzsetnextfilename{ineq-027}\begin{tikzpicture}[x=0.28cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-5.5,0) -- (7.8,0);
+\foreach \k in {-5,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (4,0.0) -- (7.6,0.0);
+\draw[black,line width=1pt] (3.7,0.35) -- (4,0.35) -- (4,-0.35) -- (3.7,-0.35);
+\node[below] at (4,-0.1) {$4$};
+\end{tikzpicture} & intervalle \(\left\{\begin{tabular}{@{}l@{}}ouvert en $4$\\ouvert vers $+\infty$\end{tabular}\right.\)\\ \hline
+$-1\leq x\leq5$ & $x\in[-1\,;5]$ & \tikzsetnextfilename{ineq-028}\begin{tikzpicture}[x=0.28cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-5.5,0) -- (7.8,0);
+\foreach \k in {-5,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (-1,0.0) -- (5,0.0);
+\draw[black,line width=1pt] (-0.7,0.35) -- (-1,0.35) -- (-1,-0.35) -- (-0.7,-0.35);
+\draw[black,line width=1pt] (4.7,0.35) -- (5,0.35) -- (5,-0.35) -- (4.7,-0.35);
+\node[below] at (-1,-0.1) {$-1$};\node[below] at (5,-0.1) {$5$};
+\end{tikzpicture} & intervalle \(\left\{\begin{tabular}{@{}l@{}}fermé en $-1$\\fermé en $5$\end{tabular}\right.\)\\ \hline
+$0\leq x<8$ & $x\in[0\,;8[$ & \tikzsetnextfilename{ineq-029}\begin{tikzpicture}[x=0.28cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-5.5,0) -- (7.8,0);
+\foreach \k in {-5,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (0,0.0) -- (6,0.0);
+\draw[black,line width=1pt] (0.3,0.35) -- (0,0.35) -- (0,-0.35) -- (0.3,-0.35);
+\draw[black,line width=1pt] (6.3,0.35) -- (6,0.35) -- (6,-0.35) -- (6.3,-0.35);
+\node[below] at (0,-0.1) {$0$};\node[below] at (6,-0.1) {$8$};
+\end{tikzpicture} & intervalle \(\left\{\begin{tabular}{@{}l@{}}fermé en $0$\\ouvert en $8$\end{tabular}\right.\)\\ \hline
+$x>21$ & $x\in]21\,;+\infty[$ & \tikzsetnextfilename{ineq-030}\begin{tikzpicture}[x=0.28cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-5.5,0) -- (7.8,0);
+\foreach \k in {-5,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (1,0.0) -- (7.6,0.0);
+\draw[black,line width=1pt] (0.7,0.35) -- (1,0.35) -- (1,-0.35) -- (0.7,-0.35);
+\node[below] at (1,-0.1) {$21$};
+\end{tikzpicture} & intervalle \(\left\{\begin{tabular}{@{}l@{}}ouvert en $21$\\ouvert vers $+\infty$\end{tabular}\right.\)\\ \hline
+$-4<x<-1$ & $x\in]-4\,;-1[$ & \tikzsetnextfilename{ineq-031}\begin{tikzpicture}[x=0.28cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-5.5,0) -- (7.8,0);
+\foreach \k in {-5,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (-4,0.0) -- (-1,0.0);
+\draw[black,line width=1pt] (-4.3,0.35) -- (-4,0.35) -- (-4,-0.35) -- (-4.3,-0.35);
+\draw[black,line width=1pt] (-0.7,0.35) -- (-1,0.35) -- (-1,-0.35) -- (-0.7,-0.35);
+\node[below] at (-4,-0.1) {$-4$};\node[below] at (-1,-0.1) {$-1$};
+\end{tikzpicture} & intervalle \(\left\{\begin{tabular}{@{}l@{}}ouvert en $-4$\\ouvert en $-1$\end{tabular}\right.\)\\ \hline
+$x\leq-2$ & $x\in]-\infty\,;-2]$ & \tikzsetnextfilename{ineq-032}\begin{tikzpicture}[x=0.28cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-5.5,0) -- (7.8,0);
+\foreach \k in {-5,...,7} \draw (\k,-0.15) -- (\k,0.15);
+\draw[black,line width=1.6pt] (-5.5,0.0) -- (-2,0.0);
+\draw[black,line width=1pt] (-2.3,0.35) -- (-2,0.35) -- (-2,-0.35) -- (-2.3,-0.35);
+\node[below] at (-2,-0.1) {$-2$};
+\end{tikzpicture} & intervalle \(\left\{\begin{tabular}{@{}l@{}}ouvert vers $-\infty$\\fermé en $-2$\end{tabular}\right.\)\\ \hline
+\end{tabular}}\end{center}
+\end{cor}
+
+\subsection{Opérations avec des intervalles}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|c|p{9cm}}
+\textbf{Opération} & \textbf{Se lit} & \textbf{Description}\\ \hline
+$I\cap J$ & $I$ inter $J$ & \textbf{L'intersection} des intervalles $I$ et $J$ est
+formée de tous les nombres réels qui appartiennent à la fois à $I$ \textbf{et} à $J$.\\ \hline
+$I\cup J$ & $I$ union $J$ & \textbf{La réunion} des intervalles $I$ et $J$ est
+l'ensemble des nombres réels qui appartiennent à $I$ \textbf{ou} à $J$.\\ \hline
+$I\setminus J$ & $I$ sauf $J$ & \textbf{La différence} des intervalles $I$ et $J$ est
+l'ensemble des nombres réels qui appartiennent à $I$ \textbf{mais pas} à $J$.
+\end{tabular}
+\end{center}
+
+\subsubsection*{Exemples}
+On considère les intervalles $I=[4\,;6]$ (en bleu, au-dessus) et
+$J=\,]5\,;8[$ (en rouge, au-dessous) ; le résultat est en noir sur l'axe.
+
+\medskip
+\begin{tabular}{@{}m{4cm}m{10cm}@{}}
+\textbf{a)} $I\cap J=\,]5\,;6]$ & \tikzsetnextfilename{ineq-033}\begin{tikzpicture}[x=0.5cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-2.5,0) -- (12.8,0) node[right] {$\R$};
+\foreach \k in {-2,...,12} \draw (\k,-0.15) -- (\k,0.15);
+\node[below] at (0,-0.1) {$0$};
+\node[below] at (1,-0.1) {$1$};
+\node[below] at (10,-0.1) {$10$};
+\draw[blue,line width=1.6pt] (4,0.84) -- (6,0.84);
+\draw[blue,line width=1pt] (4.3,1.19) -- (4,1.19) -- (4,0.49) -- (4.3,0.49);
+\draw[blue,line width=1pt] (5.7,1.19) -- (6,1.19) -- (6,0.49) -- (5.7,0.49);
+\draw[red!70!black,line width=1.6pt] (5,-0.84) -- (8,-0.84);
+\draw[red!70!black,line width=1pt] (4.7,-0.49) -- (5,-0.49) -- (5,-1.19) -- (4.7,-1.19);
+\draw[red!70!black,line width=1pt] (8.3,-0.49) -- (8,-0.49) -- (8,-1.19) -- (8.3,-1.19);
+\draw[black,line width=1.6pt] (5,0.0) -- (6,0.0);
+\draw[black,line width=1pt] (4.7,0.35) -- (5,0.35) -- (5,-0.35) -- (4.7,-0.35);
+\draw[black,line width=1pt] (5.7,0.35) -- (6,0.35) -- (6,-0.35) -- (5.7,-0.35);
+
+\end{tikzpicture}\\[6mm]
+\textbf{b)} $I\cup J=[4\,;8[$ & \tikzsetnextfilename{ineq-034}\begin{tikzpicture}[x=0.5cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-2.5,0) -- (12.8,0) node[right] {$\R$};
+\foreach \k in {-2,...,12} \draw (\k,-0.15) -- (\k,0.15);
+\node[below] at (0,-0.1) {$0$};
+\node[below] at (1,-0.1) {$1$};
+\node[below] at (10,-0.1) {$10$};
+\draw[blue,line width=1.6pt] (4,0.84) -- (6,0.84);
+\draw[blue,line width=1pt] (4.3,1.19) -- (4,1.19) -- (4,0.49) -- (4.3,0.49);
+\draw[blue,line width=1pt] (5.7,1.19) -- (6,1.19) -- (6,0.49) -- (5.7,0.49);
+\draw[red!70!black,line width=1.6pt] (5,-0.84) -- (8,-0.84);
+\draw[red!70!black,line width=1pt] (4.7,-0.49) -- (5,-0.49) -- (5,-1.19) -- (4.7,-1.19);
+\draw[red!70!black,line width=1pt] (8.3,-0.49) -- (8,-0.49) -- (8,-1.19) -- (8.3,-1.19);
+\draw[black,line width=1.6pt] (4,0.0) -- (8,0.0);
+\draw[black,line width=1pt] (4.3,0.35) -- (4,0.35) -- (4,-0.35) -- (4.3,-0.35);
+\draw[black,line width=1pt] (8.3,0.35) -- (8,0.35) -- (8,-0.35) -- (8.3,-0.35);
+
+\end{tikzpicture}\\[6mm]
+\textbf{c)} $I\setminus J=[4\,;5]$ & \tikzsetnextfilename{ineq-035}\begin{tikzpicture}[x=0.5cm,y=0.4cm,font=\scriptsize,baseline=-1mm]
+\draw[->] (-2.5,0) -- (12.8,0) node[right] {$\R$};
+\foreach \k in {-2,...,12} \draw (\k,-0.15) -- (\k,0.15);
+\node[below] at (0,-0.1) {$0$};
+\node[below] at (1,-0.1) {$1$};
+\node[below] at (10,-0.1) {$10$};
+\draw[blue,line width=1.6pt] (4,0.84) -- (6,0.84);
+\draw[blue,line width=1pt] (4.3,1.19) -- (4,1.19) -- (4,0.49) -- (4.3,0.49);
+\draw[blue,line width=1pt] (5.7,1.19) -- (6,1.19) -- (6,0.49) -- (5.7,0.49);
+\draw[red!70!black,line width=1.6pt] (5,-0.84) -- (8,-0.84);
+\draw[red!70!black,line width=1pt] (4.7,-0.49) -- (5,-0.49) -- (5,-1.19) -- (4.7,-1.19);
+\draw[red!70!black,line width=1pt] (8.3,-0.49) -- (8,-0.49) -- (8,-1.19) -- (8.3,-1.19);
+\draw[black,line width=1.6pt] (4,0.0) -- (5,0.0);
+\draw[black,line width=1pt] (4.3,0.35) -- (4,0.35) -- (4,-0.35) -- (4.3,-0.35);
+\draw[black,line width=1pt] (4.7,0.35) -- (5,0.35) -- (5,-0.35) -- (4.7,-0.35);
+
+\end{tikzpicture}
+\end{tabular}
+
+% Droite graduée vide (exercices 86 et 89)
+\providecommand{\droitevide}{\begin{tikzpicture}[x=0.33cm,y=0.4cm,font=\scriptsize,baseline=-1mm] \draw[->] (-4.5,0) -- (12.8,0) node[right] {$\R$}; \foreach \k in {-4,...,12} \draw (\k,-0.15) -- (\k,0.15); \node[below] at (0,-0.1) {$0$}; \node[below] at (5,-0.1) {$5$}; \node[below] at (10,-0.1) {$10$};  \end{tikzpicture}}
+
+%------------------------------------------------------------------------------
+\exercice
+On considère les intervalles $I=[-3\,;2]$, $J=\,]-\infty\,;4]$,
+$K=[4\,;8[$ et $L=[6\,;+\infty[$.
+Dans chaque cas, représenter les intervalles dans des couleurs différentes et
+compléter.
+
+\medskip
+{\renewcommand{\arraystretch}{2.2}
+\begin{tabular}{@{}l@{\hspace{5mm}}c@{\hspace{5mm}}l@{}}
+\textbf{1)} $K$ ; $J$ & \tikzsetnextfilename{ineq-036}\droitevide & $K\cap J=$\\
+\textbf{2)} $L$ ; $K$ & \tikzsetnextfilename{ineq-037}\droitevide & $L\cap K=$\\
+\textbf{3)} $I$ ; $K$ & \tikzsetnextfilename{ineq-038}\droitevide & $I\cup K=$\\
+\textbf{4)} $I$ ; $J$ & \tikzsetnextfilename{ineq-039}\droitevide & $I\cup J=$\\
+\textbf{5)} $J$ ; $I$ & \tikzsetnextfilename{ineq-040}\droitevide & $J\setminus I=$\\
+\textbf{6)} $J$ ; $L$ & \tikzsetnextfilename{ineq-041}\droitevide & $J\setminus L=$
+\end{tabular}}
+
+\begin{rep}
+1) $K\cap J=\{4\}$\quad 2) $L\cap K=[6\,;8[$\quad 3) $I\cup K=[-3\,;2]\cup[4\,;8[$\quad
+4) $I\cup J=\,]-\infty\,;4]$\quad 5) $J\setminus I=\,]-\infty\,;-3[\,\cup\,]2\,;4]$\quad 6) $J\setminus L=\,]-\infty\,;4]$
+\end{rep}
+\begin{cor}
+1) $K\cap J=\{4\}$\quad 2) $L\cap K=[6\,;8[$\quad 3) $I\cup K=[-3\,;2]\cup[4\,;8[$\quad
+4) $I\cup J=\,]-\infty\,;4]$\quad 5) $J\setminus I=\,]-\infty\,;-3[\,\cup\,]2\,;4]$\quad 6) $J\setminus L=\,]-\infty\,;4]$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Compléter par l'un des symboles $\in$ ou $\notin$.
+
+{\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}l@{\hspace{1cm}}l@{\hspace{1cm}}l@{}}
+\textbf{1)} $-2{,}5\ \ldots\ \left[-3\,;\sqrt3\right]$ & \textbf{2)} $\sqrt3\ \ldots\ \left]-3\,;\sqrt3\right[$ & \textbf{3)} $5\ \ldots\ [2\,;4]$\\
+\textbf{4)} $2\ \ldots\ [2\,;4]$ & \textbf{5)} $100{,}35\ \ldots\ ]-3\,;+\infty[$ & \textbf{6)} $-3\ \ldots\ ]-3\,;+\infty[$\\
+\textbf{7)} $-12\cdot10^5\ \ldots\ ]-\infty\,;0]$ & \textbf{8)} $0\ \ldots\ ]-\infty\,;0]$ & \textbf{9)} $1{,}8\ \ldots\ \left]-\infty\,;\sqrt3\right[$
+\end{tabular}}
+
+\begin{rep}
+1) $-2{,}5\in\left[-3\,;\sqrt3\right]$\quad 2) $\sqrt3\notin\left]-3\,;\sqrt3\right[$\quad 3) $5\notin[2\,;4]$\quad
+4) $2\in[2\,;4]$\quad 5) $100{,}35\in\,]-3\,;+\infty[$\quad 6) $-3\notin\,]-3\,;+\infty[$\quad
+7) $-12\cdot10^5\in\,]-\infty\,;0]$\quad 8) $0\in\,]-\infty\,;0]$\quad 9) $1{,}8\notin\left]-\infty\,;\sqrt3\right[$ (car $\sqrt3\cong1{,}73$)
+\end{rep}
+\begin{cor}
+1) $-2{,}5\in\left[-3\,;\sqrt3\right]$\quad 2) $\sqrt3\notin\left]-3\,;\sqrt3\right[$\quad 3) $5\notin[2\,;4]$\quad
+4) $2\in[2\,;4]$\quad 5) $100{,}35\in\,]-3\,;+\infty[$\quad 6) $-3\notin\,]-3\,;+\infty[$\quad
+7) $-12\cdot10^5\in\,]-\infty\,;0]$\quad 8) $0\in\,]-\infty\,;0]$\quad 9) $1{,}8\notin\left]-\infty\,;\sqrt3\right[$ (car $\sqrt3\cong1{,}73$)
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+Dans chaque cas, écrire l'intervalle correspondant aux nombres réels indiqués.
+
+Un exemple est donné : \textit{nombres réels strictement supérieurs à $5$} :
+$]5\,;+\infty[$.
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=0.5mm]
+  \item Nombres réels supérieurs ou égaux à $10$.
+  \item Nombres réels strictement inférieurs à $5$.
+  \item Nombres réels compris strictement entre $-\frac85$ et $-\frac52$.
+  \item $\R$, l'ensemble des nombres réels.
+  \item $\R_+$, l'ensemble des nombres réels positifs.
+  \item $\R_-$, l'ensemble des nombres réels négatifs.
+  \item $\R_+^*$, l'ensemble des nombres réels strictement positifs.
+  \item $\R_-^*$, l'ensemble des nombres réels strictement négatifs.
+\end{enumerate}
+
+\begin{rep}
+1) $[10\,;+\infty[$\quad 2) $]-\infty\,;5[$\quad 3) $\left]-\frac52\,;-\frac85\right[$\quad 4) $]-\infty\,;+\infty[$\quad
+5) $[0\,;+\infty[$\quad 6) $]-\infty\,;0]$\quad 7) $]0\,;+\infty[$\quad 8) $]-\infty\,;0[$
+\end{rep}
+\begin{cor}
+1) $[10\,;+\infty[$\quad 2) $]-\infty\,;5[$\quad 3) $\left]-\frac52\,;-\frac85\right[$\quad 4) $]-\infty\,;+\infty[$\quad
+5) $[0\,;+\infty[$\quad 6) $]-\infty\,;0]$\quad 7) $]0\,;+\infty[$\quad 8) $]-\infty\,;0[$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+On considère les intervalles $I=[-2\,;2]$, $J=\,]0\,;5]$,
+$K=\,]-\infty\,;0[$ et $L=\,]8\,;10[$.
+Effectuer les opérations indiquées ci-dessous.
+
+\textit{Remarque : la représentation graphique est optionnelle.}
+
+\medskip
+{\renewcommand{\arraystretch}{2.2}
+\begin{tabular}{@{}l@{\hspace{2cm}}c@{}}
+\textbf{1)} $I\cap K=$ & \tikzsetnextfilename{ineq-042}\droitevide\\
+\textbf{2)} $I\cap L=$ & \tikzsetnextfilename{ineq-043}\droitevide\\
+\textbf{3)} $J\cup K=$ & \tikzsetnextfilename{ineq-044}\droitevide\\
+\textbf{4)} $I\cup J=$ & \tikzsetnextfilename{ineq-045}\droitevide\\
+\textbf{5)} $J\setminus I=$ & \tikzsetnextfilename{ineq-046}\droitevide\\
+\textbf{6)} $K\setminus I=$ & \tikzsetnextfilename{ineq-047}\droitevide\\
+\textbf{7)} $I\setminus K=$ & \tikzsetnextfilename{ineq-048}\droitevide
+\end{tabular}}
+
+\begin{rep}
+1) $I\cap K=[-2\,;0[$\quad 2) $I\cap L=\varnothing$\quad 3) $J\cup K=\,]-\infty\,;0[\,\cup\,]0\,;5]$\quad
+4) $I\cup J=[-2\,;5]$\quad 5) $J\setminus I=\,]2\,;5]$\quad 6) $K\setminus I=\,]-\infty\,;-2[$\quad 7) $I\setminus K=[0\,;2]$
+\end{rep}
+\begin{cor}
+1) $I\cap K=[-2\,;0[$\quad 2) $I\cap L=\varnothing$\quad 3) $J\cup K=\,]-\infty\,;0[\,\cup\,]0\,;5]$\quad
+4) $I\cup J=[-2\,;5]$\quad 5) $J\setminus I=\,]2\,;5]$\quad 6) $K\setminus I=\,]-\infty\,;-2[$\quad 7) $I\setminus K=[0\,;2]$
+\end{cor}
+
+%==============================================================================
+\section{Inéquations du premier degré}\label{sec:ineq-deg1}
+%==============================================================================
+
+\subsection{Généralités}
+
+\begin{definition}
+Une \textbf{inéquation} est une relation du type $<$, $>$, $\leqslant$ ou
+$\geqslant$ entre deux expressions mathématiques dans lesquelles figurent une
+ou plusieurs variables qui prennent le statut d'inconnues.
+\end{definition}
+
+\subsubsection*{Exemples}
+\textbf{a)} $x+1\leqslant0$\qquad \textbf{b)} $x^2\leqslant1$\qquad \textbf{c)} $x^2>1$
+
+\subsubsection*{Résolution et solutions}
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|M{2.5cm}|p{4cm}|p{6.5cm}|}
+\hline
+\rowcolor{black!8}\textbf{Terminologie} & \textbf{Définition} & \textbf{Illustration}\\ \hline
+\textbf{Solution} d'une inéquation en $x$ & C'est un nombre $a$ qui vérifie la
+relation d'ordre lorsqu'on le substitue à $x$. &
+$1$ est une solution de l'inéquation $2x^2-5x>4x-9$ car
+$\underbrace{2\cdot1^2-5\cdot1}_{=-3}\overset{?}{>}\underbrace{4\cdot1-9}_{=-5}$.\\ \hline
+\textbf{Ensemble des solutions} d'une inéquation & C'est l'ensemble des
+nombres qui contient \textbf{toutes les solutions} d'une inéquation. &
+$S=[-2\,;+\infty[$ est l'ensemble des solutions de l'inéquation $x+2\geqslant0$
+car si un nombre est plus grand que $-2$, alors $x+2$ est positif.\\ \hline
+\textbf{Inéquations équivalentes} & Inéquations qui ont exactement le même
+ensemble de solutions. & $4x+1>5\ssi4x>4\ssi8x>8\ssi x>1$\\ \hline
+\textbf{Résoudre} une inéquation & Trouver toutes les solutions de
+l'inéquation. & $x^2\geqslant1$ a pour ensemble des solutions
+$S=\,]-\infty\,;-1]\cup[1\,;+\infty[$.\\ \hline
+\end{tabular}}
+\end{center}
+
+\subsubsection*{Notation}
+Deux inéquations équivalentes sont liées par le symbole $\ssi$.
+
+\subsubsection*{Activité 1}
+Quel est l'ensemble des solutions des inéquations suivantes ?
+\begin{center}
+{\renewcommand{\arraystretch}{2}
+\begin{tabular}{|l|c|l|}
+\hline
+\rowcolor{black!8}\textbf{Inéquation} & \textbf{Représentation graphique} & \textbf{Ensemble des solutions}\\ \hline
+$x+1\leqslant0$ & \ifprof \tikzsetnextfilename{ineq-049}\begin{tikzpicture}[x=0.4cm,y=0.4cm,font=\scriptsize,baseline=-1mm] \draw[->] (-4.5,0) -- (6.8,0) node[right] {$\R$}; \foreach \k in {-4,...,6} \draw (\k,-0.15) -- (\k,0.15); \node[below] at (0,-0.1) {$0$}; \draw[red,line width=1.6pt] (-4.5,0.0) -- (-1,0.0); \draw[red,line width=1pt] (-1.3,0.35) -- (-1,0.35) -- (-1,-0.35) -- (-1.3,-0.35);  \end{tikzpicture} \else \tikzsetnextfilename{ineq-050}\begin{tikzpicture}[x=0.4cm,y=0.4cm,font=\scriptsize,baseline=-1mm] \draw[->] (-4.5,0) -- (6.8,0) node[right] {$\R$}; \foreach \k in {-4,...,6} \draw (\k,-0.15) -- (\k,0.15); \node[below] at (0,-0.1) {$0$};  \end{tikzpicture} \fi & $S=\remp{]-\infty\,;-1]}$\\ \hline
+$x^2\leqslant1$ & \ifprof \tikzsetnextfilename{ineq-051}\begin{tikzpicture}[x=0.4cm,y=0.4cm,font=\scriptsize,baseline=-1mm] \draw[->] (-4.5,0) -- (6.8,0) node[right] {$\R$}; \foreach \k in {-4,...,6} \draw (\k,-0.15) -- (\k,0.15); \node[below] at (0,-0.1) {$0$}; \draw[red,line width=1.6pt] (-1,0.0) -- (1,0.0); \draw[red,line width=1pt] (-0.7,0.35) -- (-1,0.35) -- (-1,-0.35) -- (-0.7,-0.35); \draw[red,line width=1pt] (0.7,0.35) -- (1,0.35) -- (1,-0.35) -- (0.7,-0.35);  \end{tikzpicture} \else \tikzsetnextfilename{ineq-052}\begin{tikzpicture}[x=0.4cm,y=0.4cm,font=\scriptsize,baseline=-1mm] \draw[->] (-4.5,0) -- (6.8,0) node[right] {$\R$}; \foreach \k in {-4,...,6} \draw (\k,-0.15) -- (\k,0.15); \node[below] at (0,-0.1) {$0$};  \end{tikzpicture} \fi & $S=\remp{[-1\,;1]}$\\ \hline
+$x^2>1$ & \ifprof \tikzsetnextfilename{ineq-053}\begin{tikzpicture}[x=0.4cm,y=0.4cm,font=\scriptsize,baseline=-1mm] \draw[->] (-4.5,0) -- (6.8,0) node[right] {$\R$}; \foreach \k in {-4,...,6} \draw (\k,-0.15) -- (\k,0.15); \node[below] at (0,-0.1) {$0$}; \draw[red,line width=1.6pt] (-4.5,0.0) -- (-1,0.0); \draw[red,line width=1pt] (-0.7,0.35) -- (-1,0.35) -- (-1,-0.35) -- (-0.7,-0.35); \draw[red,line width=1.6pt] (1,0.0) -- (6.6,0.0); \draw[red,line width=1pt] (0.7,0.35) -- (1,0.35) -- (1,-0.35) -- (0.7,-0.35);  \end{tikzpicture} \else \tikzsetnextfilename{ineq-054}\begin{tikzpicture}[x=0.4cm,y=0.4cm,font=\scriptsize,baseline=-1mm] \draw[->] (-4.5,0) -- (6.8,0) node[right] {$\R$}; \foreach \k in {-4,...,6} \draw (\k,-0.15) -- (\k,0.15); \node[below] at (0,-0.1) {$0$};  \end{tikzpicture} \fi & $S=\remp{]-\infty\,;-1[\,\cup\,]1\,;+\infty[}$\\ \hline
+$x<x+1$ & \ifprof \tikzsetnextfilename{ineq-055}\begin{tikzpicture}[x=0.4cm,y=0.4cm,font=\scriptsize,baseline=-1mm] \draw[->] (-4.5,0) -- (6.8,0) node[right] {$\R$}; \foreach \k in {-4,...,6} \draw (\k,-0.15) -- (\k,0.15); \node[below] at (0,-0.1) {$0$}; \draw[red,line width=1.6pt] (-4.5,0.0) -- (6.6,0.0);  \end{tikzpicture} \else \tikzsetnextfilename{ineq-056}\begin{tikzpicture}[x=0.4cm,y=0.4cm,font=\scriptsize,baseline=-1mm] \draw[->] (-4.5,0) -- (6.8,0) node[right] {$\R$}; \foreach \k in {-4,...,6} \draw (\k,-0.15) -- (\k,0.15); \node[below] at (0,-0.1) {$0$};  \end{tikzpicture} \fi & $S=\remp{\R}$\\ \hline
+\end{tabular}}
+\end{center}
+
+\subsection{Principes d'équivalence pour les inéquations}
+
+\begin{encadregris}
+\textbf{Principe 1)} Si on additionne ou on soustrait une même expression aux
+deux membres d'une inéquation, on obtient une inéquation équivalente.
+\[ A>B\ssi A+C>B+C\qquad\text{et}\qquad A>B\ssi A-C>B-C \]
+\end{encadregris}
+
+\begin{encadregris}
+\textbf{Principe 2)} Si on multiplie ou on divise les deux membres d'une
+inéquation par un nombre $n\neq0$, on a les deux cas suivants :
+\begin{align*}
+\text{si }n>0\text{ alors }\quad&A>B\ssi n\cdot A>n\cdot B\quad\text{et}\quad A>B\ssi\frac An>\frac Bn\\
+\text{si }n<0\text{ alors }\quad&A>B\ssi n\cdot A\bm{<}n\cdot B\quad\text{et}\quad A>B\ssi\frac An\bm{<}\frac Bn
+\end{align*}
+\end{encadregris}
+
+\textbf{Remarque :} ces deux principes restent identiques pour $<$, $\leqslant$ ou $\geqslant$.
+
+\subsubsection*{Exemples}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item $5>3\ssi5+2>3+2$
+  \item $5>3\ssi5-2>3-2$
+  \item $n=2>0$ : $8>4\ssi2\cdot8>2\cdot4$ et $8>4\ssi\dfrac82>\dfrac42$
+  \item $n=-2<0$ : $8>4\ssi(-2)\cdot8<(-2)\cdot4$ et $8>4\ssi\dfrac{8}{-2}<\dfrac{4}{-2}$
+\end{enumerate}
+
+\begin{definition}
+On appelle \textbf{inéquation du 1\ier{} degré à une inconnue} toute inéquation
+du type :
+\[ P(x)<Q(x),\quad P(x)\leqslant Q(x),\quad P(x)>Q(x)\quad\text{ou}\quad P(x)\geqslant Q(x) \]
+où $P(x)$ et $Q(x)$ sont des polynômes en $x$ tels que $P(x)-Q(x)$ est un
+polynôme de degré $1$.
+\end{definition}
+
+\textbf{Remarque :} en utilisant les principes d'équivalence pour les
+inéquations et en isolant l'inconnue, on trouve l'ensemble des solutions des
+inéquations du 1\ier{} degré à une inconnue.
+
+\subsubsection*{Exemples}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.5mm]
+  \item $2x+3>5\overset{-3}{\ssi}2x>2\overset{\div2}{\ssi}x>1$\hfill$S=\,]1\,;+\infty[$
+  \item $-2x+3\leqslant5\overset{-3}{\ssi}-2x\leqslant2\overset{\div(-2)}{\ssi}x\geqslant-1$\hfill$S=[-1\,;+\infty[$
+\end{enumerate}
+\textbf{Cas particuliers} (coefficient de $x$ nul) :
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.5mm,start=3]
+  \item $2x+3\leqslant2x+3\ssi0x\leqslant0$ : vrai $\forall\,x\in\R$\hfill$S=\R$
+  \item $2x+3>2x+4\ssi0x>1$ : faux $\forall\,x\in\R$\hfill$S=\varnothing$
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+\exercice
+Résoudre les inéquations suivantes :
+\begin{center}
+\renewcommand{\arraystretch}{2.4}
+\begin{tabular}{lll}
+\textbf{1)} $-3x+6\leqslant0$ & \textbf{2)} $5x+3<8$ & \textbf{3)} $2x+3>5x-6$\\
+\textbf{4)} $3x+2\leqslant2(2x+4)$ & \textbf{5)} $\dfrac x2-\dfrac13<\dfrac{2x}{3}-\dfrac12$ & \textbf{6)} $\dfrac{x-1}{4}<\dfrac{2x-3}{2}+5$\\
+\textbf{7)} $-2x-3<-2x+6$ & \textbf{8)} $\dfrac{x-1}{2}>\dfrac{2x-2}{4}$ & \textbf{9)} $\dfrac{3x-1}{5}-\dfrac{13}{2}\geqslant\dfrac{7x}{3}-\dfrac{11(x+3)}{6}$\\
+\textbf{10)} $3-4(5-x)\leqslant2x+5$ & \textbf{11)} $4(5+x)>5(x+3)$ & \textbf{12)} $\dfrac{2x}{5}-\dfrac{2x-17}{3}<10-\dfrac{2x-6}{2}$
+\end{tabular}
+\end{center}
+
+\begin{rep}
+1) $S=[2\,;+\infty[$\quad 2) $S=\,]-\infty\,;1[$\quad 3) $S=\,]-\infty\,;3[$\quad 4) $S=[-6\,;+\infty[$\quad
+5) $S=\,]1\,;+\infty[$\quad 6) $S=\,]-5\,;+\infty[$\quad 7) $S=\R$\quad 8) $S=\varnothing$\quad
+9) $S=[12\,;+\infty[$\quad 10) $S=\,]-\infty\,;11]$\quad 11) $S=\,]-\infty\,;5[$\quad 12) $S=\,]-\infty\,;10[$
+\end{rep}
+\begin{cor}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.2mm]
+  \item $-3x+6\leqslant0\overset{-6}{\ssi}-3x\leqslant-6\overset{\div(-3)}{\ssi}x\geqslant2$\hfill$S=[2\,;+\infty[$
+  \item $5x+3<8\overset{-3}{\ssi}5x<5\overset{\div5}{\ssi}x<1$\hfill$S=\,]-\infty\,;1[$
+  \item $2x+3>5x-6\overset{-3-5x}{\ssi}-3x>-9\overset{\div(-3)}{\ssi}x<3$\hfill$S=\,]-\infty\,;3[$
+  \item $3x+2\leqslant2(2x+4)\ssi3x+2\leqslant4x+8\overset{-2-4x}{\ssi}-x\leqslant6\overset{\cdot(-1)}{\ssi}x\geqslant-6$\hfill$S=[-6\,;+\infty[$
+  \item $\dfrac x2-\dfrac13<\dfrac{2x}{3}-\dfrac12\ssi\dfrac{3x-2}{6}<\dfrac{4x-3}{6}\overset{\cdot6}{\ssi}3x-2<4x-3\ssi-x<-1\ssi x>1$\hfill$S=\,]1\,;+\infty[$
+  \item $\dfrac{x-1}{4}<\dfrac{2x-3}{2}+5\ssi\dfrac{x-1}{4}<\dfrac{4x+14}{4}\overset{\cdot4}{\ssi}x-1<4x+14\ssi-3x<15\ssi x>-5$\hfill$S=\,]-5\,;+\infty[$
+  \item $-2x-3<-2x+6\overset{+2x}{\ssi}-3<6\ssi0x<9$ : vrai pour tout $x$\hfill$S=\R$
+  \item $\dfrac{x-1}{2}>\dfrac{2x-2}{4}\ssi\dfrac{x-1}{2}>\dfrac{2(x-1)}{4}\ssi\dfrac{x-1}{2}>\dfrac{x-1}{2}$ : faux pour tout $x$\hfill$S=\varnothing$
+  \item $\dfrac{3x-1}{5}-\dfrac{13}{2}\geqslant\dfrac{7x}{3}-\dfrac{11(x+3)}{6}\overset{\cdot30}{\ssi}18x-6-195\geqslant70x-55x-165\ssi3x\geqslant36\ssi x\geqslant12$\hfill$S=[12\,;+\infty[$
+  \item $3-4(5-x)\leqslant2x+5\ssi4x-17\leqslant2x+5\ssi2x\leqslant22\ssi x\leqslant11$\hfill$S=\,]-\infty\,;11]$
+  \item $4(5+x)>5(x+3)\ssi20+4x>5x+15\ssi-x>-5\ssi x<5$\hfill$S=\,]-\infty\,;5[$
+  \item $\dfrac{2x}{5}-\dfrac{2x-17}{3}<10-\dfrac{2x-6}{2}\overset{\cdot30}{\ssi}12x-20x+170<300-30x+90\ssi22x<220\ssi x<10$\hfill$S=\,]-\infty\,;10[$
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\ifma
+\exercice[*]
+Les températures lues sur les échelles \textit{Fahrenheit} et \textit{Celsius}
+sont liées par la formule $C=\dfrac59(F-32)$. Quelles valeurs de $F$
+correspondent aux valeurs de $C$ telles que $30\leqslant C\leqslant40$ ?
+
+\begin{rep}
+Les valeurs de $F$ correspondantes sont celles de l'intervalle $[86\,;104]$.
+\end{rep}
+\begin{cor}
+On cherche $F$ tel que $30\leqslant\dfrac59(F-32)\leqslant40\overset{\cdot9}{\ssi}270\leqslant5(F-32)\leqslant360
+\overset{\div5}{\ssi}54\leqslant F-32\leqslant72\overset{+32}{\ssi}86\leqslant F\leqslant104$.
+Les valeurs de $F$ correspondantes sont celles de l'intervalle $[86\,;104]$.
+\end{cor}
+\else\sautexo\fi
+
+%------------------------------------------------------------------------------
+\ifma
+\exercice[*]\quad\textit{(avec calculatrice)}
+
+Un acheteur doit décider s'il va acquérir la voiture $A$ ou la voiture $B$.
+La voiture $A$ coûte $10\,000$\,\$, consomme $7{,}2$\,l/100\,km et son
+assurance s'élève à $590$\,\$ par an. La voiture $B$ coûte $12\,000$\,\$,
+consomme $4{,}8$\,l/100\,km et son assurance s'élève à $600$\,\$ par an. On
+suppose que l'acheteur roule $24\,000$\,km par an et que le prix de l'essence
+reste à $1{,}25$\,\$ le litre. En ne tenant compte que de ces faits,
+déterminer combien il faudra de temps pour que la voiture $B$ revienne moins
+cher que la voiture $A$.
+
+\begin{rep}
+Environ $2{,}8$ ans.
+\end{rep}
+\begin{cor}
+Soit $t$ le nombre d'années d'usage. Coût total :
+$A(t)=10\,000+7{,}2\cdot240\cdot1{,}25\cdot t+590\cdot t=2750t+10\,000$ et
+$B(t)=12\,000+4{,}8\cdot240\cdot1{,}25\cdot t+600\cdot t=2040t+12\,000$.
+On cherche $t$ tel que $B(t)\leqslant A(t)$ :
+$2040t+12\,000\leqslant2750t+10\,000\ssi2000\leqslant710t\ssi t\geqslant\dfrac{2000}{710}\cong2{,}8$ ans.
+\end{cor}
+\else\sautexo\fi
+
+\subsection{Tableau des signes pour les inéquations du premier degré}
+
+\textbf{Objectif :} étudier le signe d'un polynôme du premier degré $ax+b$ où
+$a$ et $b$ sont des nombres réels quelconques.
+
+\subsubsection*{Activité 2}
+\begin{enumerate}[label=\arabic*.,itemsep=2mm]
+  \item Pour quelles valeurs de $x$ l'expression $2x+9$ est-elle strictement
+  positive ou négative ?\\
+  \textit{Indication : résoudre les inéquations $2x+9>0$ et $2x+9<0$.}
+
+  \remp{$2x+9>0\ssi x>-\frac92$ et $2x+9<0\ssi x<-\frac92$.}\ifprof\else\vspace{1.5cm}\fi
+  \item Pour quelles valeurs de $x$ l'expression $-5x+11$ est-elle strictement
+  positive ou négative ?\\
+  \textit{Indication : résoudre les inéquations $-5x+11>0$ et $-5x+11<0$.}
+
+  \remp{$-5x+11>0\ssi x<\frac{11}{5}$ et $-5x+11<0\ssi x>\frac{11}{5}$.}\ifprof\else\vspace{1.5cm}\fi
+  \item Représenter les résultats obtenus dans les tableaux ci-dessous :
+
+  \begin{center}
+  {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{3.3cm}|ccccc|}\hline
+$x$ & $-\infty$ &  & $-\frac92$ &  & $+\infty$\\ \hline
+\text{signe de }(2x+9) &  & \remp{$-$} & \remp{$0$} & \remp{$+$} & \\ \hline
+\end{tabular}}\hspace{5mm}
+  {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{3.5cm}|ccccc|}\hline
+$x$ & $-\infty$ &  & $\frac{11}{5}$ &  & $+\infty$\\ \hline
+\text{signe de }(-5x+11) &  & \remp{$+$} & \remp{$0$} & \remp{$-$} & \\ \hline
+\end{tabular}}
+  \end{center}
+\end{enumerate}
+
+\begin{encadregris}
+\textbf{Règle générale pour remplir un tableau des signes avec des polynômes
+du premier degré}
+\begin{center}
+{\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{3cm}|ccccc|}\hline
+$x$ & $-\infty$ &  & $-\frac ba$ &  & $+\infty$\\ \hline
+\text{signe de }(ax+b) &  & $\text{signe de }-a$ & $0$ & $\text{signe de }a$ & \\ \hline
+\end{tabular}}
+\end{center}
+\end{encadregris}
+
+\subsubsection*{Exemples}
+\textbf{a)}\quad{\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{2.5cm}|ccccc|}\hline
+$x$ & $-\infty$ &  & $-\frac29$ &  & $+\infty$\\ \hline
+$9x+2$ &  & \remp{$-$} & \remp{$0$} & \remp{$+$} & \\ \hline
+\end{tabular}}\hspace{1cm}
+\textbf{b)}\quad{\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{2.5cm}|ccccc|}\hline
+$x$ & $-\infty$ &  & $\frac35$ &  & $+\infty$\\ \hline
+$-5x+3$ &  & \remp{$+$} & \remp{$0$} & \remp{$-$} & \\ \hline
+\end{tabular}}
+
+%------------------------------------------------------------------------------
+\exercice
+Résoudre les inéquations suivantes en utilisant un tableau des signes :
+
+\textbf{a)} $3x+7\leqslant0$\qquad\qquad\textbf{b)} $-2x+5\geqslant0$
+
+\begin{rep}
+a) $S=\left]-\infty\,;-\frac73\right]$\quad b) $S=\left]-\infty\,;\frac52\right]$
+\end{rep}
+\begin{cor}
+\textbf{a)} {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{2cm}|ccccc|}\hline
+$x$ & $-\infty$ &  & $-\frac73$ &  & $+\infty$\\ \hline
+$3x+7$ &  & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}} \quad $S=\left]-\infty\,;-\frac73\right]$
+
+\medskip
+\textbf{b)} {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{2cm}|ccccc|}\hline
+$x$ & $-\infty$ &  & $\frac52$ &  & $+\infty$\\ \hline
+$-2x+5$ &  & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}} \quad $S=\left]-\infty\,;\frac52\right]$
+\end{cor}
+
+%==============================================================================
+\section{Inéquations polynomiales de degré supérieur à un}\label{sec:ineq-poly}
+%==============================================================================
+
+\begin{definition}
+On appelle \textbf{inéquation polynomiale à une inconnue} toute inéquation du
+type :
+\[ P(x)<Q(x),\quad P(x)\leqslant Q(x),\quad P(x)>Q(x)\quad\text{ou}\quad P(x)\geqslant Q(x) \]
+où $P(x)$ et $Q(x)$ sont des expressions en $x$ telles que $P(x)-Q(x)$ est un
+polynôme.
+\end{definition}
+
+\textbf{Idée :} pour résoudre des inéquations polynomiales de degré supérieur,
+on utilise les principes d'équivalence pour se ramener à une inéquation du
+type $P(x)>0$ (ou $P(x)\geqslant0$), puis on factorise $P(x)$ et on analyse le
+signe de chaque facteur du produit avec un tableau des signes.
+
+\subsubsection*{Exemple}
+Résoudre $(3x+5)\cdot(-5x+2)\geqslant0$.
+\begin{center}
+{\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{3.4cm}|ccccccc|}\hline
+$x$ & $-\infty$ &  & $-\frac53$ &  & $\frac25$ &  & $+\infty$\\ \hline
+$3x+5$ &  & \remp{$-$} & \remp{$0$} & \remp{$+$} &  & \remp{$+$} & \\ \hline
+$-5x+2$ &  & \remp{$+$} &  & \remp{$+$} & \remp{$0$} & \remp{$-$} & \\ \hline
+$(3x+5)(-5x+2)$ &  & \remp{$-$} & \remp{$0$} & \remp{$+$} & \remp{$0$} & \remp{$-$} & \\ \hline
+\end{tabular}}
+\end{center}
+\remp{Donc $S=\left[-\frac53\,;\frac25\right]$.}
+
+%------------------------------------------------------------------------------
+\exercice
+Résoudre algébriquement les inéquations suivantes :
+
+\textbf{a)} $(x-4)(3-x)\leqslant0$\qquad
+\textbf{b)} $(-3x+4)(5+x)>0$\qquad
+\textbf{c)} $3x(4x+8)\leqslant0$
+
+\begin{rep}
+a) $S=\,]-\infty\,;3]\cup[4\,;+\infty[$\quad b) $S=\left]-5\,;\frac43\right[$\quad c) $S=[-2\,;0]$
+\end{rep}
+\begin{cor}
+\textbf{a)} {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{2.4cm}|ccccccc|}\hline
+$x$ & $-\infty$ &  & $3$ &  & $4$ &  & $+\infty$\\ \hline
+$x-4$ &  & $-$ &  & $-$ & $0$ & $+$ & \\ \hline
+$3-x$ &  & $+$ & $0$ & $-$ &  & $-$ & \\ \hline
+$(x-4)(3-x)$ &  & $-$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}}
+\quad $S=\,]-\infty\,;3]\cup[4\,;+\infty[$
+
+\medskip
+\textbf{b)} {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{2.6cm}|ccccccc|}\hline
+$x$ & $-\infty$ &  & $-5$ &  & $\frac43$ &  & $+\infty$\\ \hline
+$-3x+4$ &  & $+$ &  & $+$ & $0$ & $-$ & \\ \hline
+$5+x$ &  & $-$ & $0$ & $+$ &  & $+$ & \\ \hline
+$(-3x+4)(5+x)$ &  & $-$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}}
+\quad $S=\left]-5\,;\frac43\right[$
+
+\medskip
+\textbf{c)} {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{2.4cm}|ccccccc|}\hline
+$x$ & $-\infty$ &  & $-2$ &  & $0$ &  & $+\infty$\\ \hline
+$3x$ &  & $-$ &  & $-$ & $0$ & $+$ & \\ \hline
+$4x+8$ &  & $-$ & $0$ & $+$ &  & $+$ & \\ \hline
+$3x(4x+8)$ &  & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}}
+\quad $S=[-2\,;0]$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\exercice
+On considère les tableaux de signes suivants.
+
+\textbf{1)}
+\begin{center}
+{\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{3.4cm}|ccccccc|}\hline
+$x$ & $-\infty$ &  & $-7$ &  & $2$ &  & $+\infty$\\ \hline
+\remp{$7+x$} &  & $-$ & $0$ & $+$ &  & $+$ & \\ \hline
+$x-2$ &  & \remp{$-$} &  & \remp{$-$} & \remp{$0$} & \remp{$+$} & \\ \hline
+$-7$ &  & \remp{$-$} &  & \remp{$-$} &  & \remp{$-$} & \\ \hline
+\remp{$-7(7+x)(x-2)$} &  & $-$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}}
+\end{center}
+\textbf{2)}
+\begin{center}
+{\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{5.2cm}|ccccccccc|}\hline
+$x$ & $-\infty$ &  & $-5$ &  & $0$ &  & $\frac74$ &  & $+\infty$\\ \hline
+$(x+5)^2$ &  & \remp{$+$} & \remp{$0$} & \remp{$+$} &  & \remp{$+$} &  & \remp{$+$} & \\ \hline
+$7-4x$ &  & \remp{$+$} &  & \remp{$+$} &  & \remp{$+$} & \remp{$0$} & \remp{$-$} & \\ \hline
+$x$ &  & \remp{$-$} &  & \remp{$-$} & \remp{$0$} & \remp{$+$} &  & \remp{$+$} & \\ \hline
+$7x^2+2x+10$ &  & \remp{$+$} &  & \remp{$+$} &  & \remp{$+$} &  & \remp{$+$} & \\ \hline
+$(x+5)^2(7-4x)x(7x^2+2x+10)$ &  & \remp{$-$} & \remp{$0$} & \remp{$-$} & \remp{$0$} & \remp{$+$} & \remp{$0$} & \remp{$-$} & \\ \hline
+\end{tabular}}
+\end{center}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item Compléter les tableaux ci-dessus.
+  \item Utiliser le tableau 1) pour proposer une inéquation qui possède
+  l'ensemble des solutions $S=\,]-\infty\,;-7[\,\cup\,]2\,;+\infty[$.
+  \item Utiliser le tableau 2) pour résoudre l'inéquation
+  $(x+5)^2(7-4x)\,x\,(7x^2+2x+10)\geqslant0$.
+\end{enumerate}
+
+\begin{rep}
+\textbf{a)} 1)\\{\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{3.4cm}|ccccccc|}\hline
+$x$ & $-\infty$ &  & $-7$ &  & $2$ &  & $+\infty$\\ \hline
+$7+x$ &  & $-$ & $0$ & $+$ &  & $+$ & \\ \hline
+$x-2$ &  & $-$ &  & $-$ & $0$ & $+$ & \\ \hline
+$-7$ &  & $-$ &  & $-$ &  & $-$ & \\ \hline
+$-7(7+x)(x-2)$ &  & $-$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}}
+
+\medskip
+2)\\{\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{5.2cm}|ccccccccc|}\hline
+$x$ & $-\infty$ &  & $-5$ &  & $0$ &  & $\frac74$ &  & $+\infty$\\ \hline
+$(x+5)^2$ &  & $+$ & $0$ & $+$ &  & $+$ &  & $+$ & \\ \hline
+$7-4x$ &  & $+$ &  & $+$ &  & $+$ & $0$ & $-$ & \\ \hline
+$x$ &  & $-$ &  & $-$ & $0$ & $+$ &  & $+$ & \\ \hline
+$7x^2+2x+10$ &  & $+$ &  & $+$ &  & $+$ &  & $+$ & \\ \hline
+$(x+5)^2(7-4x)x(7x^2+2x+10)$ &  & $-$ & $0$ & $-$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}}
+
+\medskip
+($7x^2+2x+10$ n'est pas factorisable car $\Delta=4-280<0$ : il est toujours positif.)
+
+\textbf{b)} $-7(7+x)(x-2)<0$\qquad \textbf{c)} $S=\{-5\}\cup\left[0\,;\frac74\right]$
+\end{rep}
+\begin{cor}
+\textbf{a)} 1)\\{\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{3.4cm}|ccccccc|}\hline
+$x$ & $-\infty$ &  & $-7$ &  & $2$ &  & $+\infty$\\ \hline
+$7+x$ &  & $-$ & $0$ & $+$ &  & $+$ & \\ \hline
+$x-2$ &  & $-$ &  & $-$ & $0$ & $+$ & \\ \hline
+$-7$ &  & $-$ &  & $-$ &  & $-$ & \\ \hline
+$-7(7+x)(x-2)$ &  & $-$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}}
+
+\medskip
+2)\\{\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{5.2cm}|ccccccccc|}\hline
+$x$ & $-\infty$ &  & $-5$ &  & $0$ &  & $\frac74$ &  & $+\infty$\\ \hline
+$(x+5)^2$ &  & $+$ & $0$ & $+$ &  & $+$ &  & $+$ & \\ \hline
+$7-4x$ &  & $+$ &  & $+$ &  & $+$ & $0$ & $-$ & \\ \hline
+$x$ &  & $-$ &  & $-$ & $0$ & $+$ &  & $+$ & \\ \hline
+$7x^2+2x+10$ &  & $+$ &  & $+$ &  & $+$ &  & $+$ & \\ \hline
+$(x+5)^2(7-4x)x(7x^2+2x+10)$ &  & $-$ & $0$ & $-$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}}
+
+\medskip
+($7x^2+2x+10$ n'est pas factorisable car $\Delta=4-280<0$ : il est toujours positif.)
+
+\textbf{b)} $-7(7+x)(x-2)<0$\qquad \textbf{c)} $S=\{-5\}\cup\left[0\,;\frac74\right]$
+\end{cor}
+
+\subsubsection*{Exemples plus généraux}
+\textbf{a)} On veut résoudre l'inéquation $x^3>x$.
+\begin{itemize}[itemsep=1.5mm]
+  \item \textbf{À ne pas faire :} diviser par l'inconnue pour obtenir $x^2>1$.
+  Il ne faut pas multiplier (ou diviser) par une expression dont on ne
+  connaît pas le signe, car on ne peut pas connaître le sens de l'inégalité.
+  \item \textbf{À faire :}
+  $\begin{aligned}[t]
+  &x^3>x && \text{\small\itshape membre de droite égal à $0$}\\
+  \ssi{}&x^3-x>0 && \text{\small\itshape mise en évidence du facteur $x$}\\
+  \ssi{}&x(x^2-1)>0 && \text{\small\itshape identité $x^2-a^2=(x+a)(x-a)$}\\
+  \ssi{}&x(x+1)(x-1)>0
+  \end{aligned}$
+  \item On utilise ensuite un \textbf{tableau des signes} :
+
+  \begin{minipage}[c]{0.62\linewidth}
+  {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{2cm}|ccccccccc|}\hline
+$x$ & $-\infty$ &  & $-1$ &  & $0$ &  & $1$ &  & $+\infty$\\ \hline
+$x$ &  & $-$ &  & $-$ & $0$ & $+$ &  & $+$ & \\ \hline
+$x-1$ &  & $-$ &  & $-$ &  & $-$ & $0$ & $+$ & \\ \hline
+$x+1$ &  & $-$ & $0$ & $+$ &  & $+$ &  & $+$ & \\ \hline
+$x(x-1)(x+1)$ &  & $-$ & $0$ & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.3\linewidth}
+  \footnotesize\textbf{Rappel : règle des signes}\\
+  $(+)\cdot(+)=(+)$\\ $(+)\cdot(-)=(-)$\\ $(-)\cdot(+)=(-)$\\ $(-)\cdot(-)=(+)$
+  \end{minipage}
+
+  {\small\itshape
+  -- Dans la 1\iere{} colonne du tableau, on place tous les facteurs du
+  polynôme et le polynôme dont on cherche à connaître le signe en fonction de
+  la variable $x$.\\
+  -- Dans la 1\iere{} ligne du tableau, on place dans l'ordre croissant tous
+  les nombres qui annulent les facteurs du polynôme.\\
+  -- Pour chaque facteur du polynôme, on indique par le symbole $+$ une
+  expression positive, par le symbole $-$ une expression négative et par le
+  symbole $0$ une expression nulle.\\
+  -- La dernière ligne du tableau est obtenue en utilisant la règle des signes.}
+  \item L'ensemble des solutions est la réunion de deux intervalles :
+  $S=\,]-1\,;0[\,\cup\,]1\,;+\infty[$.
+\end{itemize}
+
+\textbf{b)} On veut résoudre l'inéquation $x^2-x+7<0$.
+\begin{itemize}[itemsep=1mm]
+  \item Dans ce cas $\Delta=1-28<0$ et donc le polynôme \textbf{n'est pas
+  factorisable} : il ne s'annule jamais et garde le signe de $a=1$.
+  \item Tableau des signes :\quad
+  {\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|c|}\hline $x$ & \\ \hline $x^2-x+7$ & $+$\\ \hline\end{tabular}}
+  \item L'ensemble des solutions est $S=\varnothing$.
+\end{itemize}
+
+\begin{encadregris}
+\textbf{Résumé}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=0.5mm]
+  \item Utiliser les principes d'équivalence afin que le membre de droite de
+  l'inéquation soit égal à $0$.
+  \item Essayer de factoriser le polynôme.
+  \item Faire un tableau des signes et utiliser la règle des signes.
+  \item Donner l'ensemble des solutions sous forme d'intervalles.
+\end{enumerate}
+\end{encadregris}
+
+\subsubsection*{Exemple}
+Résoudre $-6x^3+19x^2-10x<0$.
+
+\remp{$-6x^3+19x^2-10x=-x(6x^2-19x+10)$ ; $\Delta=361-240=121=11^2$, d'où
+$x_1=\frac{19-11}{12}=\frac23$ et $x_2=\frac{19+11}{12}=\frac52$. Donc
+$-6x^3+19x^2-10x=-x\cdot6\left(x-\frac23\right)\left(x-\frac52\right)=-x(3x-2)(2x-5)$.}
+\begin{center}
+{\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{3.6cm}|ccccccccc|}\hline
+$x$ & $-\infty$ &  & $0$ &  & $\frac23$ &  & $\frac52$ &  & $+\infty$\\ \hline
+$-x$ &  & \remp{$+$} & \remp{$0$} & \remp{$-$} &  & \remp{$-$} &  & \remp{$-$} & \\ \hline
+$2x-5$ &  & \remp{$-$} &  & \remp{$-$} &  & \remp{$-$} & \remp{$0$} & \remp{$+$} & \\ \hline
+$3x-2$ &  & \remp{$-$} &  & \remp{$-$} & \remp{$0$} & \remp{$+$} &  & \remp{$+$} & \\ \hline
+$-x(2x-5)(3x-2)$ &  & \remp{$+$} & \remp{$0$} & \remp{$-$} & \remp{$0$} & \remp{$+$} & \remp{$0$} & \remp{$-$} & \\ \hline
+\end{tabular}}
+\end{center}
+\remp{Donc $S=\,\left]0\,;\frac23\right[\,\cup\,\left]\frac52\,;+\infty\right[$.}
+
+%------------------------------------------------------------------------------
+\exercice
+Résoudre les inéquations suivantes en utilisant un tableau des signes :
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.5mm]
+  \item $x^2\leqslant4$
+  \item $x^2>4x+5$
+  \item $-x^2+4x-7>0$
+  \item $x^2>8$
+  \item $-x^2-2x+8\geqslant2x-4$
+  \item $6x^2-x-2>0$
+  \item $9x^2-9x-10\leqslant0$
+  \item $9x^2-24x<-16$
+  \item $4(x+1)^2>x^2$
+  \item $(x+5)(2-x)(x-1)<0$
+  \item $(x+1)(-x^2-2)<0$
+  \item $-2x^5-x^4+x^3\geqslant0$
+  \item $x^4>x^2$
+  \item $x^4>-x^2$
+  \item $3x^2-5x+2\leqslant0$
+  \item $-x^2+4x-7<0$
+  \item $x^2-15x+5>3x^2-12x+6$
+  \item $(-4)(x-1)(x+2)^2(-x+4)\leqslant0$
+  \item $(x-2)^6(x-5)>0$
+  \item $(x-2)^6(x-5)<0$
+  \item $(x-2)^6(x-5)\geqslant0$
+  \item $(x-2)^6(x-5)\leqslant0$
+  \item $(x-3)(x+2)(x-1)^3<0$
+  \item $(x+3)(x-2)^2(x-5)^3<0$
+  \item $(x-\sqrt2)(x+\sqrt3)(x-1)(x+1)>0$
+  \item $4x^4+100x^2-40x^3\leqslant0$
+\end{enumerate}
+\end{multicols}
+
+\begin{rep}
+\begin{multicols}{2}
+\begin{enumerate}[label=\arabic*),itemsep=0.5mm]
+  \item $S=[-2\,;2]$
+  \item $S=\,]-\infty\,;-1[\,\cup\,]5\,;+\infty[$
+  \item $S=\varnothing$
+  \item $S=\left]-\infty\,;-\sqrt8\right[\,\cup\,\left]\sqrt8\,;+\infty\right[$
+  \item $S=[-6\,;2]$
+  \item $S=\left]-\infty\,;-\frac12\right[\,\cup\,\left]\frac23\,;+\infty\right[$
+  \item $S=\left[-\frac23\,;\frac53\right]$
+  \item $S=\varnothing$
+  \item $S=\,]-\infty\,;-2[\,\cup\left]-\frac23\,;+\infty\right[$
+  \item $S=\,]-5\,;1[\,\cup\,]2\,;+\infty[$
+  \item $S=\,]-1\,;+\infty[$
+  \item $S=\,]-\infty\,;-1]\cup\left[0\,;\frac12\right]$
+  \item $S=\,]-\infty\,;-1[\,\cup\,]1\,;+\infty[$
+  \item $S=\R^*=\R\setminus\{0\}$
+  \item $S=\left[\frac23\,;1\right]$
+  \item $S=\R$
+  \item $S=\left]-1\,;-\frac12\right[$
+  \item $S=\{-2\}\cup[1\,;4]$
+  \item $S=\,]5\,;+\infty[$
+  \item $S=\,]-\infty\,;2[\,\cup\,]2\,;5[$
+  \item $S=\{2\}\cup[5\,;+\infty[$
+  \item $S=\,]-\infty\,;5]$
+  \item $S=\,]-\infty\,;-2[\,\cup\,]1\,;3[$
+  \item $S=\,]-3\,;2[\,\cup\,]2\,;5[$
+  \item $S=\left]-\infty\,;-\sqrt3\right[\,\cup\,]-1\,;1[\,\cup\left]\sqrt2\,;+\infty\right[$
+  \item $S=\{0\,;5\}$
+\end{enumerate}
+\end{multicols}
+\end{rep}
+\begin{cor}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=2mm]
+  \item $x^2\leqslant4\ssi x^2-4\leqslant0\ssi(x-2)(x+2)\leqslant0$
+
+  {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{2.4cm}|ccccccc|}\hline
+$x$ & $-\infty$ &  & $-2$ &  & $2$ &  & $+\infty$\\ \hline
+$x+2$ &  & $-$ & $0$ & $+$ &  & $+$ & \\ \hline
+$x-2$ &  & $-$ &  & $-$ & $0$ & $+$ & \\ \hline
+$(x-2)(x+2)$ &  & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}}
+
+  donc $S=[-2\,;2]$
+  \item $x^2>4x+5\ssi x^2-4x-5>0\ssi(x-5)(x+1)>0$
+
+  {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{2.4cm}|ccccccc|}\hline
+$x$ & $-\infty$ &  & $-1$ &  & $5$ &  & $+\infty$\\ \hline
+$x+1$ &  & $-$ & $0$ & $+$ &  & $+$ & \\ \hline
+$x-5$ &  & $-$ &  & $-$ & $0$ & $+$ & \\ \hline
+$(x-5)(x+1)$ &  & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}}
+
+  donc $S=\,]-\infty\,;-1[\,\cup\,]5\,;+\infty[$ ; autre écriture : $S=\R\setminus[-1\,;5]$
+  \item $-x^2+4x-7>0\ssi x^2-4x+7<0$ et $\Delta=(-4)^2-4\cdot1\cdot7=-12<0$ : le polynôme n\textquoteright est pas factorisable et $x^2-4x+7$ est toujours positif
+
+  donc $S=\varnothing$
+  \item $x^2>8\ssi x^2-8>0\ssi(x-\sqrt8)(x+\sqrt8)>0$
+
+  {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{3cm}|ccccccc|}\hline
+$x$ & $-\infty$ &  & $-\sqrt8$ &  & $\sqrt8$ &  & $+\infty$\\ \hline
+$x+\sqrt8$ &  & $-$ & $0$ & $+$ &  & $+$ & \\ \hline
+$x-\sqrt8$ &  & $-$ &  & $-$ & $0$ & $+$ & \\ \hline
+$(x-\sqrt8)(x+\sqrt8)$ &  & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}}
+
+  donc $S=\left]-\infty\,;-\sqrt8\right[\,\cup\,\left]\sqrt8\,;+\infty\right[=\R\setminus\left[-\sqrt8\,;\sqrt8\right]$
+  \item $-x^2-2x+8\geqslant2x-4\ssi x^2+4x-12\leqslant0\ssi(x+6)(x-2)\leqslant0$
+
+  {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{2.4cm}|ccccccc|}\hline
+$x$ & $-\infty$ &  & $-6$ &  & $2$ &  & $+\infty$\\ \hline
+$x+6$ &  & $-$ & $0$ & $+$ &  & $+$ & \\ \hline
+$x-2$ &  & $-$ &  & $-$ & $0$ & $+$ & \\ \hline
+$(x+6)(x-2)$ &  & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}}
+
+  donc $S=[-6\,;2]$
+  \item $6x^2-x-2>0\ssi6\left(x+\frac12\right)\left(x-\frac23\right)>0$ (Viète : $\Delta=49$)
+
+  donc $S=\left]-\infty\,;-\frac12\right[\,\cup\,\left]\frac23\,;+\infty\right[$
+  \item $9x^2-9x-10\leqslant0\ssi9\left(x+\frac23\right)\left(x-\frac53\right)\leqslant0$
+
+  donc $S=\left[-\frac23\,;\frac53\right]$
+  \item $9x^2-24x<-16\ssi9x^2-24x+16<0\ssi9\left(x-\frac43\right)^2<0$ : un carré n\textquoteright est jamais strictement négatif
+
+  donc $S=\varnothing$
+  \item $4(x+1)^2>x^2\ssi4(x^2+2x+1)-x^2>0\ssi3x^2+8x+4>0\ssi(3x+2)(x+2)>0$
+
+  {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{2.6cm}|ccccccc|}\hline
+$x$ & $-\infty$ &  & $-2$ &  & $-\frac23$ &  & $+\infty$\\ \hline
+$3x+2$ &  & $-$ &  & $-$ & $0$ & $+$ & \\ \hline
+$x+2$ &  & $-$ & $0$ & $+$ &  & $+$ & \\ \hline
+$(3x+2)(x+2)$ &  & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}}
+
+  donc $S=\,]-\infty\,;-2[\,\cup\left]-\frac23\,;+\infty\right[$
+  \item $(x+5)(2-x)(x-1)<0$
+
+  {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{3.2cm}|ccccccccc|}\hline
+$x$ & $-\infty$ &  & $-5$ &  & $1$ &  & $2$ &  & $+\infty$\\ \hline
+$x+5$ &  & $-$ & $0$ & $+$ &  & $+$ &  & $+$ & \\ \hline
+$x-1$ &  & $-$ &  & $-$ & $0$ & $+$ &  & $+$ & \\ \hline
+$2-x$ &  & $+$ &  & $+$ &  & $+$ & $0$ & $-$ & \\ \hline
+$(x+5)(2-x)(x-1)$ &  & $+$ & $0$ & $-$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}}
+
+  donc $S=\,]-5\,;1[\,\cup\,]2\,;+\infty[$
+  \item $(x+1)\cdot\underbrace{(-x^2-2)}_{<0}<0$ avec $-x^2-2$ qui n\textquoteright est pas factorisable
+
+  {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{3cm}|ccccc|}\hline
+$x$ & $-\infty$ &  & $-1$ &  & $+\infty$\\ \hline
+$x+1$ &  & $-$ & $0$ & $+$ & \\ \hline
+$-x^2-2$ &  & $-$ &  & $-$ & \\ \hline
+$(x+1)(-x^2-2)$ &  & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}}
+
+  donc $S=\,]-1\,;+\infty[$
+  \item $-2x^5-x^4+x^3\geqslant0\ssi2x^5+x^4-x^3\leqslant0\ssi x^3(2x-1)(x+1)\leqslant0$
+
+  {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{3cm}|ccccccccc|}\hline
+$x$ & $-\infty$ &  & $-1$ &  & $0$ &  & $\frac12$ &  & $+\infty$\\ \hline
+$x+1$ &  & $-$ & $0$ & $+$ &  & $+$ &  & $+$ & \\ \hline
+$x^3$ &  & $-$ &  & $-$ & $0$ & $+$ &  & $+$ & \\ \hline
+$2x-1$ &  & $-$ &  & $-$ &  & $-$ & $0$ & $+$ & \\ \hline
+$x^3(2x-1)(x+1)$ &  & $-$ & $0$ & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}}
+
+  donc $S=\,]-\infty\,;-1]\cup\left[0\,;\frac12\right]$
+  \item $x^4>x^2\ssi x^4-x^2>0\ssi x^2(x-1)(x+1)>0$
+
+  {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{3cm}|ccccccccc|}\hline
+$x$ & $-\infty$ &  & $-1$ &  & $0$ &  & $1$ &  & $+\infty$\\ \hline
+$x^2$ &  & $+$ &  & $+$ & $0$ & $+$ &  & $+$ & \\ \hline
+$x-1$ &  & $-$ &  & $-$ &  & $-$ & $0$ & $+$ & \\ \hline
+$x+1$ &  & $-$ & $0$ & $+$ &  & $+$ &  & $+$ & \\ \hline
+$x^2(x-1)(x+1)$ &  & $+$ & $0$ & $-$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}}
+
+  donc $S=\,]-\infty\,;-1[\,\cup\,]1\,;+\infty[$
+  \item $x^4>-x^2\ssi x^4+x^2>0\ssi x^2(x^2+1)>0$
+
+  {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{2.6cm}|ccccc|}\hline
+$x$ & $-\infty$ &  & $0$ &  & $+\infty$\\ \hline
+$x^2$ &  & $+$ & $0$ & $+$ & \\ \hline
+$x^2+1$ &  & $+$ &  & $+$ & \\ \hline
+$x^2(x^2+1)$ &  & $+$ & $0$ & $+$ & \\ \hline
+\end{tabular}}
+
+  donc $S=\R^*=\R\setminus\{0\}$
+  \item $3x^2-5x+2\leqslant0\ssi3(x-1)\left(x-\frac23\right)\leqslant0$ (Viète : $\Delta=1$, $x_1=1$, $x_2=\frac23$)
+
+  {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{3.2cm}|ccccccc|}\hline
+$x$ & $-\infty$ &  & $\frac23$ &  & $1$ &  & $+\infty$\\ \hline
+$3$ &  & $+$ &  & $+$ &  & $+$ & \\ \hline
+$x-1$ &  & $-$ &  & $-$ & $0$ & $+$ & \\ \hline
+$x-\frac23$ &  & $-$ & $0$ & $+$ &  & $+$ & \\ \hline
+$3(x-1)\left(x-\frac23\right)$ &  & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}}
+
+  donc $S=\left[\frac23\,;1\right]$
+  \item $-x^2+4x-7<0$ : $\Delta=16-28=-12<0$, donc $-x^2+4x-7$ n\textquoteright est pas factorisable et garde le signe de $a=-1$ : il est toujours négatif
+
+  donc $S=\R$
+  \item $x^2-15x+5>3x^2-12x+6\ssi-2x^2-3x-1>0\ssi2x^2+3x+1<0\ssi2(x+1)\left(x+\frac12\right)<0$
+
+  {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{3.4cm}|ccccccc|}\hline
+$x$ & $-\infty$ &  & $-1$ &  & $-\frac12$ &  & $+\infty$\\ \hline
+$2$ &  & $+$ &  & $+$ &  & $+$ & \\ \hline
+$x+1$ &  & $-$ & $0$ & $+$ &  & $+$ & \\ \hline
+$x+\frac12$ &  & $-$ &  & $-$ & $0$ & $+$ & \\ \hline
+$2(x+1)\left(x+\frac12\right)$ &  & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}}
+
+  donc $S=\left]-1\,;-\frac12\right[$
+  \item $(-4)(x-1)(x+2)^2(-x+4)\leqslant0$
+
+  {\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\centering\arraybackslash}p{4.4cm}|ccccccccc|}\hline
+$x$ & $-\infty$ &  & $-2$ &  & $1$ &  & $4$ &  & $+\infty$\\ \hline
+$-4$ &  & $-$ &  & $-$ &  & $-$ &  & $-$ & \\ \hline
+$x-1$ &  & $-$ &  & $-$ & $0$ & $+$ &  & $+$ & \\ \hline
+$(x+2)^2$ &  & $+$ & $0$ & $+$ &  & $+$ &  & $+$ & \\ \hline
+$-x+4$ &  & $+$ &  & $+$ &  & $+$ & $0$ & $-$ & \\ \hline
+$(-4)(x-1)(x+2)^2(-x+4)$ &  & $+$ & $0$ & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}}
+
+  donc $S=\{-2\}\cup[1\,;4]$
+  \item $(x-2)^6(x-5)>0$ ; $(x-2)^6\geqslant0$ s\textquoteright annule en $2$
+
+  donc $S=\,]5\,;+\infty[$
+  \item $(x-2)^6(x-5)<0$
+
+  donc $S=\,]-\infty\,;2[\,\cup\,]2\,;5[$
+  \item $(x-2)^6(x-5)\geqslant0$
+
+  donc $S=\{2\}\cup[5\,;+\infty[$
+  \item $(x-2)^6(x-5)\leqslant0$
+
+  donc $S=\,]-\infty\,;5]$
+  \item $(x-3)(x+2)(x-1)^3<0$ ; $(x-1)^3$ a le même signe que $x-1$
+
+  donc $S=\,]-\infty\,;-2[\,\cup\,]1\,;3[$
+  \item $(x+3)(x-2)^2(x-5)^3<0$ ; $(x-2)^2\geqslant0$ et $(x-5)^3$ a le signe de $x-5$
+
+  donc $S=\,]-3\,;2[\,\cup\,]2\,;5[$
+  \item $(x-\sqrt2)(x+\sqrt3)(x-1)(x+1)>0$ ; valeurs qui annulent : $-\sqrt3<-1<1<\sqrt2$
+
+  donc $S=\left]-\infty\,;-\sqrt3\right[\,\cup\,]-1\,;1[\,\cup\left]\sqrt2\,;+\infty\right[$
+  \item $4x^4+100x^2-40x^3\leqslant0\ssi4x^2(x^2-10x+25)\leqslant0\ssi4x^2(x-5)^2\leqslant0$ : produit de carrés, jamais négatif, nul en $0$ et en $5$
+
+  donc $S=\{0\,;5\}$
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\ifma
+\exercice[*]\quad\textit{(avec calculatrice)}
+
+Le \textit{Guinness Book} des records mondiaux rapporte que les bergers
+allemands peuvent faire des sauts de $3$\,mètres de haut en franchissant des
+murs. Si la distance $d$, en mètres, au-dessus du sol après $t$ secondes est
+donnée par l'équation $d=-4{,}9t^2+7{,}3t+0{,}3$, pendant combien de secondes
+le chien est-il à plus de $2{,}7$\,mètres au-dessus du sol ?
+
+\begin{rep}
+Le chien est à plus de $2{,}7$\,m au-dessus du sol pendant environ $0{,}51$ seconde.
+\end{rep}
+\begin{cor}
+La question revient à savoir pour quelles valeurs de $t$ on a
+$-4{,}9t^2+7{,}3t+0{,}3>2{,}7\ssi4{,}9t^2-7{,}3t+2{,}4<0$.
+Racines du polynôme : $\Delta=7{,}3^2-4\cdot4{,}9\cdot2{,}4=6{,}25=2{,}5^2$ ;
+$t=\dfrac{7{,}3\pm2{,}5}{2\cdot4{,}9}$, soit $t_1=\dfrac{4{,}8}{9{,}8}\cong0{,}49$ et $t_2=1$.
+Le polynôme ($a>0$) est négatif entre ses racines : $S=\left]\frac{24}{49}\,;1\right[$.
+Le chien est à plus de $2{,}7$\,m au-dessus du sol pendant
+$1-\frac{24}{49}=\frac{25}{49}\cong\bm{0{,}51}$\,\textbf{seconde}.
+\end{cor}
+\else\sautexo\fi
+
+%------------------------------------------------------------------------------
+\ifma
+\exercice[*]
+À quelle condition peut-on factoriser les expressions suivantes ?
+
+\begin{tabular}{@{}l@{\hspace{1.5cm}}l@{\hspace{1.5cm}}l@{}}
+\textbf{1)} $x^2+4x+c$ & \textbf{2)} $3x^2-6x+c$ & \textbf{3)} $x^2+bx+4$\\[1mm]
+\textbf{4)} $2x^2+bx-5$ & \textbf{5)} $ax^2+4x-2$ & \textbf{6)} $ax^2-2x+3$
+\end{tabular}
+
+\begin{rep}
+1) $c\in\,]-\infty\,;4]$\quad 2) $c\in\,]-\infty\,;3]$\quad 3) $b\in\,]-\infty\,;-4]\cup[4\,;+\infty[$\quad
+4) $b\in\R$\quad 5) $a\in[-2\,;+\infty[$\quad 6) $a\in\left]-\infty\,;\frac13\right]$
+\end{rep}
+\begin{cor}
+\textbf{Rappel :} le polynôme $ax^2+bx+c$ est factorisable dans $\R$ si et seulement si $\Delta=b^2-4ac\geqslant0$.
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1mm]
+  \item $x^2+4x+c$ : $\Delta=16-4c\geqslant0\ssi c\leqslant4$ ; $c\in\,]-\infty\,;4]$
+  \item $3x^2-6x+c$ : $\Delta=36-12c\geqslant0\ssi c\leqslant3$ ; $c\in\,]-\infty\,;3]$
+  \item $x^2+bx+4$ : $\Delta=b^2-16\geqslant0\ssi b^2\geqslant16$ ; $b\in\,]-\infty\,;-4]\cup[4\,;+\infty[$
+  \item $2x^2+bx-5$ : $\Delta=b^2+40>0$ pour tout $b$ ; $b\in\R$
+  \item $ax^2+4x-2$ : $\Delta=16+8a\geqslant0\ssi a\geqslant-2$ ; $a\in[-2\,;+\infty[$
+  (pour $a=0$, $4x-2$ est de degré $1$)
+  \item $ax^2-2x+3$ : $\Delta=4-12a\geqslant0\ssi a\leqslant\frac13$ ; $a\in\left]-\infty\,;\frac13\right]$
+\end{enumerate}
+\end{cor}
+\else\sautexo\fi
+
+%==============================================================================
+\section{Ce qu'il faut absolument savoir faire}
+%==============================================================================
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|m{9.4cm}|M{2.5cm}|M{2.9cm}|}
+\hline
+\textbf{Être capable de\ldots} & \textbf{Théorie} & \textbf{Exercices}\\ \hline
+1. utiliser la notation avec des intervalles pour représenter l'ensemble des
+solutions d'inéquations triviales & \ref{sec:intervalles} & 85, 87, 88\\ \hline
+2. effectuer des opérations (union, intersection et différence) avec des
+intervalles & \ref{sec:intervalles} & 86 et 89\\ \hline
+3. résoudre une inéquation du premier degré en appliquant les principes
+d'équivalence pour les inéquations & \ref{sec:ineq-deg1} & 90\\ \hline
+4. utiliser un tableau des signes pour résoudre une inéquation sous forme
+factorisée & \ref{sec:ineq-deg1} et \ref{sec:ineq-poly} & 93, 94 et 95\\ \hline
+5. résoudre une inéquation de degré supérieur ou égal à $2$ & \ref{sec:ineq-poly} & 96\\ \hline
+\end{tabular}
+\end{center}
+
+\clearpage
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\section{Solutions aux exercices}
+%==============================================================================
+\input{reponses3}
+
+\ifprof
+\clearpage
+%==============================================================================
+\section{Corrigés détaillés}
+%==============================================================================
+\input{corriges3}
+\fi
