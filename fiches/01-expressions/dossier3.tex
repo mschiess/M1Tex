@@ -1,0 +1,448 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 1 : OPÉRATIONS AVEC DES EXPRESSIONS
+%  Dossier 3 (niveau 3, approfondissement) : factorisations difficiles,
+%  changement de variable, regroupement, identités du 3e degré, identification
+%  de coefficients, démonstrations.
+%  Va au-delà du polycopié : identités des cubes, a^3 ± b^3, x^4 + 4,
+%  identification ; le regroupement (exercice * du polycopié) est ici pour
+%  tous. Sources : M1Tex/equations.tex (exercices 56 à 59), anciennes
+%  évaluations 1MA1 (semestrielle 2018) ; nouveaux exercices marqués.
+%  Évaluation associée : evaluation3.tex
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 1 -- Expressions}
+\renewcommand{\fichetitre}{Dossier 3}
+
+\begin{document}
+\setcounter{chapter}{1}
+\Opensolutionfile{reponses}[dossier3-reponses]
+\Opensolutionfile{corriges}[dossier3-corriges]
+
+\pagegarde{Aller plus loin avec les polynômes}{3}{6 à 7 périodes}
+
+\begin{objectifs}
+  \item factoriser des expressions à plusieurs lettres, avec des fractions ou des puissances élevées ;
+  \item utiliser un \textbf{changement de variable} pour factoriser ;
+  \item factoriser par \textbf{regroupement} des termes ;
+  \item développer $(a\pm b)^3$ et factoriser $a^3-b^3$ et $a^3+b^3$ ;
+  \item factoriser en complétant un carré ($x^4+4$, $x^4+x^2+1$) ;
+  \item déterminer des coefficients inconnus par \textbf{identification} ;
+  \item démontrer une propriété des nombres ou une identité par le calcul littéral.
+\end{objectifs}
+
+\begin{modeemploi}
+\textbf{Prérequis :} évaluation du dossier 2 réussie. Ce dossier va plus loin que le cours : les
+techniques nouvelles sont expliquées dans les encadrés.
+\begin{enumerate}[leftmargin=*,itemsep=0.5mm,topsep=2pt]
+  \item Lisez la théorie et les exemples résolus \textbf{avant} chaque série d'exercices.
+  \item Faites les exercices directement dans les zones quadrillées. Corrigez-vous avec les \textbf{réponses} du fichier « Dossier 3 -- correction ». Une factorisation se vérifie
+  toujours en développant.
+  \item Les exercices \textbf{(+)} sont des défis supplémentaires.
+  \item Quand le bilan (page \pageref{sec:bilan}) est complet, demandez l'évaluation.
+\end{enumerate}
+\end{modeemploi}
+
+%==============================================================================
+\needspace{17.9cm}
+\section{Factorisations difficiles}
+%==============================================================================
+\begin{exempleresolu}
+\begin{itemize}[itemsep=2mm,leftmargin=*]
+  \item $50-49z-z^2=-\big(z^2+49z-50\big)=-(z+50)(z-1)=(1-z)(z+50)$ \quad (\textit{mettre $-1$ en évidence
+  pour avoir $z^2$ avec le coefficient $1$})
+  \item $\dfrac{y^2}9+6y+81=\left(\dfrac y3\right)^2+2\cdot\dfrac y3\cdot9+9^2=\left(\dfrac y3+9\right)^2$
+  \item $4m^4n^6+12m^5n^5+9m^6n^4=m^4n^4\big(4n^2+12mn+9m^2\big)=m^4n^4(2n+3m)^2$
+  \item $(x-3)(x^2+7x+5)-(x^2-6x+9)=(x-3)(x^2+7x+5)-(x-3)^2=(x-3)\big[x^2+7x+5-x+3\big]$\par
+  $\hspace*{5.85cm}=(x-3)(x^2+6x+8)=(x-3)(x+2)(x+4)$
+\end{itemize}
+\end{exempleresolu}
+
+%------------------------------------------------------------------------------
+\needspace{13.8cm}
+\exercice
+Factoriser au maximum.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.6mm]
+  \item $a^4x^4-6a^3x^3+9a^2x^2$
+  \item $\dfrac{x^4}{16}-121$
+  \item $\dfrac{(x+1)^2}{9}-\dfrac{x^2}{16}$
+  \item $(22x-10)(8x^2+7)+(11x-5)(56x+35)$
+\end{enumerate}
+\end{multicols}
+\zone[9.5]
+\begin{rep}
+1) $a^2x^2(ax-3)^2$\par
+2) $\left(\frac x2-\sqrt{11}\right)\left(\frac x2+\sqrt{11}\right)\left(\frac{x^2}4+11\right)$\par
+3) $\left(\frac1{12}x+\frac13\right)\left(\frac7{12}x+\frac13\right)$\par
+4) $(11x-5)(4x+7)^2$
+\end{rep}
+\begin{cor}
+\begin{enumerate}[label=\arabic*),itemsep=1mm]
+  \item $a^2x^2(a^2x^2-6ax+9)=a^2x^2(ax-3)^2$
+  \item $\left(\frac{x^2}4\right)^2-11^2=\left(\frac{x^2}4-11\right)\left(\frac{x^2}4+11\right)$ et
+  $\frac{x^2}4-11=\left(\frac x2\right)^2-\big(\sqrt{11}\big)^2$.
+  \item $\left[\frac{x+1}3-\frac x4\right]\left[\frac{x+1}3+\frac x4\right]=\frac{x+4}{12}\cdot\frac{7x+4}{12}
+  =\left(\frac1{12}x+\frac13\right)\left(\frac7{12}x+\frac13\right)$
+  \item $22x-10=2(11x-5)$ et $56x+35=7(8x+5)$ : $(11x-5)\big[2(8x^2+7)+56x+35\big]=(11x-5)(16x^2+56x+49)
+  =(11x-5)(4x+7)^2$
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{13.8cm}
+\exercice
+Factoriser au maximum (factoriser d'abord une partie de l'expression).
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.6mm]
+  \item $x^2(8x-3)+(3-8x)(2x+1)-16x+6$
+  \item $(9x^2+12x+4)-2x(3x+2)+(4-9x^2)$
+  \item $(7-2x)(x+5)-(21-6x)(2x-1)$
+  \item $2(x^2-2x+1)+1-x^2+(x-1)(2x+1)$
+\end{enumerate}
+\end{multicols}
+\zone[9.5]
+\begin{rep}
+1) $(8x-3)(x-3)(x+1)$\quad 2) $2(3x+2)(2-x)$\quad 3) $(7-2x)(8-5x)$\quad 4) $(x-1)(3x-2)$
+\end{rep}
+\begin{cor}
+\begin{enumerate}[label=\arabic*),itemsep=1mm]
+  \item $(3-8x)=-(8x-3)$, $-16x+6=-2(8x-3)$ : $(8x-3)\big[x^2-(2x+1)-2\big]=(8x-3)(x^2-2x-3)=(8x-3)(x-3)(x+1)$
+  \item $(3x+2)^2-2x(3x+2)+(2-3x)(2+3x)=(3x+2)\big[(3x+2)-2x+(2-3x)\big]=(3x+2)(4-2x)=2(3x+2)(2-x)$
+  \item $21-6x=3(7-2x)$ : $(7-2x)\big[(x+5)-3(2x-1)\big]=(7-2x)(8-5x)$
+  \item $2(x-1)^2-(x-1)(x+1)+(x-1)(2x+1)=(x-1)\big[2x-2-x-1+2x+1\big]=(x-1)(3x-2)$
+\end{enumerate}
+\end{cor}
+
+%==============================================================================
+\needspace{15.4cm}
+\section{Changement de variable}
+%==============================================================================
+\begin{encadreblanc}
+Quand une même expression revient plusieurs fois, on la remplace par une seule lettre, on factorise, puis on
+remplace la lettre par l'expression.\par\smallskip
+\textit{Exemple :} $x^4-5x^2+4$. On pose $u=x^2$ : $u^2-5u+4=(u-1)(u-4)$, donc
+$x^4-5x^2+4=(x^2-1)(x^2-4)=(x-1)(x+1)(x-2)(x+2)$.
+\end{encadreblanc}
+
+%------------------------------------------------------------------------------
+\needspace{12.2cm}
+\exercice
+Factoriser au maximum à l'aide d'un changement de variable.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.6mm]
+  \item $2(x+2)^2-12(x+2)+18$
+  \item $(x^2+x)^2-8(x^2+x)+12$
+  \item $(x^2-4x-5)(x^2-4x-12)$
+  \item $x^4-x^2-12$
+\end{enumerate}
+\end{multicols}
+\zone[8]
+\begin{rep}
+1) $2(x-1)^2$\quad 2) $(x+2)(x-1)(x+3)(x-2)$\quad 3) $(x+1)(x-5)(x+2)(x-6)$\quad 4) $(x-2)(x+2)(x^2+3)$
+\end{rep}
+\begin{cor}
+1) $u=x+2$ : $2(u^2-6u+9)=2(u-3)^2=2(x-1)^2$.\par
+2) $u=x^2+x$ : $u^2-8u+12=(u-2)(u-6)$ ; $x^2+x-2=(x+2)(x-1)$ et $x^2+x-6=(x+3)(x-2)$.\par
+3) Chaque facteur par somme--produit : $x^2-4x-5=(x+1)(x-5)$ et $x^2-4x-12=(x+2)(x-6)$.\par
+4) $u^2-u-12=(u-4)(u+3)$, donc $(x^2-4)(x^2+3)=(x-2)(x+2)(x^2+3)$.
+\end{cor}
+
+%==============================================================================
+\needspace{15.2cm}
+\section{Factoriser par regroupement}
+%==============================================================================
+\begin{encadreblanc}
+On regroupe les termes deux par deux, on factorise chaque groupe, puis on met en évidence la parenthèse
+commune.\par\smallskip
+\textit{Exemples :}\par
+$6xy+10x+12y^2+20y=2x(3y+5)+4y(3y+5)=(2x+4y)(3y+5)=2(x+2y)(3y+5)$\par
+$x^3-2x^2-9x+18=x^2(x-2)-9(x-2)=(x-2)(x^2-9)=(x-2)(x-3)(x+3)$
+\end{encadreblanc}
+
+%------------------------------------------------------------------------------
+\needspace{12.0cm}
+\exercice
+Factoriser au maximum par regroupement.
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{ll}
+a) $axy^2+bxy^2-ax-bx$\hspace{2cm} & b) $ax^2-1-x^2+a$\\
+c) $x^3+2x^2-4x-8$ & d) $a^2-b^2-5a+5b$
+\end{tabular}
+\end{center}
+\zone[8]
+\begin{rep}
+a) $x(a+b)(y-1)(y+1)$\quad b) $(a-1)(x^2+1)$\quad c) $(x+2)^2(x-2)$\quad d) $(a-b)(a+b-5)$
+\end{rep}
+\begin{cor}
+a) $xy^2(a+b)-x(a+b)=x(a+b)(y^2-1)=x(a+b)(y-1)(y+1)$\quad b) $x^2(a-1)+(a-1)=(a-1)(x^2+1)$\par
+c) $x^2(x+2)-4(x+2)=(x+2)(x^2-4)=(x+2)^2(x-2)$\quad d) $(a-b)(a+b)-5(a-b)=(a-b)(a+b-5)$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{12.2cm}
+\exercice % suite
+Factoriser au maximum par regroupement.
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{ll}
+a) $8x^2+4xy-2ax-ay$\hspace{2cm} & b) $u^3-u-u^2+1$\\
+c) $a^2b^2+a^2-b^2-1$ & d) $x^3+2x^2+2x+1$ \ $(\ast)$
+\end{tabular}
+\end{center}
+{\small $(\ast)$ \textit{Indication :} écrire $2x^2=x^2+x^2$.}
+\zone[8]
+\begin{rep}
+a) $(2x+y)(4x-a)$\quad b) $(u+1)(u-1)^2$\quad c) $(b^2+1)(a-1)(a+1)$\quad d) $(x+1)(x^2+x+1)$
+\end{rep}
+\begin{cor}
+a) $4x(2x+y)-a(2x+y)=(2x+y)(4x-a)$\quad b) $u(u^2-1)-(u^2-1)=(u^2-1)(u-1)=(u+1)(u-1)^2$\par
+c) $a^2(b^2+1)-(b^2+1)=(b^2+1)(a^2-1)$\quad d) $(x^3+x^2)+(x^2+2x+1)=x^2(x+1)+(x+1)^2=(x+1)(x^2+x+1)$
+\end{cor}
+
+%==============================================================================
+\needspace{22.0cm}
+\section{Identités du troisième degré}
+%==============================================================================
+\begin{encadregris}
+\textbf{Cubes} (à démontrer dans l'exercice suivant)\par\smallskip
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{ll@{\hspace{1.2cm}}ll}
+\textbf{Id 5)} & $(a+b)^3=a^3+3a^2b+3ab^2+b^3$ & \textbf{Id 7)} & $a^3-b^3=(a-b)(a^2+ab+b^2)$\\
+\textbf{Id 6)} & $(a-b)^3=a^3-3a^2b+3ab^2-b^3$ & \textbf{Id 8)} & $a^3+b^3=(a+b)(a^2-ab+b^2)$
+\end{tabular}\par\smallskip
+Les facteurs $a^2+ab+b^2$ et $a^2-ab+b^2$ ne se factorisent pas (avec des nombres réels).
+\end{encadregris}
+\begin{exempleresolu}
+$(2x-1)^3=(2x)^3-3(2x)^2\cdot1+3\cdot2x\cdot1^2-1^3=8x^3-12x^2+6x-1$\par
+$8x^3-27=(2x)^3-3^3=(2x-3)\big((2x)^2+2x\cdot3+3^2\big)=(2x-3)(4x^2+6x+9)$
+\end{exempleresolu}
+
+%------------------------------------------------------------------------------
+\needspace{18.0cm}
+\exercice % nouveau
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item Démontrer les identités 5 à 8 en développant.
+  \item Développer $(a+b)^4$ et $(a+b)^5$. Écrire les coefficients de $(a+b)^0$, $(a+b)^1$, \ldots, $(a+b)^5$
+  en triangle. Quelle règle permet de passer d'une ligne à la suivante ?
+  \item En déduire, sans calcul, le développement de $(x+2)^4$.
+\end{enumerate}
+\zone[14.5]
+\begin{rep}
+b) triangle de Pascal : chaque coefficient est la somme des deux coefficients au-dessus\quad
+c) $x^4+8x^3+24x^2+32x+16$
+\end{rep}
+\begin{cor}
+a) $(a+b)^3=(a+b)(a^2+2ab+b^2)=a^3+2a^2b+ab^2+a^2b+2ab^2+b^3=a^3+3a^2b+3ab^2+b^3$ ; Id 6 : remplacer $b$
+par $-b$. Id 7 : $(a-b)(a^2+ab+b^2)=a^3+a^2b+ab^2-a^2b-ab^2-b^3=a^3-b^3$ ; Id 8 : remplacer $b$ par $-b$.\par
+b) $(a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4$ ; $(a+b)^5=a^5+5a^4b+10a^3b^2+10a^2b^3+5ab^4+b^5$.
+\begin{center}
+\begin{tikzpicture}[x=0.45cm,y=0.45cm,font=\small]
+  \foreach \l/\r in {0/{1},1/{1,1},2/{1,2,1},3/{1,3,3,1},4/{1,4,6,4,1},5/{1,5,10,10,5,1}}
+    \foreach \c [count=\i from 0] in \r \node at ({2*\i-\l},{-1.3*\l}) {$\c$};
+\end{tikzpicture}
+\end{center}
+Chaque coefficient est la somme des deux coefficients situés au-dessus (\textbf{triangle de Pascal}) ; les
+puissances de $a$ descendent, celles de $b$ montent.\par
+c) $x^4+4x^3\cdot2+6x^2\cdot4+4x\cdot8+16=x^4+8x^3+24x^2+32x+16$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{12.2cm}
+\exercice % nouveau
+Développer ou factoriser au maximum.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.5mm]
+  \item $(x+3)^3$
+  \item $x^3-1$
+  \item $125x^3-1$
+  \item $x^6-1$
+\end{enumerate}
+\end{multicols}
+\zone[8]
+\begin{rep}
+1) $x^3+9x^2+27x+27$\quad 2) $(x-1)(x^2+x+1)$\quad 3) $(5x-1)(25x^2+5x+1)$\quad 4) $(x-1)(x+1)(x^2+x+1)(x^2-x+1)$
+\end{rep}
+\begin{cor}
+1) Id 5 avec $a=x$, $b=3$\par
+2) Id 7\par
+3) $(5x)^3-1^3$\par
+4) Id 3 d'abord : $(x^3-1)(x^3+1)$, puis Id 7 et Id 8.
+\end{cor}
+
+\needspace{5cm}
+\subsection*{Compléter un carré}
+\begin{encadreblanc}
+On ajoute et on retranche un même terme pour faire apparaître une différence de deux carrés.\par\smallskip
+$x^4+4=x^4+4x^2+4-4x^2=(x^2+2)^2-(2x)^2=(x^2+2-2x)(x^2+2+2x)$
+\end{encadreblanc}
+
+%------------------------------------------------------------------------------
+\needspace{10.0cm}
+\exercice[(+)] % nouveau
+Factoriser en complétant un carré.\qquad a) $x^4+x^2+1$\qquad b) $4x^4+1$\qquad c) $x^4+64$
+\zone[6.5]
+\begin{rep}
+a) $(x^2-x+1)(x^2+x+1)$\quad b) $(2x^2-2x+1)(2x^2+2x+1)$\quad c) $(x^2-4x+8)(x^2+4x+8)$
+\end{rep}
+\begin{cor}
+a) $x^4+2x^2+1-x^2=(x^2+1)^2-x^2$\quad b) $4x^4+4x^2+1-4x^2=(2x^2+1)^2-(2x)^2$\quad
+c) $x^4+16x^2+64-16x^2=(x^2+8)^2-(4x)^2$
+\end{cor}
+
+%==============================================================================
+\needspace{18.5cm}
+\section{Identifier des coefficients}
+%==============================================================================
+\begin{encadreblanc}
+\textbf{Principe d'identification.} Deux polynômes sont égaux (pour toutes les valeurs de $x$) si et
+seulement s'ils ont les mêmes coefficients.\par\smallskip
+\textit{Exemple :} déterminer $a$, $b$, $c$ tels que $x^3-7x+6=(x-1)(ax^2+bx+c)$.\par
+On développe : $(x-1)(ax^2+bx+c)=ax^3+(b-a)x^2+(c-b)x-c$. On identifie :
+$a=1$ ; $b-a=0$ ; $c-b=-7$ ; $-c=6$. D'où $a=1$, $b=1$, $c=-6$ et
+$x^3-7x+6=(x-1)(x^2+x-6)=(x-1)(x+3)(x-2)$.
+\end{encadreblanc}
+
+%------------------------------------------------------------------------------
+\needspace{14.8cm}
+\exercice % nouveau
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item Déterminer $a$, $b$, $c$ tels que $x^3-6x^2+11x-6=(x-1)(ax^2+bx+c)$, puis factoriser au maximum.
+  \item Vérifier que $2x^3+x^2-8x-4$ vaut $0$ pour $x=2$. Déterminer $a$, $b$, $c$ tels que
+  $2x^3+x^2-8x-4=(x-2)(ax^2+bx+c)$, puis factoriser au maximum.
+  \item Déterminer les nombres $m$ et $p$ tels que $(x+m)(x+p)=x^2-x-20$.
+  \item Déterminer $a$ et $b$ tels que $x^2+6x+1=(x+a)^2+b$. En déduire une factorisation de $x^2+6x+1$.
+\end{enumerate}
+\zone[11]
+\begin{rep}
+a) $(x-1)(x-2)(x-3)$\quad b) $(x-2)(2x+1)(x+2)$\quad c) $\{m;p\}=\{4;-5\}$\quad
+d) $a=3$, $b=-8$ ; $(x+3-2\sqrt2)(x+3+2\sqrt2)$
+\end{rep}
+\begin{cor}
+a) $(x-1)(ax^2+bx+c)=ax^3+(b-a)x^2+(c-b)x-c$ : $a=1$, $b-a=-6$, $c-b=11$, $-c=-6$ ; donc $b=-5$, $c=6$ et
+$x^3-6x^2+11x-6=(x-1)(x^2-5x+6)=(x-1)(x-2)(x-3)$.\par
+b) $2\cdot8+4-16-4=0$. $(x-2)(ax^2+bx+c)=ax^3+(b-2a)x^2+(c-2b)x-2c$ : $a=2$, $b-4=1$, $c-10=-8$, $-2c=-4$ ;
+donc $b=5$, $c=2$ et $2x^2+5x+2=(2x+1)(x+2)$.\par
+c) $m+p=-1$ et $mp=-20$ : $m=4$, $p=-5$ (ou l'inverse).\par
+d) $(x+a)^2+b=x^2+2ax+a^2+b$ : $2a=6$, $a^2+b=1$, donc $a=3$, $b=-8$. Ainsi
+$x^2+6x+1=(x+3)^2-8=(x+3)^2-\big(2\sqrt2\big)^2=(x+3-2\sqrt2)(x+3+2\sqrt2)$.
+\end{cor}
+
+%==============================================================================
+\needspace{20.2cm}
+\section{Démontrer}
+%==============================================================================
+\begin{encadreblanc}
+\textbf{Écrire des entiers quelconques} ($n\in\Z$) : deux entiers consécutifs $n$ et $n+1$ ; un nombre pair
+$2n$ ; un nombre impair $2n+1$ ; un multiple de $3$ : $3n$.\par
+\textbf{Rappel :} parmi deux entiers consécutifs, l'un est pair ; parmi trois entiers consécutifs, l'un est
+un multiple de $3$.
+\end{encadreblanc}
+\begin{exempleresolu}
+\textbf{Propriété :} pour tout entier $n$, $n^3-n$ est un multiple de $6$.\par
+\textbf{Démonstration :} $n^3-n=n(n^2-1)=(n-1)\,n\,(n+1)$ est le produit de trois entiers consécutifs : l'un
+d'eux est pair et l'un d'eux est un multiple de $3$, donc le produit est un multiple de $2\cdot3=6$.\hfill$\square$
+\end{exempleresolu}
+
+%------------------------------------------------------------------------------
+\needspace{15.8cm}
+\exercice
+Démontrer les propriétés suivantes.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item Si on multiplie deux nombres impairs consécutifs et qu'on ajoute $1$, on obtient le carré d'un nombre
+  pair.
+  \item Pour tout entier $n$, $(n+1)^3-n^3-1$ est un multiple de $6$.
+  \item Le produit de quatre entiers consécutifs, augmenté de $1$, est toujours un carré.
+  (\textit{Indication :} multiplier le premier par le dernier et les deux du milieu entre eux.)
+  \item Pour tout entier $n$, $n^5-n$ est un multiple de $5$\ifma\ \textbf{*}\fi.
+  (\textit{Indication :} factoriser au maximum, puis distinguer les cas selon le reste de la division de $n$
+  par $5$ ; écrire $n^2+1=(n^2-4)+5$.)
+\end{enumerate}
+\zone[11]
+\begin{rep}
+a) $(2n+2)^2$\quad b) $3n(n+1)$\quad c) $(n^2+3n+1)^2$\quad d) voir le corrigé
+\end{rep}
+\begin{cor}
+a) $(2n+1)(2n+3)+1=4n^2+8n+4=(2n+2)^2$.\par
+b) $(n+1)^3-n^3-1=n^3+3n^2+3n+1-n^3-1=3n^2+3n=3n(n+1)$ ; $n(n+1)$ est pair, donc c'est un multiple de $6$.\par
+c) $n(n+3)\cdot(n+1)(n+2)+1=(n^2+3n)(n^2+3n+2)+1$. Avec $u=n^2+3n$ : $u(u+2)+1=u^2+2u+1=(u+1)^2
+=(n^2+3n+1)^2$.\par
+d) $n^5-n=n(n-1)(n+1)(n^2+1)=n(n-1)(n+1)(n^2-4)+5n(n-1)(n+1)=(n-2)(n-1)n(n+1)(n+2)+5(n-1)n(n+1)$.
+Le premier terme est le produit de cinq entiers consécutifs (l'un est un multiple de $5$), le second est un
+multiple de $5$ : la somme est un multiple de $5$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{13.0cm}
+\exercice % nouveau
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item Démontrer l'identité de Lagrange : $(a^2+b^2)(c^2+d^2)=(ac-bd)^2+(ad+bc)^2$.
+  \item En déduire que $65=5\cdot13$ s'écrit comme une somme de deux carrés, et trouver une telle écriture.
+  \item Démontrer que $n^4+4$ n'est jamais un nombre premier si $n\geq2$ (utiliser la factorisation de
+  $x^4+4$).
+\end{enumerate}
+\zone[9.5]
+\begin{rep}
+b) $65=1^2+8^2$ (ou $7^2+4^2$)\quad c) $n^4+4=(n^2-2n+2)(n^2+2n+2)$ avec deux facteurs $>1$
+\end{rep}
+\begin{cor}
+a) Membre de gauche : $a^2c^2+a^2d^2+b^2c^2+b^2d^2$. Membre de droite :
+$a^2c^2-2abcd+b^2d^2+a^2d^2+2abcd+b^2c^2$ : ce sont les mêmes termes.\par
+b) $5=1^2+2^2$ et $13=2^2+3^2$ : $65=(1\cdot2-2\cdot3)^2+(1\cdot3+2\cdot2)^2=4^2+7^2$ (ou, en échangeant,
+$1^2+8^2$).\par
+c) $n^4+4=(n^2-2n+2)(n^2+2n+2)$. Pour $n\geq2$ : $n^2-2n+2=(n-1)^2+1\geq2$ et $n^2+2n+2>2$ ; $n^4+4$ est
+donc le produit de deux entiers plus grands que $1$ : il n'est pas premier.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{8.5cm}
+\exercice
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item Calculer à l'aide de la calculatrice $123456789^2-123456787\cdot123456791$.
+  \item Poser $x=123456789$ et exprimer ce nombre en fonction de $x$, puis réduire. Conclure.
+\end{enumerate}
+\zone[5]
+\begin{rep}
+a) souvent $0$\quad b) $x^2-(x-2)(x+2)=4$
+\end{rep}
+\begin{cor}
+a) Beaucoup de calculatrices affichent $0$.\quad b) $123456787=x-2$ et $123456791=x+2$ :
+$x^2-(x-2)(x+2)=x^2-(x^2-4)=4$. La calculatrice se trompe : les nombres dépassent sa précision.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{10.0cm}
+\exercice
+Un élève a développé tous les produits de trois des binômes $(x+1)$, $(x-1)$, $(x+2)$ et $(x-2)$, sans
+répétition, et obtenu :
+\[x^3-x^2-4x+4,\qquad x^3-2x^2-x+2,\qquad x^3+2x^2-x-2\qquad\text{et}\qquad x^3+x^2-4x-4.\]
+Il ne sait plus quel résultat correspond à quel produit. Comment l'aider \textbf{sans refaire les calculs} ?
+\zone[6.5]
+\begin{rep}
+Avec $A=x+1$, $B=x-1$, $C=x+2$, $D=x-2$ : $BCD$, $ABD$, $ABC$, $ACD$ dans l'ordre.
+\end{rep}
+\begin{cor}
+Le terme constant est le produit des trois termes constants et le coefficient de $x^2$ est leur somme. Par
+exemple $x^3-x^2-4x+4$ : $(-1)\cdot2\cdot(-2)=4$ et $-1+2-2=-1$, donc $(x-1)(x+2)(x-2)$. De même :
+$(x+1)(x-1)(x-2)$, $(x+1)(x-1)(x+2)$ et $(x+1)(x+2)(x-2)$.
+\end{cor}
+
+\needspace{15cm}
+%==============================================================================
+\section*{Bilan}\label{sec:bilan}
+%==============================================================================
+\begin{bilan}
+  \item Je factorise des expressions à plusieurs lettres, avec des fractions ou en factorisant une partie.
+  \hfill (ex. 1, 2)
+  \item J'utilise un changement de variable pour factoriser. \hfill (ex. 3)
+  \item Je factorise par regroupement. \hfill (ex. 4, 5)
+  \item J'utilise les identités du troisième degré. \hfill (ex. 6, 7)
+  \item Je détermine des coefficients par identification. \hfill (ex. 9)
+  \item Je démontre une propriété ou une identité par le calcul littéral. \hfill (ex. 10 à 13)
+\end{bilan}
+\noindent\textbf{Évaluation du dossier 3 :} 45 minutes, sans calculatrice ; elle porte sur tous les points du bilan.
+
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\end{document}

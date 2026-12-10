@@ -1,0 +1,863 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 1 : OPÉRATIONS AVEC DES EXPRESSIONS
+%  Dossier 1 (niveau 1) : expressions algébriques, monômes, polynômes,
+%  addition, soustraction et multiplication de polynômes, identités
+%  remarquables, premières factorisations (mise en évidence, identités).
+%  Source : M1Tex/calcullitteral.tex (sections 1.2 à 1.4) et
+%  M1Tex/equations.tex (sections 2.2 et 2.3) ; exercices repris ou adaptés,
+%  complétés par des exercices nouveaux (marqués « nouveau »).
+%  Évaluation associée : evaluation1.tex
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 1 -- Expressions}
+\renewcommand{\fichetitre}{Dossier 1}
+
+\begin{document}
+\setcounter{chapter}{1}
+\Opensolutionfile{reponses}[dossier1-reponses]
+\Opensolutionfile{corriges}[dossier1-corriges]
+
+\pagegarde{Calcul littéral et premières factorisations}{1}{5 à 6 périodes}
+
+\begin{objectifs}
+  \item reconnaître une expression algébrique et dire si c'est une somme ou un produit ;
+  \item traduire une phrase en expression algébrique (et inversement) ;
+  \item calculer la valeur d'une expression pour une valeur donnée de la variable ;
+  \item réduire un monôme et donner son coefficient et son degré ;
+  \item reconnaître un polynôme, l'écrire sous forme réduite et ordonnée, donner son degré et ses coefficients ;
+  \item additionner et soustraire des polynômes ;
+  \item multiplier des polynômes (distributivité simple et double) ;
+  \item développer à l'aide des quatre identités remarquables ;
+  \item factoriser par une mise en évidence, avec une identité remarquable ou par la méthode somme--produit.
+\end{objectifs}
+
+\begin{modeemploi}
+\begin{enumerate}[leftmargin=*,itemsep=0.5mm,topsep=0pt]
+  \item Lisez la théorie et les exemples résolus de chaque section \textbf{avant} de faire les exercices.
+  \item Faites les exercices dans l'ordre, directement dans les zones quadrillées, en écrivant toutes les étapes.
+  \item Corrigez-vous avec les \textbf{réponses} du fichier « Dossier 1 -- correction ». Si votre
+  réponse est fausse, cherchez l'erreur avant de demander de l'aide.
+  \item Les exercices marqués \textbf{(+)} sont des entraînements supplémentaires : faites-les si vous avez eu
+  des difficultés, ou si vous avez le temps.
+  \item Quand toutes les cases du bilan (page \pageref{sec:bilan}) sont cochées, demandez l'évaluation.
+\end{enumerate}
+\end{modeemploi}
+
+%==============================================================================
+\needspace{7cm}
+\section{Expressions algébriques}
+%==============================================================================
+\begin{definition}
+Une \textbf{expression algébrique} est une suite d'opérations et de symboles mathématiques contenant une ou
+plusieurs lettres et des nombres.
+\end{definition}
+
+\textit{Exemples :}\quad $3\cdot x+10$\qquad $y+z^2$\qquad $2x^2y+z$\qquad $\dfrac{B+b}{2}\cdot h$
+
+\begin{remarque}
+Dans une expression algébrique, une lettre peut représenter :
+\begin{itemize}[itemsep=1mm]
+  \item une \textbf{constante} : la lettre désigne un nombre bien précis, qu'on préfère écrire avec une
+  lettre. Exemples : $\pi\cong3{,}14$ ; l'accélération de la pesanteur $g\cong9{,}81$.
+  \item une \textbf{variable} : la lettre désigne un nombre dont la valeur n'est pas (encore) fixée.
+  Exemples : $x$ dans l'équation $2x+2=5$ ; $b$ et $h$ dans la formule $A=\dfrac{b\cdot h}{2}$.
+\end{itemize}
+\end{remarque}
+
+\needspace{4cm}
+\subsection*{Somme ou produit ?}
+Une expression est une \textbf{somme} si la \textbf{dernière} opération à effectuer est une addition ou une
+soustraction ; c'est un \textbf{produit} si la dernière opération est une multiplication. Les éléments
+d'une somme s'appellent des \textbf{termes}, ceux d'un produit des \textbf{facteurs}.
+
+\begin{exempleresolu}
+\begin{itemize}[itemsep=1mm,leftmargin=*]
+  \item $3x+5(x-1)$ est une \textbf{somme} de 2 termes : $3x$ et $5(x-1)$.
+  \item $5(x-1)(x+2)$ est un \textbf{produit} de 3 facteurs : $5$, $(x-1)$ et $(x+2)$.
+  \item $(x+1)^2$ est un \textbf{produit} (c'est le carré d'une somme) : $(x+1)\cdot(x+1)$.
+  \item $x^2+1^2$ est une \textbf{somme} (c'est la somme des carrés de $x$ et de $1$).
+\end{itemize}
+\end{exempleresolu}
+
+\needspace{4cm}
+\subsection*{Valeur numérique d'une expression}
+Pour calculer la valeur d'une expression, on \textbf{remplace} chaque lettre par sa valeur, entre
+parenthèses, puis on effectue les calculs en respectant les priorités (parenthèses, puissances,
+multiplications et divisions, additions et soustractions).
+
+\begin{exempleresolu}
+Valeur de $E=2x^2-3x+1$ pour $x=-2$ :\quad
+$E=2\cdot(-2)^2-3\cdot(-2)+1=2\cdot4+6+1=15$.\par
+\textit{Attention :} $(-2)^2=4$, mais $-2^2=-4$. D'où l'importance des parenthèses !
+\end{exempleresolu}
+
+%------------------------------------------------------------------------------
+\needspace{9.0cm}
+\exercice
+Pour chaque expression, préciser s'il s'agit d'une somme ou d'un produit et donner le nombre de termes
+(ou de facteurs).
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item $4x+7(3x-1)$
+  \item $-4\cdot(x-y)\cdot(3x-1)\cdot(5x-1)$
+  \item $(5x-1)(5x-1)+7(5x-1)$
+  \item $(4x-1)(3x-4)(3x+4)-1$
+\end{enumerate}
+\end{multicols}
+\zone[4.5]
+\begin{rep}
+a) somme, 2 termes\quad b) produit, 4 facteurs\quad c) somme, 2 termes\quad d) somme, 2 termes
+\end{rep}
+\begin{cor}
+On cherche la \textbf{dernière} opération effectuée.\par
+a) addition : somme de $4x$ et $7(3x-1)$\quad b) multiplication : produit de $-4$, $(x-y)$, $(3x-1)$ et
+$(5x-1)$\quad c) addition : somme de $(5x-1)(5x-1)$ et $7(5x-1)$\quad d) soustraction : somme de $(4x-1)(3x-4)(3x+4)$ et de $-1$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{5.0cm}
+\exercice
+Associer chaque expression à sa description.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l@{\hspace{1.5cm}}l}
+\textbf{1)} $x+y$ & \textbf{A.} le carré d'une somme\\
+\textbf{2)} $x^2-y^2$ & \textbf{B.} la somme des carrés\\
+\textbf{3)} $(x-y)^2$ & \textbf{C.} un double produit\\
+\textbf{4)} $(x+y)^2$ & \textbf{D.} une somme\\
+\textbf{5)} $2xy$ & \textbf{E.} la différence des carrés\\
+\textbf{6)} $x^2+y^2$ & \textbf{F.} le produit d'une somme par une différence\\
+\textbf{7)} $(x-y)(x+y)$ & \textbf{G.} le carré d'une différence\\
+\textbf{8)} $2(x+y)^2$ & \textbf{H.} le double du carré d'une somme
+\end{tabular}
+\end{center}
+\begin{rep}
+1--D ; 2--E ; 3--G ; 4--A ; 5--C ; 6--B ; 7--F ; 8--H
+\end{rep}
+\begin{cor}
+1) $x+y$ : une somme (D) ;\ 2) $x^2-y^2$ : la différence des carrés (E) ;\ 3) $(x-y)^2$ : le carré d'une
+différence (G) ;\ 4) $(x+y)^2$ : le carré d'une somme (A) ;\ 5) $2xy$ : un double produit (C) ;\
+6) $x^2+y^2$ : la somme des carrés (B) ;\ 7) $(x-y)(x+y)$ : le produit d'une somme par une différence (F) ;\
+8) $2(x+y)^2$ : le double du carré d'une somme (H).
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{8.8cm}
+\exercice
+Traduire en expressions algébriques. La lettre $n$ représente un nombre entier.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item le double de $n$, augmenté de $5$
+  \item le carré de la somme de $n$ et de $3$
+  \item la somme du carré de $n$ et de $3$
+  \item le carré d'un nombre pair
+\end{enumerate}
+\zone[5]
+\begin{rep}
+a) $2n+5$\quad b) $(n+3)^2$\quad c) $n^2+3$\quad d) $(2n)^2$
+\end{rep}
+\begin{cor}
+a) $2n+5$\quad b) $(n+3)^2$ (on additionne d'abord, puis on élève au carré)\quad c) $n^2+3$ (on élève
+d'abord au carré, puis on additionne)\quad d) un nombre pair s'écrit $2n$ ; son carré est $(2n)^2=4n^2$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{11.2cm}
+\exercice % nouveau
+Calculer la valeur des expressions suivantes pour les valeurs indiquées.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item $3x-7$ pour $x=4$, puis pour $x=-2$
+  \item $x^2-5x+6$ pour $x=2$, puis pour $x=-1$
+  \item $(2a+b)^2$ pour $a=1$ et $b=-5$
+  \item $\dfrac{B+b}{2}\cdot h$ pour $B=7$, $b=3$ et $h=4$
+\end{enumerate}
+\end{multicols}
+\zone[7]
+\begin{rep}
+a) $5$ ; $-13$\quad b) $0$ ; $12$\quad c) $9$\quad d) $20$
+\end{rep}
+\begin{cor}
+a) $3\cdot4-7=5$ ; $3\cdot(-2)-7=-13$.\quad b) $2^2-5\cdot2+6=0$ ; $(-1)^2-5\cdot(-1)+6=1+5+6=12$.\quad c) $(2\cdot1+(-5))^2=(-3)^2=9$.\quad d) $\frac{7+3}{2}\cdot4=5\cdot4=20$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{14.8cm}
+\exercice
+Cécile et Sébastien construisent des cabines de plage avec des allumettes, selon le modèle ci-dessous
+(une allumette verticale à gauche, puis 4 allumettes par cabine).
+\begin{center}
+\begin{tikzpicture}[scale=0.75,
+  allumette/.style={line width=2pt,draw=brown!45!yellow!80!black,line cap=round},
+  tete/.style={fill=red!80!black}]
+  \newcommand{\allum}[2]{\draw[allumette] #1 -- #2; \fill[tete] #2 circle (2.2pt);}
+  \begin{scope}
+    \allum{(0,0)}{(1.4,0)} \allum{(0,0)}{(0,1.4)} \allum{(1.4,0)}{(1.4,1.4)}
+    \allum{(0,1.4)}{(0.7,2.3)} \allum{(1.4,1.4)}{(0.7,2.3)}
+    \node at (0.7,-0.5) {\small 1 cabine};
+  \end{scope}
+  \begin{scope}[xshift=3cm]
+    \allum{(0,0)}{(1.4,0)} \allum{(1.4,0)}{(2.8,0)}
+    \allum{(0,0)}{(0,1.4)} \allum{(1.4,0)}{(1.4,1.4)} \allum{(2.8,0)}{(2.8,1.4)}
+    \allum{(0,1.4)}{(0.7,2.3)} \allum{(1.4,1.4)}{(0.7,2.3)}
+    \allum{(1.4,1.4)}{(2.1,2.3)} \allum{(2.8,1.4)}{(2.1,2.3)}
+    \node at (1.4,-0.5) {\small 2 cabines};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item Combien faut-il d'allumettes pour construire 4 cabines ? 8 cabines ? 264 cabines ? $n$ cabines ?
+  \item Le nombre d'allumettes nécessaires est toujours impair. Vrai ou faux ? Justifier.
+\end{enumerate}
+\zone[6.5]
+\begin{rep}
+a) $17$ ; $33$ ; $1057$ ; $1+4n$\quad b) Vrai
+\end{rep}
+\begin{cor}
+a) On commence par une allumette verticale, puis chaque cabine ajoute $4$ allumettes (le sol, le mur de
+droite et les deux pans du toit) : $4$ cabines : $17$ ; $8$ cabines : $33$ ; $264$ cabines :
+$1+4\cdot264=1057$ ; $n$ cabines : $\boxed{1+4n}$.\par
+b) Vrai : $4n=2\cdot(2n)$ est pair, donc $1+4n$ est impair.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{11.2cm}
+\exercice\par
+\begin{minipage}[t]{0.7\linewidth}
+\vspace{0pt}
+On considère le cube ci-contre, d'arête $x$. Exprimer à l'aide d'une expression algébrique :
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=0.5mm]
+  \item son volume ;
+  \item l'aire totale de ses faces ;
+  \item la longueur totale de ses arêtes.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.26\linewidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.7]
+  \fill[magenta!45] (0,0) rectangle (2,2);
+  \fill[magenta!60] (2,0) -- (2.7,0.7) -- (2.7,2.7) -- (2,2) -- cycle;
+  \fill[magenta!30] (0,2) -- (0.7,2.7) -- (2.7,2.7) -- (2,2) -- cycle;
+  \draw (0,0) rectangle (2,2) (2,0) -- (2.7,0.7) -- (2.7,2.7) -- (0.7,2.7) -- (0,2) (2,2) -- (2.7,2.7);
+  \draw[<->,>=Stealth] (0,-0.3) -- (2,-0.3) node[midway,below] {$x$};
+\end{tikzpicture}
+\end{minipage}
+\zone[4.5]
+\begin{rep}
+a) $x^3$\quad b) $6x^2$\quad c) $12x$
+\end{rep}
+\begin{cor}
+a) $V=x\cdot x\cdot x=x^3$\quad b) 6 faces carrées d'aire $x^2$ : $A=6x^2$\quad c) 12 arêtes de longueur
+$x$ : $L=12x$.
+\end{cor}
+
+%==============================================================================
+\needspace{7cm}
+\section{Monômes}
+%==============================================================================
+\begin{definition}
+Un \textbf{monôme} (à une variable) est le produit d'un nombre réel et d'une variable élevée à une puissance
+\textbf{entière positive ou nulle}.
+\end{definition}
+\textit{Exemples :}\quad $9x^3$\qquad $7x$\qquad $-x^2$\qquad $-4$ \ (car $-4=-4x^0$)\qquad $\dfrac23y^5$
+
+\begin{encadregris}
+\textbf{Rappel : propriétés des puissances} ($a\in\R$, $m,n\in\N$)\par\smallskip
+$a^n\cdot a^m=a^{n+m}$\qquad $(a^n)^m=a^{n\cdot m}$\qquad $(a\cdot b)^n=a^n\cdot b^n$\qquad $a^1=a$\qquad
+$a^0=1$ \ (si $a\neq0$)\par\smallskip
+\textit{Exemples :} $7x^3\cdot x^4=7x^7$\qquad $(x^2)^3=x^6$\qquad $(-2a^2)^3=(-2)^3(a^2)^3=-8a^6$
+\end{encadregris}
+
+\begin{definitions}
+  \item Un monôme est sous \textbf{forme réduite} quand on a effectué les opérations entre les nombres et que
+  la lettre n'apparaît qu'une seule fois. On écrit d'abord le signe, puis le nombre, puis la lettre avec son
+  exposant. Exemple : $3\cdot7x^3\cdot x\cdot x^2=21x^6$.
+  \item Dans un monôme réduit, le nombre (avec son signe) est le \textbf{coefficient} et l'exposant de la
+  lettre est le \textbf{degré}. Exemple : $21x^6$ a pour coefficient $21$ et pour degré $6$ ; $-x$ a pour
+  coefficient $-1$ et pour degré $1$.
+  \item Deux monômes sont \textbf{semblables} s'ils ont le même degré (après réduction). On ne peut
+  additionner (réduire) que des monômes semblables : $7x^3-x^3+2x^3=(7-1+2)x^3=8x^3$, mais
+  $9x+9x^3$ ne se réduit pas.
+\end{definitions}
+
+%------------------------------------------------------------------------------
+\needspace{5.0cm}
+\exercice
+Compléter le tableau.
+\begin{center}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{|M{3.4cm}|M{3cm}|M{2.6cm}|M{2.2cm}|}
+\hline
+\rowcolor{black!8}Monôme & Forme réduite & Coefficient & Degré\\ \hline
+$3x^2\cdot4x^4\cdot5$ & $60x^6$ & $60$ & $6$\\ \hline
+$6x\cdot7x^4$ & & & \\ \hline
+$x^5\cdot x^7\cdot6x$ & & & \\ \hline
+$\dfrac{23x}{7}$ & & & \\[2mm] \hline
+$(-2a^2)^4$ & & & \\ \hline
+\end{tabular}
+\end{center}
+\begin{rep}
+a) $42x^5$ ($42$ ; $5$)\quad b) $6x^{13}$ ($6$ ; $13$)\quad c) $\frac{23}{7}x$ ($\frac{23}{7}$ ; $1$)\quad
+d) $16a^8$ ($16$ ; $8$)
+\end{rep}
+\begin{cor}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|}\hline
+Monôme & Forme réduite & Coefficient & Degré\\ \hline
+$6x\cdot7x^4$ & $42x^5$ & $42$ & $5$\\ \hline
+$x^5\cdot x^7\cdot6x$ & $6x^{13}$ & $6$ & $13$\\ \hline
+$\frac{23x}{7}$ & $\frac{23}{7}x$ & $\frac{23}{7}$ & $1$\\ \hline
+$(-2a^2)^4$ & $16a^8$ & $16$ & $8$\\ \hline
+\end{tabular}\par
+Pour $(-2a^2)^4$ : $(-2)^4\cdot(a^2)^4=16a^8$ (puissance paire d'un nombre négatif : positif).
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{9.2cm}
+\exercice % nouveau
+Réduire, si c'est possible.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item $5x+3x-x$
+  \item $3x+2x^2$
+  \item $-x^3\cdot x^2\cdot(-4)$
+  \item $\dfrac{x}{2}+\dfrac{x}{3}$
+\end{enumerate}
+\end{multicols}
+\zone[5]
+\begin{rep}
+a) $7x$\quad b) ne se réduit pas\quad c) $4x^5$\quad d) $\frac56x$
+\end{rep}
+\begin{cor}
+a) $(5+3-1)x=7x$\quad b) $3x$ et $2x^2$ ne sont pas semblables : on ne peut pas
+réduire.\quad c) $(-1)\cdot(-4)\cdot x^{3+2}=4x^5$\quad d) $\left(\frac12+\frac13\right)x=\frac{3+2}{6}x=\frac56x$
+\end{cor}
+
+%==============================================================================
+\needspace{7cm}
+\section{Polynômes}
+%==============================================================================
+\begin{definitions}
+  \item Un \textbf{polynôme} (à une variable) est une expression algébrique qui peut s'écrire comme une
+  \textbf{somme de monômes}. Ces monômes sont les \textbf{termes} du polynôme.
+  \item Un polynôme est sous \textbf{forme réduite} si chaque monôme est réduit et si tous les monômes
+  semblables sont regroupés. On l'écrit en général \textbf{ordonné} selon les puissances décroissantes.
+  \item Le \textbf{degré} d'un polynôme $P$, noté $\deg(P)$, est la plus grande puissance de la variable
+  dans sa forme réduite. Le coefficient du terme de degré $k$ se note $c_k$.
+\end{definitions}
+
+\begin{exempleresolu}
+$P(x)=4x^5+1+10x-10-3x$. Forme réduite et ordonnée : $P(x)=4x^5+7x-9$.\par
+$P$ est composé de 3 monômes ; $\deg(P)=5$ ; coefficients : $c_5=4$, $c_1=7$, $c_0=-9$ (les autres
+coefficients, $c_4$, $c_3$ et $c_2$, sont nuls).
+\end{exempleresolu}
+
+\begin{remarques}
+  \item Pas de variable \textbf{en exposant} : $2^x+3x$ n'est pas un polynôme.
+  \item Pas de variable \textbf{sous une racine} : $\sqrt{5x}+2$ n'est pas un polynôme, mais
+  $\sqrt5\,x+2$ en est un (de degré 1, avec $c_1=\sqrt5$).
+  \item Pas de \textbf{division par la variable} : $\dfrac3x+6$ n'est pas un polynôme, mais $\dfrac x3+6$
+  en est un (de degré 1, avec $c_1=\frac13$).
+  \item Un nombre seul est un polynôme de degré 0 : $P(x)=1000=1000x^0$.
+\end{remarques}
+
+%------------------------------------------------------------------------------
+\needspace{12.2cm}
+\exercice
+Les expressions suivantes sont-elles des polynômes ? \textit{Justifier.} Si oui, donner le degré et les
+coefficients (après réduction).
+\begin{center}
+\renewcommand{\arraystretch}{2.2}
+\begin{tabular}{@{}l@{\hspace{1.5cm}}l@{}}
+\textbf{1)} $P(x)=3x^6+5-\dfrac4x$ & \textbf{2)} $P(x)=\dfrac{2x^2-5x+1}{3}$\\
+\textbf{3)} $P(t)=\dfrac{4}{t^2}+t+1$ & \textbf{4)} $P(t)=(t+5)^2-(t^2+25)-(10t+1)$
+\end{tabular}
+\end{center}
+\zone[8]
+\begin{rep}
+1) Non\quad 2) Oui ; degré $2$ ; $c_2=\frac23$, $c_1=-\frac53$, $c_0=\frac13$\quad 3) Non\quad
+4) Oui ; degré $0$ ; $c_0=-1$
+\end{rep}
+\begin{cor}
+1) Non : $-\frac4x=-4x^{-1}$ n'est pas un monôme (division par la variable).\par
+2) Oui : $P(x)=\frac23x^2-\frac53x+\frac13$ ; degré $2$ ; $c_2=\frac23$, $c_1=-\frac53$, $c_0=\frac13$.\par
+3) Non : $\frac4{t^2}=4t^{-2}$ n'est pas un monôme.\par
+4) Oui : $P(t)=t^2+10t+25-t^2-25-10t-1=-1$ ; degré $0$ ; $c_0=-1$.
+\end{cor}
+
+%==============================================================================
+\needspace{7cm}
+\section{Additionner et soustraire des polynômes}
+%==============================================================================
+Les lettres représentent des nombres : on utilise donc les propriétés des opérations sur les nombres.
+\begin{encadreblanc}
+\textbf{Rappel : propriétés de l'addition et de la multiplication}\par\smallskip
+\textbf{Commutativité :} $a+b=b+a$ et $a\cdot b=b\cdot a$\qquad
+\textbf{Associativité :} $(a+b)+c=a+(b+c)$ et $(ab)c=a(bc)$\par
+\textbf{Distributivité :} $a\cdot(b+c)=a\cdot b+a\cdot c$
+\end{encadreblanc}
+
+\begin{encadregris}
+\textbf{Règle des parenthèses}\par
+\begin{itemize}[itemsep=0.5mm,leftmargin=*]
+  \item Une parenthèse précédée d'un signe $+$ peut être supprimée sans rien changer :
+  $+(6t^2-8t+2)=6t^2-8t+2$.
+  \item Une parenthèse précédée d'un signe $-$ peut être supprimée \textbf{en changeant le signe de chacun
+  de ses termes} : $-(6t^2-8t+2)=-6t^2+8t-2$ (on obtient le \textbf{polynôme opposé}).
+\end{itemize}
+Ensuite, on regroupe les monômes semblables.
+\end{encadregris}
+
+\begin{exempleresolu}
+$P(t)=3t^2+2t+1$ et $Q(t)=6t^2-8t+2$.
+\begin{align*}
+P(t)+Q(t)&=(3t^2+2t+1)+(6t^2-8t+2)\\&=3t^2+6t^2+2t-8t+1+2=9t^2-6t+3\\[1mm]
+P(t)-Q(t)&=(3t^2+2t+1)-(6t^2-8t+2)\\&=3t^2+2t+1-6t^2+8t-2=-3t^2+10t-1
+\end{align*}
+\end{exempleresolu}
+
+%------------------------------------------------------------------------------
+\needspace{12.2cm}
+\exercice % nouveau
+Supprimer les parenthèses, puis réduire.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item $(4x+3)-(2x-7)$
+  \item $5-(2a-4)+(3a-1)$
+  \item $-(y^2-y+1)-(2y^2+y-3)$
+  \item $(2x^3-x)+(x^2-4x+1)-(x^3+x^2)$
+\end{enumerate}
+\end{multicols}
+\zone[8]
+\begin{rep}
+a) $2x+10$\quad b) $a+8$\quad c) $-3y^2+2$\quad d) $x^3-5x+1$
+\end{rep}
+\begin{cor}
+a) $4x+3-2x+7=2x+10$\quad b) $5-2a+4+3a-1=a+8$\quad c) $-y^2+y-1-2y^2-y+3=-3y^2+2$\quad d) $2x^3-x+x^2-4x+1-x^3-x^2=x^3-5x+1$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{12.2cm}
+\exercice
+Effectuer les opérations, puis donner le degré et les coefficients du polynôme obtenu.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.5mm]
+  \item $(x^2-9x+14)+(x-4)$
+  \item $(z^2-z)+(z-z^3)$
+  \item $(y+1)+(y^2-y+1)$
+  \item $-(x^6+3x^3+9)+(x^3-3)$
+\end{enumerate}
+\end{multicols}
+\zone[8]
+\begin{rep}
+1) $x^2-8x+10$ ; degré $2$\quad 2) $-z^3+z^2$ ; degré $3$\quad 3) $y^2+2$ ; degré $2$\quad 4) $-x^6-2x^3-12$ ; degré $6$
+\end{rep}
+\begin{cor}
+1) $x^2-9x+14+x-4=x^2-8x+10$ ; $c_2=1$, $c_1=-8$, $c_0=10$ ; degré $2$.\par
+2) $z^2-z+z-z^3=-z^3+z^2$ ; $c_3=-1$, $c_2=1$ ; degré $3$.\par
+3) $y+1+y^2-y+1=y^2+2$ ; $c_2=1$, $c_0=2$ ; degré $2$.\par
+4) $-x^6-3x^3-9+x^3-3=-x^6-2x^3-12$ ; $c_6=-1$, $c_3=-2$, $c_0=-12$ ; degré $6$.
+\end{cor}
+
+%==============================================================================
+\needspace{7cm}
+\section{Multiplier des polynômes}
+%==============================================================================
+\begin{encadregris}
+\textbf{Distributivité simple :} $a\cdot(b+c)=a\cdot b+a\cdot c$\par
+\textbf{Double distributivité :} $(a+b)\cdot(c+d)=a\cdot c+a\cdot d+b\cdot c+b\cdot d$\par\smallskip
+On multiplie \textbf{chaque terme} du premier facteur par \textbf{chaque terme} du second, puis on réduit.
+\end{encadregris}
+
+\noindent\begin{minipage}[t]{0.6\linewidth}
+\vspace{0pt}
+\begin{exempleresolu}
+\begin{align*}
+-2x(3x^2-x+4)&=-6x^3+2x^2-8x\\[1mm]
+(3t^2+1)(5t^3-8t)&=15t^5-24t^3+5t^3-8t\\
+&=15t^5-19t^3-8t\\[1mm]
+(x-2)(x^2+3x-1)&=x^3+3x^2-x-2x^2-6x+2\\
+&=x^3+x^2-7x+2
+\end{align*}
+\textit{Contrôle :} un produit de 2 termes par 3 termes donne $2\cdot3=6$ produits avant réduction.
+\end{exempleresolu}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{2mm}\centering
+\textbf{Illustration}\par\smallskip
+\begin{tikzpicture}[scale=0.8,font=\small]
+  \draw[thick] (0,0) rectangle (4,3);
+  \draw[thick] (1.6,0) -- (1.6,3) (0,1.9) -- (4,1.9);
+  \node at (0.8,2.45) {$ac$}; \node at (2.8,2.45) {$ad$};
+  \node at (0.8,0.95) {$bc$}; \node at (2.8,0.95) {$bd$};
+  \draw[<->,>=Stealth] (0,3.3) -- (1.6,3.3) node[midway,above] {$c$};
+  \draw[<->,>=Stealth] (1.6,3.3) -- (4,3.3) node[midway,above] {$d$};
+  \draw[<->,>=Stealth] (-0.3,3) -- (-0.3,1.9) node[midway,left] {$a$};
+  \draw[<->,>=Stealth] (-0.3,1.9) -- (-0.3,0) node[midway,left] {$b$};
+\end{tikzpicture}\par
+{\small aire $=(a+b)(c+d)$}
+\end{minipage}
+
+\begin{remarque}
+« Effectuer les opérations », « distribuer et réduire » ou « \textbf{développer} » signifient la même chose :
+transformer l'expression en une \textbf{somme} de monômes réduite.
+\end{remarque}
+
+%------------------------------------------------------------------------------
+\needspace{12.2cm}
+\exercice % nouveau
+Développer et réduire.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item $-4(x^2-2x+3)$
+  \item $5x(x-3)$
+  \item $3(x+2)-2(x-4)$
+  \item $x(x-1)-2x(3-x)$
+\end{enumerate}
+\end{multicols}
+\zone[8]
+\begin{rep}
+a) $-4x^2+8x-12$\quad b) $5x^2-15x$\quad c) $x+14$\quad d) $3x^2-7x$
+\end{rep}
+\begin{cor}
+a) $-4x^2+8x-12$\par
+b) $5x^2-15x$\par
+c) $3x+6-2x+8=x+14$\par
+d) $x^2-x-6x+2x^2=3x^2-7x$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{13.8cm}
+\exercice
+Développer et réduire.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.5mm]
+  \item $(3x-7)(5x+2)$
+  \item $(3x^2-4)(x+1)$
+  \item $(x^2-3x+5)(2x-3)$
+  \item $(x-1)(x^2+x+1)$
+\end{enumerate}
+\end{multicols}
+\zone[9.5]
+\begin{rep}
+1) $15x^2-29x-14$\quad 2) $3x^3+3x^2-4x-4$\quad 3) $2x^3-9x^2+19x-15$\quad 4) $x^3-1$
+\end{rep}
+\begin{cor}
+1) $15x^2+6x-35x-14=15x^2-29x-14$\par
+2) $3x^3+3x^2-4x-4$\par
+3) $2x^3-3x^2-6x^2+9x+10x-15=2x^3-9x^2+19x-15$\par
+4) $x^3+x^2+x-x^2-x-1=x^3-1$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{13.8cm}
+\exercice[(+)]
+Développer et réduire.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.5mm]
+  \item $(x-5)(x+3)$
+  \item $(4-y)(3y+2)$
+  \item $(2x-1)(x^2-x+3)$
+  \item $(x^2+1)(x^2-x)$
+\end{enumerate}
+\end{multicols}
+\zone[9.5]
+\begin{rep}
+1) $x^2-2x-15$\quad 2) $-3y^2+10y+8$\quad 3) $2x^3-3x^2+7x-3$\quad 4) $x^4-x^3+x^2-x$
+\end{rep}
+\begin{cor}
+1) $x^2+3x-5x-15=x^2-2x-15$\par
+2) $12y+8-3y^2-2y=-3y^2+10y+8$\par
+3) $2x^3-2x^2+6x-x^2+x-3=2x^3-3x^2+7x-3$\par
+4) $x^4-x^3+x^2-x$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{11.8cm}
+\exercice
+Choisir un nombre, lui ajouter $25$, multiplier le résultat par $2$, retrancher le double du nombre choisi au
+départ, puis diviser le résultat par $50$.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item Effectuer cette suite d'instructions avec trois nombres différents. Que remarquez-vous ?
+  \item Démontrer votre remarque en traduisant les instructions par une expression où $x$ est le nombre de
+  départ, puis en la réduisant.
+\end{enumerate}
+\zone[8]
+\begin{rep}
+On obtient toujours $1$.
+\end{rep}
+\begin{cor}
+a) Par exemple $3\to28\to56\to50\to1$ ; on obtient toujours $1$.\par
+b) $\dfrac{(x+25)\cdot2-2x}{50}=\dfrac{2x+50-2x}{50}=\dfrac{50}{50}=1$, quel que soit $x$.
+\end{cor}
+
+%==============================================================================
+\needspace{7cm}
+\section{Les identités remarquables}
+%==============================================================================
+Certains produits reviennent si souvent qu'on retient directement leur développement.
+
+\subsection*{Activité}
+Développer avec la double distributivité, puis réduire (écrivez tous vos calculs) :\par
+1) $(a+b)^2=(a+b)(a+b)=\remp{a^2+ab+ba+b^2=a^2+2ab+b^2}$\par
+2) $(a-b)^2=(a-b)(a-b)=\remp{a^2-ab-ba+b^2=a^2-2ab+b^2}$\par
+3) $(a+b)(a-b)=\remp{a^2-ab+ba-b^2=a^2-b^2}$\par
+4) $(x+a)(x+b)=\remp{x^2+bx+ax+ab=x^2+(a+b)x+ab}$\par
+\ifprof\else\textit{Comparez ensuite vos résultats avec l'encadré ci-dessous.}\fi
+
+\begin{encadregris}
+\textbf{Les identités remarquables} (à connaître par cœur !)\par
+Quelles que soient les expressions $A$ et $B$ et les nombres $a$ et $b$ :\par\smallskip
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{ll@{\hspace{1cm}}l}
+\textbf{Id 1)} & $(A+B)^2=A^2+2AB+B^2$ & le carré d'une somme\\
+\textbf{Id 2)} & $(A-B)^2=A^2-2AB+B^2$ & le carré d'une différence\\
+\textbf{Id 3)} & $(A+B)(A-B)=A^2-B^2$ & la différence des carrés\\
+\textbf{Id 4)} & $(x+a)(x+b)=x^2+(a+b)x+a\cdot b$ &
+\end{tabular}
+\end{encadregris}
+
+\begin{remarque}
+\textbf{Erreur fréquente :} $(a+b)^2\neq a^2+b^2$ ! Il manque le double produit $2ab$.
+Contre-exemple : $(3+4)^2=49$, alors que $3^2+4^2=25$.
+\end{remarque}
+
+\begin{exempleresolu}
+\begin{enumerate}[label=\arabic*),itemsep=2mm,leftmargin=*]
+  \item $\big(\underbrace{x}_{A}+\underbrace{5}_{B}\big)^2=(x)^2+2\cdot(x)\cdot(5)+(5)^2=x^2+10x+25$
+  \item $\big(\underbrace{3x}_{A}-\underbrace{2}_{B}\big)^2=(3x)^2-2\cdot(3x)\cdot(2)+(2)^2=9x^2-12x+4$
+  \item $(2x+7)(2x-7)=(2x)^2-(7)^2=4x^2-49$
+  \item $(x+2)(x-6)\overset{\text{Id 4}}=x^2+(2-6)x+2\cdot(-6)=x^2-4x-12$
+\end{enumerate}
+\end{exempleresolu}
+
+%------------------------------------------------------------------------------
+\needspace{10.8cm}
+\exercice
+Développer à l'aide des identités remarquables.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.5mm]
+  \item $(x+3)^2$
+  \item $(x-4)^2$
+  \item $(y+6)(y-6)$
+  \item $(x+3)(x+4)$
+\end{enumerate}
+\end{multicols}
+\zone[6.5]
+\begin{rep}
+1) $x^2+6x+9$\quad 2) $x^2-8x+16$\quad 3) $y^2-36$\quad 4) $x^2+7x+12$
+\end{rep}
+\begin{cor}
+1) $x^2+2\cdot x\cdot3+3^2=x^2+6x+9$\par
+2) $x^2-2\cdot x\cdot4+4^2=x^2-8x+16$\par
+3) $y^2-6^2=y^2-36$\par
+4) Id 4 : $x^2+(3+4)x+3\cdot4=x^2+7x+12$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{10.8cm}
+\exercice % suite
+Développer à l'aide des identités remarquables.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.5mm]
+  \item $(2x+1)^2$
+  \item $(3a-5)^2$
+  \item $(x^2+3)(x^2-3)$
+  \item $(2m+3n)^2$
+\end{enumerate}
+\end{multicols}
+\zone[6.5]
+\begin{rep}
+1) $4x^2+4x+1$\quad 2) $9a^2-30a+25$\quad 3) $x^4-9$\quad 4) $4m^2+12mn+9n^2$
+\end{rep}
+\begin{cor}
+1) $(2x)^2+2\cdot2x\cdot1+1^2=4x^2+4x+1$\par
+2) $(3a)^2-2\cdot3a\cdot5+5^2=9a^2-30a+25$\par
+3) $(x^2)^2-3^2=x^4-9$\par
+4) $(2m)^2+2\cdot2m\cdot3n+(3n)^2=4m^2+12mn+9n^2$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{13.8cm}
+\exercice
+Développer puis réduire.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.5mm]
+  \item $(x+2)^2+(x-2)^2$
+  \item $(x+5)^2-x(x+10)$
+  \item $(4x-2)-(x+2)^2$
+  \item $2(x-3)^2-(x+1)(x-1)$
+\end{enumerate}
+\end{multicols}
+\zone[9.5]
+\begin{rep}
+a) $2x^2+8$\quad b) $25$\quad c) $-x^2-6$\quad d) $x^2-12x+19$
+\end{rep}
+\begin{cor}
+a) $x^2+4x+4+x^2-4x+4=2x^2+8$\par
+b) $x^2+10x+25-x^2-10x=25$\par
+c) $4x-2-(x^2+4x+4)=4x-2-x^2-4x-4=-x^2-6$ \ (\textit{la parenthèse est indispensable !})\par
+d) $2(x^2-6x+9)-(x^2-1)=2x^2-12x+18-x^2+1=x^2-12x+19$
+\end{cor}
+
+%==============================================================================
+\needspace{7cm}
+\section{Premières factorisations}
+%==============================================================================
+\begin{definitions}
+  \item \textbf{Développer}, c'est transformer un produit en une \textbf{somme} de termes.
+  \item \textbf{Factoriser}, c'est transformer une somme en un \textbf{produit} de facteurs.
+\end{definitions}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \node (P) at (0,0) {$x^2-10x+25=(x-5)(x-5)$};
+  \draw[->,thick] (2.1,0.3) to[bend right=30] node[above] {\textbf{factoriser}} (-2.1,0.3);
+  \draw[->,thick] (-2.1,-0.3) to[bend right=30] node[below] {\textbf{développer}} (2.1,-0.3);
+\end{tikzpicture}
+\end{center}
+Développer et factoriser sont des transformations \textbf{réciproques} : pour \textbf{vérifier} une
+factorisation, on développe le résultat et on doit retrouver l'expression de départ.
+
+\subsection*{1. La mise en évidence d'un facteur commun}
+\begin{encadreblanc}
+On « remonte » la distributivité : $a\cdot b+a\cdot c=a\cdot(b+c)$.\par
+\textbf{Méthode.} 1) Chercher le plus grand facteur commun à \textbf{tous} les termes (le plus grand diviseur
+commun des coefficients et la plus petite puissance de chaque lettre). 2) Le placer devant une parenthèse.
+3) Dans la parenthèse, écrire ce qui reste de chaque terme.
+\end{encadreblanc}
+\begin{exempleresolu}
+\begin{itemize}[itemsep=1mm,leftmargin=*]
+  \item $10x^2+6x=2x\cdot5x+2x\cdot3=2x(5x+3)$
+  \item $12a^3-8a^2+4a=4a\cdot3a^2-4a\cdot2a+4a\cdot1=4a(3a^2-2a+1)$ \quad (\textit{ne pas oublier le $1$ !})
+  \item $-3a^2b+6ab^2=-3ab(a-2b)$ \quad (on peut mettre un signe $-$ en évidence)
+\end{itemize}
+\textit{Vérification :} $4a(3a^2-2a+1)=12a^3-8a^2+4a$ \checkmark
+\end{exempleresolu}
+
+%------------------------------------------------------------------------------
+\needspace{9.2cm}
+\exercice
+Factoriser par une mise en évidence.
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{llll}
+a) $6a^2-3a$\hspace{1cm} & b) $15x^2-12xy$\hspace{1cm} & c) $7y^2+14y-7$\hspace{1cm} & d) $24x^4y^3+56xy^2$
+\end{tabular}
+\end{center}
+\zone[5.5]
+\begin{rep}
+a) $3a(2a-1)$\quad b) $3x(5x-4y)$\quad c) $7(y^2+2y-1)$\quad d) $8xy^2(3x^3y+7)$
+\end{rep}
+\begin{cor}
+Facteurs communs : a) $3a$ ; b) $3x$ ; c) $7$ ; d) $8xy^2$ ($\mathrm{pgdc}(24;56)=8$).
+Vérifier chaque résultat en développant.
+\end{cor}
+
+\needspace{6cm}
+\subsection*{2. Factoriser avec les identités remarquables}
+\begin{encadreblanc}
+On reconnaît la \textbf{forme développée} d'une identité et on la « remonte ».
+\begin{itemize}[itemsep=0.5mm,leftmargin=*]
+  \item \textbf{3 termes}, dont deux carrés ($A^2$ et $B^2$) et un double produit ($\pm2AB$) :
+  $A^2+2AB+B^2=(A+B)^2$ et $A^2-2AB+B^2=(A-B)^2$.
+  \item \textbf{2 termes}, une \textbf{différence} de deux carrés : $A^2-B^2=(A-B)(A+B)$.
+  \item \textbf{Méthode somme--produit :} pour $x^2+s\,x+p$, on cherche deux nombres $a$ et $b$ tels que
+  $a+b=s$ et $a\cdot b=p$ ; alors $x^2+s\,x+p=(x+a)(x+b)$.
+\end{itemize}
+\end{encadreblanc}
+\begin{exempleresolu}
+\begin{enumerate}[label=\arabic*),itemsep=1.5mm,leftmargin=*]
+  \item $x^2+6x+9=(x)^2+2\cdot(x)\cdot(3)+(3)^2=(x+3)^2$
+  \item $4x^2-12x+9=(2x)^2-2\cdot(2x)\cdot(3)+(3)^2=(2x-3)^2$
+  \item $x^2-25=(x)^2-(5)^2=(x-5)(x+5)$
+  \item $x^2+7x+10$ : produit $10$, somme $7$ ; $2\cdot5=10$ et $2+5=7$, donc $x^2+7x+10=(x+2)(x+5)$.
+  \item $x^2+x-12$ : produit $-12$, somme $1$ ; $4\cdot(-3)=-12$ et $4+(-3)=1$, donc $(x+4)(x-3)$.
+\end{enumerate}
+\textit{Astuce des signes :} si le produit est positif, $a$ et $b$ ont le même signe (celui de la somme) ;
+s'il est négatif, ils ont des signes contraires.
+\end{exempleresolu}
+
+%------------------------------------------------------------------------------
+\needspace{10.8cm}
+\exercice
+Factoriser à l'aide d'une identité remarquable.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.3mm]
+  \item $x^2+10x+25$
+  \item $x^2-16$
+  \item $9x^2-1$
+  \item $25x^2-30x+9$
+\end{enumerate}
+\end{multicols}
+\zone[6.5]
+\begin{rep}
+1) $(x+5)^2$\quad 2) $(x-4)(x+4)$\quad 3) $(3x-1)(3x+1)$\quad 4) $(5x-3)^2$
+\end{rep}
+\begin{cor}
+1) $x^2+2\cdot x\cdot5+5^2$\quad 2) $x^2-4^2$\quad 3) $(3x)^2-1^2$\quad 4) $(5x)^2-2\cdot5x\cdot3+3^2$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{10.8cm}
+\exercice
+Factoriser par la méthode somme--produit. Indiquer la somme et le produit cherchés.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.3mm]
+  \item $x^2+5x+6$
+  \item $x^2-7x+12$
+  \item $x^2+2x-15$
+  \item $x^2-x-6$
+\end{enumerate}
+\end{multicols}
+\zone[6.5]
+\begin{rep}
+1) $(x+2)(x+3)$\quad 2) $(x-3)(x-4)$\quad 3) $(x+5)(x-3)$\quad 4) $(x-3)(x+2)$
+\end{rep}
+\begin{cor}
+1) $s=5$, $p=6$ : $2$ et $3$\par
+2) $s=-7$, $p=12$ : $-3$ et $-4$\par
+3) $s=2$, $p=-15$ : $5$ et $-3$\par
+4) $s=-1$, $p=-6$ : $-3$ et $2$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{10.8cm}
+\exercice[(+)]
+Factoriser. Chercher d'abord quelle technique utiliser.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.3mm]
+  \item $6x^2+9x$
+  \item $x^2-12x+36$
+  \item $x^2-100$
+  \item $x^2+3x-10$
+\end{enumerate}
+\end{multicols}
+\zone[6.5]
+\begin{rep}
+1) $3x(2x+3)$\quad 2) $(x-6)^2$\quad 3) $(x-10)(x+10)$\quad 4) $(x+5)(x-2)$
+\end{rep}
+\begin{cor}
+1) mise en évidence de $3x$\quad 2) Id 2 : $x^2-2\cdot x\cdot6+6^2$\quad 3) Id 3 : $x^2-10^2$\quad 4) somme $3$, produit $-10$ : $5$ et $-2$
+\end{cor}
+
+\needspace{15cm}
+%==============================================================================
+\section*{Bilan}\label{sec:bilan}
+%==============================================================================
+\begin{bilan}
+  \item Je reconnais une somme et un produit et je compte les termes ou les facteurs. \hfill (ex. 1)
+  \item Je traduis une phrase en expression algébrique. \hfill (ex. 3, 5, 6, 15)
+  \item Je calcule la valeur d'une expression, en particulier avec des nombres négatifs. \hfill (ex. 4)
+  \item Je réduis un monôme et je donne son coefficient et son degré. \hfill (ex. 7, 8)
+  \item Je reconnais un polynôme et je donne son degré et ses coefficients. \hfill (ex. 9, 11)
+  \item Je supprime des parenthèses précédées d'un signe $-$ sans erreur. \hfill (ex. 10)
+  \item Je développe un produit (distributivité simple et double). \hfill (ex. 12 à 14)
+  \item Je développe avec les identités remarquables. \hfill (ex. 16 à 18)
+  \item Je factorise par une mise en évidence. \hfill (ex. 19)
+  \item Je factorise avec une identité remarquable ou la méthode somme--produit. \hfill (ex. 20 à 22)
+\end{bilan}
+\noindent\textbf{Évaluation du dossier 1 :} 45 minutes, sans calculatrice ; elle porte sur tous les points du bilan.
+
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\end{document}

@@ -1,0 +1,75 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 1 : ÉVALUATION DU DOSSIER 1 (45 min, sans calculatrice)
+%  Version B (version équivalente : evaluation1A.tex).
+%  Version prof (corrigé + barème) : pdflatex "\def\VersionProf{}\input{evaluation1B}"
+%  Total : 30 points. Réussite : au moins 16,5 points (55 %).
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 1 -- Expressions}
+\renewcommand{\fichetitre}{Évaluation 1}
+
+\begin{document}
+\setcounter{chapter}{1}
+
+\enteteval{B}{30}{16,5}{Sans calculatrice}
+
+\question{2}
+Pour chaque expression, dire s'il s'agit d'une somme ou d'un produit et donner le nombre de termes ou de
+facteurs.\qquad
+a) $5(x+2)(x-1)$\qquad b) $3x(x+4)-7$
+\solev[1.2cm]{a) produit de 3 facteurs ;\quad b) somme de 2 termes. \bareme{1 pt par expression}}
+
+\question{4}
+Compléter le tableau.
+\begin{center}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{|M{3.2cm}|M{3cm}|M{2.6cm}|M{2.2cm}|}\hline
+\rowcolor{black!8}Monôme & Forme réduite & Coefficient & Degré\\ \hline
+$2x^3\cdot(-5x^4)$ & \remp{$-10x^7$} & \remp{$-10$} & \remp{$7$}\\ \hline
+$\dfrac{2x}{5}$ & \remp{$\frac25x$} & \remp{$\frac25$} & \remp{$1$}\\[2mm] \hline
+$(-2b)^3$ & \remp{$-8b^3$} & \remp{$-8$} & \remp{$3$}\\ \hline
+$4t^3-9t^3$ & \remp{$-5t^3$} & \remp{$-5$} & \remp{$3$}\\ \hline
+\end{tabular}
+\end{center}
+\ifprof{\color{red!70!black}\small\itshape 1 pt par ligne entièrement juste ; ½ pt si une seule case est fausse.}\par\fi
+
+\question{3}
+Les expressions suivantes sont-elles des polynômes ? Justifier. Si oui, donner le degré.\par
+a) $5x^4-\dfrac x2$\qquad b) $\sqrt x+2$\qquad c) $(x-2)^2-x^2$
+\solev[2.5cm]{a) Oui : somme de monômes ; degré $4$.\quad b) Non : la variable est sous une racine.\quad
+c) Oui : $x^2-4x+4-x^2=-4x+4$ ; degré $1$.\bareme{1 pt par expression}}
+
+\question{2}
+Traduire en expressions algébriques ($n$ désigne un nombre).\quad
+a) la moitié de $n$, augmentée de $7$\qquad b) la somme des carrés de $n$ et de $3$
+\solev[1cm]{a) $\dfrac n2+7$\qquad b) $n^2+3^2=n^2+9$\bareme{1 pt chacune}}
+
+\question{2}
+a) Calculer $3x^2+x-2$ pour $x=-1$.\qquad b) Calculer $(2a+b)^2$ pour $a=-1$ et $b=5$.
+\solev[2cm]{a) $3\cdot(-1)^2+(-1)-2=3-1-2=0$\qquad b) $\big(2\cdot(-1)+5\big)^2=3^2=9$\bareme{1 pt chacune}}
+
+\question{4}
+Supprimer les parenthèses et réduire.\quad
+a) $(5x^2+x-3)-(2x^2-3x+1)$\qquad b) $7-(3a+2)+(a-4)$
+\solev[3cm]{a) $5x^2+x-3-2x^2+3x-1=3x^2+4x-4$\qquad b) $7-3a-2+a-4=-2a+1$
+\bareme{2 pts chacune ; $-1$ pt par erreur de signe}}
+
+\question{4}
+Développer et réduire.\quad a) $(3x+2)(x-5)$\qquad b) $(x+3)(x^2-2x+1)$
+\solev[3.5cm]{a) $3x^2-15x+2x-10=3x^2-13x-10$\qquad b) $x^3-2x^2+x+3x^2-6x+3=x^3+x^2-5x+3$
+\bareme{2 pts chacune ; 1 pt si le développement est juste mais mal réduit}}
+
+\question{3}
+Développer à l'aide des identités remarquables.\qquad a) $(3x+4)^2$\qquad b) $(2x-5)^2$\qquad c) $(x+6)(6-x)$
+\solev[2cm]{a) $9x^2+24x+16$\qquad b) $4x^2-20x+25$\qquad c) $36-x^2$\bareme{1 pt chacune}}
+
+\question{6}
+Factoriser.\par
+\begin{tabular}{@{}p{5.2cm}p{5.2cm}p{5.2cm}@{}}
+a) $10x^3+15x^2$ & b) $2x(x-3)+5(x-3)$ & c) $16x^2-1$\\[1mm]
+d) $9x^2+12x+4$ & e) $x^2+8x+15$ & f) $x^2+x-12$
+\end{tabular}
+\solev[4cm]{a) $5x^2(2x+3)$\quad b) $(x-3)(2x+5)$\quad c) $(4x-1)(4x+1)$\quad d) $(3x+2)^2$\quad
+e) $(x+3)(x+5)$\quad f) $(x+4)(x-3)$\bareme{1 pt chacune}}
+
+\end{document}

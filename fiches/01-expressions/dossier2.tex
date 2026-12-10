@@ -1,0 +1,613 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 1 : OPÉRATIONS AVEC DES EXPRESSIONS
+%  Dossier 2 (niveau 2) : développer et factoriser « au maximum », au niveau
+%  des évaluations habituelles de 1re année (calibré sur les évaluations
+%  1MA1 de 2018 à 2021 : calcul littéral, factorisation).
+%  Source : M1Tex/calcullitteral.tex (section 1.4) et M1Tex/equations.tex
+%  (sections 2.2 et 2.3) ; exercices repris d'anciennes évaluations ou
+%  nouveaux marqués en commentaire.
+%  Évaluation associée : evaluation2.tex
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 1 -- Expressions}
+\renewcommand{\fichetitre}{Dossier 2}
+
+\begin{document}
+\setcounter{chapter}{1}
+\Opensolutionfile{reponses}[dossier2-reponses]
+\Opensolutionfile{corriges}[dossier2-corriges]
+
+\pagegarde{Développer et factoriser au maximum}{2}{6 à 7 périodes}
+
+\begin{objectifs}
+  \item développer et réduire des expressions longues (plusieurs lettres, fractions, racines, produits de
+  plusieurs facteurs) en utilisant les identités remarquables ;
+  \item trouver un coefficient d'un produit sans tout développer ;
+  \item factoriser \textbf{au maximum} en enchaînant plusieurs techniques ;
+  \item mettre en évidence un facteur commun qui est une parenthèse, en changeant un signe si nécessaire ;
+  \item factoriser une partie d'une expression pour faire apparaître un facteur commun ;
+  \item justifier une réponse sur le vocabulaire (somme, produit, factoriser, polynôme) ;
+  \item modéliser une aire par une expression, la développer et la factoriser.
+\end{objectifs}
+
+\begin{modeemploi}
+\textbf{Prérequis :} évaluation du dossier 1 réussie.
+\begin{enumerate}[leftmargin=*,itemsep=0.5mm,topsep=2pt]
+  \item Lisez la théorie et les exemples résolus \textbf{avant} chaque série d'exercices.
+  \item Faites les exercices directement dans les zones quadrillées. Corrigez-vous avec les \textbf{réponses} du fichier « Dossier 2 -- correction » ; cherchez vos erreurs avant de
+  demander de l'aide. Une factorisation se vérifie toujours en développant.
+  \item Les exercices \textbf{(+)} sont des entraînements supplémentaires.
+  \item Quand le bilan (page \pageref{sec:bilan}) est complet, demandez l'évaluation. Elle est du niveau des
+  exercices de ce dossier.
+\end{enumerate}
+\end{modeemploi}
+
+%==============================================================================
+\needspace{7cm}
+\section{Développer et réduire}
+%==============================================================================
+\begin{encadregris}
+\textbf{Méthode}
+\begin{enumerate}[label=\arabic*),itemsep=0.5mm]
+  \item Repérer les identités remarquables et les utiliser : c'est plus rapide et plus sûr.
+  \item Écrire le résultat d'un développement \textbf{entre parenthèses} lorsqu'il est précédé d'un signe
+  $-$ ou d'un nombre, puis seulement supprimer les parenthèses.
+  \item Pour un produit de plusieurs facteurs, chercher l'ordre le plus habile (regrouper $(A+B)$ et $(A-B)$).
+  \item Avec des fractions : mettre au même dénominateur \textbf{tout de suite} ; le signe $-$ devant une
+  fraction porte sur tout le numérateur.
+\end{enumerate}
+\end{encadregris}
+
+\begin{exempleresolu}
+\begin{itemize}[itemsep=2mm,leftmargin=*]
+  \item $(x+2)(x-2)(x^2+4)(x^4+16)=(x^2-4)(x^2+4)(x^4+16)=(x^4-16)(x^4+16)=x^8-256$
+  \item $(x+8)^2-(5x+1)(x-2)=x^2+16x+64-\big(5x^2-9x-2\big)=x^2+16x+64-5x^2+9x+2=-4x^2+25x+66$
+  \item $\dfrac{5x+2}{4}+\dfrac{(x+1)^2}{3}-\dfrac{(x-3)^2}{2}
+  =\dfrac{3(5x+2)+4(x^2+2x+1)-6(x^2-6x+9)}{12}$\par
+  $\hspace*{4.2cm}=\dfrac{-2x^2+59x-44}{12}=-\dfrac16x^2+\dfrac{59}{12}x-\dfrac{11}3$
+\end{itemize}
+\end{exempleresolu}
+
+%------------------------------------------------------------------------------
+\needspace{11.5cm}
+\exercice
+Effectuer les opérations et réduire le plus possible.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item $(6x+5y)-(4x+y-3z)-(2z+5x+3y)$
+  \item $2a-(3b+3c)-\big(5b-(6c-6b)+5c\big)$
+  \item $\big[(s+2t)-(s+3t)\big]-\big[(2s+3t)-(-4s+5t)\big]$
+\end{enumerate}
+\zone[8]
+\begin{rep}
+a) $-3x+y+z$\quad b) $2a-14b-2c$\quad c) $-6s+t$
+\end{rep}
+\begin{cor}
+a) $6x+5y-4x-y+3z-2z-5x-3y=-3x+y+z$\par
+b) Parenthèse intérieure d'abord : $2a-3b-3c-(5b-6c+6b+5c)=2a-3b-3c-(11b-c)=2a-14b-2c$\par
+c) $\big[-t\big]-\big[6s-2t\big]=-t-6s+2t=-6s+t$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{14.8cm}
+\exercice
+Développer puis réduire.
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1mm]
+  \item $(4x+5)^2-(2x-3)^2$
+  \item $(3x+1)(3x-2)-(x-8)(3x+1)+9x^2-1$
+  \item $2x^2-4x+2-3(x-1)(2x+1)$
+  \item $25x^2-4+(5x-2)(x-1)-(5x-2)^2$
+\end{enumerate}
+\zone[11]
+\begin{rep}
+1) $12x^2+52x+16$\quad 2) $15x^2+20x+5$\quad 3) $-4x^2-x+5$\quad 4) $5x^2+13x-6$
+\end{rep}
+\begin{cor}
+1) $16x^2+40x+25-(4x^2-12x+9)=12x^2+52x+16$\par
+2) $9x^2-3x-2-(3x^2-23x-8)+9x^2-1=15x^2+20x+5$\par
+3) $2x^2-4x+2-3(2x^2-x-1)=2x^2-4x+2-6x^2+3x+3=-4x^2-x+5$\par
+4) $25x^2-4+(5x^2-7x+2)-(25x^2-20x+4)=5x^2+13x-6$
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{12.2cm}
+\exercice
+Développer à l'aide des identités remarquables et réduire.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.5mm]
+  \item $(x+2)(x-2)(x^2+4)(x^4+16)$
+  \item $\left(6x^2-\dfrac x2\right)^2$
+  \item $\left(3x-\sqrt7\right)\left(3x+\sqrt7\right)$
+  \item $(x^2+y^2)^2-(x^2-y^2)^2$
+\end{enumerate}
+\end{multicols}
+\zone[8]
+\begin{rep}
+a) $x^8-256$\quad b) $36x^4-6x^3+\frac14x^2$\quad c) $9x^2-7$\quad d) $4x^2y^2$
+\end{rep}
+\begin{cor}
+a) $(x^2-4)(x^2+4)(x^4+16)=(x^4-16)(x^4+16)=x^8-256$\par
+b) $(6x^2)^2-2\cdot6x^2\cdot\frac x2+\left(\frac x2\right)^2=36x^4-6x^3+\frac14x^2$\par
+c) $(3x)^2-\big(\sqrt7\big)^2=9x^2-7$\par
+d) $x^4+2x^2y^2+y^4-(x^4-2x^2y^2+y^4)=4x^2y^2$ \ (ou Id 3 : $\big[2x^2\big]\big[2y^2\big]$)
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{15.2cm}
+\exercice
+Effectuer les opérations, donner le résultat sous forme réduite, puis son degré et ses coefficients.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=2mm]
+  \item $P(x)=\dfrac12(x-2)(1-2x)-(x+3)^2$
+  \item $Q(x)=\dfrac{3x-2}{3}+\dfrac{x-1}{2}-\dfrac{4x-5}{4}$
+  \item $R(x)=\dfrac{5x+2}{3}+\dfrac{4x-5}{2}-\dfrac{3x+8}{6}$
+  \item $T(x)=\dfrac{x^2}{2}+(x-1)^3$
+\end{enumerate}
+\end{multicols}
+\zone[11]
+\begin{rep}
+1) $-2x^2-\frac72x-10$ ; degré $2$\quad 2) $\frac12x+\frac1{12}$ ; degré $1$\quad 3) $\frac{19}6x-\frac{19}6$ ;
+degré $1$\quad 4) $x^3-\frac52x^2+3x-1$ ; degré $3$
+\end{rep}
+\begin{cor}
+1) $\frac12(x-2x^2-2+4x)-(x^2+6x+9)=-x^2+\frac52x-1-x^2-6x-9=-2x^2-\frac72x-10$ ; $c_2=-2$, $c_1=-\frac72$,
+$c_0=-10$.\par
+2) $\frac{4(3x-2)+6(x-1)-3(4x-5)}{12}=\frac{12x-8+6x-6-12x+15}{12}=\frac{6x+1}{12}=\frac12x+\frac1{12}$.\par
+3) $\frac{2(5x+2)+3(4x-5)-(3x+8)}{6}=\frac{10x+4+12x-15-3x-8}{6}=\frac{19x-19}{6}$.\par
+4) $\frac{x^2}2+(x^2-2x+1)(x-1)=\frac{x^2}2+x^3-3x^2+3x-1=x^3-\frac52x^2+3x-1$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{8.8cm}
+\exercice
+Calculer \textbf{mentalement} à l'aide des identités remarquables.
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{l@{\hspace{1.5cm}}l@{\hspace{1.5cm}}l@{\hspace{1.5cm}}l}
+$A=103^2$ & $B=95^2$ & $C=51\cdot49$ & $D=(\sqrt{10}-\sqrt7)(\sqrt{10}+\sqrt7)$
+\end{tabular}
+\end{center}
+\zone[5]
+\begin{rep}
+$A=10\,609$\quad $B=9\,025$\quad $C=2\,499$\quad $D=3$
+\end{rep}
+\begin{cor}
+$A=(100+3)^2=10\,000+600+9$ ;\ $B=(100-5)^2=10\,000-1\,000+25$ ;\ $C=(50+1)(50-1)=2\,500-1$ ;\ $D=10-7$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{13.8cm}
+\exercice
+On considère les polynômes
+$A(t)=\frac13t^4-8t^2+\frac79t-5$,\quad $B(t)=\frac{12}{7}t^5+5t^3+2$,\quad $C(t)=3t^2-\frac14t+1$\quad et\quad
+$D(t)=-t^2-\frac12$. Simplifier \textbf{d'abord}, puis calculer :
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1mm]
+  \item $\big[A(t)-B(t)\big]+\big[B(t)-A(t)\big]$
+  \item $\big[A(t)-C(t)-A(t)\big]+\big[B(t)-D(t)-B(t)\big]$
+  \item $\big[A(t)-C(t)\big]-\big[A(t)-C(t)+D(t)-B(t)\big]+D(t)$
+  \item $\big[C(t)+D(t)\big]^2-C(t)^2-D(t)^2$
+\end{enumerate}
+\zone[9.5]
+\begin{rep}
+1) $0$\quad 2) $-2t^2+\frac14t-\frac12$\quad 3) $\frac{12}7t^5+5t^3+2$\quad 4) $-6t^4+\frac12t^3-5t^2+\frac14t-1$
+\end{rep}
+\begin{cor}
+1) Tout s'annule : $0$.\par
+2) Il reste $-C(t)-D(t)=-3t^2+\frac14t-1+t^2+\frac12=-2t^2+\frac14t-\frac12$.\par
+3) Il reste $B(t)=\frac{12}7t^5+5t^3+2$.\par
+4) Id 1 : il reste $2C(t)D(t)=\left(3t^2-\frac14t+1\right)\left(-2t^2-1\right)=-6t^4+\frac12t^3-5t^2+\frac14t-1$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{11.5cm}
+\exercice
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1mm]
+  \item Quel polynôme $P(x)$ faut-il additionner au polynôme $x^3-4x+1$ pour obtenir $x+3$ ?
+  \item Quel polynôme $P(x)$ faut-il soustraire au polynôme $2x^3-6x^2+2$ pour obtenir $-x^3-11x^2+12$ ?
+  \item Par quel polynôme $P(x)$ faut-il multiplier $x^3-3x^2+1$ pour obtenir $2x^4-6x^3+2x$ ?
+\end{enumerate}
+\zone[8]
+\begin{rep}
+1) $-x^3+5x+2$\quad 2) $3x^3+5x^2-10$\quad 3) $2x$
+\end{rep}
+\begin{cor}
+1) $P(x)=x+3-(x^3-4x+1)=-x^3+5x+2$.\quad 2) $P(x)=2x^3-6x^2+2-(-x^3-11x^2+12)=3x^3+5x^2-10$.\par
+3) $2x^4-6x^3+2x=2x(x^3-3x^2+1)$, donc $P(x)=2x$.
+\end{cor}
+
+\needspace{6cm}
+\subsection*{Trouver un coefficient sans tout développer}
+\begin{encadreblanc}
+Dans le produit de deux polynômes, le terme de degré $k$ provient de \textbf{tous} les produits d'un terme
+du premier facteur par un terme du second dont les degrés ont pour somme $k$.
+\end{encadreblanc}
+\begin{exempleresolu}
+Coefficient de $x^2$ dans $(3x^3-x^2+2x-5)(x^2+4x-1)$ : on cherche les paires de degrés $(2;0)$,
+$(1;1)$ et $(0;2)$ :\quad $(-x^2)\cdot(-1)+(2x)\cdot(4x)+(-5)\cdot(x^2)=x^2+8x^2-5x^2=4x^2$.
+Le coefficient vaut $4$. Le terme constant vaut $(-5)\cdot(-1)=5$ et le degré du produit vaut $3+2=5$.
+\end{exempleresolu}
+
+%------------------------------------------------------------------------------
+\needspace{11.8cm}
+\exercice
+Sans développer entièrement, déterminer :
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item le degré du polynôme $P(x)=4x^2(x+2)(2x-3)+3$ ;
+  \item pour $Q(x)=\left(-4x^3+2x^2+3x+6\right)\left(4x^5+2x^3-5x^2+3x+2\right)$ : le degré, le coefficient
+  du terme de degré $2$, celui du terme de degré $1$ et le terme constant ;
+  \item le coefficient de $x^2$ et le terme constant de $R(x)=(2x-1)(x+3)(x-4)$.
+\end{enumerate}
+\zone[8]
+\begin{rep}
+a) $4$\quad b) degré $8$ ; $-17$ ; $24$ ; $12$\quad c) $-3$ ; $12$
+\end{rep}
+\begin{cor}
+a) $4x^2\cdot x\cdot2x=8x^4$ : degré $4$.\par
+b) Degré $3+5=8$. Degré 2 : $2x^2\cdot2+3x\cdot3x+6\cdot(-5x^2)=(4+9-30)x^2$, coefficient $-17$.
+Degré 1 : $3x\cdot2+6\cdot3x=24x$. Constante : $6\cdot2=12$.\par
+c) $(x+3)(x-4)=x^2-x-12$, puis $(2x-1)(x^2-x-12)$ : terme en $x^2$ : $2x\cdot(-x)+(-1)\cdot x^2=-3x^2$ ;
+constante : $(-1)(-12)=12$.
+\end{cor}
+
+%==============================================================================
+\needspace{7cm}
+\section{Factoriser au maximum}
+%==============================================================================
+\begin{encadregris}
+\textbf{Procédure pour factoriser un polynôme « au maximum »}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=0.5mm]
+  \item L'expression est-elle déjà factorisée ? (La dernière opération est-elle un produit ?)
+  \item Mettre en évidence le facteur commun, s'il y en a un (nombre, lettre ou parenthèse).
+  \item Utiliser les identités remarquables ou la méthode somme--produit sur chaque facteur.
+  \item Recommencer avec chaque nouveau facteur, jusqu'à ce qu'il ne reste que des facteurs de degré $1$ ou
+  des facteurs de degré $2$ qui ne se factorisent pas.
+\end{enumerate}
+\end{encadregris}
+
+\begin{remarques}
+  \item Un polynôme $x^2+d$ avec $d>0$ (par exemple $x^2+4$) ne se factorise pas en facteurs de degré $1$.
+  \item Un polynôme $x^2-a$ avec $a>0$ se factorise toujours, même si $a$ n'est pas un carré :
+  $x^2-a=\big(x-\sqrt a\,\big)\big(x+\sqrt a\,\big)$. Exemple : $x^2-5=(x-\sqrt5)(x+\sqrt5)$.
+\end{remarques}
+
+\begin{exempleresolu}
+\begin{itemize}[itemsep=1.5mm,leftmargin=*]
+  \item $2x^3-32x=2x(x^2-16)=2x(x-4)(x+4)$
+  \item $x^4-4=(x^2-2)(x^2+2)=(x-\sqrt2)(x+\sqrt2)(x^2+2)$
+  \item $12x^4y^3+60x^3y^4+75x^2y^5=3x^2y^3(4x^2+20xy+25y^2)=3x^2y^3(2x+5y)^2$
+  \item $16x^4-72x^2+81=(4x^2-9)^2=\big[(2x-3)(2x+3)\big]^2=(2x-3)^2(2x+3)^2$
+\end{itemize}
+\end{exempleresolu}
+
+%------------------------------------------------------------------------------
+\needspace{11.2cm}
+\exercice
+Factoriser au maximum.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.5mm]
+  \item $4a^3+8a^2+4a$
+  \item $9a^4+6a^2+1$
+  \item $x^4-2x^2+1$
+  \item $x^4-16$
+\end{enumerate}
+\end{multicols}
+\zone[7]
+\begin{rep}
+1) $4a(a+1)^2$\quad 2) $(3a^2+1)^2$\quad 3) $(x-1)^2(x+1)^2$\quad 4) $(x-2)(x+2)(x^2+4)$
+\end{rep}
+\begin{cor}
+\begin{enumerate}[label=\arabic*),itemsep=0.5mm]
+  \item $4a(a^2+2a+1)=4a(a+1)^2$
+  \item $(3a^2)^2+2\cdot3a^2\cdot1+1^2=(3a^2+1)^2$
+  \item $(x^2-1)^2=(x-1)^2(x+1)^2$
+  \item $(x^2-4)(x^2+4)=(x-2)(x+2)(x^2+4)$
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{11.2cm}
+\exercice % suite
+Factoriser au maximum.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.5mm]
+  \item $z^3+z$
+  \item $(x+1)(25x^2-64)$
+  \item $2x^3+2x^2-40x$
+  \item $7a^4x^3-14a^3x^2+7a^2x$
+\end{enumerate}
+\end{multicols}
+\zone[7]
+\begin{rep}
+1) $z(z^2+1)$\quad 2) $(x+1)(5x-8)(5x+8)$\quad 3) $2x(x+5)(x-4)$\quad 4) $7a^2x(ax-1)^2$
+\end{rep}
+\begin{cor}
+\begin{enumerate}[label=\arabic*),itemsep=0.5mm]
+  \item $z(z^2+1)$ \ ($z^2+1$ ne se factorise pas)
+  \item $(x+1)(5x-8)(5x+8)$
+  \item $2x(x^2+x-20)=2x(x+5)(x-4)$
+  \item $7a^2x(a^2x^2-2ax+1)=7a^2x(ax-1)^2$
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{11.2cm}
+\exercice
+Factoriser au maximum (identités remarquables avec fractions ou plusieurs lettres).
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.5mm]
+  \item $\dfrac{x^2}{16}-1$
+  \item $\dfrac{x^2}{16}+\dfrac16xz+\dfrac19z^2$
+  \item $9z^2-t^6$
+  \item $(2x+1)^2-(1-5x)^2$
+\end{enumerate}
+\end{multicols}
+\zone[7]
+\begin{rep}
+a) $\left(\frac x4-1\right)\left(\frac x4+1\right)$\quad b) $\left(\frac x4+\frac z3\right)^2$\quad c) $(3z-t^3)(3z+t^3)$\quad d) $7x(2-3x)$
+\end{rep}
+\begin{cor}
+a) $\left(\frac x4\right)^2-1^2$\par
+b) $\left(\frac x4\right)^2+2\cdot\frac x4\cdot\frac z3+\left(\frac z3\right)^2$\par
+c) $(3z)^2-(t^3)^2$\par
+d) $\big[(2x+1)-(1-5x)\big]\big[(2x+1)+(1-5x)\big]=(7x)(2-3x)$
+\end{cor}
+
+\needspace{6cm}
+\subsection*{Mise en évidence d'une parenthèse et astuces}
+\begin{encadreblanc}
+\textbf{Mise en évidence complexe.} Le facteur commun peut être une \textbf{parenthèse} :\par\smallskip
+$(5x-7)(9x-2)-(5x-7)^2=\underline{(5x-7)}(9x-2)-\underline{(5x-7)}(5x-7)=(5x-7)\big[(9x-2)-(5x-7)\big]
+=(5x-7)(4x+5)$\par
+\textit{Attention :} le crochet contient « ce qui reste » de chaque terme ; s'il ne reste rien, c'est $1$ :
+$(x+7)(3x+2)-(x+7)=(x+7)\big[(3x+2)-1\big]=(x+7)(3x+1)$.\par\medskip
+\textbf{Astuce 1 : changer un signe.} On utilise $(b-a)=-(a-b)$ :\par\smallskip
+$(5x-7)(9x-2)-(7-5x)(5-6x)=(5x-7)(9x-2)+(5x-7)(5-6x)=(5x-7)\big[(9x-2)+(5-6x)\big]=3(5x-7)(x+1)$\par\medskip
+\textbf{Astuce 2 : factoriser une partie.} On factorise d'abord un morceau pour faire apparaître le facteur
+commun :\par\smallskip
+$4x^2-1+(2x-1)(3x+1)=\underline{(2x-1)}(2x+1)+\underline{(2x-1)}(3x+1)=(2x-1)(5x+2)$\par
+$(14-4x)(x+1)+(2x-7)^2=2(7-2x)(x+1)+(7-2x)^2=(7-2x)\big[2x+2+7-2x\big]=9(7-2x)$
+\end{encadreblanc}
+
+%------------------------------------------------------------------------------
+\needspace{12.2cm}
+\exercice
+Factoriser au maximum.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.5mm]
+  \item $(2x+3)(6x-7)+(2x+3)(11x-15)$
+  \item $(5x+4)(9x-5)-(12x+7)(5x+4)$
+  \item $(3x-2)(x^2+1)-5(x^2+1)$
+  \item $(x-2)^2-(x-2)(3-2x)$
+\end{enumerate}
+\end{multicols}
+\zone[8]
+\begin{rep}
+1) $(2x+3)(17x-22)$\quad 2) $-3(5x+4)(x+4)$\quad 3) $(x^2+1)(3x-7)$\quad 4) $(x-2)(3x-5)$
+\end{rep}
+\begin{cor}
+\begin{enumerate}[label=\arabic*),itemsep=1mm]
+  \item $(2x+3)\big[(6x-7)+(11x-15)\big]=(2x+3)(17x-22)$
+  \item $(5x+4)\big[(9x-5)-(12x+7)\big]=(5x+4)(-3x-12)=-3(5x+4)(x+4)$
+  \item $(x^2+1)\big[(3x-2)-5\big]=(x^2+1)(3x-7)$
+  \item $(x-2)\big[(x-2)-(3-2x)\big]=(x-2)(3x-5)$
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{12.2cm}
+\exercice % suite
+Factoriser au maximum.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.5mm]
+  \item $(2x-1)^2+(1-2x)(5x-4)$
+  \item $4x(2x-7)-(7-2x)(3x^2-5x)$
+  \item $(3x+2)^2-(x-5)^2$
+  \item $49-4x^2+7-2x$
+\end{enumerate}
+\end{multicols}
+\zone[8]
+\begin{rep}
+1) $3(2x-1)(1-x)$\quad 2) $x(7-2x)(1-3x)$\quad 3) $(2x+7)(4x-3)$\quad 4) $2(7-2x)(x+4)$
+\end{rep}
+\begin{cor}
+\begin{enumerate}[label=\arabic*),itemsep=1mm]
+  \item $(1-2x)=-(2x-1)$ : $(2x-1)\big[(2x-1)-(5x-4)\big]=(2x-1)(3-3x)=3(2x-1)(1-x)$
+  \item $4x(2x-7)=-4x(7-2x)$ : $(7-2x)\big[-4x-(3x^2-5x)\big]=(7-2x)(x-3x^2)=x(7-2x)(1-3x)$
+  \item Id 3 : $\big[(3x+2)-(x-5)\big]\big[(3x+2)+(x-5)\big]=(2x+7)(4x-3)$
+  \item $(7-2x)(7+2x)+(7-2x)=(7-2x)(2x+8)=2(7-2x)(x+4)$
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{13.8cm}
+\exercice[(+)]
+Factoriser au maximum.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.5mm]
+  \item $(8u+4)(u+5)-(u-5)(2u+1)$
+  \item $7x(8x-3)+(3-8x)(2x-5)-16x+6$
+  \item $(2t-7)t^2+7-2t$
+  \item $(4x-1)^2-9(3-x)^2$
+\end{enumerate}
+\end{multicols}
+\zone[9.5]
+\begin{rep}
+1) $(2u+1)(3u+25)$\quad 2) $(8x-3)(5x+3)$\quad 3) $(7-2t)(1-t)(1+t)$\quad 4) $(7x-10)(x+8)$
+\end{rep}
+\begin{cor}
+\begin{enumerate}[label=\arabic*),itemsep=1mm]
+  \item $8u+4=4(2u+1)$ : $(2u+1)\big[4(u+5)-(u-5)\big]=(2u+1)(3u+25)$
+  \item $(3-8x)=-(8x-3)$ et $-16x+6=-2(8x-3)$ : $(8x-3)\big[7x-(2x-5)-2\big]=(8x-3)(5x+3)$
+  \item $-(7-2t)t^2+(7-2t)=(7-2t)(1-t^2)=(7-2t)(1-t)(1+t)$
+  \item $9(3-x)^2=(9-3x)^2$ : $\big[(4x-1)-(9-3x)\big]\big[(4x-1)+(9-3x)\big]=(7x-10)(x+8)$
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{12.2cm}
+\exercice
+Révision : factoriser au maximum en choisissant vous-même la technique.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.4mm]
+  \item $(5x-3)^2-(3x+1)^2$
+  \item $18x^2-24x+8$
+  \item $x^3+17x^2+72x$
+  \item $x^2+9$
+\end{enumerate}
+\end{multicols}
+\zone[8]
+\begin{rep}
+1) $4(4x-1)(x-2)$\quad 2) $2(3x-2)^2$\quad 3) $x(x+8)(x+9)$\quad 4) pas factorisable
+\end{rep}
+\begin{cor}
+\begin{enumerate}[label=\arabic*),itemsep=0.8mm]
+  \item $\big[(5x-3)-(3x+1)\big]\big[(5x-3)+(3x+1)\big]=(2x-4)(8x-2)=4(x-2)(4x-1)$
+  \item $2(9x^2-12x+4)=2(3x-2)^2$
+  \item $x(x^2+17x+72)=x(x+8)(x+9)$
+  \item somme de deux carrés : pas factorisable
+\end{enumerate}
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{12.2cm}
+\exercice % suite
+Révision : factoriser au maximum en choisissant vous-même la technique.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*)},itemsep=1.4mm]
+  \item $81z^4-625$
+  \item $x^2-2x-99$
+  \item $x^2+2x-(2x+2)^2+1$
+  \item $(x^2-8x+12)(x^2-22x+85)$
+\end{enumerate}
+\end{multicols}
+\zone[8]
+\begin{rep}
+1) $(3z-5)(3z+5)(9z^2+25)$\quad 2) $(x-11)(x+9)$\quad 3) $-3(x+1)^2$\quad 4) $(x-2)(x-6)(x-5)(x-17)$
+\end{rep}
+\begin{cor}
+\begin{enumerate}[label=\arabic*),itemsep=0.8mm]
+  \item $(9z^2-25)(9z^2+25)=(3z-5)(3z+5)(9z^2+25)$
+  \item somme $-2$, produit $-99$ : $(x-11)(x+9)$
+  \item $x^2+2x+1=(x+1)^2$ et $(2x+2)^2=4(x+1)^2$ : $(x+1)^2-4(x+1)^2=-3(x+1)^2$
+  \item $x^2-8x+12=(x-2)(x-6)$ et $x^2-22x+85=(x-5)(x-17)$
+\end{enumerate}
+\end{cor}
+
+%==============================================================================
+\needspace{15.9cm}
+\section{Comprendre et justifier}
+%==============================================================================
+%------------------------------------------------------------------------------
+\needspace{13.8cm}
+\exercice
+Répondre en \textbf{justifiant} (une réponse sans justification ne vaut rien).
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item Qu'est-ce que factoriser un polynôme ?
+  \item Un polynôme de degré $2$ peut-il toujours s'écrire comme un produit de polynômes de degré $1$ ?
+  Sinon, donner un exemple.
+  \item Le polynôme $(x+7)(x-3)^2+x$ est-il écrit sous forme factorisée ?
+  \item Vrai ou faux ?\quad 1) $(x+y)^2=x^2+y^2$\quad 2) $P(x)=x^3+x^2+x^{-1}$ est un polynôme de degré $3$\quad
+  3) le terme constant de $4x^2+2x$ vaut $0$
+\end{enumerate}
+\zone[9.5]
+\begin{rep}
+a) l'écrire comme un produit\quad b) non, par ex. $x^2+4$\quad c) non\quad d) 1) F\ 2) F\ 3) V
+\end{rep}
+\begin{cor}
+a) Factoriser un polynôme, c'est le transformer en un produit de polynômes de degré non nul.\par
+b) Non : $x^2+4$ (somme de deux carrés, forme $x^2+d$ avec $d>0$) ne se factorise pas.\par
+c) Non : la dernière opération est une addition ; c'est une somme de deux termes, $(x+7)(x-3)^2$ et $x$.\par
+d) 1) Faux, il manque $2xy$ (contre-exemple $x=y=1$ : $4\neq2$).\quad 2) Faux : $x^{-1}=\frac1x$ n'est pas un
+monôme.\quad 3) Vrai : il n'y a pas de terme de degré $0$.
+\end{cor}
+
+%==============================================================================
+\needspace{18.6cm}
+\section{Modéliser}
+%==============================================================================
+%------------------------------------------------------------------------------
+\needspace{16.5cm}
+\exercice % nouveau
+\par\noindent
+\begin{minipage}[t]{0.68\linewidth}
+\vspace{0pt}
+Dans un carré de côté $2x+1$ (en cm), on retire un carré de côté $x-1$ placé dans un coin ($x>1$).
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item Exprimer l'aire $A(x)$ de la surface grise sous forme réduite.
+  \item Factoriser $A(x)$ au maximum, de deux manières : à partir de la forme réduite, puis directement à
+  partir de l'expression de départ.
+  \item Calculer $A(x)$ pour $x=3$ avec la forme la plus pratique.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\linewidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.5]
+  \fill[gray!40] (0,0) rectangle (5,5); \fill[white] (3,3) rectangle (5,5);
+  \draw (0,0) rectangle (5,5) (3,3) rectangle (5,5);
+  \draw[<->,>=Stealth] (0,-0.4) -- (5,-0.4) node[midway,below] {$2x+1$};
+  \draw[<->,>=Stealth] (3,2.6) -- (5,2.6) node[midway,below] {\small $x-1$};
+\end{tikzpicture}
+\end{minipage}
+\zone[9.5]
+\begin{rep}
+a) $3x^2+6x$\quad b) $3x(x+2)$\quad c) $45$\,cm$^2$
+\end{rep}
+\begin{cor}
+a) $A(x)=(2x+1)^2-(x-1)^2=4x^2+4x+1-(x^2-2x+1)=3x^2+6x$.\par
+b) $3x^2+6x=3x(x+2)$. Directement par l'identité 3 :
+$\big[(2x+1)-(x-1)\big]\big[(2x+1)+(x-1)\big]=(x+2)(3x)=3x(x+2)$.\par
+c) $A(3)=3\cdot3\cdot5=45$\,cm$^2$.
+\end{cor}
+
+%------------------------------------------------------------------------------
+\needspace{14.8cm}
+\exercice % nouveau
+\par\noindent
+\begin{minipage}[t]{0.68\linewidth}
+\vspace{0pt}
+Un cadre est formé d'un grand carré de côté $x+4$ (en cm) dont on a retiré un carré central de côté $x$.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1mm]
+  \item Exprimer l'aire $A(x)$ du cadre, puis la factoriser à l'aide d'une identité remarquable.
+  \item Retrouver ce résultat en découpant le cadre en quatre rectangles identiques.
+  \item Calculer l'aire du cadre pour $x=96$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\linewidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.42]
+  \fill[orange!30] (0,0) rectangle (6,6); \fill[white] (2,2) rectangle (4,4);
+  \draw (0,0) rectangle (6,6) (2,2) rectangle (4,4);
+  \draw[<->,>=Stealth] (0,-0.4) -- (6,-0.4) node[midway,below] {$x+4$};
+  \draw[<->,>=Stealth] (2,2.4) -- (4,2.4) node[midway,above] {\small $x$};
+\end{tikzpicture}
+\end{minipage}
+\zone[8]
+\begin{rep}
+a) $A(x)=8x+16=8(x+2)$\quad c) $784$\,cm$^2$
+\end{rep}
+\begin{cor}
+a) $A(x)=(x+4)^2-x^2=8x+16=8(x+2)$, ou par Id 3 : $\big[(x+4)-x\big]\big[(x+4)+x\big]=4(2x+4)=8(x+2)$.\par
+b) Le cadre a une largeur de $2$\,cm : quatre rectangles de $(x+2)$ sur $2$, d'où $A=4\cdot2(x+2)$.\par
+c) $A(96)=8\cdot98=784$\,cm$^2$.
+\end{cor}
+
+\needspace{15cm}
+%==============================================================================
+\section*{Bilan}\label{sec:bilan}
+%==============================================================================
+\begin{bilan}
+  \item Je développe et réduis des expressions longues, avec plusieurs lettres. \hfill (ex. 1, 2, 6, 7)
+  \item J'utilise les identités remarquables avec des racines, des fractions et des puissances. \hfill (ex. 3, 5)
+  \item Je réduis une expression contenant des fractions. \hfill (ex. 4)
+  \item Je trouve un coefficient ou le degré d'un produit sans tout développer. \hfill (ex. 8)
+  \item Je factorise au maximum et je sais quand m'arrêter. \hfill (ex. 9 à 11, 15, 16)
+  \item Je mets en évidence une parenthèse, en changeant un signe si nécessaire. \hfill (ex. 12 à 14)
+  \item Je factorise une partie de l'expression pour faire apparaître un facteur commun. \hfill (ex. 12 à 14)
+  \item Je justifie mes réponses sur le vocabulaire. \hfill (ex. 17)
+  \item J'exprime une aire par une expression que je développe et factorise. \hfill (ex. 18, 19)
+\end{bilan}
+\noindent\textbf{Évaluation du dossier 2 :} 45 minutes, sans calculatrice ; elle porte sur tous les points du bilan.
+
+%==============================================================================
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\end{document}

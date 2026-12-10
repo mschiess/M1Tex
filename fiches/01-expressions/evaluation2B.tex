@@ -1,0 +1,57 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 1 : ÉVALUATION DU DOSSIER 2 (45 min, sans calculatrice)
+%  Développer, fractions, factoriser au maximum, modélisation.
+%  Version B (version équivalente : evaluation2A.tex).
+%  Version prof (corrigé + barème) : pdflatex "\def\VersionProf{}\input{evaluation2B}"
+%  Total : 30 points. Réussite : au moins 16,5 points (55 %).
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 1 -- Expressions}
+\renewcommand{\fichetitre}{Évaluation 2}
+
+\begin{document}
+\setcounter{chapter}{1}
+
+\enteteval{B}{30}{16,5}{Sans calculatrice}
+
+\question{4}
+Développer et réduire.\qquad a) $(x-3)(x+3)(x^2+9)$\qquad b) $(x-6)^2-(3x+2)(x-4)$
+\solev[3cm]{a) $(x^2-9)(x^2+9)=x^4-81$\par b) $x^2-12x+36-(3x^2-10x-8)=-2x^2-2x+44$\bareme{2 pts chacune ; 1 pt si une seule erreur}}
+
+\question{3}
+Écrire sous la forme d'une seule fraction, puis réduire :\quad $\dfrac{x+3}{2}+\dfrac{(x-1)^2}{4}-\dfrac{(x+2)^2}{3}$
+\solev[3.5cm]{$\dfrac{6(x+3)+3(x^2-2x+1)-4(x^2+4x+4)}{12}=\dfrac{-x^2-16x+5}{12}$\bareme{1 pt dénominateur commun, 1 pt développements, 1 pt réduction}}
+
+\question{2}
+a) L'expression $(x-2)(x+5)-3$ est-elle factorisée ? Justifier.\par b) Vrai ou faux : $(a+b)^2=a^2+b^2$ pour tous les nombres $a$ et $b$. Justifier.
+\solev[2.5cm]{a) Non : c'est une somme (différence) de deux termes.\quad b) Faux : $(1+1)^2=4\neq1^2+1^2=2$ ; il manque $2ab$.\bareme{1 pt par réponse justifiée ; 0 pt sans justification}}
+
+\question{17}
+Factoriser au maximum.\par\smallskip
+\begin{tabular}{@{}p{8cm}p{8cm}@{}}
+a) $3x^2-6x-45$\hfill[2] & b) $81-y^4$\hfill[2]\\[2.5mm]
+c) $20a^5b^2-60a^4b^3+45a^3b^4$\hfill[2] & d) $(5x+2)(x^2+4)-(2x^2+5)(5x+2)$\hfill[2]\\[2.5mm]
+e) $(2x+3)^2-(x-4)^2$\hfill[2] & f) $x^2-9+(2x+1)(3-x)+2(x-3)^2$\hfill[2]\\[2.5mm]
+g) $x^4-18x^2+81$\hfill[2] & h) $2x(3x+1)^2-18x^3$\hfill[3]
+\end{tabular}
+\solev[9cm]{a) $3(x-5)(x+3)$\quad b) $(3-y)(3+y)(9+y^2)$\quad c) $5a^3b^2(2a-3b)^2$\quad d) $-(5x+2)(x^2+1)$\quad e) $(x+7)(3x-1)$\quad f) $(x-3)(x-4)$\quad g) $(x-3)^2(x+3)^2$\quad h) $2x(6x+1)$\bareme{2 pts par expression (3 pts pour h) ; 1 pt si la factorisation est juste mais pas complète}}
+
+\question{4}
+Dans un carré de côté $2x+3$ (en cm), on découpe un carré de côté $x$ dans un coin (figure grisée).
+\begin{minipage}[c]{0.62\linewidth}
+a) Exprimer l'aire $\mathcal A$ de la figure grisée en fonction de $x$.\par
+b) Factoriser $\mathcal A$ au maximum.\par
+c) Calculer $\mathcal A$ pour $x=1$ à l'aide de la forme factorisée.
+\end{minipage}\hfill\begin{minipage}[c]{0.33\linewidth}\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \fill[gray!20] (0,0) rectangle (5,5);
+  \fill[white] (2.2,2.2) rectangle (5,5);
+  \draw[thick] (0,0)--(5,0)--(5,2.2)--(2.2,2.2)--(2.2,5)--(0,5)--cycle;
+  \draw[dashed] (2.2,2.2) rectangle (5,5);
+  \node[below] at (2.5,0) {$2x+3$};
+  \node[right] at (5,3.6) {$x$};
+\end{tikzpicture}
+\end{center}\end{minipage}
+\solev[3cm]{a) $\mathcal A=(2x+3)^2-x^2$\quad b) $(2x+3-x)(2x+3+x)=(x+3)(3x+3)=3(x+1)(x+3)$\quad c) $3\cdot2\cdot4=24$\,cm$^2$\bareme{1 + 2 + 1 pts}}
+
+\end{document}

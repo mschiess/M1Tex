@@ -1,0 +1,6 @@
+# fichiers générés à la compilation des fiches
+*-reponses.tex
+*-corriges.tex
+*.aux
+*.log
+*.out
