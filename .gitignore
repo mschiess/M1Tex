@@ -10,7 +10,6 @@
 *.nav
 *.snm
 *.vrb
-*.pdf
 *.synctex(busy)
 corriges*.tex
 reponses*.tex
