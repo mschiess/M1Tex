@@ -1,0 +1,37 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 2 : ÉVALUATION DU DOSSIER 3 (45 min, sans calculatrice)
+%  Degré supérieur, identification, paramètres, somme et produit, problème.
+%  Version A (version équivalente : evaluation3B.tex).
+%  Version prof (corrigé + barème) : pdflatex "\def\VersionProf{}\input{evaluation3A}"
+%  Total : 30 points. Réussite : au moins 16,5 points (55 %).
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 2 -- Équations}
+\renewcommand{\fichetitre}{Évaluation 3}
+
+\begin{document}
+\setcounter{chapter}{1}
+
+\enteteval{A}{30}{16,5}{Sans calculatrice}
+
+\question{8}
+Résoudre.\qquad a) $x^4-13x^2+36=0$\quad[3]\qquad b) $x^3-2x^2-9x+18=0$\quad[3]\qquad c) $x^3+27=0$\quad[2]
+\solev[7cm]{a) $(x^2-4)(x^2-9)=0$, $S=\{-3\,;-2\,;2\,;3\}$\par b) $(x-2)(x^2-9)=0$, $S=\{-3\,;2\,;3\}$\par c) $(x+3)(x^2-3x+9)=0$, $\Delta<0$, $S=\{-3\}$\bareme{points indiqués}}
+
+\question{5}
+Vérifier que $1$ est une solution de $x^3-6x^2+11x-6=0$. Déterminer $a$, $b$, $c$ tels que $x^3-6x^2+11x-6=(x-1)(ax^2+bx+c)$, puis résoudre l'équation.
+\solev[5cm]{$1-6+11-6=0$. $(x-1)(ax^2+bx+c)=ax^3+(b-a)x^2+(c-b)x-c$ : $a=1$, $b=-5$, $c=6$. $(x-1)(x-2)(x-3)=0$, $S=\{1\,;2\,;3\}$.\bareme{1 pt vérification, 2 pts identification, 2 pts résolution}}
+
+\question{6}
+a) Discuter, selon $m$, le nombre de solutions de $x^2-4x+m=0$.\par b) Pour quelles valeurs de $k$ l'équation $x^2+kx+16=0$ a-t-elle une seule solution ? La donner.
+\solev[5cm]{a) $\Delta=16-4m$ : deux solutions si $m<4$, une si $m=4$, aucune si $m>4$.\par b) $k^2-64=0$, $k=\pm8$ ; solution $x=-\frac k2$ : $-4$ si $k=8$, $4$ si $k=-8$.\bareme{3 + 3 pts}}
+
+\question{4}
+a) Sans résoudre, donner la somme et le produit des solutions de $2x^2-9x-5=0$.\par b) Trouver deux nombres dont la somme vaut $9$ et le produit $14$.
+\solev[3cm]{a) somme $\frac92$, produit $-\frac52$\quad b) $2$ et $7$\bareme{2 + 2 pts}}
+
+\question{7}
+Résoudre le problème à l'aide d'une équation.\par Un cycliste parcourt $120$\,km. S'il roulait $10$\,km/h plus vite, il mettrait une heure de moins. Quelle est sa vitesse ?
+\solev[6cm]{$\frac{120}v-\frac{120}{v+10}=1$, $1200=v^2+10v$, $v^2+10v-1200=0$, $(v+40)(v-30)=0$ : $v=30$\,km/h.\bareme{2 pts équation, 1 pt mise sous forme $ax^2+bx+c=0$, 3 pts résolution, 1 pt réponse}}
+
+\end{document}

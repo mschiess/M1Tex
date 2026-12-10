@@ -1,0 +1,33 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 4 : ÉVALUATION DU DOSSIER 3 (45 min, sans calculatrice)
+%  Cramer, paramètre, systèmes non linéaires, problème 3x3.
+%  Version B (version équivalente : evaluation3A.tex).
+%  Version prof (corrigé + barème) : pdflatex "\def\VersionProf{}\input{evaluation3B}"
+%  Total : 30 points. Réussite : au moins 16,5 points (55 %).
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 4 -- Systèmes}
+\renewcommand{\fichetitre}{Évaluation 3}
+
+\begin{document}
+\setcounter{chapter}{1}
+
+\enteteval{B}{30}{16,5}{Sans calculatrice}
+
+\question{6}
+Résoudre par la méthode de Cramer :\quad $\sys{3x+4y&=2\\5x-2y&=12}$
+\solev[5cm]{$\det=-26$ ; $x=\frac{-4-48}{-26}=2$ ; $y=\frac{36-10}{-26}=-1$ ; $S=\{(2\,;-1)\}$\bareme{2 pts déterminant, 2 + 2 pts}}
+
+\question{8}
+Résoudre selon les valeurs de $m$ :\quad $\sys{mx+3y&=3\\3x+my&=3}$
+\solev[7cm]{$\det=m^2-9$. $m\neq\pm3$ : $x=y=\frac3{m+3}$. $m=3$ : $x+y=1$, infinité. $m=-3$ : $-x+y=1$ et $x-y=1$, $S=\varnothing$.\bareme{2 pts déterminant, 2 pts cas général, 2 + 2 pts cas particuliers}}
+
+\question{8}
+Résoudre.\qquad a) $\sys{x+y&=8\\xy&=15}$\quad[3]\qquad b) $\sys{y&=x^2+2x-3\\y&=4x}$\quad[5]
+\solev[7cm]{a) $S=\{(3\,;5)\,;(5\,;3)\}$\par b) $x^2-2x-3=0$, $x=3$ ou $x=-1$ : $S=\{(3\,;12)\,;(-1\,;-4)\}$\bareme{points indiqués}}
+
+\question{8}
+Résoudre le problème à l'aide d'un système.\par Un nombre de trois chiffres a une somme des chiffres égale à $16$. Le chiffre des dizaines est la somme des deux autres. Si on inverse l'ordre des chiffres, le nombre diminue de $396$. Quel est ce nombre ?
+\solev[7cm]{$a+b+c=16$, $b=a+c$, $99(a-c)=396$ : $b=8$, $a+c=8$, $a-c=4$, donc $a=6$, $c=2$ : le nombre est $682$.\bareme{3 pts système, 4 pts résolution, 1 pt réponse}}
+
+\end{document}

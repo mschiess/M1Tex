@@ -1,0 +1,274 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 3 : INÉQUATIONS
+%  Dossier 1 (niveau 1) : Intervalles et inéquations du premier degré
+%  Source : M1Tex/inequations.tex (sections 3.1 et 3.2) ; niveau calibré sur les évaluations
+%  1MA1 2019-2020 (inéquations).
+%  Évaluation associée : evaluation1A.tex et evaluation1B.tex
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 3 -- Inéquations}
+\renewcommand{\fichetitre}{Dossier 1}
+
+\begin{document}
+\setcounter{chapter}{1}
+\Opensolutionfile{reponses}[dossier1-reponses]
+\Opensolutionfile{corriges}[dossier1-corriges]
+
+\pagegarde{Intervalles et inéquations du premier degré}{1}{5 à 6 périodes}
+
+\begin{objectifs}
+  \item écrire un ensemble de nombres à l'aide d'un intervalle, d'inégalités et d'une représentation sur une droite ;
+  \item calculer la réunion, l'intersection et la différence d'intervalles ;
+  \item résoudre une inéquation du premier degré à l'aide des principes d'équivalence ;
+  \item donner l'ensemble des solutions sous forme d'intervalle ;
+  \item résoudre un problème simple à l'aide d'une inéquation.
+\end{objectifs}
+
+\begin{modeemploi}
+\textbf{Prérequis :} évaluation du dossier 1 du thème 2 (équations) réussie.
+\begin{enumerate}[leftmargin=*,itemsep=0.5mm,topsep=2pt]
+  \item Lisez la théorie et les exemples résolus \textbf{avant} chaque série d'exercices.
+  \item Faites les exercices directement dans les zones quadrillées, en écrivant toutes les étapes.
+  Corrigez-vous avec les \textbf{réponses} du fichier « Dossier 1 -- correction » ; cherchez vos erreurs
+  avant de demander de l'aide.
+  \item Les exercices \textbf{(+)} sont des entraînements supplémentaires.
+  \item Quand le bilan (page \pageref{sec:bilan}) est complet, demandez l'évaluation.
+\end{enumerate}
+\end{modeemploi}
+
+%==============================================================================
+\needspace{7cm}
+\section{Intervalles}
+%==============================================================================
+\begin{encadregris}
+\textbf{Intervalles} ($a<b$ sont deux nombres réels)\par\smallskip
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{\hspace{8mm}}lll@{}}
+$a\leqslant x\leqslant b$ & $x\in[a\,;b]$ & fermé & $x\geqslant a$ & $x\in[a\,;+\infty[$ & \\
+$a<x<b$ & $x\in\,]a\,;b[$ & ouvert & $x>a$ & $x\in\,]a\,;+\infty[$ & \\
+$a\leqslant x<b$ & $x\in[a\,;b[$ & semi-ouvert & $x\leqslant b$ & $x\in\,]-\infty\,;b]$ & \\
+$a<x\leqslant b$ & $x\in\,]a\,;b]$ & semi-ouvert & $x<b$ & $x\in\,]-\infty\,;b[$ &
+\end{tabular}\par\smallskip
+Le crochet est tourné \textbf{vers} le nombre s'il est compris, \textbf{à l'opposé} s'il est exclu.
+L'infini n'est jamais compris : $]-\infty\,;+\infty[\,=\R$.
+\end{encadregris}
+\begin{encadregris}
+\textbf{Opérations :} la \textbf{réunion} $A\cup B$ contient les nombres qui sont dans $A$ \textbf{ou} dans $B$ ;
+l'\textbf{intersection} $A\cap B$ ceux qui sont dans $A$ \textbf{et} dans $B$ ; la \textbf{différence}
+$A\setminus B$ ceux qui sont dans $A$ \textbf{mais pas} dans $B$. On s'aide toujours d'un dessin.
+\end{encadregris}
+\begin{exempleresolu}
+$I=[-5\,;0]$ et $J=[-3\,;+\infty[$ :\quad $I\cup J=[-5\,;+\infty[$ ;\quad $I\cap J=[-3\,;0]$ ;\quad
+$I\setminus J=[-5\,;-3[$ ;\quad $J\setminus I=\,]0\,;+\infty[$.
+\end{exempleresolu}
+%------------------------------------------------------------------------------
+\needspace{9.0cm}
+\exercice % nouveau
+Compléter le tableau (représenter l'ensemble sur la droite).
+\begin{center}
+\renewcommand{\arraystretch}{2.2}
+\begin{tabular}{|M{3.2cm}|M{3.2cm}|M{5cm}|}\hline
+\rowcolor{black!8}Inégalité(s) & Intervalle & Représentation\\ \hline
+a)\quad $x\geqslant-2$ & & \tikz[baseline=-1mm]{\draw[->,thin] (0,0)--(4.2,0);}\\ \hline
+b)\quad $x<5$ & & \tikz[baseline=-1mm]{\draw[->,thin] (0,0)--(4.2,0);}\\ \hline
+c)\quad $-1<x\leqslant3$ & & \tikz[baseline=-1mm]{\draw[->,thin] (0,0)--(4.2,0);}\\ \hline
+d) & $[-4\,;0[$ & \tikz[baseline=-1mm]{\draw[->,thin] (0,0)--(4.2,0);}\\ \hline
+\end{tabular}
+\end{center}
+\begin{rep}
+a) $[-2\,;+\infty[$\quad b) $]-\infty\,;5[$\quad c) $]-1\,;3]$\quad d) $-4\leqslant x<0$
+\end{rep}
+\begin{cor}
+a) $x\geqslant-2$ : $[-2\,;+\infty[$, crochet fermé en $-2$.\par
+b) $x<5$ : $]-\infty\,;5[$.\par
+c) $-1<x\leqslant3$ : $]-1\,;3]$.\par
+d) $[-4\,;0[$ : $-4\leqslant x<0$.
+\end{cor}
+%------------------------------------------------------------------------------
+\needspace{8.8cm}
+\exercice % nouveau
+Écrire à l'aide d'inégalités, puis dire si le nombre $2$ appartient à l'intervalle.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $[-3\,;4[$
+  \item $]-\infty\,;2]$
+  \item $]2\,;+\infty[$
+  \item $[0\,;7]$
+\end{enumerate}
+\end{multicols}
+\zone[5]
+\begin{rep}
+a) $-3\leqslant x<4$ ; oui\quad b) $x\leqslant2$ ; oui\quad c) $x>2$ ; non\quad d) $0\leqslant x\leqslant7$ ; oui
+\end{rep}
+\begin{cor}
+a) $-3\leqslant x<4$ ; $2$ est compris.\par
+b) $x\leqslant2$ ; $2$ est compris (crochet fermé).\par
+c) $x>2$ ; $2$ est exclu (crochet ouvert).\par
+d) $0\leqslant x\leqslant7$ ; oui.
+\end{cor}
+%------------------------------------------------------------------------------
+\needspace{10.8cm}
+\exercice % nouveau
+On donne $I=[-5\,;0]$, $J=\,]-3\,;+\infty[$ et $K=\,]-\infty\,;2]$. Calculer (s'aider d'un dessin).
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $I\cup J$
+  \item $J\cap K$
+  \item $K\setminus I$
+  \item $I\cap K$
+\end{enumerate}
+\end{multicols}
+\zone[7]
+\begin{rep}
+a) $[-5\,;+\infty[$\quad b) $]-3\,;2]$\quad c) $]-\infty\,;-5[\,\cup\,]0\,;2]$\quad d) $[-5\,;0]$
+\end{rep}
+\begin{cor}
+a) On réunit : de $-5$ (compris) à l'infini.\par
+b) Nombres $>-3$ et $\leqslant2$.\par
+c) On enlève $[-5\,;0]$ : il reste $x<-5$ et $0<x\leqslant2$ (les bornes $-5$ et $0$ sont enlevées).\par
+d) $I$ est contenu dans $K$, donc $I\cap K=I$.
+\end{cor}
+%------------------------------------------------------------------------------
+\needspace{9.8cm}
+\exercice % nouveau
+Calculer.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $[1\,;5]\cup[3\,;8]$
+  \item $[1\,;5]\cap[3\,;8]$
+  \item $]-\infty\,;4[\,\cap\,[4\,;+\infty[$
+  \item $\R\setminus\,]-2\,;3]$
+\end{enumerate}
+\end{multicols}
+\zone[6]
+\begin{rep}
+a) $[1\,;8]$\quad b) $[3\,;5]$\quad c) $\varnothing$\quad d) $]-\infty\,;-2]\cup\,]3\,;+\infty[$
+\end{rep}
+\begin{cor}
+a) Les deux intervalles se chevauchent.\par
+b) La partie commune.\par
+c) $4$ n'est pas dans le premier : aucun nombre commun.\par
+d) On garde $x\leqslant-2$ et $x>3$.
+\end{cor}
+
+%==============================================================================
+\needspace{16.5cm}
+\section{Inéquations du premier degré}
+%==============================================================================
+\begin{encadregris}
+\textbf{Principes d'équivalence pour les inéquations}
+\begin{enumerate}[label=\textbf{P\arabic*)},itemsep=0.5mm]
+  \item On peut additionner (ou soustraire) un même nombre ou une même expression aux deux membres.
+  \item On peut multiplier (ou diviser) les deux membres par un même nombre \textbf{strictement positif}.
+  \item Si on multiplie (ou divise) par un nombre \textbf{strictement négatif}, on doit \textbf{changer le sens}
+  de l'inégalité.
+\end{enumerate}
+\end{encadregris}
+\begin{exempleresolu}
+$3-2x>7\ssi-2x>4\ssi x<-2$ \quad\textit{(division par $-2$ : le sens change)} ;\quad $S=\,]-\infty\,;-2[$.\par
+$\dfrac x2-1\leqslant\dfrac x3\ \overset{\cdot6}{\ssi}\ 3x-6\leqslant2x\ssi x\leqslant6$ ;\quad $S=\,]-\infty\,;6]$.
+\end{exempleresolu}
+%------------------------------------------------------------------------------
+\needspace{11.8cm}
+\exercice % nouveau
+Résoudre les inéquations (donner $S$ sous forme d'intervalle).
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $2x+3<11$
+  \item $-6x-5<7$
+  \item $5-x\geqslant2x-4$
+  \item $3(x-1)\leqslant5x+7$
+\end{enumerate}
+\end{multicols}
+\zone[8]
+\begin{rep}
+a) $]-\infty\,;4[$\quad b) $]-2\,;+\infty[$\quad c) $]-\infty\,;3]$\quad d) $[-5\,;+\infty[$
+\end{rep}
+\begin{cor}
+a) $2x<8$, $x<4$.\par
+b) $-6x<12$, $x>-2$ (sens changé).\par
+c) $-3x\geqslant-9$, $x\leqslant3$ (sens changé).\par
+d) $3x-3\leqslant5x+7$, $-2x\leqslant10$, $x\geqslant-5$.
+\end{cor}
+%------------------------------------------------------------------------------
+\needspace{12.8cm}
+\exercice % nouveau
+Résoudre les inéquations.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $x-1\geqslant\dfrac x3$
+  \item $\dfrac x2-\dfrac13>\dfrac14-\dfrac{5x}3$
+  \item $2(x+1)>2x+5$
+  \item $4x-(x-2)\geqslant3x-1$
+\end{enumerate}
+\end{multicols}
+\zone[9]
+\begin{rep}
+a) $\left[\frac32\,;+\infty\right[$\quad b) $\left]\frac7{26}\,;+\infty\right[$\quad c) $\varnothing$\quad d) $\R$
+\end{rep}
+\begin{cor}
+a) $\cdot3$ : $3x-3\geqslant x$, $2x\geqslant3$.\par
+b) $\cdot12$ : $6x-4>3-20x$, $26x>7$.\par
+c) $2x+2>2x+5$, soit $2>5$ : jamais vrai.\par
+d) $3x+2\geqslant3x-1$, soit $2\geqslant-1$ : toujours vrai.
+\end{cor}
+%------------------------------------------------------------------------------
+\needspace{12.5cm}
+\exercice % nouveau
+Répondre en \textbf{justifiant}.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item Donner une inéquation dont l'ensemble des solutions est $\left]-\infty\,;\frac37\right]$.
+  \item Donner deux intervalles différents dont la réunion est $[0\,;7]$.
+  \item Les inéquations $x-2>7-x$ et $x-7>2-x$ sont-elles équivalentes ?
+  \item Une inéquation peut-elle avoir une infinité de solutions ? Donner un exemple.
+\end{enumerate}
+\zone[7]
+\begin{rep}
+a) par ex. $7x\leqslant3$\quad b) par ex. $[0\,;3]$ et $[2\,;7]$\quad c) oui\quad d) oui, par ex. $x>1$
+\end{rep}
+\begin{cor}
+a) $7x\leqslant3\ssi x\leqslant\frac37$.\par
+b) $[0\,;3]\cup[2\,;7]=[0\,;7]$ (il y a beaucoup de réponses).\par
+c) Les deux se ramènent à $2x>9$, donc ont le même ensemble de solutions $\left]\frac92\,;+\infty\right[$.\par
+d) Oui, c'est même le cas habituel : $x>1$ a pour solutions tous les nombres de $]1\,;+\infty[$.
+\end{cor}
+
+%==============================================================================
+\needspace{16.7cm}
+\section{Problèmes}
+%==============================================================================
+%------------------------------------------------------------------------------
+\needspace{14.6cm}
+\exercice % nouveau
+Résoudre chaque problème à l'aide d'une inéquation.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item Location de voiture : tarif A, $20$\,fr. plus $0{,}50$\,fr. par km ; tarif B, $0{,}90$\,fr. par km. À partir de combien de km le tarif A est-il plus avantageux ?
+  \item Un élève a obtenu $4{,}2$ ; $4{,}8$ et $3{,}9$. Quelle note doit-il obtenir au quatrième test pour avoir une moyenne d'au moins $4{,}5$ ?
+  \item Un rectangle a une largeur de $5$\,cm et un périmètre d'au plus $36$\,cm. Quelles longueurs sont possibles ?
+\end{enumerate}
+\zone[10]
+\begin{rep}
+a) plus de $50$\,km\quad b) au moins $5{,}1$\quad c) entre $0$ et $13$\,cm
+\end{rep}
+\begin{cor}
+a) $20+0{,}5k<0{,}9k$, $20<0{,}4k$, $k>50$.\par
+b) $\frac{12{,}9+x}4\geqslant4{,}5$, $12{,}9+x\geqslant18$, $x\geqslant5{,}1$.\par
+c) $2(5+L)\leqslant36$, $L\leqslant13$ (et $L>0$) : $L\in\,]0\,;13]$.
+\end{cor}
+
+\needspace{15cm}
+%==============================================================================
+\section*{Bilan}\label{sec:bilan}
+%==============================================================================
+\begin{bilan}
+  \item J'écris un ensemble avec un intervalle, des inégalités et une représentation. \hfill (ex. 1, 2)
+  \item Je calcule la réunion, l'intersection et la différence d'intervalles. \hfill (ex. 3, 4)
+  \item Je résous une inéquation du premier degré (attention au changement de sens). \hfill (ex. 5, 6)
+  \item Je justifie mes réponses sur les intervalles et les inéquations. \hfill (ex. 7)
+  \item Je résous un problème à l'aide d'une inéquation. \hfill (ex. 8)
+\end{bilan}
+\noindent\textbf{Évaluation du dossier 1 :} 45 minutes, sans calculatrice ; elle porte sur tous les points du bilan.
+
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\end{document}

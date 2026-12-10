@@ -1,0 +1,44 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 3 : ÉVALUATION DU DOSSIER 2 (45 min, sans calculatrice)
+%  Inéquations du 1er degré, tableau des signes, second degré, degré supérieur, problème.
+%  Version A (version équivalente : evaluation2B.tex).
+%  Version prof (corrigé + barème) : pdflatex "\def\VersionProf{}\input{evaluation2A}"
+%  Total : 30 points. Réussite : au moins 16,5 points (55 %).
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 3 -- Inéquations}
+\renewcommand{\fichetitre}{Évaluation 2}
+
+\begin{document}
+\setcounter{chapter}{1}
+
+\enteteval{A}{30}{16,5}{Sans calculatrice}
+
+\question{4}
+Résoudre.\qquad a) $(x+1)^2-(x-3)^2<16$\qquad b) $-5\leqslant3x+1<10$
+\solev[4cm]{a) $8x-8<16$, $S=\,]-\infty\,;3[$\quad b) $-6\leqslant3x<9$, $S=[-2\,;3[$\bareme{2 + 2 pts}}
+
+\question{6}
+Résoudre à l'aide d'un tableau des signes :\quad $(3-x)(2x+1)(x+4)\geqslant0$
+\solev[6cm]{\par\smallskip{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|>{\centering\arraybackslash}p{2.6cm}|ccccccccc|}\hline
+$x$ & $-\infty$ &  & $-4$ &  & $-\frac12$ &  & $3$ &  & $+\infty$\\ \hline
+$3-x$ &  & $+$ &  & $+$ &  & $+$ & $0$ & $-$ & \\
+$2x+1$ &  & $-$ &  & $-$ & $0$ & $+$ &  & $+$ & \\
+$x+4$ &  & $-$ & $0$ & $+$ &  & $+$ &  & $+$ & \\ \hline
+$P(x)$ &  & $+$ & $0$ & $-$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}}\par\smallskip
+$S=\,]-\infty\,;-4]\cup\left[-\frac12\,;3\right]$\bareme{3 pts tableau, 2 pts lecture de $S$, 1 pt bornes}}
+
+\question{14}
+Résoudre.\par\smallskip a) $3x^2-7x+2<0$\hfill[4]\hspace{1.5cm} b) $x^2\geqslant4x$\hfill[3]\par\medskip c) $x^2+3x+5>0$\hfill[3]\hspace{1.5cm} d) $25x^2+9\leqslant30x$\hfill[4]
+\solev[10cm]{a) $\Delta=25$, solutions $\frac13$ et $2$ ; $S=\left]\frac13\,;2\right[$\par b) $x(x-4)\geqslant0$, $S=\,]-\infty\,;0]\cup[4\,;+\infty[$\par c) $\Delta=-11<0$, $a>0$ : $S=\R$\par d) $(5x-3)^2\leqslant0$, $S=\left\{\frac35\right\}$\bareme{points indiqués}}
+
+\question{3}
+Résoudre :\quad $x^3-9x\leqslant0$
+\solev[4cm]{$x(x-3)(x+3)\leqslant0$, $S=\,]-\infty\,;-3]\cup[0\,;3]$\bareme{1 pt factorisation, 2 pts tableau et $S$}}
+
+\question{3}
+Résoudre le problème à l'aide d'une inéquation.\par Pour quelles valeurs de $x$ un rectangle de côtés $x$ et $12-x$ a-t-il une aire supérieure à $27$ ?
+\solev[4cm]{$x(12-x)>27$, $x^2-12x+27<0$, $(x-3)(x-9)<0$ : $x\in\,]3\,;9[$.\bareme{1 pt inéquation, 2 pts résolution et réponse}}
+
+\end{document}

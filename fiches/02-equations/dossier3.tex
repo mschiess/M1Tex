@@ -1,0 +1,253 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 2 : ÉQUATIONS
+%  Dossier 3 (niveau 3) : Degré supérieur, paramètres et problèmes
+%  Va au-delà du polycopié : changement de variable, identification, complétion du carré,
+%  somme et produit des racines, équations avec paramètre. Source : M1Tex/equations.tex.
+%  Évaluation associée : evaluation3A.tex et evaluation3B.tex
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 2 -- Équations}
+\renewcommand{\fichetitre}{Dossier 3}
+
+\begin{document}
+\setcounter{chapter}{1}
+\Opensolutionfile{reponses}[dossier3-reponses]
+\Opensolutionfile{corriges}[dossier3-corriges]
+
+\pagegarde{Degré supérieur, paramètres et problèmes}{3}{6 à 7 périodes}
+
+\begin{objectifs}
+  \item résoudre une équation bicarrée ou une équation par changement de variable ;
+  \item résoudre une équation du troisième degré (regroupement, identités du 3\ieme{} degré, identification) ;
+  \item résoudre une équation par complétion du carré et démontrer la formule du discriminant ;
+  \item utiliser la somme et le produit des solutions ;
+  \item discuter le nombre de solutions d'une équation qui contient un paramètre ;
+  \item résoudre des problèmes plus difficiles (vitesses, géométrie).
+\end{objectifs}
+
+\begin{modeemploi}
+\textbf{Prérequis :} évaluation du dossier 2 réussie. Ce dossier va plus loin que le cours : les techniques nouvelles sont
+expliquées dans les encadrés.
+\begin{enumerate}[leftmargin=*,itemsep=0.5mm,topsep=2pt]
+  \item Lisez la théorie et les exemples résolus \textbf{avant} chaque série d'exercices.
+  \item Faites les exercices directement dans les zones quadrillées, en écrivant toutes les étapes.
+  Corrigez-vous avec les \textbf{réponses} du fichier « Dossier 3 -- correction » ; cherchez vos erreurs
+  avant de demander de l'aide.
+  \item Les exercices \textbf{(+)} sont des entraînements supplémentaires.
+  \item Quand le bilan (page \pageref{sec:bilan}) est complet, demandez l'évaluation.
+\end{enumerate}
+\end{modeemploi}
+
+%==============================================================================
+\needspace{15.8cm}
+\section{Changement de variable}
+%==============================================================================
+\begin{exempleresolu}
+$x^4-5x^2+4=0$. On pose $u=x^2$ : $u^2-5u+4=0\ssi(u-1)(u-4)=0\ssi u=1$ ou $u=4$.\par
+Donc $x^2=1$ ou $x^2=4$, c'est-à-dire $x\in\{-2\,;-1\,;1\,;2\}$.\quad \textit{(Une valeur $u<0$ ne donne aucune
+solution, car $x^2\geqslant0$.)}
+\end{exempleresolu}
+%------------------------------------------------------------------------------
+\needspace{12.8cm}
+\exercice % nouveau
+Résoudre à l'aide d'un changement de variable.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $x^4-10x^2+9=0$
+  \item $x^4+3x^2-4=0$
+  \item $(x^2+x)^2-8(x^2+x)+12=0$
+  \item $2x^4-9x^2+4=0$
+\end{enumerate}
+\end{multicols}
+\zone[9]
+\begin{rep}
+a) $S=\{-3\,;-1\,;1\,;3\}$\quad b) $S=\{-1\,;1\}$\quad c) $S=\{-3\,;-2\,;1\,;2\}$\quad d) $S=\left\{-2\,;-\frac{\sqrt2}2\,;\frac{\sqrt2}2\,;2\right\}$
+\end{rep}
+\begin{cor}
+a) $u^2-10u+9=(u-1)(u-9)$ : $x^2=1$ ou $x^2=9$.\par
+b) $u^2+3u-4=(u+4)(u-1)$ : $x^2=-4$ impossible, $x^2=1$.\par
+c) $u=x^2+x$ : $(u-2)(u-6)=0$ ; $x^2+x-2=(x+2)(x-1)$ et $x^2+x-6=(x+3)(x-2)$.\par
+d) $2u^2-9u+4=0$, $\Delta=81-32=49$, $u=\frac{9\pm7}4$ : $u=4$ ou $u=\frac12$ ; $x=\pm2$ ou $x=\pm\frac1{\sqrt2}=\pm\frac{\sqrt2}2$.
+\end{cor}
+
+%==============================================================================
+\needspace{17.3cm}
+\section{Équations du troisième degré}
+%==============================================================================
+\begin{encadregris}
+\textbf{Trois techniques :}\quad 1) le \textbf{regroupement} : $x^3-2x^2-9x+18=x^2(x-2)-9(x-2)=(x-2)(x^2-9)$ ;\par
+2) les identités $a^3-b^3=(a-b)(a^2+ab+b^2)$ et $a^3+b^3=(a+b)(a^2-ab+b^2)$ ;\par
+3) une \textbf{solution évidente} $x_0$ (essayer $0$, $\pm1$, $\pm2$\ldots) : alors $P(x)=(x-x_0)(ax^2+bx+c)$ et on
+trouve $a$, $b$, $c$ par \textbf{identification} des coefficients.
+\end{encadregris}
+\begin{exempleresolu}
+$x^3-7x+6=0$ : $x=1$ est solution ($1-7+6=0$). On cherche $x^3-7x+6=(x-1)(ax^2+bx+c)=ax^3+(b-a)x^2+(c-b)x-c$.\par
+Identification : $a=1$, $b-a=0$, $c-b=-7$, $-c=6$, donc $b=1$, $c=-6$ et
+$x^3-7x+6=(x-1)(x^2+x-6)=(x-1)(x+3)(x-2)$ ; $S=\{-3\,;1\,;2\}$.
+\end{exempleresolu}
+%------------------------------------------------------------------------------
+\needspace{12.8cm}
+\exercice % nouveau
+Résoudre les équations.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $x^3+3x^2-4x-12=0$
+  \item $x^3+x^2-x-1=0$
+  \item $x^3-6x^2+11x-6=0$
+  \item $2x^3+x^2-8x-4=0$
+\end{enumerate}
+\end{multicols}
+\zone[9]
+\begin{rep}
+a) $S=\{-3\,;-2\,;2\}$\quad b) $S=\{-1\,;1\}$\quad c) $S=\{1\,;2\,;3\}$\quad d) $S=\left\{-2\,;-\frac12\,;2\right\}$
+\end{rep}
+\begin{cor}
+a) $x^2(x+3)-4(x+3)=(x+3)(x-2)(x+2)$.\par
+b) $x^2(x+1)-(x+1)=(x+1)(x^2-1)=(x+1)^2(x-1)$.\par
+c) $x=1$ est solution ; identification : $(x-1)(x^2-5x+6)=(x-1)(x-2)(x-3)$.\par
+d) $x^2(2x+1)-4(2x+1)=(2x+1)(x^2-4)$ (ou $x=2$ solution évidente).
+\end{cor}
+%------------------------------------------------------------------------------
+\needspace{11.8cm}
+\exercice % nouveau
+Résoudre les équations.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $x^4-4x^3+5x^2=0$
+  \item $x^3+8=0$
+  \item $(x^2-4)^2-(x+2)^2=0$
+  \item $8x^3-27=0$
+\end{enumerate}
+\end{multicols}
+\zone[8]
+\begin{rep}
+a) $S=\{0\}$\quad b) $S=\{-2\}$\quad c) $S=\{-2\,;1\,;3\}$\quad d) $S=\left\{\frac32\right\}$
+\end{rep}
+\begin{cor}
+a) $x^2(x^2-4x+5)=0$ ; $\Delta=16-20<0$, donc seulement $x=0$.\par
+b) $(x+2)(x^2-2x+4)=0$ ; $\Delta=4-16<0$.\par
+c) $(x+2)^2\big[(x-2)^2-1\big]=(x+2)^2(x-3)(x-1)=0$.\par
+d) $(2x-3)(4x^2+6x+9)=0$ ; $\Delta=36-144<0$.
+\end{cor}
+
+%==============================================================================
+\needspace{17.8cm}
+\section{Complétion du carré, somme et produit des solutions}
+%==============================================================================
+\begin{encadregris}
+\textbf{Compléter le carré :} $x^2+bx=\left(x+\frac b2\right)^2-\frac{b^2}4$.\quad Exemple :
+$x^2+6x+1=(x+3)^2-9+1=(x+3)^2-8$.\par
+\textbf{Somme et produit :} si $ax^2+bx+c=0$ a deux solutions $x_1$ et $x_2$, alors
+$x_1+x_2=-\dfrac ba$ et $x_1\cdot x_2=\dfrac ca$.
+\end{encadregris}
+%------------------------------------------------------------------------------
+\needspace{14.6cm}
+\exercice % nouveau
+Compléter le carré.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item Résoudre $x^2+6x+1=0$ en complétant le carré.
+  \item Résoudre $2x^2-8x+3=0$ en complétant le carré (diviser d'abord par $2$).
+  \item En complétant le carré de $ax^2+bx+c$ (avec $a\neq0$), démontrer la formule du discriminant.
+\end{enumerate}
+\zone[10]
+\begin{rep}
+a) $S=\{-3-2\sqrt2\,;-3+2\sqrt2\}$\quad b) $S=\left\{2-\frac{\sqrt{10}}2\,;2+\frac{\sqrt{10}}2\right\}$\quad c) voir le corrigé
+\end{rep}
+\begin{cor}
+a) $(x+3)^2-8=0$, $x+3=\pm\sqrt8=\pm2\sqrt2$.\par
+b) $x^2-4x+\frac32=0$, $(x-2)^2-4+\frac32=0$, $(x-2)^2=\frac52$, $x-2=\pm\sqrt{\frac52}=\pm\frac{\sqrt{10}}2$.\par
+c) $ax^2+bx+c=a\left[x^2+\frac bax+\frac ca\right]=a\left[\left(x+\frac b{2a}\right)^2-\frac{b^2-4ac}{4a^2}\right]$. L'équation équivaut à $\left(x+\frac b{2a}\right)^2=\frac{\Delta}{4a^2}$. Si $\Delta<0$ : aucune solution ; si $\Delta=0$ : $x=-\frac b{2a}$ ; si $\Delta>0$ : $x+\frac b{2a}=\pm\frac{\sqrt\Delta}{2a}$, d'où $x=\frac{-b\pm\sqrt\Delta}{2a}$.
+\end{cor}
+%------------------------------------------------------------------------------
+\needspace{14.5cm}
+\exercice % nouveau
+Somme et produit des solutions.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item Démontrer les formules de la somme et du produit à l'aide de la formule du discriminant.
+  \item Sans résoudre, donner la somme et le produit des solutions de $3x^2-7x-6=0$.
+  \item Trouver deux nombres dont la somme vaut $7$ et le produit $10$.
+  \item Donner une équation du deuxième degré dont les solutions sont $2-\sqrt3$ et $2+\sqrt3$.
+\end{enumerate}
+\zone[9]
+\begin{rep}
+a) voir le corrigé\quad b) somme $\frac73$, produit $-2$\quad c) $2$ et $5$\quad d) $x^2-4x+1=0$
+\end{rep}
+\begin{cor}
+a) $x_1+x_2=\frac{-b-\sqrt\Delta-b+\sqrt\Delta}{2a}=-\frac ba$ ; $x_1x_2=\frac{b^2-\Delta}{4a^2}=\frac{4ac}{4a^2}=\frac ca$.\par
+b) $-\frac ba=\frac73$ et $\frac ca=-\frac63=-2$ ($\Delta>0$ car $a$ et $c$ sont de signes contraires).\par
+c) Ce sont les solutions de $x^2-7x+10=0$, soit $(x-2)(x-5)=0$.\par
+d) Somme $4$, produit $(2-\sqrt3)(2+\sqrt3)=4-3=1$ : $x^2-4x+1=0$.
+\end{cor}
+
+%==============================================================================
+\needspace{18.8cm}
+\section{Équations avec paramètre}
+%==============================================================================
+\begin{exempleresolu}
+Nombre de solutions de $x^2+4x+m=0$ selon la valeur du paramètre $m$ : $\Delta=16-4m$.\par
+Si $m<4$ : $\Delta>0$, deux solutions ;\quad si $m=4$ : une solution ($x=-2$) ;\quad si $m>4$ : aucune solution.\par
+\textit{Attention :} si le coefficient de $x^2$ dépend du paramètre, il faut étudier à part le cas où il est nul.
+\end{exempleresolu}
+%------------------------------------------------------------------------------
+\needspace{15.5cm}
+\exercice % nouveau
+Discuter selon la valeur du paramètre.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item Résoudre $mx-3=2x+1$ selon les valeurs de $m$.
+  \item Nombre de solutions de $x^2-6x+m=0$ selon $m$.
+  \item Pour quelles valeurs de $k$ l'équation $x^2+kx+9=0$ a-t-elle une seule solution ? La donner.
+  \item Nombre de solutions de $mx^2+2x+1=0$ selon $m$.
+\end{enumerate}
+\zone[10]
+\begin{rep}
+a) $m\neq2$ : $S=\left\{\frac4{m-2}\right\}$ ; $m=2$ : $S=\varnothing$\quad b) $m<9$ : deux ; $m=9$ : une ; $m>9$ : aucune\quad c) $k=6$ ($x=-3$) ou $k=-6$ ($x=3$)\quad d) $m=0$ ou $m=1$ : une ; $m<1$, $m\neq0$ : deux ; $m>1$ : aucune
+\end{rep}
+\begin{cor}
+a) $(m-2)x=4$. Si $m\neq2$ : $x=\frac4{m-2}$. Si $m=2$ : $0x=4$, impossible.\par
+b) $\Delta=36-4m$ : positif si $m<9$, nul si $m=9$, négatif si $m>9$.\par
+c) $\Delta=k^2-36=0$, $k=\pm6$ ; la solution est $x=-\frac k2$.\par
+d) Si $m=0$ : $2x+1=0$, $x=-\frac12$. Si $m\neq0$ : $\Delta=4-4m$ ; deux solutions si $m<1$, une ($x=-1$) si $m=1$, aucune si $m>1$.
+\end{cor}
+
+%==============================================================================
+\needspace{19.6cm}
+\section{Problèmes}
+%==============================================================================
+%------------------------------------------------------------------------------
+\needspace{17.5cm}
+\exercice % nouveau
+Résoudre chaque problème à l'aide d'une équation.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item La somme d'un nombre et de son inverse vaut $\frac{10}3$. Quel est ce nombre ?
+  \item Un jardin rectangulaire de $20$\,m sur $12$\,m est entouré d'une allée de largeur constante. L'aire de l'allée vaut $144$\,m$^2$. Quelle est sa largeur ?
+  \item Un train parcourt $360$\,km. S'il roulait $30$\,km/h plus vite, il mettrait une heure de moins. Quelle est sa vitesse ?
+  \item Les longueurs des côtés d'un triangle rectangle sont trois entiers consécutifs. Lesquels ?
+\end{enumerate}
+\zone[12]
+\begin{rep}
+a) $3$ ou $\frac13$\quad b) $2$\,m\quad c) $90$\,km/h\quad d) $3$, $4$, $5$
+\end{rep}
+\begin{cor}
+a) $x+\frac1x=\frac{10}3$ ($x\neq0$) ; $\cdot3x$ : $3x^2-10x+3=0$, $\Delta=64$, $x=\frac{10\pm8}6$.\par
+b) $(20+2x)(12+2x)-240=144$, $4x^2+64x-144=0$, $x^2+16x-36=0$, $(x+18)(x-2)=0$, $x=2$.\par
+c) $\frac{360}v-\frac{360}{v+30}=1$ ; $\cdot v(v+30)$ : $10\,800=v^2+30v$, $\Delta=900+43\,200=210^2$, $v=\frac{-30+210}2=90$.\par
+d) $x^2+(x+1)^2=(x+2)^2$, $x^2-2x-3=0$, $(x-3)(x+1)=0$ ; $x>0$, donc $3$, $4$, $5$.
+\end{cor}
+
+\needspace{15cm}
+%==============================================================================
+\section*{Bilan}\label{sec:bilan}
+%==============================================================================
+\begin{bilan}
+  \item Je résous une équation par changement de variable. \hfill (ex. 1)
+  \item Je résous une équation du troisième degré (regroupement, identités, identification). \hfill (ex. 2, 3)
+  \item Je complète un carré et je démontre la formule du discriminant. \hfill (ex. 4)
+  \item J'utilise la somme et le produit des solutions. \hfill (ex. 5)
+  \item Je discute le nombre de solutions selon un paramètre. \hfill (ex. 6)
+  \item Je résous des problèmes plus difficiles. \hfill (ex. 7)
+\end{bilan}
+\noindent\textbf{Évaluation du dossier 3 :} 45 minutes, sans calculatrice ; elle porte sur tous les points du bilan.
+
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\end{document}

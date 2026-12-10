@@ -1,0 +1,37 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 3 : ÉVALUATION DU DOSSIER 3 (45 min, sans calculatrice)
+%  Degré supérieur, quotients, système d'inéquations, paramètres, problème.
+%  Version B (version équivalente : evaluation3A.tex).
+%  Version prof (corrigé + barème) : pdflatex "\def\VersionProf{}\input{evaluation3B}"
+%  Total : 30 points. Réussite : au moins 16,5 points (55 %).
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 3 -- Inéquations}
+\renewcommand{\fichetitre}{Évaluation 3}
+
+\begin{document}
+\setcounter{chapter}{1}
+
+\enteteval{B}{30}{16,5}{Sans calculatrice}
+
+\question{6}
+Résoudre :\quad $x^4-13x^2+36\leqslant0$
+\solev[6cm]{$(x^2-4)(x^2-9)=(x+2)(x-2)(x+3)(x-3)$ ; négatif entre $-3$ et $-2$ et entre $2$ et $3$ : $S=[-3\,;-2]\cup[2\,;3]$\bareme{2 pts factorisation, 3 pts tableau, 1 pt $S$}}
+
+\question{10}
+Résoudre.\qquad a) $\dfrac{x-5}{x+1}\geqslant0$\quad[4]\qquad b) $\dfrac{3x-1}{x+2}\leqslant2$\quad[6]
+\solev[9cm]{a) $S=\,]-\infty\,;-1[\,\cup[5\,;+\infty[$ ($-1$ interdite)\par b) $\frac{3x-1-2(x+2)}{x+2}=\frac{x-5}{x+2}\leqslant0$ ; $S=\,]-2\,;5]$\bareme{valeur interdite, tableau, $S$ ; $-2$ pts si on multiplie par le dénominateur}}
+
+\question{5}
+Résoudre le système :\quad $\sys{x^2-x-6&\leqslant0\\2x+1&>0}$
+\solev[4cm]{$(x-3)(x+2)\leqslant0$ : $[-2\,;3]$ ; $x>-\frac12$ ; $S=\left]-\frac12\,;3\right]$\bareme{2 + 2 pts pour chaque inéquation, 1 pt intersection}}
+
+\question{5}
+a) Pour quelles valeurs de $m$ a-t-on $x^2-mx+9>0$ pour tout $x$ ?\quad[3]\par b) Résoudre $(m+1)\,x<0$ selon les valeurs de $m$.\quad[2]
+\solev[4cm]{a) $\Delta=m^2-36<0$ : $m\in\,]-6\,;6[$\par b) $m>-1$ : $x<0$ ; $m<-1$ : $x>0$ ; $m=-1$ : $S=\varnothing$\bareme{points indiqués}}
+
+\question{4}
+Résoudre le problème à l'aide d'une inéquation.\par La hauteur d'une balle (en m) après $t$ secondes est $h(t)=-5t^2+40t$. Pendant combien de temps est-elle à au moins $60$\,m ?
+\solev[4cm]{$-5t^2+40t\geqslant60\ssi t^2-8t+12\leqslant0\ssi(t-2)(t-6)\leqslant0$ : de $t=2$ à $t=6$\,s, soit $4$\,s.\bareme{1 pt inéquation, 2 pts résolution, 1 pt réponse}}
+
+\end{document}

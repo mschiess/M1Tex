@@ -1,0 +1,355 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 2 : ÉQUATIONS
+%  Dossier 1 (niveau 1) : Premier degré et équations-produits
+%  Source : M1Tex/calcullitteral.tex (sections 1.5 à 1.7) et M1Tex/equations.tex (section 2.1) ;
+%  niveau calibré sur les évaluations 1MA1 de 2018-2019 (équations).
+%  Évaluation associée : evaluation1A.tex et evaluation1B.tex
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 2 -- Équations}
+\renewcommand{\fichetitre}{Dossier 1}
+
+\begin{document}
+\setcounter{chapter}{1}
+\Opensolutionfile{reponses}[dossier1-reponses]
+\Opensolutionfile{corriges}[dossier1-corriges]
+
+\pagegarde{Premier degré et équations-produits}{1}{6 à 7 périodes}
+
+\begin{objectifs}
+  \item vérifier si un nombre est solution d'une équation et utiliser le vocabulaire (inconnue, solution, $S$) ;
+  \item résoudre une équation du premier degré à l'aide des principes d'équivalence ;
+  \item reconnaître les cas $S=\varnothing$ et $S=\R$ ;
+  \item résoudre une équation contenant des fractions ;
+  \item résoudre une équation-produit et une équation du type $x^2=a$ ;
+  \item factoriser pour résoudre une équation simple du deuxième degré ;
+  \item mettre un problème en équation et le résoudre.
+\end{objectifs}
+
+\begin{modeemploi}
+\textbf{Prérequis :} évaluation du thème 1 (dossier 1 au moins) réussie.
+\begin{enumerate}[leftmargin=*,itemsep=0.5mm,topsep=2pt]
+  \item Lisez la théorie et les exemples résolus \textbf{avant} chaque série d'exercices.
+  \item Faites les exercices directement dans les zones quadrillées, en écrivant toutes les étapes.
+  Corrigez-vous avec les \textbf{réponses} du fichier « Dossier 1 -- correction » ; cherchez vos erreurs
+  avant de demander de l'aide.
+  \item Les exercices \textbf{(+)} sont des entraînements supplémentaires.
+  \item Quand le bilan (page \pageref{sec:bilan}) est complet, demandez l'évaluation.
+\end{enumerate}
+\end{modeemploi}
+
+%==============================================================================
+\needspace{15.6cm}
+\section{Vocabulaire et vérification}
+%==============================================================================
+\begin{encadregris}
+\textbf{Définitions}
+\begin{itemize}[itemsep=0.5mm]
+  \item Une \textbf{équation} est une égalité entre deux expressions qui contient une ou plusieurs lettres
+  appelées \textbf{inconnues}.
+  \item Un nombre est une \textbf{solution} de l'équation si l'égalité est vraie quand on remplace l'inconnue par
+  ce nombre.
+  \item \textbf{Résoudre} une équation, c'est trouver \textbf{toutes} ses solutions. On les écrit dans
+  l'\textbf{ensemble des solutions} $S$. Exemples : $S=\{7\}$, $S=\{-2\,;5\}$, $S=\varnothing$ (aucune solution),
+  $S=\R$ (tous les nombres réels sont solutions).
+\end{itemize}
+\end{encadregris}
+\begin{exempleresolu}
+$x=-1$ est-il une solution de $x^3+3x^2+9x+7=0$ ?\quad On remplace : $(-1)^3+3(-1)^2+9(-1)+7=-1+3-9+7=0$.
+\textbf{Oui}, $-1$ est une solution.\par
+$x=2$ est-il \textbf{la seule} solution de $x^2=4$ ?\quad \textbf{Non} : $(-2)^2=4$ aussi, donc $S=\{-2\,;2\}$.
+\end{exempleresolu}
+%------------------------------------------------------------------------------
+\needspace{10.3cm}
+\exercice % nouveau
+Vérifier par un calcul si le nombre donné est une solution de l'équation.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $3x-7=2x+1$ \quad pour $x=8$
+  \item $x^2-5x+6=0$ \quad pour $x=2$, puis pour $x=-2$
+  \item $(x+1)(x-4)=x-4$ \quad pour $x=0$
+  \item $x^3-2x=4$ \quad pour $x=2$
+\end{enumerate}
+\end{multicols}
+\zone[6.5]
+\begin{rep}
+a) oui\quad b) $2$ : oui ; $-2$ : non\quad c) oui\quad d) oui
+\end{rep}
+\begin{cor}
+a) $3\cdot8-7=17$ et $2\cdot8+1=17$ : oui.\par
+b) $4-10+6=0$ : oui ; $4+10+6=20\neq0$ : non.\par
+c) $(0+1)(0-4)=-4$ et $0-4=-4$ : oui.\par
+d) $8-4=4$ : oui.
+\end{cor}
+%------------------------------------------------------------------------------
+\needspace{12.0cm}
+\exercice % nouveau
+Répondre en \textbf{justifiant}.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item Donner une équation du premier degré dont la solution est $3$.
+  \item L'équation $x^2=-9$ a-t-elle des solutions ?
+  \item Quelles sont les solutions de $2(x+3)=2x+6$ ?
+  \item Est-ce que $x=5$ est l'unique solution de $x^2=25$ ?
+\end{enumerate}
+\zone[6.5]
+\begin{rep}
+a) par ex. $2x-1=5$\quad b) non, $S=\varnothing$\quad c) $S=\R$\quad d) non : $S=\{-5\,;5\}$
+\end{rep}
+\begin{cor}
+a) Par exemple $2x-1=5$ : $2\cdot3-1=5$. (Il y a une infinité de réponses possibles.)\par
+b) Non : un carré n'est jamais négatif, donc $S=\varnothing$.\par
+c) En développant, $2x+6=2x+6$ : l'égalité est vraie pour tout $x$, donc $S=\R$.\par
+d) Non : $(-5)^2=25$ aussi.
+\end{cor}
+
+%==============================================================================
+\needspace{7cm}
+\section{Équations du premier degré}
+%==============================================================================
+\begin{encadregris}
+\textbf{Principes d'équivalence} (ils ne changent pas l'ensemble des solutions)
+\begin{enumerate}[label=\textbf{P\arabic*)},itemsep=0.5mm]
+  \item On peut \textbf{additionner} (ou soustraire) un même nombre ou une même expression aux deux membres.
+  \item On peut \textbf{multiplier} (ou diviser) les deux membres par un même nombre \textbf{non nul}.
+\end{enumerate}
+\textbf{Méthode :} 1) développer et réduire chaque membre ;\quad 2) regrouper les termes en $x$ d'un côté et les
+nombres de l'autre ;\quad 3) diviser par le coefficient de $x$ ;\quad 4) écrire $S$.\par
+Si on obtient $0x=0$ : $S=\R$.\quad Si on obtient $0x=c$ avec $c\neq0$ : $S=\varnothing$.
+\end{encadregris}
+\begin{exempleresolu}
+$\begin{aligned}[t]
+5(x-2)-3&=2x+8\\
+5x-13&=2x+8 &&\text{(développer et réduire)}\\
+3x&=21 &&\text{(P1 : $-2x$ et $+13$)}\\
+x&=7 &&\text{(P2 : diviser par $3$)}
+\end{aligned}$\hfill
+$\begin{aligned}[t]
+\dfrac x2-\dfrac{x-1}3&=1 &&\text{(multiplier par $6$)}\\
+3x-2(x-1)&=6\\
+x+2&=6\\
+x&=4
+\end{aligned}$\par\smallskip
+$S=\{7\}$\hspace{6.6cm}$S=\{4\}$\quad\textit{(Attention : $-2(x-1)=-2x+2$.)}
+\end{exempleresolu}
+%------------------------------------------------------------------------------
+\needspace{11.8cm}
+\exercice % nouveau
+Résoudre les équations.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $4x-5=2x+9$
+  \item $3(x-2)=x+4$
+  \item $7-2x=3x+22$
+  \item $2(x+1)-3(x-4)=10$
+\end{enumerate}
+\end{multicols}
+\zone[8]
+\begin{rep}
+a) $S=\{7\}$\quad b) $S=\{5\}$\quad c) $S=\{-3\}$\quad d) $S=\{4\}$
+\end{rep}
+\begin{cor}
+a) $2x=14$, $x=7$.\par
+b) $3x-6=x+4$, $2x=10$, $x=5$.\par
+c) $-5x=15$, $x=-3$.\par
+d) $2x+2-3x+12=10$, $-x+14=10$, $x=4$.
+\end{cor}
+%------------------------------------------------------------------------------
+\needspace{11.8cm}
+\exercice % nouveau
+Résoudre les équations. Attention aux cas particuliers.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $6x-(2x-3)=4(x+1)-1$
+  \item $3(2x-1)=4x+5$
+  \item $(x+3)^2=x^2+15$
+  \item $x(x+2)=(x+1)^2$
+\end{enumerate}
+\end{multicols}
+\zone[8]
+\begin{rep}
+a) $S=\R$\quad b) $S=\{4\}$\quad c) $S=\{1\}$\quad d) $S=\varnothing$
+\end{rep}
+\begin{cor}
+a) $4x+3=4x+3$, soit $0x=0$ : vrai pour tout $x$, $S=\R$.\par
+b) $6x-3=4x+5$, $2x=8$, $x=4$.\par
+c) $x^2+6x+9=x^2+15$, $6x=6$, $x=1$.\par
+d) $x^2+2x=x^2+2x+1$, soit $0x=1$ : impossible, $S=\varnothing$.
+\end{cor}
+%------------------------------------------------------------------------------
+\needspace{12.8cm}
+\exercice % nouveau
+Résoudre les équations (multiplier d'abord par le dénominateur commun).
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $\dfrac x3+\dfrac x4=7$
+  \item $\dfrac{x+1}{2}=\dfrac{2x-1}{3}$
+  \item $\dfrac{x-2}{4}-\dfrac{x+1}{6}=1$
+  \item $\dfrac{2x}{5}-1=\dfrac{x-3}{2}$
+\end{enumerate}
+\end{multicols}
+\zone[9]
+\begin{rep}
+a) $S=\{12\}$\quad b) $S=\{5\}$\quad c) $S=\{20\}$\quad d) $S=\{5\}$
+\end{rep}
+\begin{cor}
+a) $\cdot12$ : $4x+3x=84$, $x=12$.\par
+b) $\cdot6$ : $3x+3=4x-2$, $x=5$.\par
+c) $\cdot12$ : $3(x-2)-2(x+1)=12$, $x-8=12$, $x=20$.\par
+d) $\cdot10$ : $4x-10=5x-15$, $x=5$.
+\end{cor}
+
+%==============================================================================
+\needspace{15.0cm}
+\section{Équations-produits}
+%==============================================================================
+\begin{encadregris}
+\textbf{Règle du produit nul :} un produit est nul si et seulement si l'un au moins de ses facteurs est nul.
+\[A\cdot B=0\ssi A=0\ \text{ ou }\ B=0.\]
+\textbf{Équation $x^2=a$ :}\quad si $a>0$, $S=\{-\sqrt a\,;\sqrt a\}$ ;\quad si $a=0$, $S=\{0\}$ ;\quad si $a<0$,
+$S=\varnothing$.\par
+\textbf{Pour résoudre une équation du 2\ieme{} degré simple :} tout mettre dans le membre de gauche
+($\ldots=0$), \textbf{factoriser}, puis utiliser la règle du produit nul.
+\end{encadregris}
+\begin{exempleresolu}
+$(2x-3)(x+5)=0\ssi 2x-3=0$ ou $x+5=0\ssi x=\frac32$ ou $x=-5$ ;\quad $S=\left\{-5\,;\frac32\right\}$.\par
+$x^2-7x=0\ssi x(x-7)=0\ssi x=0$ ou $x=7$ ;\quad $S=\{0\,;7\}$.\quad \textit{(Ne jamais diviser par $x$ : on
+perdrait la solution $0$.)}
+\end{exempleresolu}
+%------------------------------------------------------------------------------
+\needspace{10.3cm}
+\exercice % nouveau
+Résoudre les équations-produits.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $(x-4)(x+7)=0$
+  \item $3x(2x+5)=0$
+  \item $(x+1)(3-x)(4x-1)=0$
+  \item $(x^2+1)(x-2)=0$
+\end{enumerate}
+\end{multicols}
+\zone[6.5]
+\begin{rep}
+a) $S=\{-7\,;4\}$\quad b) $S=\left\{-\frac52\,;0\right\}$\quad c) $S=\left\{-1\,;\frac14\,;3\right\}$\quad d) $S=\{2\}$
+\end{rep}
+\begin{cor}
+a) $x-4=0$ ou $x+7=0$.\par
+b) $3x=0$ ou $2x+5=0$.\par
+c) $x+1=0$, $3-x=0$ ou $4x-1=0$.\par
+d) $x^2+1=0$ n'a pas de solution ($x^2+1\geqslant1$) ; $x-2=0$ donne $x=2$.
+\end{cor}
+%------------------------------------------------------------------------------
+\needspace{10.3cm}
+\exercice % nouveau
+Résoudre les équations.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $x^2=49$
+  \item $3x^2=48$
+  \item $x^2+5=0$
+  \item $(x-1)^2=9$
+\end{enumerate}
+\end{multicols}
+\zone[6.5]
+\begin{rep}
+a) $S=\{-7\,;7\}$\quad b) $S=\{-4\,;4\}$\quad c) $S=\varnothing$\quad d) $S=\{-2\,;4\}$
+\end{rep}
+\begin{cor}
+a) $x=\pm7$.\par
+b) $x^2=16$, $x=\pm4$.\par
+c) $x^2=-5<0$ : $S=\varnothing$.\par
+d) $x-1=3$ ou $x-1=-3$, donc $x=4$ ou $x=-2$.
+\end{cor}
+%------------------------------------------------------------------------------
+\needspace{11.8cm}
+\exercice % nouveau
+Factoriser, puis résoudre.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $x^2-5x=0$
+  \item $x^2-16=0$
+  \item $x^2+6x+9=0$
+  \item $x^2-7x+12=0$
+\end{enumerate}
+\end{multicols}
+\zone[8]
+\begin{rep}
+a) $S=\{0\,;5\}$\quad b) $S=\{-4\,;4\}$\quad c) $S=\{-3\}$\quad d) $S=\{3\,;4\}$
+\end{rep}
+\begin{cor}
+a) $x(x-5)=0$.\par
+b) $(x-4)(x+4)=0$.\par
+c) $(x+3)^2=0$, une seule solution.\par
+d) somme $-7$, produit $12$ : $(x-3)(x-4)=0$.
+\end{cor}
+
+%==============================================================================
+\needspace{20.5cm}
+\section{Mettre un problème en équation}
+%==============================================================================
+\begin{encadregris}
+\textbf{Méthode en 5 étapes :}\quad 1) choisir l'inconnue et dire ce qu'elle représente ;\quad 2) traduire
+l'énoncé par une équation ;\quad 3) résoudre ;\quad 4) vérifier que la solution convient (dans l'énoncé) ;\quad
+5) répondre par une phrase.
+\end{encadregris}
+\begin{exempleresolu}
+La somme de trois entiers consécutifs vaut $81$. Quels sont ces entiers ?\par
+Soit $n$ le plus petit. $n+(n+1)+(n+2)=81\ssi3n+3=81\ssi n=26$. Vérification : $26+27+28=81$.\par
+\textbf{Réponse :} les entiers sont $26$, $27$ et $28$.
+\end{exempleresolu}
+%------------------------------------------------------------------------------
+\needspace{16.5cm}
+\exercice % nouveau
+Résoudre chaque problème à l'aide d'une équation (suivre les 5 étapes).
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item Le triple d'un nombre, diminué de $7$, vaut $20$. Quel est ce nombre ?
+  \item Pierre a trois fois l'âge de son fils. Dans $12$ ans, il aura le double de l'âge de son fils. Quels sont leurs âges ?
+  \item Un rectangle a un périmètre de $54$\,cm. Sa longueur dépasse sa largeur de $5$\,cm. Quelles sont ses dimensions ?
+  \item Après une réduction de $30\,\%$, un article coûte $84$\,fr. Quel était son prix initial ?
+\end{enumerate}
+\zone[11]
+\begin{rep}
+a) $9$\quad b) fils $12$ ans, Pierre $36$ ans\quad c) $11$\,cm sur $16$\,cm\quad d) $120$\,fr.
+\end{rep}
+\begin{cor}
+a) $3x-7=20$, $x=9$.\par
+b) Âge du fils : $a$. $3a+12=2(a+12)$, donc $a=12$ ; Pierre a $36$ ans.\par
+c) Largeur $\ell$ : $2(\ell+\ell+5)=54$, $4\ell+10=54$, $\ell=11$ ; longueur $16$\,cm.\par
+d) Prix initial $p$ : $0{,}7p=84$, $p=120$\,fr.
+\end{cor}
+%------------------------------------------------------------------------------
+\needspace{13.6cm}
+\exercice[(+)] % nouveau
+Résoudre chaque problème à l'aide d'une équation.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item La somme de deux nombres pairs consécutifs vaut $98$. Quels sont ces nombres ?
+  \item Un ouvrier gagne $16$\,fr. de l'heure pour ses $40$ heures hebdomadaires, et $24$\,fr. par heure supplémentaire. Cette semaine, il a gagné $688$\,fr. Combien d'heures supplémentaires a-t-il faites ?
+  \item Dans un triangle, l'angle $\beta$ est le double de l'angle $\alpha$, et $\gamma$ mesure $20^\circ$ de plus que $\alpha$. Calculer les trois angles.
+\end{enumerate}
+\zone[9]
+\begin{rep}
+a) $48$ et $50$\quad b) $2$ heures\quad c) $\alpha=40^\circ$, $\beta=80^\circ$, $\gamma=60^\circ$
+\end{rep}
+\begin{cor}
+a) $2n+(2n+2)=98$, $n=24$ : $48$ et $50$.\par
+b) $16\cdot40+24h=688$, $640+24h=688$, $h=2$.\par
+c) $\alpha+2\alpha+(\alpha+20)=180$, $4\alpha=160$, $\alpha=40^\circ$.
+\end{cor}
+
+\needspace{15cm}
+%==============================================================================
+\section*{Bilan}\label{sec:bilan}
+%==============================================================================
+\begin{bilan}
+  \item Je vérifie si un nombre est solution et j'utilise le vocabulaire des équations. \hfill (ex. 1, 2)
+  \item Je résous une équation du premier degré. \hfill (ex. 3, 4)
+  \item Je reconnais les cas $S=\varnothing$ et $S=\R$. \hfill (ex. 2, 4)
+  \item Je résous une équation avec des fractions. \hfill (ex. 5)
+  \item Je résous une équation-produit et une équation $x^2=a$. \hfill (ex. 6, 7)
+  \item Je factorise pour résoudre une équation du deuxième degré simple. \hfill (ex. 8)
+  \item Je mets un problème en équation et je le résous. \hfill (ex. 9, 10)
+\end{bilan}
+\noindent\textbf{Évaluation du dossier 1 :} 45 minutes, sans calculatrice ; elle porte sur tous les points du bilan.
+
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\end{document}

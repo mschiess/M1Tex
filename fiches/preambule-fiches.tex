@@ -382,8 +382,8 @@
   \par\vspace{0.3cm}\hspace{-10mm}{\fontsize{14}{10}\selectfont\bfseries Exercice~\theexo\ #1}\ignorespaces}
 \Newassociation{rep}{Reponse}{reponses}
 \Newassociation{cor}{Corrige}{corriges}
-\renewenvironment{Reponse}[1]{\par\smallskip\noindent\textbf{Ex #1}\quad\ignorespaces}{\par}
-\renewenvironment{Corrige}[1]{\par\medskip\noindent\textbf{Exercice #1}\par\nobreak\smallskip\noindent\ignorespaces}{\par}
+\renewenvironment{Reponse}[1]{\par\smallskip\sloppy\noindent\textbf{Ex #1}\quad\ignorespaces}{\par}
+\renewenvironment{Corrige}[1]{\par\medskip\sloppy\noindent\textbf{Exercice #1}\par\nobreak\smallskip\noindent\ignorespaces}{\par}
 %\raggedbottom
 \newif\ifprof
 %\proftrue   % \proffalse = version élève sans corrigés détaillés
@@ -458,6 +458,11 @@
   reste vide, je retravaille les exercices indiqués avant de demander l'évaluation.
   \begin{itemize}[label=$\square$,leftmargin=*,itemsep=0.5mm,topsep=2pt]}%
   {\end{itemize}\end{mdframed}}
+
+%---- Systèmes d'équations (notations du cours M1Tex/systemes.tex) ----
+\providecommand{\sys}[1]{\left\{\begin{array}{@{}r@{\;}l@{}}#1\end{array}\right.}
+\providecommand{\sysop}[2]{\left\{\begin{array}{@{}r@{\;}l@{}}#1\end{array}\right.\quad
+  \begin{array}{@{}l@{}}#2\end{array}}
 
 %---- Zone quadrillée (5 mm) pour répondre sur l'énoncé : \zone[hauteur en cm] ----
 \newcommand{\zone}[1][4]{\par\nobreak\smallskip\noindent

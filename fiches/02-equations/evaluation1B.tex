@@ -1,0 +1,37 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 2 : ÉVALUATION DU DOSSIER 1 (45 min, sans calculatrice)
+%  Vocabulaire, équations du 1er degré, équations-produits, problème.
+%  Version B (version équivalente : evaluation1A.tex).
+%  Version prof (corrigé + barème) : pdflatex "\def\VersionProf{}\input{evaluation1B}"
+%  Total : 30 points. Réussite : au moins 16,5 points (55 %).
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 2 -- Équations}
+\renewcommand{\fichetitre}{Évaluation 1}
+
+\begin{document}
+\setcounter{chapter}{1}
+
+\enteteval{B}{30}{16,5}{Sans calculatrice}
+
+\question{4}
+Répondre en \textbf{justifiant}.\par a) Le nombre $1$ est-il une solution de $2x^3+x^2-5x+2=0$ ? Et le nombre $-1$ ?\par b) Le nombre $3$ est-il l'unique solution de $x^2=9$ ?\par c) L'équation $x^2+4=0$ a-t-elle des solutions ?
+\solev[3cm]{a) $2+1-5+2=0$ : oui ; $-2+1+5+2=6\neq0$ : non.\quad b) Non, $-3$ aussi.\quad c) Non : $x^2+4\geqslant4>0$.\bareme{2 pts pour a) (1 par nombre), 1 pt pour b), 1 pt pour c)}}
+
+\question{12}
+Résoudre les équations (donner l'ensemble des solutions).\par\smallskip a) $6x-2(x+3)=4x-6$\hspace{2cm} b) $5x-2(x-4)=x+14$\par\medskip c) $\dfrac{x+3}{4}-\dfrac{x-1}{3}=1$\hspace{2cm} d) $(x+2)^2=x^2-8$
+\solev[9cm]{a) $4x-6=4x-6$, $S=\R$.\par b) $3x+8=x+14$, $S=\{3\}$.\par c) $\cdot12$ : $3x+9-4x+4=12$, $-x=-1$, $S=\{1\}$.\par d) $4x+4=-8$, $S=\{-3\}$.\bareme{3 pts par équation ; 1 pt si une seule erreur de calcul}}
+
+\question{6}
+Résoudre.\qquad a) $(x+4)(3x-2)=0$\qquad b) $5x(x^2+4)(2-x)=0$\qquad c) $(x-1)^2=16$
+\solev[5cm]{a) $S=\left\{-4\,;\frac23\right\}$\quad b) $S=\{0\,;2\}$ ($x^2+4\neq0$)\quad c) $x-1=\pm4$, $S=\{-3\,;5\}$\quad\bareme{2 pts par équation}}
+
+\question{4}
+Factoriser, puis résoudre.\qquad a) $x^2+6x=0$\qquad b) $x^2-2x-24=0$
+\solev[4cm]{a) $x(x+6)=0$, $S=\{-6\,;0\}$\quad b) $(x-6)(x+4)=0$, $S=\{-4\,;6\}$\bareme{2 pts par équation (1 pt factorisation, 1 pt $S$)}}
+
+\question{4}
+Résoudre le problème à l'aide d'une équation (indiquer ce que représente l'inconnue).\par Une mère a $41$ ans et sa fille $9$ ans. Dans combien d'années la mère aura-t-elle le triple de l'âge de sa fille ?
+\solev[5cm]{Dans $n$ années : $41+n=3(9+n)$, $41+n=27+3n$, $n=7$. Réponse : dans $7$ ans ($48=3\cdot16$).\bareme{1 pt inconnue, 1 pt équation, 1 pt résolution, 1 pt réponse}}
+
+\end{document}

@@ -1,0 +1,33 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 4 : ÉVALUATION DU DOSSIER 1 (45 min, sans calculatrice)
+%  Vérification, systèmes 2x2, cas particuliers, problèmes.
+%  Version A (version équivalente : evaluation1B.tex).
+%  Version prof (corrigé + barème) : pdflatex "\def\VersionProf{}\input{evaluation1A}"
+%  Total : 30 points. Réussite : au moins 16,5 points (55 %).
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 4 -- Systèmes}
+\renewcommand{\fichetitre}{Évaluation 1}
+
+\begin{document}
+\setcounter{chapter}{1}
+
+\enteteval{A}{30}{16,5}{Sans calculatrice}
+
+\question{4}
+a) Le couple $(3\,;-2)$ est-il une solution de $\sys{2x+y&=4\\x-2y&=7}$ ? Justifier.\par b) Résoudre le système triangulé $\sys{2x+3y&=1\\5y&=-5}$
+\solev[3.5cm]{a) $6-2=4$ et $3+4=7$ : oui.\quad b) $y=-1$, $2x-3=1$, $x=2$ ; $S=\{(2\,;-1)\}$.\bareme{2 + 2 pts}}
+
+\question{12}
+Résoudre les systèmes (donner l'ensemble des solutions).\par\smallskip a) $\sys{x+y&=12\\x-y&=2}$\qquad b) $\sys{3x+2y&=1\\5x-2y&=15}$\qquad c) $\sys{3y+13&=x\\2x-10&=2y}$
+\solev[9cm]{a) $2x=14$ : $S=\{(7\,;5)\}$\par b) $8x=16$, $x=2$, $y=-\frac52$ : $S=\left\{\left(2\,;-\frac52\right)\right\}$\par c) $x-3y=13$, $x-y=5$ : $-2y=8$, $y=-4$, $x=1$ ; $S=\{(1\,;-4)\}$\bareme{4 pts par système ; 1 pt pour la vérification}}
+
+\question{6}
+Résoudre.\qquad a) $\sys{12x+30y&=24\\8x+20y&=13}$\qquad b) $\sys{3x-6y&=9\\x-2y&=3}$
+\solev[5cm]{a) $2x+5y=4$ et $2x+5y=\frac{13}4$ : $S=\varnothing$\par b) $L_1=3L_2$ : $S=\{(3+2\lambda\,;\lambda)\mid\lambda\in\R\}$\bareme{3 + 3 pts}}
+
+\question{8}
+Résoudre chaque problème à l'aide d'un système (indiquer les inconnues).\par a) Un entrepreneur doit déplacer $460$ tonnes de terre en $100$ transports, avec un camion de $5$ tonnes et un camion de $3$ tonnes. Combien de fois utilise-t-il chaque camion ?\par b) La somme de deux nombres vaut $50$ ; l'un est le quadruple de l'autre diminué de $5$. Quels sont ces nombres ?
+\solev[7cm]{a) $x+y=100$, $5x+3y=460$ : $2x=160$, $x=80$, $y=20$.\par b) $x+y=50$, $x=4y-5$ : $5y=55$, $y=11$, $x=39$.\bareme{4 pts par problème : inconnues, système, résolution, réponse}}
+
+\end{document}

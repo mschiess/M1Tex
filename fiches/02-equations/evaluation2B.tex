@@ -1,0 +1,37 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 2 : ÉVALUATION DU DOSSIER 2 (45 min, sans calculatrice)
+%  Équations du 2e degré (factorisation, discriminant), degré supérieur, problèmes.
+%  Version B (version équivalente : evaluation2A.tex).
+%  Version prof (corrigé + barème) : pdflatex "\def\VersionProf{}\input{evaluation2B}"
+%  Total : 30 points. Réussite : au moins 16,5 points (55 %).
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 2 -- Équations}
+\renewcommand{\fichetitre}{Évaluation 2}
+
+\begin{document}
+\setcounter{chapter}{1}
+
+\enteteval{B}{30}{16,5}{Sans calculatrice}
+
+\question{4}
+Répondre en \textbf{justifiant}.\par a) Que valent $a$, $b$ et $c$ dans $8x-x^2-3$ ?\par b) Combien de solutions l'équation $-2x^2+7x+9=0$ possède-t-elle ?\par c) Donner une équation du troisième degré dont les seules solutions sont $-1$ et $4$, avec $2$ comme coefficient de $x^3$.
+\solev[3.5cm]{a) $a=-1$, $b=8$, $c=-3$.\quad b) $a$ et $c$ de signes contraires, donc $\Delta>0$ : deux solutions.\quad c) par ex. $2(x+1)^2(x-4)=0$.\bareme{1 + 1 + 2 pts}}
+
+\question{13}
+Résoudre en utilisant la technique de votre choix.\par\smallskip
+\begin{tabular}{@{}p{8.2cm}p{8.2cm}@{}}
+a) $9x^2+4=12x$\hfill[3] & b) $3x^2+2x=4$\hfill[3]\\[2mm]
+c) $x^2=(9-x)^2$\hfill[2] & d) $(3-x)(x^2+1)(x^2-16)=0$\hfill[2]\\[2mm]
+e) $x^4-6x^3+10x^2=0$\hfill[3] & \end{tabular}
+\solev[10cm]{a) $(3x-2)^2=0$, $S=\left\{\frac23\right\}$\par b) $3x^2+2x-4=0$, $\Delta=52$, $S=\left\{\frac{-1-\sqrt{13}}3\,;\frac{-1+\sqrt{13}}3\right\}$\par c) $(2x-9)\cdot9=0$, $S=\left\{\frac92\right\}$\par d) $S=\{-4\,;3\,;4\}$\par e) $x^2(x^2-6x+10)=0$, $\Delta=36-40<0$, $S=\{0\}$\bareme{points indiqués ; $-1$ pt par solution manquante ou en trop}}
+
+\question{5}
+Factoriser au maximum.\qquad a) $6x^2+5x-6$\quad[3]\qquad b) $3x^2+5x+4$\quad[2]
+\solev[4cm]{a) $\Delta=169$, $x_1=-\frac32$, $x_2=\frac23$ : $(2x+3)(3x-2)$\par b) $\Delta=25-48<0$ : ne se factorise pas\bareme{3 + 2 pts}}
+
+\question{8}
+Résoudre chaque problème à l'aide d'une équation.\par a) La longueur d'un rectangle dépasse sa largeur de $4$\,cm. Si on augmente la longueur et la largeur de $1$\,cm, l'aire vaut $32$\,cm$^2$. Quelle est l'aire du rectangle initial ?\par b) Trouver deux entiers consécutifs dont la somme des carrés vaut $181$.
+\solev[7cm]{a) $(\ell+1)(\ell+5)=32$, $\ell^2+6\ell-27=0$, $(\ell+9)(\ell-3)=0$, $\ell=3$ ; rectangle $3\times7$, aire $21$\,cm$^2$.\par b) $n^2+(n+1)^2=181$, $n^2+n-90=0$, $(n+10)(n-9)=0$ : $9$ et $10$, ou $-10$ et $-9$.\bareme{4 pts par problème : inconnue, équation, résolution, réponse}}
+
+\end{document}

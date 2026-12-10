@@ -1,0 +1,33 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 4 : ÉVALUATION DU DOSSIER 3 (45 min, sans calculatrice)
+%  Cramer, paramètre, systèmes non linéaires, problème 3x3.
+%  Version A (version équivalente : evaluation3B.tex).
+%  Version prof (corrigé + barème) : pdflatex "\def\VersionProf{}\input{evaluation3A}"
+%  Total : 30 points. Réussite : au moins 16,5 points (55 %).
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 4 -- Systèmes}
+\renewcommand{\fichetitre}{Évaluation 3}
+
+\begin{document}
+\setcounter{chapter}{1}
+
+\enteteval{A}{30}{16,5}{Sans calculatrice}
+
+\question{6}
+Résoudre par la méthode de Cramer :\quad $\sys{4x-3y&=6\\2x+5y&=16}$
+\solev[5cm]{$\det=26$ ; $x=\frac{30+48}{26}=3$ ; $y=\frac{64-12}{26}=2$ ; $S=\{(3\,;2)\}$\bareme{2 pts déterminant, 2 + 2 pts}}
+
+\question{8}
+Résoudre selon les valeurs de $m$ :\quad $\sys{mx+2y&=4\\2x+my&=4}$
+\solev[7cm]{$\det=m^2-4$. $m\neq\pm2$ : $x=y=\frac4{m+2}$. $m=2$ : $x+y=2$, infinité. $m=-2$ : $-x+y=2$ et $x-y=2$, $S=\varnothing$.\bareme{2 pts déterminant, 2 pts cas général, 2 + 2 pts cas particuliers}}
+
+\question{8}
+Résoudre.\qquad a) $\sys{x+y&=9\\xy&=20}$\quad[3]\qquad b) $\sys{y&=x^2-4x+1\\y&=2x-7}$\quad[5]
+\solev[7cm]{a) $S=\{(4\,;5)\,;(5\,;4)\}$\par b) $x^2-6x+8=0$, $x=2$ ou $x=4$ : $S=\{(2\,;-3)\,;(4\,;1)\}$\bareme{points indiqués}}
+
+\question{8}
+Résoudre le problème à l'aide d'un système.\par Un nombre de trois chiffres a une somme des chiffres égale à $14$. Le chiffre des dizaines est la somme des deux autres. Si on inverse l'ordre des chiffres, le nombre diminue de $297$. Quel est ce nombre ?
+\solev[7cm]{$a+b+c=14$, $b=a+c$, $99(a-c)=297$ : $b=7$, $a+c=7$, $a-c=3$, donc $a=5$, $c=2$ : le nombre est $572$.\bareme{3 pts système, 4 pts résolution, 1 pt réponse}}
+
+\end{document}

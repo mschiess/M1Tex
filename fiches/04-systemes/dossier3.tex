@@ -1,0 +1,209 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 4 : SYSTÈMES
+%  Dossier 3 (niveau 3) : Cramer, paramètres et systèmes non linéaires
+%  Va au-delà du polycopié (parties * du cours, niveau MA2) : méthode de Cramer, systèmes
+%  avec paramètre, systèmes non linéaires. Source : M1Tex/systemes.tex (sections 4.3.2 et exercices *).
+%  Évaluation associée : evaluation3A.tex et evaluation3B.tex
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 4 -- Systèmes}
+\renewcommand{\fichetitre}{Dossier 3}
+
+\begin{document}
+\setcounter{chapter}{1}
+\Opensolutionfile{reponses}[dossier3-reponses]
+\Opensolutionfile{corriges}[dossier3-corriges]
+
+\pagegarde{Cramer, paramètres et systèmes non linéaires}{3}{6 à 7 périodes}
+
+\begin{objectifs}
+  \item résoudre un système $2\times2$ par la méthode de Cramer ;
+  \item discuter un système qui contient un paramètre ;
+  \item résoudre un système non linéaire par substitution ;
+  \item résoudre des systèmes $3\times3$ et des problèmes plus difficiles.
+\end{objectifs}
+
+\begin{modeemploi}
+\textbf{Prérequis :} évaluation du dossier 2 réussie. Ce dossier va plus loin que le cours : les techniques nouvelles sont
+expliquées dans les encadrés.
+\begin{enumerate}[leftmargin=*,itemsep=0.5mm,topsep=2pt]
+  \item Lisez la théorie et les exemples résolus \textbf{avant} chaque série d'exercices.
+  \item Faites les exercices directement dans les zones quadrillées, en écrivant toutes les étapes.
+  Corrigez-vous avec les \textbf{réponses} du fichier « Dossier 3 -- correction » ; cherchez vos erreurs
+  avant de demander de l'aide.
+  \item Les exercices \textbf{(+)} sont des entraînements supplémentaires.
+  \item Quand le bilan (page \pageref{sec:bilan}) est complet, demandez l'évaluation.
+\end{enumerate}
+\end{modeemploi}
+
+%==============================================================================
+\needspace{18.3cm}
+\section{La méthode de Cramer}
+%==============================================================================
+\begin{encadregris}
+Pour le système $\sys{ax+by&=e\\cx+dy&=f}$, on calcule le \textbf{déterminant} $\det=\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc$.\par
+Si $\det\neq0$, le système a une \textbf{unique} solution :
+\[x=\dfrac{\begin{vmatrix}e&b\\f&d\end{vmatrix}}{\det}=\dfrac{ed-bf}{ad-bc}\qquad\text{et}\qquad
+y=\dfrac{\begin{vmatrix}a&e\\c&f\end{vmatrix}}{\det}=\dfrac{af-ec}{ad-bc}.\]
+Si $\det=0$, le système n'a aucune solution ou une infinité de solutions (droites parallèles ou confondues).
+\end{encadregris}
+\begin{exempleresolu}
+$\sys{2x-y&=4\\x+2y&=2}$ : $\det=2\cdot2-(-1)\cdot1=5$ ;\quad $x=\dfrac{4\cdot2-(-1)\cdot2}{5}=\dfrac{10}5=2$ ;\quad
+$y=\dfrac{2\cdot2-4\cdot1}{5}=0$.\par $S=\{(2\,;0)\}$.
+\end{exempleresolu}
+%------------------------------------------------------------------------------
+\needspace{13.8cm}
+\exercice % nouveau
+Résoudre par la méthode de Cramer.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $\sys{3x+2y&=7\\x-y&=4}$
+  \item $\sys{5x-3y&=1\\2x+4y&=16}$
+  \item $\sys{x+y&=1\\2x+2y&=5}$
+  \item $\sys{4x-3y&=6\\2x+5y&=16}$
+\end{enumerate}
+\end{multicols}
+\zone[10]
+\begin{rep}
+a) $S=\{(3\,;-1)\}$\quad b) $S=\{(2\,;3)\}$\quad c) $S=\varnothing$\quad d) $S=\{(3\,;2)\}$
+\end{rep}
+\begin{cor}
+a) $\det=-3-2=-5$ ; $x=\frac{-7-8}{-5}=3$ ; $y=\frac{12-7}{-5}=-1$.\par
+b) $\det=20+6=26$ ; $x=\frac{4+48}{26}=2$ ; $y=\frac{80-2}{26}=3$.\par
+c) $\det=2-2=0$ ; $2L_1-L_2$ donne $0=-3$ : impossible.\par
+d) $\det=20+6=26$ ; $x=\frac{30+48}{26}=3$ ; $y=\frac{64-12}{26}=2$.
+\end{cor}
+
+%==============================================================================
+\needspace{17.8cm}
+\section{Systèmes avec paramètre}
+%==============================================================================
+\begin{exempleresolu}
+$\sys{mx+y&=1\\x+my&=1}$ : $\det=m^2-1$.\par
+Si $m\neq\pm1$ : $x=\frac{m-1}{m^2-1}=\frac1{m+1}$ et $y=\frac{m-1}{m^2-1}=\frac1{m+1}$ (une solution).\quad
+Si $m=1$ : les deux équations sont $x+y=1$, infinité de solutions.\quad Si $m=-1$ : $-x+y=1$ et $x-y=1$, $S=\varnothing$.
+\end{exempleresolu}
+%------------------------------------------------------------------------------
+\needspace{14.6cm}
+\exercice % nouveau
+Discuter selon la valeur du paramètre.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item Résoudre $\sys{x+2y&=3\\2x+my&=6}$ selon les valeurs de $m$.
+  \item Pour quelle valeur de $k$ le système $\sys{kx-2y&=3\\3x+y&=k}$ n'a-t-il pas une solution unique ? Que se passe-t-il alors ?
+  \item Résoudre $\sys{mx+2y&=4\\2x+my&=4}$ selon les valeurs de $m$.
+\end{enumerate}
+\zone[10]
+\begin{rep}
+a) $m\neq4$ : $S=\{(3\,;0)\}$ ; $m=4$ : infinité\quad b) $k=-6$ ; aucune solution\quad c) $m\neq\pm2$ : $x=y=\frac4{m+2}$ ; $m=2$ : infinité ; $m=-2$ : $S=\varnothing$
+\end{rep}
+\begin{cor}
+a) $\det=m-4$. Si $m\neq4$ : $x=\frac{3m-12}{m-4}=3$, $y=\frac{6-6}{m-4}=0$. Si $m=4$ : $L_2=2L_1$, $S=\{(3-2\lambda\,;\lambda)\}$.\par
+b) $\det=k+6=0$ pour $k=-6$. Alors $-6x-2y=3$ et $3x+y=-6$, soit $-6x-2y=12$ : contradiction, $S=\varnothing$.\par
+c) $\det=m^2-4$. Si $m\neq\pm2$ : $x=\frac{4m-8}{m^2-4}=\frac4{m+2}=y$. Si $m=2$ : $x+y=2$. Si $m=-2$ : $-x+y=2$ et $x-y=2$.
+\end{cor}
+
+%==============================================================================
+\needspace{17.7cm}
+\section{Systèmes non linéaires}
+%==============================================================================
+\begin{exempleresolu}
+$\sys{x+y&=5\\xy&=6}$ : $y=5-x$, donc $x(5-x)=6$, $x^2-5x+6=0$, $x=2$ ou $x=3$ ;\quad $S=\{(2\,;3)\,;(3\,;2)\}$.\par
+\textit{Un système non linéaire peut avoir plusieurs couples solutions.}
+\end{exempleresolu}
+%------------------------------------------------------------------------------
+\needspace{14.8cm}
+\exercice % nouveau
+Résoudre.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $\sys{x+y&=7\\xy&=12}$
+  \item $\sys{x-y&=1\\x^2+y^2&=13}$
+  \item $\sys{y&=x^2-2x\\y&=x+4}$
+  \item $\sys{x^2+y^2&=25\\y&=2x-5}$
+\end{enumerate}
+\end{multicols}
+\zone[11]
+\begin{rep}
+a) $S=\{(3\,;4)\,;(4\,;3)\}$\quad b) $S=\{(3\,;2)\,;(-2\,;-3)\}$\quad c) $S=\{(4\,;8)\,;(-1\,;3)\}$\quad d) $S=\{(0\,;-5)\,;(4\,;3)\}$
+\end{rep}
+\begin{cor}
+a) $x(7-x)=12$, $x^2-7x+12=0$, $x\in\{3\,;4\}$.\par
+b) $y=x-1$ : $2x^2-2x-12=0$, $x^2-x-6=0$, $x=3$ ou $x=-2$.\par
+c) $x^2-2x=x+4$, $x^2-3x-4=0$, $x=4$ ou $x=-1$.\par
+d) $x^2+(2x-5)^2=25$, $5x^2-20x=0$, $x=0$ ou $x=4$.
+\end{cor}
+%------------------------------------------------------------------------------
+\needspace{13.6cm}
+\exercice[(+)] % nouveau
+Résoudre à l'aide d'un changement d'inconnues.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $\sys{\frac1x+\frac1y&=5\\\frac1x-\frac1y&=1}$
+  \item $\sys{x^2+y^2&=10\\x^2-y^2&=8}$
+  \item $\sys{xy&=6\\x^2+y^2&=13}$
+\end{enumerate}
+\zone[9]
+\begin{rep}
+a) $S=\left\{\left(\frac13\,;\frac12\right)\right\}$\quad b) $S=\{(3\,;1)\,;(3\,;-1)\,;(-3\,;1)\,;(-3\,;-1)\}$\quad c) $S=\{(2\,;3)\,;(3\,;2)\,;(-2\,;-3)\,;(-3\,;-2)\}$
+\end{rep}
+\begin{cor}
+a) $u=\frac1x$, $v=\frac1y$ : $u+v=5$, $u-v=1$, $u=3$, $v=2$.\par
+b) $X=x^2$, $Y=y^2$ : $X+Y=10$, $X-Y=8$, $X=9$, $Y=1$.\par
+c) $(x+y)^2=x^2+y^2+2xy=25$, $x+y=\pm5$ ; avec $xy=6$ : $x$ et $y$ sont les solutions de $t^2\mp5t+6=0$.
+\end{cor}
+
+%==============================================================================
+\needspace{17.7cm}
+\section{Systèmes $3\times3$ et problèmes}
+%==============================================================================
+%------------------------------------------------------------------------------
+\needspace{15.6cm}
+\exercice % nouveau
+Résoudre.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item Pour quelle valeur de $m$ le système $\sys{x+y+z&=0\\x+2y+3z&=0\\x+3y+mz&=0}$ a-t-il d'autres solutions que $(0\,;0\,;0)$ ?
+  \item Déterminer la parabole $y=ax^2+bx+c$ qui passe par $(-1\,;6)$, $(1\,;2)$ et $(2\,;3)$.
+  \item Un nombre de trois chiffres a une somme des chiffres égale à $12$. Le chiffre des centaines est le double de celui des unités. Si on inverse l'ordre des chiffres, le nombre diminue de $198$. Quel est ce nombre ?
+\end{enumerate}
+\zone[11]
+\begin{rep}
+a) $m=5$\quad b) $y=x^2-2x+3$\quad c) $462$
+\end{rep}
+\begin{cor}
+a) $L_2-L_1$ : $y+2z=0$ ; $L_3-L_1$ : $2y+(m-1)z=0$ ; puis $(m-1)z-4z=0$, soit $(m-5)z=0$. Si $m\neq5$ : $z=0$, puis $y=x=0$. Si $m=5$ : infinité de solutions.\par
+b) $a-b+c=6$, $a+b+c=2$, $4a+2b+c=3$ : $b=-2$, $a+c=4$, $4a+c=7$, donc $a=1$, $c=3$.\par
+c) $a+b+c=12$, $a=2c$, $(100a+10b+c)-(100c+10b+a)=198$, soit $a-c=2$ ; donc $c=2$, $a=4$, $b=6$.
+\end{cor}
+%------------------------------------------------------------------------------
+\needspace{15.6cm}
+\exercice % nouveau
+Résoudre chaque problème à l'aide d'un système.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item Trois amis ont ensemble $90$ ans. Dans $10$ ans, l'âge d'Ana sera égal à la somme des âges actuels de Ben et Carl. Ben a $4$ ans de plus que Carl. Quels sont leurs âges ?
+  \item On place $10\,000$\,fr., une partie à $2\,\%$ et le reste à $3\,\%$ par an. Les intérêts annuels valent $260$\,fr. Quels sont les deux montants ?
+  \item Un rectangle a une aire de $60$\,cm$^2$ et un périmètre de $34$\,cm. Quelles sont ses dimensions ?
+\end{enumerate}
+\zone[11]
+\begin{rep}
+a) Ana $40$, Ben $27$, Carl $23$ ans\quad b) $4000$\,fr. à $2\,\%$ et $6000$\,fr. à $3\,\%$\quad c) $5$\,cm sur $12$\,cm
+\end{rep}
+\begin{cor}
+a) $a+b+c=90$, $a+10=b+c$, $b=c+4$ : $a+10=90-a$, $a=40$ ; $b+c=50$ et $b-c=4$.\par
+b) $x+y=10\,000$ et $0{,}02x+0{,}03y=260$, soit $2x+3y=26\,000$ : $y=6000$, $x=4000$.\par
+c) $\ell+L=17$ et $\ell L=60$ : $\ell(17-\ell)=60$, $\ell^2-17\ell+60=0$, $(\ell-5)(\ell-12)=0$.
+\end{cor}
+
+\needspace{15cm}
+%==============================================================================
+\section*{Bilan}\label{sec:bilan}
+%==============================================================================
+\begin{bilan}
+  \item Je résous un système $2\times2$ par la méthode de Cramer. \hfill (ex. 1)
+  \item Je discute un système avec paramètre. \hfill (ex. 2)
+  \item Je résous un système non linéaire. \hfill (ex. 3, 4)
+  \item Je résous des systèmes $3\times3$ et des problèmes plus difficiles. \hfill (ex. 5, 6)
+\end{bilan}
+\noindent\textbf{Évaluation du dossier 3 :} 45 minutes, sans calculatrice ; elle porte sur tous les points du bilan.
+
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\end{document}

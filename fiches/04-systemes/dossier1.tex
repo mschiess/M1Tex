@@ -1,0 +1,254 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 4 : SYSTÈMES
+%  Dossier 1 (niveau 1) : Systèmes de deux équations
+%  Source : M1Tex/systemes.tex (sections 4.1 à 4.3.1) ; niveau calibré sur les évaluations
+%  1MA1 2018-2019 (systèmes).
+%  Évaluation associée : evaluation1A.tex et evaluation1B.tex
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 4 -- Systèmes}
+\renewcommand{\fichetitre}{Dossier 1}
+
+\begin{document}
+\setcounter{chapter}{1}
+\Opensolutionfile{reponses}[dossier1-reponses]
+\Opensolutionfile{corriges}[dossier1-corriges]
+
+\pagegarde{Systèmes de deux équations}{1}{5 à 6 périodes}
+
+\begin{objectifs}
+  \item vérifier si un couple est solution d'un système et résoudre un système triangulé ;
+  \item résoudre un système $2\times2$ par combinaison (triangulation) ou par substitution ;
+  \item écrire d'abord un système sous la forme $ax+by=c$ ;
+  \item reconnaître les systèmes sans solution et ceux qui ont une infinité de solutions ;
+  \item mettre un problème en équations et le résoudre.
+\end{objectifs}
+
+\begin{modeemploi}
+\textbf{Prérequis :} évaluation du dossier 1 du thème 2 (équations) réussie.
+\begin{enumerate}[leftmargin=*,itemsep=0.5mm,topsep=2pt]
+  \item Lisez la théorie et les exemples résolus \textbf{avant} chaque série d'exercices.
+  \item Faites les exercices directement dans les zones quadrillées, en écrivant toutes les étapes.
+  Corrigez-vous avec les \textbf{réponses} du fichier « Dossier 1 -- correction » ; cherchez vos erreurs
+  avant de demander de l'aide.
+  \item Les exercices \textbf{(+)} sont des entraînements supplémentaires.
+  \item Quand le bilan (page \pageref{sec:bilan}) est complet, demandez l'évaluation.
+\end{enumerate}
+\end{modeemploi}
+
+%==============================================================================
+\needspace{13.9cm}
+\section{Vocabulaire et systèmes triangulés}
+%==============================================================================
+\begin{encadregris}
+Un \textbf{système de deux équations à deux inconnues} ($2\times2$) est formé de deux équations qui doivent être
+vraies \textbf{en même temps}. Une \textbf{solution} est un \textbf{couple} $(x\,;y)$ qui vérifie les deux équations.\par
+Un système est \textbf{triangulé} quand une équation ne contient plus qu'une inconnue : on la résout, puis on
+\textbf{remplace} dans l'autre équation.
+\end{encadregris}
+\begin{exempleresolu}
+$\sys{x+2y&=7\\y&=2}$ : on remplace $y=2$ dans la première équation : $x+4=7$, $x=3$ ;\quad $S=\{(3\,;2)\}$.\par
+\textit{Vérification :} $3+2\cdot2=7$ \checkmark{} et $2=2$ \checkmark.
+\end{exempleresolu}
+%------------------------------------------------------------------------------
+\needspace{9.6cm}
+\exercice % nouveau
+Le couple donné est-il une solution du système ? Justifier par un calcul.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $(2\,;-1)$ pour $\sys{3x+2y&=4\\x-y&=3}$
+  \item $(1\,;3)$ pour $\sys{2x+y&=5\\x+2y&=6}$
+  \item $(-1\,;2)$ pour $\sys{x+y&=1\\3x+y&=-1}$
+\end{enumerate}
+\zone[5]
+\begin{rep}
+a) oui\quad b) non\quad c) oui
+\end{rep}
+\begin{cor}
+a) $6-2=4$ \checkmark{} et $2+1=3$ \checkmark.\par
+b) $2+3=5$ \checkmark{} mais $1+6=7\neq6$.\par
+c) $-1+2=1$ \checkmark{} et $-3+2=-1$ \checkmark.
+\end{cor}
+%------------------------------------------------------------------------------
+\needspace{10.8cm}
+\exercice % nouveau
+Résoudre les systèmes triangulés.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $\sys{3x-y&=5\\2x&=8}$
+  \item $\sys{2x-3y&=1\\4y&=-8}$
+  \item $\sys{x+y+z&=6\\y-z&=1\\2z&=4}$
+  \item $\sys{5x&=-10\\x-4y&=6}$
+\end{enumerate}
+\end{multicols}
+\zone[7]
+\begin{rep}
+a) $S=\{(4\,;7)\}$\quad b) $S=\left\{\left(-\frac52\,;-2\right)\right\}$\quad c) $S=\{(1\,;3\,;2)\}$\quad d) $S=\{(-2\,;-2)\}$
+\end{rep}
+\begin{cor}
+a) $x=4$, puis $12-y=5$, $y=7$.\par
+b) $y=-2$, puis $2x+6=1$, $x=-\frac52$.\par
+c) $z=2$, puis $y=3$, puis $x=6-3-2=1$ (un triplet !).\par
+d) $x=-2$, puis $-2-4y=6$, $y=-2$.
+\end{cor}
+
+%==============================================================================
+\needspace{17.9cm}
+\section{Résoudre un système $2\times2$}
+%==============================================================================
+\begin{encadregris}
+\textbf{Principes d'équivalence pour les systèmes}
+\begin{enumerate}[label=\textbf{P\arabic*)},itemsep=0.5mm]
+  \item On peut multiplier une équation par un nombre \textbf{non nul}.
+  \item On peut remplacer une équation par la somme de cette équation et d'un multiple d'une autre équation.
+\end{enumerate}
+\textbf{Combinaison (triangulation) :} on écrit chaque équation sous la forme $ax+by=c$, puis on combine les lignes
+pour \textbf{éliminer une inconnue}.\quad \textbf{Substitution :} si une équation donne facilement $x$ (ou $y$), on
+le remplace dans l'autre équation.
+\end{encadregris}
+\begin{exempleresolu}
+$\sys{2x&=y+4\\2y&=2-x}\ssi\sysop{2x-y&=4\\x+2y&=2}{L_1\\L_2}\ssi\sysop{2x-y&=4\\5x&=10}{L_1\\L_2\leftarrow L_2+2L_1}
+\ssi\sys{y&=0\\x&=2}$ ;\quad $S=\{(2\,;0)\}$.\par
+\textit{Vérification :} $2\cdot2=0+4$ \checkmark{} et $2\cdot0=2-2$ \checkmark.
+\end{exempleresolu}
+%------------------------------------------------------------------------------
+\needspace{12.8cm}
+\exercice % nouveau
+Résoudre les systèmes.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $\sys{x+y&=10\\x-y&=4}$
+  \item $\sys{2x+y&=7\\x-3y&=0}$
+  \item $\sys{3x+2y&=12\\5x-2y&=4}$
+  \item $\sys{4x-3y&=5\\2x+5y&=9}$
+\end{enumerate}
+\end{multicols}
+\zone[9]
+\begin{rep}
+a) $S=\{(7\,;3)\}$\quad b) $S=\{(3\,;1)\}$\quad c) $S=\{(2\,;3)\}$\quad d) $S=\{(2\,;1)\}$
+\end{rep}
+\begin{cor}
+a) $L_1+L_2$ : $2x=14$, $x=7$, $y=3$.\par
+b) Substitution : $x=3y$, $7y=7$, $y=1$, $x=3$.\par
+c) $L_1+L_2$ : $8x=16$, $x=2$, $y=3$.\par
+d) $L_1-2L_2$ : $-13y=-13$, $y=1$, puis $4x=8$, $x=2$.
+\end{cor}
+%------------------------------------------------------------------------------
+\needspace{13.8cm}
+\exercice % nouveau
+Écrire d'abord chaque équation sous la forme $ax+by=c$, puis résoudre.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $\sys{x&=2y+5\\3x-1&=4y}$
+  \item $\sys{2(x+1)&=y+5\\3x-(y-1)&=7}$
+  \item $\sys{\frac x2+\frac y3&=4\\x-y&=3}$
+  \item $\sys{\frac{x+y}2&=4\\\frac{x-y}3&=2}$
+\end{enumerate}
+\end{multicols}
+\zone[10]
+\begin{rep}
+a) $S=\{(-9\,;-7)\}$\quad b) $S=\{(3\,;3)\}$\quad c) $S=\{(6\,;3)\}$\quad d) $S=\{(7\,;1)\}$
+\end{rep}
+\begin{cor}
+a) $x-2y=5$ et $3x-4y=1$ ; $2L_1-L_2$ : $-x=9$, $x=-9$, $y=-7$.\par
+b) $2x-y=3$ et $3x-y=6$ ; $L_2-L_1$ : $x=3$, $y=3$.\par
+c) $3x+2y=24$ et $x=y+3$ : $3y+9+2y=24$, $y=3$, $x=6$.\par
+d) $x+y=8$ et $x-y=6$ : $2x=14$, $x=7$, $y=1$.
+\end{cor}
+
+%==============================================================================
+\needspace{15.8cm}
+\section{Cas particuliers}
+%==============================================================================
+\begin{exempleresolu}
+$\sysop{2x+4y&=6\\x+2y&=3}{L_1\\L_2}\ssi\sysop{2x+4y&=6\\0&=0}{L_1\\L_2\leftarrow L_1-2L_2}$ : la deuxième équation est
+toujours vraie. On pose $y=\lambda$, alors $x=3-2\lambda$ : \textbf{infinité de solutions},
+$S=\{(3-2\lambda\,;\lambda)\mid\lambda\in\R\}$.\par
+$\sysop{2x+4y&=6\\x+2y&=4}{L_1\\L_2}\ssi\sysop{2x+4y&=6\\0&=-2}{L_1\\L_2\leftarrow L_1-2L_2}$ : impossible,
+$S=\varnothing$.\par
+\textit{Interprétation :} chaque équation est une droite ; deux droites sont sécantes (une solution), parallèles
+(aucune) ou confondues (infinité).
+\end{exempleresolu}
+%------------------------------------------------------------------------------
+\needspace{11.8cm}
+\exercice % nouveau
+Résoudre les systèmes.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $\sys{2x+4y&=6\\x+2y&=3}$
+  \item $\sys{6x+9y&=12\\4x+6y&=5}$
+  \item $\sys{x-y&=1\\-2x+2y&=-2}$
+  \item $\sys{3x-y&=2\\6x-2y&=5}$
+\end{enumerate}
+\end{multicols}
+\zone[8]
+\begin{rep}
+a) $S=\{(3-2\lambda\,;\lambda)\mid\lambda\in\R\}$\quad b) $S=\varnothing$\quad c) $S=\{(1+\lambda\,;\lambda)\mid\lambda\in\R\}$\quad d) $S=\varnothing$
+\end{rep}
+\begin{cor}
+a) Voir l'exemple : $L_1-2L_2$ donne $0=0$.\par
+b) $2x+3y=4$ et $2x+3y=\frac52$ : contradiction ($2L_1-3L_2$ donne $0=9$).\par
+c) $L_2+2L_1$ donne $0=0$ ; $y=\lambda$, $x=1+\lambda$.\par
+d) $L_2-2L_1$ donne $0=1$ : impossible.
+\end{cor}
+
+%==============================================================================
+\needspace{20.8cm}
+\section{Problèmes}
+%==============================================================================
+\begin{exempleresolu}
+Au cinéma, $3$ adultes et $2$ enfants paient $58$\,fr. ; $2$ adultes et $3$ enfants paient $52$\,fr. Prix des billets ?\par
+$a$ : prix adulte, $e$ : prix enfant. $\sys{3a+2e&=58\\2a+3e&=52}$ ; $3L_1-2L_2$ : $5a=70$, $a=14$, puis $e=8$.\par
+\textbf{Réponse :} un billet adulte coûte $14$\,fr., un billet enfant $8$\,fr.
+\end{exempleresolu}
+%------------------------------------------------------------------------------
+\needspace{17.5cm}
+\exercice % nouveau
+Résoudre chaque problème à l'aide d'un système (indiquer ce que représentent les inconnues).
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item La somme de deux nombres vaut $45$ et leur différence $13$. Quels sont ces nombres ?
+  \item Un entrepreneur doit déplacer $340$ tonnes de terre en $80$ transports, avec un camion de $5$ tonnes et un camion de $3$ tonnes. Combien de fois utilise-t-il chaque camion ?
+  \item Dans une ferme, il y a des poules et des lapins : $35$ têtes et $94$ pattes. Combien y a-t-il de lapins ?
+  \item Le périmètre d'un rectangle vaut $34$\,cm et sa longueur est le double de sa largeur diminué de $1$\,cm. Quelles sont ses dimensions ?
+\end{enumerate}
+\zone[12]
+\begin{rep}
+a) $29$ et $16$\quad b) $50$ fois (5 t) et $30$ fois (3 t)\quad c) $12$ lapins (et $23$ poules)\quad d) $6$\,cm sur $11$\,cm
+\end{rep}
+\begin{cor}
+a) $x+y=45$, $x-y=13$ : $2x=58$.\par
+b) $x+y=80$, $5x+3y=340$ : $5x+3(80-x)=340$, $2x=100$, $x=50$.\par
+c) $p+\ell=35$, $2p+4\ell=94$ : $L_2-2L_1$ donne $2\ell=24$.\par
+d) $2(L+\ell)=34$ et $L=2\ell-1$ : $\ell+2\ell-1=17$, $\ell=6$, $L=11$.
+\end{cor}
+%------------------------------------------------------------------------------
+\needspace{11.8cm}
+\exercice[(+)] % nouveau
+Résoudre à l'aide d'un système.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item Un nombre de deux chiffres a une somme des chiffres égale à $9$. Si on inverse ses chiffres, le nombre augmente de $27$. Quel est ce nombre ?
+  \item On mélange du café à $18$\,fr./kg et du café à $24$\,fr./kg pour obtenir $30$\,kg de mélange à $20$\,fr./kg. Quelles quantités faut-il ?
+\end{enumerate}
+\zone[8]
+\begin{rep}
+a) $36$\quad b) $20$\,kg à $18$\,fr. et $10$\,kg à $24$\,fr.
+\end{rep}
+\begin{cor}
+a) Chiffres $a$ (dizaines) et $b$ (unités) : $a+b=9$ et $10b+a=10a+b+27$, soit $b-a=3$ ; $a=3$, $b=6$.\par
+b) $x+y=30$ et $18x+24y=20\cdot30=600$ : $18x+720-24x=600$, $x=20$, $y=10$.
+\end{cor}
+
+\needspace{15cm}
+%==============================================================================
+\section*{Bilan}\label{sec:bilan}
+%==============================================================================
+\begin{bilan}
+  \item Je vérifie une solution et je résous un système triangulé. \hfill (ex. 1, 2)
+  \item Je résous un système $2\times2$ par combinaison ou substitution. \hfill (ex. 3, 4)
+  \item Je reconnais les systèmes sans solution ou avec une infinité de solutions. \hfill (ex. 5)
+  \item Je résous un problème à l'aide d'un système. \hfill (ex. 6, 7)
+\end{bilan}
+\noindent\textbf{Évaluation du dossier 1 :} 45 minutes, sans calculatrice ; elle porte sur tous les points du bilan.
+
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\end{document}

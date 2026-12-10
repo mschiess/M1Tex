@@ -1,0 +1,23 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 2 : DOSSIER 1 — RÉPONSES ET CORRIGÉS DÉTAILLÉS
+%  Compiler d'abord dossier1.tex : il génère dossier1-reponses.tex et
+%  dossier1-corriges.tex, repris ici.
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 2 -- Équations}
+\renewcommand{\fichetitre}{Dossier 1 -- correction}
+
+\begin{document}
+\setcounter{chapter}{1}
+\begin{center}
+{\fontsize{14}{16}\selectfont\scshape \fichepartie\ --- \fichetheme\par}\vspace{2mm}
+{\fontsize{22}{26}\selectfont\bfseries\shadowtext{Dossier 1 -- correction}\par}\vspace{1mm}
+{\large Premier degré et équations-produits\par}
+\end{center}
+\IfFileExists{dossier1-reponses.tex}{}{\PackageError{fiches}{Compilez d'abord dossier1.tex}{}}
+\section*{Réponses}
+\input{dossier1-reponses}
+\clearpage
+\section*{Corrigés détaillés}
+\input{dossier1-corriges}
+\end{document}

@@ -1,0 +1,37 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 2 : ÉVALUATION DU DOSSIER 2 (45 min, sans calculatrice)
+%  Équations du 2e degré (factorisation, discriminant), degré supérieur, problèmes.
+%  Version A (version équivalente : evaluation2B.tex).
+%  Version prof (corrigé + barème) : pdflatex "\def\VersionProf{}\input{evaluation2A}"
+%  Total : 30 points. Réussite : au moins 16,5 points (55 %).
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 2 -- Équations}
+\renewcommand{\fichetitre}{Évaluation 2}
+
+\begin{document}
+\setcounter{chapter}{1}
+
+\enteteval{A}{30}{16,5}{Sans calculatrice}
+
+\question{4}
+Répondre en \textbf{justifiant}.\par a) Que valent $a$, $b$ et $c$ dans $5-3x^2+x$ ?\par b) Combien de solutions l'équation $5x^2+3x-11=0$ possède-t-elle ?\par c) Donner une équation du troisième degré dont les seules solutions sont $2$ et $-5$, avec $3$ comme coefficient de $x^3$.
+\solev[3.5cm]{a) $a=-3$, $b=1$, $c=5$.\quad b) $a$ et $c$ de signes contraires, donc $\Delta>0$ : deux solutions.\quad c) par ex. $3(x-2)^2(x+5)=0$.\bareme{1 + 1 + 2 pts}}
+
+\question{13}
+Résoudre en utilisant la technique de votre choix.\par\smallskip
+\begin{tabular}{@{}p{8.2cm}p{8.2cm}@{}}
+a) $4x^2=20x-25$\hfill[3] & b) $2x^2+x=5$\hfill[3]\\[2mm]
+c) $x^2=(7-x)^2$\hfill[2] & d) $(2-x)(x^2+4)(x^2-9)=0$\hfill[2]\\[2mm]
+e) $x^4-8x^3+21x^2=0$\hfill[3] & \end{tabular}
+\solev[10cm]{a) $(2x-5)^2=0$, $S=\left\{\frac52\right\}$\par b) $2x^2+x-5=0$, $\Delta=41$, $S=\left\{\frac{-1-\sqrt{41}}4\,;\frac{-1+\sqrt{41}}4\right\}$\par c) $(2x-7)\cdot7=0$, $S=\left\{\frac72\right\}$\par d) $S=\{-3\,;2\,;3\}$\par e) $x^2(x^2-8x+21)=0$, $\Delta=64-84<0$, $S=\{0\}$\bareme{points indiqués ; $-1$ pt par solution manquante ou en trop}}
+
+\question{5}
+Factoriser au maximum.\qquad a) $6x^2-x-2$\quad[3]\qquad b) $5x^2+7x+3$\quad[2]
+\solev[4cm]{a) $\Delta=49$, $x_1=-\frac12$, $x_2=\frac23$ : $(2x+1)(3x-2)$\par b) $\Delta=49-60<0$ : ne se factorise pas\bareme{3 + 2 pts}}
+
+\question{8}
+Résoudre chaque problème à l'aide d'une équation.\par a) La longueur d'un rectangle est le double de sa largeur. Si on augmente la longueur et la largeur de $1$\,cm, l'aire vaut $6$\,cm$^2$. Quelle est l'aire du rectangle initial ?\par b) Trouver deux entiers consécutifs dont la somme des carrés vaut $265$.
+\solev[7cm]{a) $(2\ell+1)(\ell+1)=6$, $2\ell^2+3\ell-5=0$, $\Delta=49$, $\ell=1$ (l'autre solution est négative) ; aire $2$\,cm$^2$.\par b) $n^2+(n+1)^2=265$, $n^2+n-132=0$, $(n+12)(n-11)=0$ : $11$ et $12$, ou $-12$ et $-11$.\bareme{4 pts par problème : inconnue, équation, résolution, réponse}}
+
+\end{document}

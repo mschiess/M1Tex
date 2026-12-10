@@ -17,9 +17,23 @@ progressif) ; chaque dossier se termine par une évaluation de 45 minutes.
    - dossier 2 (★★) : développer et factoriser au maximum (niveau des évaluations 1MA) ;
    - dossier 3 (★★★) : factorisations difficiles, changement de variable, regroupement,
      identités du 3e degré, identification, démonstrations.
-2. `02-equations` : équations du 1er et du 2e degré, de degré supérieur (à venir)
-3. `03-inequations` : intervalles, inéquations (à venir)
-4. `04-systemes` : systèmes d'équations linéaires (à venir)
+2. `02-equations` :
+   - dossier 1 (★) : vocabulaire, équations du 1er degré (fractions, cas particuliers),
+     équations-produits, $x^2=a$, mise en équation ;
+   - dossier 2 (★★) : équations longues et littérales, résolution par factorisation,
+     formule du discriminant, factorisation par $\Delta$, problèmes du 2e degré ;
+   - dossier 3 (★★★) : changement de variable, 3e degré (regroupement, identification),
+     complétion du carré, somme et produit des solutions, paramètres, problèmes.
+3. `03-inequations` :
+   - dossier 1 (★) : intervalles, réunion/intersection/différence, inéquations du 1er degré ;
+   - dossier 2 (★★) : doubles inéquations, tableau des signes, inéquations du 2e degré
+     et de degré supérieur ;
+   - dossier 3 (★★★) : inéquations-quotients, systèmes d'inéquations, paramètres.
+4. `04-systemes` :
+   - dossier 1 (★) : systèmes 2×2 (triangulés, combinaison, substitution, cas particuliers),
+     problèmes ;
+   - dossier 2 (★★) : 2×2 avec fractions et racines, systèmes 3×3, interprétation, problèmes ;
+   - dossier 3 (★★★) : méthode de Cramer, paramètres, systèmes non linéaires.
 
 ## Compilation
 

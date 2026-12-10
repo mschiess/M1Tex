@@ -1,0 +1,185 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 4 : SYSTÈMES
+%  Dossier 2 (niveau 2) : Systèmes de trois équations et problèmes
+%  Source : M1Tex/systemes.tex (sections 4.3.1 et 4.3.3) ; niveau calibré sur les évaluations
+%  1MA1 2018-2019 (systèmes).
+%  Évaluation associée : evaluation2A.tex et evaluation2B.tex
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 4 -- Systèmes}
+\renewcommand{\fichetitre}{Dossier 2}
+
+\begin{document}
+\setcounter{chapter}{1}
+\Opensolutionfile{reponses}[dossier2-reponses]
+\Opensolutionfile{corriges}[dossier2-corriges]
+
+\pagegarde{Systèmes de trois équations et problèmes}{2}{6 à 7 périodes}
+
+\begin{objectifs}
+  \item résoudre des systèmes $2\times2$ avec des fractions, des décimaux ou des racines ;
+  \item résoudre un système $3\times3$ par triangulation ;
+  \item reconnaître un système $3\times3$ sans solution ou avec une infinité de solutions ;
+  \item interpréter un système $2\times2$ à l'aide de droites et construire un système ;
+  \item résoudre des problèmes conduisant à un système $2\times2$ ou $3\times3$.
+\end{objectifs}
+
+\begin{modeemploi}
+\textbf{Prérequis :} évaluation du dossier 1 réussie.
+\begin{enumerate}[leftmargin=*,itemsep=0.5mm,topsep=2pt]
+  \item Lisez la théorie et les exemples résolus \textbf{avant} chaque série d'exercices.
+  \item Faites les exercices directement dans les zones quadrillées, en écrivant toutes les étapes.
+  Corrigez-vous avec les \textbf{réponses} du fichier « Dossier 2 -- correction » ; cherchez vos erreurs
+  avant de demander de l'aide.
+  \item Les exercices \textbf{(+)} sont des entraînements supplémentaires.
+  \item Quand le bilan (page \pageref{sec:bilan}) est complet, demandez l'évaluation.
+\end{enumerate}
+\end{modeemploi}
+
+%==============================================================================
+\needspace{17.0cm}
+\section{Systèmes $2\times2$ plus difficiles}
+%==============================================================================
+%------------------------------------------------------------------------------
+\needspace{14.8cm}
+\exercice % nouveau
+Résoudre les systèmes.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $\sys{\frac{x+1}3-\frac{y-2}2&=1\\\frac{x-y}4&=-\frac12}$
+  \item $\sys{0{,}3x+0{,}2y&=1{,}3\\0{,}5x-0{,}1y&=1{,}3}$
+  \item $\sys{\sqrt2\,x+y&=3\sqrt2\\x-\sqrt2\,y&=0}$
+  \item $\sys{3(x-y)&=2(x+1)\\5x-2(y+3)&=x-4}$
+\end{enumerate}
+\end{multicols}
+\zone[11]
+\begin{rep}
+a) $S=\{(-4\,;-2)\}$\quad b) $S=\{(3\,;2)\}$\quad c) $S=\{(2\,;\sqrt2)\}$\quad d) $S=\left\{\left(\frac15\,;-\frac35\right)\right\}$
+\end{rep}
+\begin{cor}
+a) $\cdot6$ : $2x+2-3y+6=6$, soit $2x-3y=-2$ ; et $x-y=-2$. Alors $x=y-2$ : $2y-4-3y=-2$, $y=-2$, $x=-4$.\par
+b) $\cdot10$ : $3x+2y=13$ et $5x-y=13$ ; $L_1+2L_2$ : $13x=39$, $x=3$, $y=2$.\par
+c) $x=\sqrt2\,y$ : $2y+y=3\sqrt2$, $y=\sqrt2$, $x=2$.\par
+d) $x-3y=2$ et $4x-2y=2$, soit $2x-y=1$ ; $y=2x-1$ : $x-6x+3=2$, $x=\frac15$, $y=-\frac35$.
+\end{cor}
+
+%==============================================================================
+\needspace{20.2cm}
+\section{Systèmes $3\times3$}
+%==============================================================================
+\begin{encadregris}
+\textbf{Triangulation d'un système $3\times3$ :} 1) avec $L_1$, on élimine $x$ dans $L_2$ et dans $L_3$ ;
+2) avec la nouvelle $L_2$, on élimine $y$ dans $L_3$ ; 3) on trouve $z$, puis $y$, puis $x$ ; 4) on vérifie.
+La solution est un \textbf{triplet} $(x\,;y\,;z)$.
+\end{encadregris}
+\begin{exempleresolu}
+$\sysop{x+y+z&=6\\2x-y+z&=3\\x+2y-z&=2}{L_1\\L_2\\L_3}\ssi\sysop{x+y+z&=6\\-3y-z&=-9\\y-2z&=-4}{L_1\\L_2\leftarrow L_2-2L_1\\L_3\leftarrow L_3-L_1}$\par\smallskip\hspace*{2cm}$\ssi\sysop{x+y+z&=6\\-3y-z&=-9\\-7z&=-21}{\\\\L_3\leftarrow3L_3+L_2}$\par\smallskip
+$z=3$, puis $-3y-3=-9$, $y=2$, puis $x=6-2-3=1$ ;\quad $S=\{(1\,;2\,;3)\}$.
+\end{exempleresolu}
+%------------------------------------------------------------------------------
+\needspace{15.8cm}
+\exercice % nouveau
+Résoudre par triangulation.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $\sys{x+y+z&=2\\x-y+2z&=6\\2x+y-z&=-1}$
+  \item $\sys{x+2y-z&=5\\2x-y+3z&=0\\3x+y+z&=6}$
+  \item $\sys{x-y+z&=0\\2x+y-z&=-3\\x+2y+3z&=12}$
+  \item $\sys{x+2y+z&=3\\2x+y-z&=3\\x-y+2z&=8}$
+\end{enumerate}
+\end{multicols}
+\zone[12]
+\begin{rep}
+a) $S=\{(1\,;-1\,;2)\}$\quad b) $S=\{(2\,;1\,;-1)\}$\quad c) $S=\{(-1\,;2\,;3)\}$\quad d) $S=\{(3\,;-1\,;2)\}$
+\end{rep}
+\begin{cor}
+a) Système triangulé : $x+y+z=2$ ; $-2y+z=4$ ; $7z=14$. Donc $z=2$, $y=-1$, $x=1$.\par
+b) $x+2y-z=5$ ; $-5y+5z=-10$ ; $5z=-5$. Donc $z=-1$, $y=1$, $x=2$.\par
+c) $x-y+z=0$ ; $3y-3z=-3$ ; $15z=45$. Donc $z=3$, $y=2$, $x=-1$.\par
+d) $x+2y+z=3$ ; $-3y-3z=-3$ ; $-12z=-24$. Donc $z=2$, $y=-1$, $x=3$.
+\end{cor}
+%------------------------------------------------------------------------------
+\needspace{9.9cm}
+\exercice % nouveau
+Résoudre (cas particuliers).
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item $\sys{x+y+z&=3\\x-y+z&=1\\2x+2z&=4}$
+  \item $\sys{x+y+z&=1\\2x+2y+2z&=3\\x-y&=0}$
+\end{enumerate}
+\end{multicols}
+\zone[7]
+\begin{rep}
+a) $S=\{(2-\lambda\,;1\,;\lambda)\mid\lambda\in\R\}$\quad b) $S=\varnothing$
+\end{rep}
+\begin{cor}
+a) $L_3=L_1+L_2$ : la troisième équation n'apporte rien. $L_1-L_2$ : $2y=2$, $y=1$ ; puis $x+z=2$ : on pose $z=\lambda$.\par
+b) $L_2-2L_1$ : $0=1$, impossible.
+\end{cor}
+
+%==============================================================================
+\needspace{14.6cm}
+\section{Interpréter et construire}
+%==============================================================================
+%------------------------------------------------------------------------------
+\needspace{12.5cm}
+\exercice % nouveau
+Répondre en \textbf{justifiant}.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item Déterminer le point d'intersection des droites $y=2x+1$ et $y=-x+4$.
+  \item Donner un système $2\times2$ qui n'a aucune solution.
+  \item Donner un système $2\times2$ dont la seule solution est $(2\,;-3)$.
+  \item Combien de solutions un système linéaire $2\times2$ peut-il avoir ?
+\end{enumerate}
+\zone[7]
+\begin{rep}
+a) $(1\,;3)$\quad b) par ex. $x+y=1$, $x+y=2$\quad c) par ex. $x+y=-1$, $x-y=5$\quad d) $0$, $1$ ou une infinité
+\end{rep}
+\begin{cor}
+a) $2x+1=-x+4$, $x=1$, $y=3$.\par
+b) $x+y=1$ et $x+y=2$ : deux droites parallèles.\par
+c) Par exemple $x+y=-1$ et $x-y=5$ (on calcule les membres de droite avec $x=2$, $y=-3$).\par
+d) Deux droites sont sécantes (une solution), parallèles (aucune) ou confondues (infinité).
+\end{cor}
+
+%==============================================================================
+\needspace{20.6cm}
+\section{Problèmes}
+%==============================================================================
+%------------------------------------------------------------------------------
+\needspace{18.5cm}
+\exercice % nouveau
+Résoudre chaque problème à l'aide d'un système.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1.6mm]
+  \item Déterminer la parabole $y=ax^2+bx+c$ qui passe par les points $(0\,;1)$, $(1\,;0)$ et $(2\,;3)$.
+  \item La somme de trois nombres vaut $36$. Le premier est le double du deuxième et le troisième vaut le premier diminué de $4$. Quels sont ces nombres ?
+  \item Au musée, $2$ adultes et $1$ enfant paient $50$\,fr. ; $1$ adulte, $2$ enfants et $1$ senior paient $55$\,fr. ; $1$ adulte et $1$ senior paient $35$\,fr. Quels sont les trois tarifs ?
+  \item Un bateau parcourt $30$\,km en descendant une rivière en $1{,}5$\,h, et la même distance en la remontant en $2{,}5$\,h. Quelles sont la vitesse du bateau (en eau calme) et celle du courant ?
+\end{enumerate}
+\zone[13]
+\begin{rep}
+a) $y=2x^2-3x+1$\quad b) $16$, $8$ et $12$\quad c) adulte $20$\,fr., enfant $10$\,fr., senior $15$\,fr.\quad d) $16$\,km/h et $4$\,km/h
+\end{rep}
+\begin{cor}
+a) $c=1$ ; $a+b+c=0$ ; $4a+2b+c=3$. Donc $a+b=-1$ et $4a+2b=2$ : $a=2$, $b=-3$.\par
+b) $x+y+z=36$, $x=2y$, $z=x-4$ : $2y+y+2y-4=36$, $y=8$, $x=16$, $z=12$.\par
+c) $2a+e=50$, $a+2e+s=55$, $a+s=35$. $L_2-L_3$ : $2e=20$, $e=10$ ; $a=20$ ; $s=15$.\par
+d) $v+c=\frac{30}{1{,}5}=20$ et $v-c=\frac{30}{2{,}5}=12$ : $v=16$, $c=4$.
+\end{cor}
+
+\needspace{15cm}
+%==============================================================================
+\section*{Bilan}\label{sec:bilan}
+%==============================================================================
+\begin{bilan}
+  \item Je résous des systèmes $2\times2$ avec fractions, décimaux ou racines. \hfill (ex. 1)
+  \item Je résous un système $3\times3$ par triangulation. \hfill (ex. 2)
+  \item Je reconnais les cas particuliers d'un système $3\times3$. \hfill (ex. 3)
+  \item J'interprète un système avec des droites et je construis un système. \hfill (ex. 4)
+  \item Je résous des problèmes avec des systèmes $2\times2$ ou $3\times3$. \hfill (ex. 5)
+\end{bilan}
+\noindent\textbf{Évaluation du dossier 2 :} 45 minutes, sans calculatrice ; elle porte sur tous les points du bilan.
+
+\Closesolutionfile{reponses}
+\Closesolutionfile{corriges}
+\end{document}

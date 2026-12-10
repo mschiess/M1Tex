@@ -1,0 +1,33 @@
+%==============================================================================
+%  ALGÈBRE — THÈME 4 : ÉVALUATION DU DOSSIER 1 (45 min, sans calculatrice)
+%  Vérification, systèmes 2x2, cas particuliers, problèmes.
+%  Version B (version équivalente : evaluation1A.tex).
+%  Version prof (corrigé + barème) : pdflatex "\def\VersionProf{}\input{evaluation1B}"
+%  Total : 30 points. Réussite : au moins 16,5 points (55 %).
+%==============================================================================
+\input{../preambule-fiches}
+\renewcommand{\fichetheme}{Thème 4 -- Systèmes}
+\renewcommand{\fichetitre}{Évaluation 1}
+
+\begin{document}
+\setcounter{chapter}{1}
+
+\enteteval{B}{30}{16,5}{Sans calculatrice}
+
+\question{4}
+a) Le couple $(-1\,;4)$ est-il une solution de $\sys{3x+y&=1\\x+2y&=7}$ ? Justifier.\par b) Résoudre le système triangulé $\sys{4x-y&=6\\3y&=6}$
+\solev[3.5cm]{a) $-3+4=1$ et $-1+8=7$ : oui.\quad b) $y=2$, $4x-2=6$, $x=2$ ; $S=\{(2\,;2)\}$.\bareme{2 + 2 pts}}
+
+\question{12}
+Résoudre les systèmes (donner l'ensemble des solutions).\par\smallskip a) $\sys{x+y&=15\\x-y&=3}$\qquad b) $\sys{2x+3y&=4\\4x-3y&=-1}$\qquad c) $\sys{4y+9&=x\\3x-5&=y}$
+\solev[9cm]{a) $2x=18$ : $S=\{(9\,;6)\}$\par b) $6x=3$, $x=\frac12$, $y=1$ : $S=\left\{\left(\frac12\,;1\right)\right\}$\par c) $x-4y=9$, $y=3x-5$ : $x-12x+20=9$, $x=1$, $y=-2$ ; $S=\{(1\,;-2)\}$\bareme{4 pts par système ; 1 pt pour la vérification}}
+
+\question{6}
+Résoudre.\qquad a) $\sys{10x+15y&=20\\6x+9y&=10}$\qquad b) $\sys{2x+4y&=-6\\-x-2y&=3}$
+\solev[5cm]{a) $2x+3y=4$ et $2x+3y=\frac{10}3$ : $S=\varnothing$\par b) $L_1=-2L_2$ : $S=\{(-3-2\lambda\,;\lambda)\mid\lambda\in\R\}$\bareme{3 + 3 pts}}
+
+\question{8}
+Résoudre chaque problème à l'aide d'un système (indiquer les inconnues).\par a) Un entrepreneur doit déplacer $420$ tonnes de terre en $120$ transports, avec un camion de $6$ tonnes et un camion de $2$ tonnes. Combien de fois utilise-t-il chaque camion ?\par b) La somme de deux nombres vaut $62$ ; l'un est le triple de l'autre augmenté de $2$. Quels sont ces nombres ?
+\solev[7cm]{a) $x+y=120$, $6x+2y=420$ : $4x=180$, $x=45$, $y=75$.\par b) $x+y=62$, $x=3y+2$ : $4y=60$, $y=15$, $x=47$.\bareme{4 pts par problème : inconnues, système, résolution, réponse}}
+
+\end{document}
