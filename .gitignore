@@ -17,3 +17,5 @@ reponses*.tex
 # figures TikZ externalisées (régénérées à la compilation)
 tikz/*
 !tikz/.gitkeep
+/[0-9][0-9]-*/tikz/*
+!/[0-9][0-9]-*/tikz/.gitkeep
